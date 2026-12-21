@@ -24,6 +24,15 @@ for (const name of cards) {
   bytes += statSync(out).size; count++;
   console.log(`img/${name}.webp`, (statSync(out).size / 1024).toFixed(1) + ' KB');
 }
+const shares = [['profile-share-720', 'shots/share/profile-share-720.png'], ['profile-share-720-de', 'shots/share/profile-share-720-de.png']];
+for (const [name, relSrc] of shares) {
+  const src = join(ROOT, relSrc);
+  if (!existsSync(src)) { console.warn('Missing share capture:', src); continue; }
+  const out = join(IMG_OUT, name + '.webp');
+  await sharp(src).resize({ width: 720, withoutEnlargement: true }).webp({ quality: 86, effort: 5 }).toFile(out);
+  bytes += statSync(out).size; count++;
+  console.log(`img/${name}.webp`, (statSync(out).size / 1024).toFixed(1) + ' KB');
+}
 for (const slug of ogSlugs) {
   const src = join(ROOT, 'shots/og', slug + '.png');
   if (!existsSync(src)) { console.warn('Missing OG capture:', src); continue; }

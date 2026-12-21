@@ -5,8 +5,8 @@ import { timelineDemo, heatmapDemo, gCardRadar, cardWall, stateCards } from '../
 function wrappedSample() {
   const hours = Math.floor(WRAPPED.minutes / 60), mins = WRAPPED.minutes % 60;
   const topH = Math.floor(WRAPPED.topGameMin / 60), topM = WRAPPED.topGameMin % 60;
-  return `<article class="wrapped-card holo" aria-label="Sample PULSE Wrapped card, coming in 2.0, example data">
-  <div class="wrapped-top"><span class="wrapped-kicker">Wrapped · ${esc(WRAPPED.month)}</span><span class="tag tag--preview">Coming in 2.0 · not live</span></div>
+  return `<article class="wrapped-card holo" aria-label="Sample PULSE Wrapped card, live in 2.0.0, example data">
+  <div class="wrapped-top"><span class="wrapped-kicker">Wrapped · ${esc(WRAPPED.month)}</span><span class="tag">Live in 2.0.0 · sample</span></div>
   <div class="wrapped-big">${hours}h ${String(mins).padStart(2, '0')}m</div>
   <p class="wrapped-sub">counted in this example month. Top game: ${esc(WRAPPED.topGame)}, ${topH}h ${String(topM).padStart(2, '0')}m. Built only from finished counted sessions in the sample data, never from predictions.</p>
   <div class="wrapped-grid">
@@ -17,7 +17,7 @@ function wrappedSample() {
     <div class="wrapped-stat"><span>New games tried</span><b>${WRAPPED.newGames}</b></div>
     <div class="wrapped-stat"><span>Score change</span><b>${esc(WRAPPED.scoreChange)} points</b></div>
   </div>
-  <div class="wrapped-foot"><span class="example-tag">Example data</span><span class="small muted">Planned card preview · no /wrapped command in 0.11.0</span></div>
+  <div class="wrapped-foot"><span class="example-tag">Example data</span><span class="small muted">Fixed sample month · Wrapped is live in bot 2.0.0</span></div>
 </article>`;
 }
 
@@ -69,7 +69,7 @@ function profileBuilder() {
         <div class="profile-card__body">
           <div class="profile-avatar" id="pv-initial" aria-hidden="true">${esc(PROFILE_DEFAULT.name[0])}</div>
           <h3 class="profile-name" id="pv-name">${esc(PROFILE_DEFAULT.name)}</h3>
-          <div class="profile-sub"><span>Level 18 · example</span><span class="tag tag--preview">2.0 preview card</span></div>
+          <div class="profile-sub"><span>Level 18 · example</span><span class="tag tag--ghost">Builder sample</span></div>
           <p class="profile-bio" id="pv-bio">${esc(PROFILE_DEFAULT.bio)}</p>
           <div class="profile-level" aria-hidden="true"><div class="profile-level__top"><span>Sample level progress</span><span>68%</span></div><div class="profile-level__bar"><span></span></div></div>
           <div class="profile-games" id="pv-games"></div>
@@ -77,7 +77,7 @@ function profileBuilder() {
         </div>
       </div>
     </div>
-    <p class="profile-preview-note"><b>Friends only, example data.</b> Preview style is a 2.0 idea, not a live bot card. It uses the art deco frame from the site's style set and fixed example badges from the Pulse Core catalogue. There is no live status on the site: PULSE never shows a public “now playing” for another person.</p>
+    <p class="profile-preview-note"><b>Friends only, example data.</b> This builder sample uses the art deco frame from the site's style set, not a screenshot of the bot card. The real /profile card is drawn on the <a href="/profile">Profile page</a>. Fixed example badges come from the Pulse Core catalogue. There is no live status on the site: PULSE never shows another person's live Roblox status or play history.</p>
   </div>
 </div>
 <script type="application/json" id="profile-data">${JSON.stringify({ achievements: ACHIEVEMENTS.map((a) => ({ id: a.id, name: a.name })) })}</script>`;
@@ -111,7 +111,7 @@ function playgroundPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Playground · example data', title: 'Try every PULSE demo with example data.',
-    lead: 'No sign-in. No Roblox account. No data leaves this page. Six working demos and a card wall use one fixed example player so you can feel how PULSE reads before you add it.',
+    lead: 'No sign-in. No Roblox account. No data leaves this page. Five working demos and a wall of twelve cards use one fixed example player so you can feel how PULSE 2.0.0 reads before you add it.',
     crumbs: crumbs([['Home', '/'], ['Playground', '/playground']]),
     extra: `<nav class="jump-nav" aria-label="On this page"><a href="#timeline">Timeline</a><a href="#heatmap">Heatmap</a><a href="#profile">Profile builder</a><a href="#wrapped">Wrapped</a><a href="#quiz">Quiz</a><a href="#wall">Card wall</a><a href="#states">Card states</a><a href="#glossary">Glossary</a></nav>`,
   })}
@@ -144,7 +144,7 @@ ${pageHero({
 <section class="section anchor-section" id="profile" aria-labelledby="profile-title">
   <div class="wrap">
     <div class="demo-head">
-      <div><span class="eyebrow">Demo 03 · profile builder</span><h2 id="profile-title">Build a sample PULSE profile.</h2><p>Type a name and bio, pick a banner, badges and three sample games. The preview card updates as you type. Nothing is saved or sent. <b>Friends only, example data</b>: the card shows what an approved friend could see in 2.0. There is no live status on the site, and no public “now playing” for another person.</p></div>
+      <div><span class="eyebrow">Demo 03 · profile builder</span><h2 id="profile-title">Build a sample PULSE profile.</h2><p>Type a name and bio, pick a banner, badges and three sample games. The preview card updates as you type. Nothing is saved or sent. <b>Friends only, example data</b>: the card shows what an approved friend could see in 2.0.0. There is no live status on the site, and never another person's live Roblox status or play history.</p></div>
       <span class="example-tag">Example data</span>
     </div>
     ${profileBuilder()}
@@ -155,8 +155,8 @@ ${pageHero({
   <div class="dots-edge dots-edge--top" aria-hidden="true"></div>
   <div class="wrap">
     <div class="demo-head">
-      <div><span class="eyebrow">Demo 04 · wrapped · coming in 2.0</span><h2 id="wrapped-title">A wrapped card built from counted sessions only.</h2><p>Wrapped is planned for PULSE 2.0. This is a fixed sample month, not generated from any account. Totals come from finished sessions; open plays are left out.</p></div>
-      <span class="tag tag--preview">Coming in 2.0 · sample</span>
+      <div><span class="eyebrow">Demo 04 · wrapped · live in 2.0.0</span><h2 id="wrapped-title">A wrapped card built from counted sessions only.</h2><p>PULSE Wrapped is live in bot 2.0.0. This is a fixed sample month, not generated from any account. Totals come from finished sessions; open plays are left out.</p></div>
+      <span class="tag">Live in 2.0.0 · sample</span>
     </div>
     ${wrappedSample()}
   </div>
@@ -175,13 +175,13 @@ ${pageHero({
 <section class="section anchor-section" id="wall" aria-labelledby="wall-title">
   <div class="wrap">
     <div class="demo-head">
-      <div><span class="eyebrow">Card wall · example data</span><h2 id="wall-title">Seven example cards. One glass style.</h2><p>Three favourites plus four new cards for /records, /achievements, /goals and /streak. All seven are built in the same Pulse Glass 2 style and every card says example data on its face.</p></div>
+      <div><span class="eyebrow">Card wall · example data</span><h2 id="wall-title">Twelve example cards. One glass style.</h2><p>Seven cards from the play and progress set plus five new 2.0.0 cards for /profile, /collection, /friends, /mydata and /history. All twelve use the same Pulse Glass 2 style and every card says example data on its face.</p></div>
       <span class="example-tag">Example data</span>
     </div>
     <div class="wall-grid wall-grid--cards reveal-group">
       ${cardWall().map((w) => `<div class="wall-item" data-wall="${w.id}">${w.html}</div>`).join('\n      ')}
     </div>
-    <p class="small muted mt-12">The records board shows a date under each record. The achievements card shows 3 of 7 progress and 24 total. The goal card shows 2h 10m left this week. The streak card shows a 14-day mark row. Nothing here is a real account.</p>
+    <p class="small muted mt-12">The records board shows a date under each record. The achievements card shows 3 of 7 progress and 24 total. The goal card shows 2h 10m left this week. The streak card shows a 14-day mark row. The 2.0.0 cards add the profile hero, collection categories, friends hub, /mydata list and history hub. Nothing here is a real account.</p>
   </div>
 </section>
 
@@ -206,7 +206,7 @@ ${pageHero({
     <dl class="glossary">
       ${GLOSSARY.map((g) => `<div><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('\n      ')}
     </dl>
-    <p class="small muted mt-16">Want the numbers under the glass? <a href="/score">Open the Pulse Score calculator</a> or <a href="/commands">search the 23 live commands</a>.</p>
+    <p class="small muted mt-16">Want the numbers under the glass? <a href="/score">Open the Pulse Score calculator</a> or <a href="/commands">search all 29 live commands</a>.</p>
   </div>
 </section>
 
@@ -229,7 +229,7 @@ function askShot() {
     <div class="ask-meta"><span>Source: your tracked facts only</span><span>Fallback: plain data answer</span></div>
     <div class="ask-foot"><span>Never includes the cookie, tokens or other members.</span><b>Private.</b></div>
   </div>
-  <p class="small muted mt-8">Static sample card. /ask is live now in 0.11.0; this preview uses fixed example facts, not a real account. The site never shows a real user's data or a public “now playing” for another person.</p>
+  <p class="small muted mt-8">Static sample card. /ask is live in bot 2.0.0; this sample uses fixed example facts, not a real account. The site never shows real player data or another person's live Roblox status.</p>
 </div>`;
 }
 
@@ -238,15 +238,15 @@ function discoverPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Discover · radar + ask', title: 'New games with a reason. Answers from your facts.',
-    lead: 'Radar is the 1.0 pick engine that explains itself. Ask AI is the live private chat that answers only from your own tracked facts, with a plain data fallback when AI is busy.',
+    lead: 'Radar is the live 2.0.0 pick engine that explains itself. Ask AI is the live private chat that answers only from your own tracked facts, with a plain data fallback when AI is busy.',
     crumbs: crumbs([['Home', '/'], ['Discover', '/discover']]),
-    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#radar">See radar picks <span class="arr" aria-hidden="true">↓</span></a><a class="btn btn--ghost" href="#ask">Read six ask answers</a></div><div class="tag-row"><span class="tag tag--preview">Radar: in build for 1.0</span><span class="tag">Ask AI: live now</span><span class="tag tag--ghost">Example data on this page</span></div>`,
+    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#radar">See radar picks <span class="arr" aria-hidden="true">↓</span></a><a class="btn btn--ghost" href="#ask">Read six ask answers</a></div><div class="tag-row"><span class="tag">Radar: live in 2.0.0</span><span class="tag">Ask AI: live now</span><span class="tag tag--ghost">Example data on this page</span></div>`,
   })}
 
 <section class="section section--tight anchor-section" id="radar" aria-labelledby="radar-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Radar · in build for 1.0</span><h2 id="radar-title">Three picks. A reason and a method for each.</h2></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Radar · live in 2.0.0</span><h2 id="radar-title">Three picks. A reason and a method for each.</h2></div>
       <div class="section-head__more"><p class="lead">Every radar pick has to explain itself: one reason line tied to your own sessions, and one method line saying which game or session length it matched. No live trending numbers appear on this page.</p><span class="tag tag--preview">Fixed sample picks</span></div>
     </div>
     <div class="ask-layout">
@@ -258,7 +258,7 @@ ${pageHero({
         <article class="info-card">
           <span class="eyebrow">How a pick is built</span>
           <ol class="clean-list clean-list--num mt-12">
-            <li><b>Read the public trending list.</b> The same public Roblox Explore data that powers live /trending in 0.11.0.</li>
+            <li><b>Read the public trending list.</b> The same public Roblox Explore data that powers live /trending in 2.0.0.</li>
             <li><b>Remove what you know.</b> Games in your tracked sessions or in your pasted /played list are not shown as new to you.</li>
             <li><b>Match your own pattern.</b> Session length, usual hours and top-game tags shape the reason line.</li>
             <li><b>Print the method line.</b> Every pick names the match, so the suggestion is never a black box.</li>
@@ -279,14 +279,14 @@ ${pageHero({
         <p class="radar-card__match">${esc(p.match)} · example data</p>
       </article>`).join('\n      ')}
     </div>
-    <div class="method-line"><b>Method note</b><span>These three games and all match details are fictional sample data for this site. Radar is in build for 1.0 and is not a live command in 0.11.0. Live /trending is available today.</span></div>
+    <div class="method-line"><b>Method note</b><span>These three games and all match details are example data on this site. /radar is live in bot 2.0.0 with trending, upcoming, rated and keyword views, up to 5 games per page and a 10-minute cache. Live radar needs no cookie.</span></div>
   </div>
 </section>
 
 <section class="section section--deep anchor-section" id="ask" aria-labelledby="ask-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Ask AI · live now in 0.11.0</span><h2 id="ask-title">Ask your own data. Not the internet.</h2></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Ask AI · live now in 2.0.0</span><h2 id="ask-title">Ask your own data. Not the internet.</h2></div>
       <div class="section-head__more"><p class="lead">/ask is a private chat. It sends compact facts from your tracked sessions to the first AI provider that answers. If none answer, you still get a plain data summary. Six sample questions below use the fixed example week.</p><span class="example-tag">Example data</span></div>
     </div>
     <div class="ask-layout">
@@ -314,7 +314,7 @@ ${pageHero({
           <span class="eyebrow">Ask it in Discord</span>
           <p class="mt-8">Private card, 3–500 characters. Example values only:</p>
           ${chips(['/ask question:What does my week look like?', '/ask question:When do I usually play?'])}
-          <p class="small muted mt-8">In 2.0, /ask moves to per-user data and extra safety limits. Today it answers for the single tracked owner account.</p>
+          <p class="small muted mt-8">In 2.0.0 /ask answers only from your own linked account's tracked facts. PULSE 2.0.0 adds no new AI calls.</p>
         </article>
       </div>
     </div>
@@ -334,8 +334,8 @@ ${pageHero({
 <section class="section" aria-labelledby="live-discover-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Live today in 0.11.0</span><h2 id="live-discover-title">Two discovery commands already work.</h2></div>
-      <div class="section-head__more"><p class="lead">Radar is next. These two are live now and do not need radar.</p></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Live today in 2.0.0</span><h2 id="live-discover-title">Discovery commands that work today.</h2></div>
+      <div class="section-head__more"><p class="lead">/radar, /trending and /news are all live in bot 2.0.0 and read public Roblox data without a cookie.</p></div>
     </div>
     <div class="grid grid--2 reveal-group">
       <article class="info-card holo">

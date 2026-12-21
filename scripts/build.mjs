@@ -7,6 +7,8 @@ import { featuresPage, commandsPage, scorePage } from './pages/core.mjs';
 import { playgroundPage, discoverPage } from './pages/playground.mjs';
 import { comparePage, privacyPage, setupPage, changelogPage, faqPage, aboutPage, statusPage, roadmapPage, notFoundPage } from './pages/info.mjs';
 import { deHome, deFeatures, deCommands, deScore, dePrivacy, deSetup, deFaq } from './pages/de.mjs';
+import { profilePage, friendsPage, historyPage, myDataPage } from './pages/social.mjs';
+import { deProfile, deFriends, deHistory, deMyData } from './pages/de-social.mjs';
 
 const DIST = join(ROOT_DIR, 'dist');
 const SITE = join(ROOT_DIR, 'site');
@@ -15,10 +17,12 @@ const BUILDERS = {
   playground: playgroundPage, discover: discoverPage, compare: comparePage, privacy: privacyPage,
   setup: setupPage, changelog: changelogPage, faq: faqPage, about: aboutPage, status: statusPage,
   roadmap: roadmapPage, 404: notFoundPage,
+  profile: profilePage, friends: friendsPage, history: historyPage, 'my-data': myDataPage,
 };
 const DE_BUILDERS = {
   index: deHome, features: deFeatures, commands: deCommands, score: deScore,
   privacy: dePrivacy, setup: deSetup, faq: deFaq,
+  profile: deProfile, friends: deFriends, history: deHistory, 'my-data': deMyData,
 };
 
 function copyDir(from, to) {
@@ -49,7 +53,7 @@ const imgCount = copyDir(join(SITE, 'assets/img'), join(DIST, 'assets/img'));
 const ogCount = copyDir(join(SITE, 'assets/og'), join(DIST, 'assets/og'));
 copyDir(join(SITE, 'assets/js'), join(DIST, 'assets/js'));
 
-/* Pages: 15 English + 7 German. */
+/* Pages: 19 English + 11 German (30 total, 404 is noindex). */
 let pageCount = 0;
 for (const page of PAGES) {
   const builder = BUILDERS[page.slug];
@@ -69,7 +73,7 @@ for (const page of DE_PAGES) {
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 /* sitemap.xml: all indexable English and German pages with hreflang alternates. */
-const today = '2026-12-20';
+const today = '2026-12-21';
 const enAlt = (key) => `${SITE_URL}${key === 'index' ? '/' : `/${key}`}`;
 const deAlt = (key) => `${SITE_URL}${key === 'index' ? '/de/' : `/de/${key}`}`;
 const sitemapPages = [
@@ -90,8 +94,9 @@ const status = {
   statusLabel: 'Live in private mode',
   lastRelease: `${CONFIG.botReleaseDate} · v${CONFIG.botVersion}`,
   cardSystem: 'Pulse Glass 2',
-  next: '1.0: /radar',
-  note: 'A release updates status.json; nothing here claims a live connection.',
+  next: 'One command slot open (29 of 30)',
+  commands: 29,
+  note: 'Bot 2.0.0 is live: 29 slash commands, profile, friends, history and /mydata. Site 2.1.0. A release updates status.json; nothing here claims a live connection.',
   siteVersion: `${SITE_VERSION} · static multi-page build`,
   updated: today,
 };
@@ -100,5 +105,5 @@ writeFileSync(join(DIST, 'status.json'), JSON.stringify(status, null, 2) + '\n')
 /* Budget report. */
 const home = readFileSync(join(DIST, 'index.html'));
 const homeGz = gzipSync(home).length + gzipSync(Buffer.from(css)).length + gzipSync(readFileSync(join(DIST, 'assets/js/pulse.js'))).length;
-console.log(`Built ${pageCount} pages (15 English + ${DE_PAGES.length} German) · ${partials.length} CSS partials (${(css.length / 1024).toFixed(1)} KB raw) · ${fontCount} fonts · ${imgCount} images · ${ogCount} OG images`);
+console.log(`Built ${pageCount} pages (${PAGES.length} English + ${DE_PAGES.length} German) · ${partials.length} CSS partials (${(css.length / 1024).toFixed(1)} KB raw) · ${fontCount} fonts · ${imgCount} images · ${ogCount} OG images`);
 console.log(`Home HTML+CSS+JS gzip: ${(homeGz / 1024).toFixed(1)} KB (budget 200 KB, excluding images)`);

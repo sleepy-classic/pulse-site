@@ -89,8 +89,8 @@ export const EN_CHROME = {
   inviteShort: 'Add PULSE',
   inviteCta: 'Add PULSE to Discord',
   primaryNav: [
-    ['features', 'Features'], ['commands', 'Commands'], ['score', 'Score'], ['playground', 'Playground'],
-    ['discover', 'Discover'], ['setup', 'Setup'], ['faq', 'FAQ'],
+    ['features', 'Features'], ['commands', 'Commands'], ['profile', 'Profile'], ['friends', 'Friends'],
+    ['history', 'History'], ['playground', 'Playground'], ['faq', 'FAQ'],
   ],
   footerBlurb: 'Private, read-only Roblox tracking for Discord. One blue glass system. No password. No game actions. No emoji.',
   footerGroups: FOOTER_GROUPS,
@@ -107,13 +107,13 @@ export const DE_CHROME = {
   inviteShort: 'PULSE hinzufügen',
   inviteCta: 'PULSE zu Discord hinzufügen',
   primaryNav: [
-    ['features', 'Funktionen'], ['commands', 'Befehle'], ['score', 'Score'], ['playground', 'Playground'],
-    ['discover', 'Entdecken'], ['setup', 'Einrichtung'], ['faq', 'FAQ'],
+    ['features', 'Funktionen'], ['commands', 'Befehle'], ['profile', 'Profil'], ['friends', 'Freunde'],
+    ['history', 'Verlauf'], ['playground', 'Playground'], ['faq', 'FAQ'],
   ],
   footerBlurb: 'Privater Nur-Lese-Roblox-Tracker für Discord. Ein blaues Glass-System. Kein Passwort. Keine Spielaktionen. Keine Emoji.',
   footerGroups: [
-    { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Pulse Score', '/score'], ['Playground', '/playground'], ['Entdecken', '/discover']] },
-    { title: 'Vertrauen', links: [['Datenschutz', '/privacy'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
+    { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Profil', '/profile'], ['Freunde', '/friends'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
+    { title: 'Vertrauen', links: [['Datenschutz', '/privacy'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
     { title: 'Mehr', links: [['Einrichtung', '/setup'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['Über PULSE', '/about'], ['GitHub', CONFIG.githubRepo]] },
   ],
   footerNote: 'Keine Tracker. Keine externen Schriften. Beispieldaten sind gekennzeichnet.',
@@ -138,7 +138,7 @@ export function head(meta, { lang = 'en', ogSlug = meta.slug, titleOverride, des
     const deUrl = `${SITE_URL}${routeFor(key, 'de')}`;
     hreflang = `<link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="de" href="${deUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}">`;
   }
-  const ogAlt = (pageLang === 'de' ? 'PULSE-Vorschaukarte: ' : 'PULSE preview card: ') + (meta.ogSub || title);
+  const ogAlt = (pageLang === 'de' ? 'PULSE-Vorschaukarte mit Beispieldaten: ' : 'PULSE preview card with example data: ') + (meta.ogSub || title);
   return `<!doctype html>
 <html lang="${pageLang}">
 <head>

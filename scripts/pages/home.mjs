@@ -116,7 +116,7 @@ export function homePage() {
         <span class="hero-line"><span class="k-word" style="--i:2">Roblox</span> <span class="k-word" style="--i:3">play.</span></span>
         <span class="hero-line"><span class="k-word" style="--i:4">Read</span> <span class="k-word grad-text" style="--i:5">Pulse</span> <span class="k-word grad-text" style="--i:6">Glass</span> <span class="k-word grad-text" style="--i:7">cards.</span></span>
       </h1>
-      <p class="hero-sub">PULSE is a private, read-only Discord bot that turns your play status, sessions, records, goals and streaks into one clean card. No password. No game actions. No emoji.</p>
+      <p class="hero-sub">PULSE is a private, read-only Discord bot that turns your play status, sessions, records and goals into one clean card. 2.0 adds a profile, approved friends, nine history views and /mydata. No password. No game actions. No emoji.</p>
       <div class="hero-cta-row">
         <div class="btn-row hero-actions">
           ${inviteButton('Add PULSE to your server', 'btn btn--primary btn--lg')}
@@ -126,8 +126,8 @@ export function homePage() {
       </div>
       <div class="hero-facts">
         <span class="hero-fact">Read-only Roblox guard</span>
-        <span class="hero-fact">23 slash commands live</span>
-        <span class="hero-fact">Public 2.0 in build</span>
+        <span class="hero-fact">29 slash commands live</span>
+        <span class="hero-fact">Bot 2.0.0 live</span>
       </div>
     </div>
     ${cardStack('en')}
@@ -188,10 +188,34 @@ export function homePage() {
         <a class="feature-tile__link" href="/features#records-goals">See the four new cards <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑</span><span class="tag tag--preview">1.0 preview</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑</span><span class="tag">Live in 2.0.0</span></div>
         <h3>Radar picks</h3>
-        <p>Trending games with a reason line and a method line, so a new-game pick is never a black box.</p>
-        <a class="feature-tile__link" href="/discover#radar">See sample picks <span class="arr" aria-hidden="true">→</span></a>
+        <p>Trending, upcoming, rated and keyword picks, each with a reason line and a method line, so a new-game pick is never a black box.</p>
+        <a class="feature-tile__link" href="/discover#radar">See radar picks <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">New in 2.0.0</span></div>
+        <h3>Your PULSE profile</h3>
+        <p>A hero card with banner, bio, favourite game, level bar, badges and milestones, one Edit modal and a 720 px Share image.</p>
+        <a class="feature-tile__link" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●●</span><span class="tag">New in 2.0.0</span></div>
+        <h3>Friends and compare</h3>
+        <p>Approved connections, a five-part hub, two 28-day heatmaps and challenges built from real past stats.</p>
+        <a class="feature-tile__link" href="/friends">See how friends work <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">New in 2.0.0</span></div>
+        <h3>History in nine views</h3>
+        <p>Sessions, notes, capsules, Session DNA, eras, pairings, a mystery metric, a wheel and a calendar.</p>
+        <a class="feature-tile__link" href="/history">Browse the nine views <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">New in 2.0.0</span></div>
+        <h3>My data and switches</h3>
+        <p>/mydata lists what is stored, gives seven privacy switches, removes your cookie and exports or deletes your data.</p>
+        <a class="feature-tile__link" href="/my-data">See privacy and my data <span class="arr" aria-hidden="true">→</span></a>
       </article>
     </div>
   </div>
@@ -264,8 +288,8 @@ export function homePage() {
   <div class="dots-edge dots-edge--bottom" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Achievements · live in 0.11.0</span><h2 id="ach-title">24 milestones. Zero invented badges.</h2></div>
-      <div class="section-head__more"><p class="lead">The /achievements command is live with a 24-badge catalogue in Pulse Core. Each badge comes from stored counted sessions only. Eight example badges are shown here.</p><span class="example-tag">8 of 24 shown · example data</span></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Achievements · live in 2.0.0</span><h2 id="ach-title">24 badges. 26 profile milestones.</h2></div>
+      <div class="section-head__more"><p class="lead">The /achievements command shows a 24-badge catalogue, and /profile adds 26 profile milestones, 8 of them long-term. Every one comes from stored counted sessions only. Eight example badges are shown here.</p><span class="example-tag">8 of 24 shown · example data</span></div>
     </div>
     <div class="pixel-strip reveal-group">
       ${ACHIEVEMENTS.slice(0, 8).map((a) => `<article class="pixel-badge"><span class="pixel-art" aria-hidden="true">${pixelSvg(a.pattern)}</span><div><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p><span class="pixel-badge__meta">${esc(a.target)}</span></div></article>`).join('\n      ')}
@@ -282,7 +306,7 @@ export function homePage() {
     </div>
     <div class="steps reveal-group">
       <article class="step"><span class="step__geom step__geom--circle" aria-hidden="true"></span><span class="step__num">01</span><h3>Add PULSE to your server</h3><p>The invite asks for View Channels, Send Messages and Embed Links only (permissions 19456). No Administrator, no Manage Server, no Kick. No Message Content intent.</p>${linkArrow('/setup#invite', 'See the invite details')}</article>
-      <article class="step"><span class="step__geom step__geom--square" aria-hidden="true"></span><span class="step__num">02</span><h3>Run /help and /today</h3><p>Public Roblox cards work without a cookie. Play tracking needs the owner's own account cookie for the one presence read, stored as a host secret and never printed.</p>${chips(['/help', '/today'])}</article>
+      <article class="step"><span class="step__geom step__geom--square" aria-hidden="true"></span><span class="step__num">02</span><h3>Run /help and /today</h3><p>Public Roblox cards work without a cookie. Each member can add their own account cookie in a private flow for play time; it is encrypted at rest and never printed.</p>${chips(['/help', '/today'])}</article>
       <article class="step"><span class="step__geom step__geom--tri" aria-hidden="true"></span><span class="step__num">03</span><h3>Finish one 2+ minute session</h3><p>Then run /week, /timeline or /pulse. An open session stays “Not counted yet” until it ends; gaps never get filled with guesses.</p>${linkArrow('/playground#timeline', 'See a sample 7-day timeline')}</article>
     </div>
   </div>
@@ -305,7 +329,7 @@ export function homePage() {
         <div class="comic-head"><h3>Your first 20 seconds with PULSE</h3><span class="tag tag--ghost">4 panels · example story</span></div>
         <div class="comic-grid">
           <article class="comic-panel"><span class="comic-panel__num">Panel 01 · 0–5 sec</span><h4>Add PULSE</h4><p>Invite with three small permissions. No Administrator. No Message Content intent.</p><div class="comic-art"><span class="comic-bubble">“No password.”</span></div></article>
-          <article class="comic-panel"><span class="comic-panel__num">Panel 02 · 5–10 sec</span><h4>Run /help</h4><p>Open the topic menu and see the real 23 commands. Start with /today.</p><div class="comic-art"><span class="comic-glyph" aria-hidden="true">›</span></div></article>
+          <article class="comic-panel"><span class="comic-panel__num">Panel 02 · 5–10 sec</span><h4>Run /help</h4><p>Open the topic menu and see the real 29 commands. Start with /today.</p><div class="comic-art"><span class="comic-glyph" aria-hidden="true">›</span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 03 · 10–15 sec</span><h4>Finish a session</h4><p>Time counts only after 2 minutes. An open play shows “Not counted yet”.</p><div class="comic-art" aria-hidden="true"><span class="comic-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:92%"></i><i style="height:70%"></i></span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 04 · 15–20 sec</span><h4>Read your first card</h4><p>Today, streak, top game. Then set a target in /settings and let PULSE watch.</p><div class="comic-art"><span class="comic-bubble">“That is 1h 40m.”</span></div></article>
         </div>
@@ -317,12 +341,12 @@ export function homePage() {
 <section class="section" id="two-point-oh" aria-labelledby="two-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.0 · in build</span><h2 id="two-title">Profile, friends and wrapped are next.</h2></div>
-      <div class="section-head__more"><p class="lead">Not live in 0.11.0 yet. The cards below are clearly marked samples. Private stays private: a connection will need approval from both people.</p><a class="link-arrow" href="/roadmap">See the full roadmap <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.0.0 · live now</span><h2 id="two-title">Profile, friends and history are live.</h2></div>
+      <div class="section-head__more"><p class="lead">Version 2.0.0 adds /profile, /collection, /friends, /history and /mydata: 29 slash commands live. Connections need approval from both sides; a friend sees only what you allow; a profile is friends-only by default. The cards below are clearly marked examples.</p><a class="link-arrow" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
-      <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, coming in 2.0, example data">
-        <div class="wrapped-top"><span class="wrapped-kicker">Wrapped · sample month</span><span class="tag tag--preview">Coming in 2.0</span></div>
+      <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, live in 2.0.0, example data">
+        <div class="wrapped-top"><span class="wrapped-kicker">Wrapped · sample month</span><span class="tag">Live in 2.0.0</span></div>
         <div class="wrapped-big">22h 40m</div>
         <p class="wrapped-sub">counted in this example month. Top game: Harbor Builder, 8h 40m. Built only from example data, never predictions.</p>
         <div class="wrapped-grid">
@@ -335,12 +359,12 @@ export function homePage() {
         </div>
         <div class="wrapped-foot"><span class="example-tag">Example data</span><a class="link-arrow" href="/playground#wrapped">Open the sample wrapped <span class="arr" aria-hidden="true">→</span></a></div>
       </article>
-      <div class="profile-frame friends-frame reveal" aria-label="Friends teaser, coming in 2.0, example cards">
+      <div class="profile-frame friends-frame reveal" aria-label="Friends sample cards, live in 2.0.0, example data">
         <span class="deco-corner deco-corner--tl" aria-hidden="true"></span><span class="deco-corner deco-corner--tr" aria-hidden="true"></span><span class="deco-corner deco-corner--bl" aria-hidden="true"></span><span class="deco-corner deco-corner--br" aria-hidden="true"></span>
         <div style="padding:8px;display:grid;gap:12px">
-          <div class="tag-row" style="justify-content:space-between"><span class="eyebrow">Friends · 2.0</span><span class="tag tag--preview">Friends only, example data</span></div>
+          <div class="tag-row" style="justify-content:space-between"><span class="eyebrow">Friends · live in 2.0.0</span><span class="tag">Friends only, example data</span></div>
           ${[['Example friend A', 'A', 'Level 18 · Harbor Builder', '4h 20m this week'], ['Example friend B', 'B', 'Level 9 · Neon Obby Rush', '7-day streak'], ['Example friend C', 'C', 'Level 14 · Skyforge Tycoon', 'Score 71']].map(([name, ini, meta, stat]) => `<div class="friend-card"><div class="friend-card__top"><span class="avatar-disc" aria-hidden="true">${ini}</span><div><h4>${esc(name)}</h4><span class="friend-card__meta">${esc(meta)}</span></div></div><p>${esc(stat)} · shared with you in this example</p></div>`).join('')}
-          <p class="small muted">Friends only, example data. Connections need approval from both. Users choose which stats are visible; private stays private. No live status on the site: PULSE never shows a public “now playing” for another person.</p>
+          <p class="small muted">Friends only, example data. Connections need approval from both sides; a friend sees only what you allow; blocking hides both ways and tells nobody. No live status on the site: PULSE never shows another person's live Roblox status or play history.</p>
         </div>
       </div>
     </div>

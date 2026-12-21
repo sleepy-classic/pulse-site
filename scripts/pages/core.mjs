@@ -1,6 +1,7 @@
-import { COMMANDS, COMMAND_CATS, PLANNED_COMMANDS, SCORE_BANDS } from '../data.mjs';
+import { COMMANDS, COMMAND_CATS, SCORE_BANDS } from '../data.mjs';
 import { esc, att, layout, pageMeta, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, ctaSection } from '../ui.mjs';
 import { gCardRecords, gCardAchievements, gCardGoals, gCardStreak, gCardRadar } from '../cards.mjs';
+import { gCardProfileHero, gCardCollection, gCardFriends, gCardMyData, gCardHistory, gCardSwitches } from '../cards2.mjs';
 
 const ASCII_LOGO = String.raw`
  ____  _   _ _     ____ _____
@@ -17,7 +18,7 @@ const SHOTS = [
     id: 'pulse-glass', glyph: '●', tag: 'Pulse Glass 2 · live now',
     title: 'One card. Your whole week in focus.',
     text: 'The /pulse hero card is built on the Pulse Core engine. It shows your Pulse Score out of 100, the band word, today so far, your current streak and goal progress when a goal is set. Everything sits in one shared glass container with a blue accent, a drawn glyph header and a plain “Read only.” footer.',
-    points: ['23 slash commands live in 0.11.0.', 'Pulse Score weights: time 50, consistency 30, variety 20.', 'Private card. “Play habits only. Not health advice.”'],
+    points: ['29 slash commands live in bot 2.0.0.', 'Pulse Score weights: time 50, consistency 30, variety 20.', 'Private card. “Play habits only. Not health advice.”'],
     images: [['/assets/img/card-pulse.webp', 'Example Pulse Glass 2 /pulse card showing score 77, 1h 40m today and a 12-day streak. Example data.']],
     links: [['/score', 'Try the score calculator'], ['/#card-demo', 'Switch cards on the home page']],
   },
@@ -30,20 +31,20 @@ const SHOTS = [
     links: [['/playground#timeline', 'Try the timeline demo'], ['/playground#heatmap', 'Try the heatmap demo']],
   },
   {
-    id: 'radar', glyph: '↑', tag: 'Radar · in build for 1.0',
-    title: 'Radar picks are next in line.',
-    text: '/radar is the one command still in build for 1.0. It will show trending picks with a reason line and a method line, so a suggestion never feels like a black box. The example card here is a preview, not a live card.',
-    points: ['Radar compares public trending data with your own played list.', 'Every pick names the match in a method line.', 'The preview card is marked “1.0 preview” and uses example data here.'],
-    images: [['/assets/img/card-radar.webp', 'Example /radar preview card with three sample picks and reason lines. Example data.']],
-    links: [['/discover#radar', 'See the radar method'], ['/roadmap', 'See what is in build']],
+    id: 'radar', glyph: '↑', tag: 'Radar · live in 2.0.0',
+    title: 'Radar picks, each with a reason line.',
+    text: '/radar is live in 2.0.0 with four views: trending, upcoming, rated and keyword. It compares public Roblox data with your own played list, and every pick carries a reason line and a method line so a suggestion never feels like a black box.',
+    points: ['Radar reads public Roblox data; no cookie is needed.', 'Every pick names the match in a method line.', 'Up to 5 games per page with a 10-minute cache.'],
+    images: [['/assets/img/card-radar.webp', 'Example /radar card, live in 2.0.0, with three sample picks, reason lines and a method line. Example data.']],
+    links: [['/discover#radar', 'See the radar method'], ['/commands', 'Open /radar in the command explorer']],
   },
   {
-    id: 'ask-profile', glyph: '›', tag: 'Ask + profile · live now',
-    title: 'Ask your own facts. Meet your public Roblox face.',
-    text: '/ask is a private AI chat that answers only from your tracked facts. It tries NVIDIA, then Gemini, then a free public endpoint, and falls back to a plain data answer when nothing answers. /profile shows what Roblox publishes publicly about the tracked account, with change logs for names, counts, avatar and groups.',
-    points: ['AI requests never include the cookie, tokens, file paths or other members.', 'Identical questions are cached for 10 minutes.', 'Unavailable Roblox answers are named, never shown as a fake zero.'],
-    images: [['/assets/img/card-ask.webp', 'Example /ask card with a sample question and plain-English sample answer. Example data.'], ['/assets/img/card-profile.webp', 'Example profile preview card in an art deco blue frame. Example data.']],
-    links: [['/discover#ask', 'Read six example answers'], ['/playground#profile', 'Build an example profile']],
+    id: 'ask-profile', glyph: '›', tag: 'Ask + profile · live in 2.0.0',
+    title: 'Ask your own facts. Meet your PULSE profile.',
+    text: '/ask is a private AI chat that answers only from your tracked facts. It tries NVIDIA, then Gemini, then a free public endpoint, and falls back to a plain data answer when nothing answers. /profile is now your PULSE profile: one hero card with banner, bio, favourite game, level bar, badges and milestones, one Edit modal and a 720 px Share image. /collection sorts your played games into categories you make.',
+    points: ['AI requests never include the cookie, tokens, file paths or other members.', 'Identical questions are cached for 10 minutes.', 'Profiles are friends-only by default; the Share image carries no cookie or email.'],
+    images: [['/assets/img/card-ask.webp', 'Example /ask card with a sample question and plain-English sample answer. Example data.'], ['/assets/img/card-profile.webp', 'Example PULSE profile hero card showing ExamplePlayer, level 18, top 3 games and badges. Example data.']],
+    links: [['/discover#ask', 'Read six example answers'], ['/profile', 'Open the profile page']],
   },
 ];
 
@@ -71,9 +72,9 @@ function featuresPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Features', title: 'Every Roblox stat. One blue glass system.',
-    lead: 'PULSE turns read-only Roblox data into a small set of cards you can read on a phone in seconds. Here is what is live in 0.11.0, and what is marked in build for 1.0.',
+    lead: 'PULSE turns read-only Roblox data into a small set of cards you can read on a phone in seconds. Everything here is live in bot 2.0.0: profile, friends, nine history views, /mydata and all 29 commands.',
     crumbs: crumbs([['Home', '/'], ['Features', '/features']]),
-    extra: `<div class="page-hero__actions">${inviteButton('Add PULSE to your server', 'btn btn--primary')}${linkArrow('/commands', 'Search all 23 commands')}</div><div class="tag-row"><span class="tag">Live version 0.11.0</span><span class="tag tag--ghost">23 commands</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Read-only guard</span></div>`,
+    extra: `<div class="page-hero__actions">${inviteButton('Add PULSE to your server', 'btn btn--primary')}${linkArrow('/commands', 'Search all 29 commands')}</div><div class="tag-row"><span class="tag">Live version 2.0.0</span><span class="tag tag--ghost">29 commands</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Read-only guard</span></div>`,
   })}
 <section class="section section--tight" aria-label="Feature gallery">
   <div class="wrap">
@@ -98,7 +99,7 @@ ${pageHero({
 <section class="section section--tight" id="records-goals" aria-labelledby="progress-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">New in 0.11.0</span><h2 id="progress-title">Records, achievements, goals and streaks.</h2></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Live in 2.0.0</span><h2 id="progress-title">Records, achievements, goals and streaks.</h2></div>
       <div class="section-head__more"><p class="lead">Four new private cards in the same Pulse Glass 2 style. Every one is a live command today. The cards below are live HTML with fixed example data.</p><span class="example-tag">Example data</span></div>
     </div>
     <div class="grid grid--4 feature-blocks reveal-group">
@@ -116,7 +117,33 @@ ${pageHero({
       ${gCardGoals('en')}
       ${gCardStreak('en')}
     </div>
-    <p class="small muted mt-12">Every card above says example data on its face. Nothing here is a real Roblox account, and the site never shows a public “now playing” for another person.</p>
+    <p class="small muted mt-12">Every card above says example data on its face. Nothing here is a real Roblox account, and the site never shows another person's live Roblox status or play history.</p>
+  </div>
+</section>
+
+<section class="section section--mesh" id="new-20" aria-labelledby="new20-title">
+  <div class="dots-edge dots-edge--top" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">New in 2.0.0</span><h2 id="new20-title">Profile, friends, history and my data.</h2></div>
+      <div class="section-head__more"><p class="lead">Four new slash commands and a full profile: 29 of 30 command slots are now live. Every card below is drawn HTML with fixed example data, labelled on its face.</p><span class="example-tag">Example data</span></div>
+    </div>
+    <div class="grid grid--3 reveal-group">
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">■</span><span class="tag">Live now</span></div><h3 class="mt-12">/profile</h3><p>Your hero card: banner, name, bio, pinned favourite game, level bar, top 3 games, account age, badges and milestones. One Edit modal and a 720 px Share image.</p><div class="mt-12">${linkArrow('/profile', 'Open the profile page')}</div></article>
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">▤</span><span class="tag">New command</span></div><h3 class="mt-12">/collection</h3><p>All played games in one place, sorted into categories you make. Add, rename, move and remove categories; the empty state tells you how to start.</p><div class="mt-12">${chips(['/collection'])}</div></article>
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●●</span><span class="tag">New command</span></div><h3 class="mt-12">/friends</h3><p>Overview, Leaderboard, Discover, Groups, Requests, a compare card with two 28-day heatmaps and challenges. Connections need approval from both sides.</p><div class="mt-12">${linkArrow('/friends', 'Open the friends page')}</div></article>
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">≡</span><span class="tag">New command</span></div><h3 class="mt-12">/history</h3><p>Nine views: Sessions, Session Notes, Time Capsules, Session DNA, PULSE Eras, Pairing Finder, Mystery Metric, Rotation Wheel and Calendar.</p><div class="mt-12">${linkArrow('/history', 'Open the history page')}</div></article>
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><span class="tag">New command</span></div><h3 class="mt-12">/mydata</h3><p>List what PULSE stores, set seven privacy switches, remove your cookie, export pulse-data.json or delete all your data. Profile is friends-only by default.</p><div class="mt-12">${linkArrow('/my-data', 'Open privacy and my data')}</div></article>
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">↑</span><span class="tag">No new AI calls</span></div><h3 class="mt-12">Still read only</h3><p>No buys, trades, Roblox joins, Roblox messages or Roblox friend adds. No predictions of future play. PULSE 2.0.0 adds no new AI calls.</p><div class="mt-12">${linkArrow('/privacy', 'Read the promise')}</div></article>
+    </div>
+    <div class="wall-grid wall-grid--cards reveal-group mt-24" aria-label="Six 2.0.0 example cards, all example data">
+      ${gCardProfileHero('en')}
+      ${gCardCollection('en')}
+      ${gCardFriends('en')}
+      ${gCardHistory('en')}
+      ${gCardMyData('en')}
+      ${gCardSwitches('en')}
+    </div>
   </div>
 </section>
 
@@ -129,10 +156,7 @@ ${pageHero({
     <div class="cmd-tile-grid reveal-group">
       ${COMMANDS.map((c) => `<article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--ghost">${esc(c.catLabel)}</span><span class="tag${c.access === 'Owner only' ? ' tag--preview' : ''}">${esc(c.access)}</span></div></div></article>`).join('\n      ')}
     </div>
-    <div class="section-head" style="margin-top:48px;margin-bottom:18px"><span class="eyebrow">In build for 1.0</span><h2 style="font-size:clamp(1.6rem,3.6vw,2.3rem)">One more is coming. Not live yet.</h2></div>
-    <div class="planned-grid reveal-group">
-      ${PLANNED_COMMANDS.map((c) => `<article class="cmd-tile cmd-tile--planned"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--preview">${esc(c.stage)}</span><span class="tag tag--ghost">Not live in 0.11.0</span></div></div></article>`).join('\n      ')}
-    </div>
+    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">29 of 30 slots used</span><b>One command slot stays open.</b><p>PULSE 2.0.0 uses 29 of Discord's 30 slash command slots. There is no command in build: the last slot stays open for a future idea, with no date promised. <a href="/roadmap">See the roadmap</a>.</p></div>
   </div>
 </section>
 
@@ -144,13 +168,13 @@ ${pageHero({
     </div>
     <div class="grid grid--3 reveal-group">
       <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><h3 class="mt-12">The guard</h3><p>Every Roblox request passes one allowlist in code. GET-only reads, plus one fixed presence POST that Roblox requires. Off-list URLs never reach fetch, and the cookie is never printed.</p><p><a href="/privacy">Read the privacy page</a></p></article>
-      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">≡</span><h3 class="mt-12">The engine</h3><p>Pulse Core is pure and testable: timelines, heatmaps, streaks, records, goals, the 24-badge catalogue and the Pulse Score. It uses stored counted plays only and never invents a missing minute.</p><p><a href="/score">Open the score calculator</a></p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">≡</span><h3 class="mt-12">The engine</h3><p>Pulse Core is pure and testable: timelines, heatmaps, streaks, records, goals, the 24-badge catalogue, 26 profile milestones and the Pulse Score. It uses stored counted plays only and never invents a missing minute.</p><p><a href="/score">Open the score calculator</a></p></article>
       <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">The voice</h3><p>One blue accent. Drawn text symbols. No emoji, no exclamation marks, no guessed numbers. Failures start with “Roblox did not answer” and give the reason in one line.</p><p><a href="/changelog">Read the real changelog</a></p></article>
     </div>
     <div class="ascii-panel reveal" aria-label="ASCII art PULSE logo in a terminal-style panel">
       <div class="ascii-panel__bar"><span class="ascii-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>pulse --read-only</span><span class="tag tag--ghost">ASCII art</span></div>
       <pre aria-hidden="true">${ASCII_LOGO}</pre>
-      <p class="ascii-panel__line">23 live commands · 0 write calls · 1 allowlist · example data only</p>
+      <p class="ascii-panel__line">29 live commands · 0 write calls · 1 allowlist · example data only</p>
     </div>
   </div>
 </section>
@@ -211,7 +235,7 @@ export function commandExplorer(lang = 'en') {
     </div>
     <div class="results-meta">
       <span><b id="command-count">${COMMANDS.length} ${de ? 'Live-Befehle' : 'live commands'}</b></span>
-      <span>${de ? 'Zeigt nur Befehle aus Bot 0.11.0. Drücke <span class="mono">Strg K</span> oder <span class="mono">/</span> zum Suchen.' : 'Showing only commands live in bot 0.11.0. Press <span class="mono">Ctrl K</span> or <span class="mono">/</span> to search.'}</span>
+      <span>${de ? 'Zeigt nur Befehle aus Bot 2.0.0. Drücke <span class="mono">Strg K</span> oder <span class="mono">/</span> zum Suchen.' : 'Showing only commands live in bot 2.0.0. Press <span class="mono">Ctrl K</span> or <span class="mono">/</span> to search.'}</span>
     </div>
     <p class="sr-only" id="command-status" role="status" aria-live="polite"></p>
     <div class="cmd-list" id="cmd-list" data-total-label="${de ? '{total} Live-Befehle' : '{total} live commands'}" data-some-label="${de ? '{shown} von {total} Live-Befehlen' : '{shown} of {total} live commands'}" data-one-label="${de ? '1 Befehl angezeigt' : '1 command shown'}" data-many-label="${de ? '{shown} Befehle angezeigt' : '{shown} commands shown'}" data-for-label="${de ? ' für „{q}“' : ' for &quot;{q}&quot;'}">
@@ -220,7 +244,7 @@ export function commandExplorer(lang = 'en') {
     <div class="no-results" id="command-empty" hidden>
       <span class="glyph" aria-hidden="true">›</span>
       <h3>${de ? 'Kein Live-Befehl passt dazu.' : 'No live command matches that.'}</h3>
-      <p>${de ? 'Versuche ein kürzeres Wort wie „goal“, „heat“ oder „ask“, oder leere die Filter. Ein Befehl für 1.0 steht direkt darunter.' : 'Try a shorter word like “goal”, “heat” or “ask”, or clear the filters. One command in build for 1.0 is listed just below.'}</p>
+      <p>${de ? 'Versuche ein kürzeres Wort wie „goal“, „heat“ oder „ask“, oder leere die Filter. Alle 29 Live-Befehle aus Bot 2.0.0 sind durchsuchbar.' : 'Try a shorter word like “goal”, “heat” or “ask”, or clear the filters. All 29 live commands from bot 2.0.0 are searchable.'}</p>
       <button type="button" class="btn btn--primary btn--sm" id="command-empty-reset">${de ? 'Suche und Filter leeren' : 'Clear search and filters'}</button>
     </div>
   </div>`;
@@ -230,12 +254,10 @@ export function plannedSection(lang = 'en') {
   const de = lang === 'de';
   return `<div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'Für 1.0 in Arbeit' : 'In build for 1.0'}</span><h2 id="planned-title">${de ? 'Ein Befehl kommt noch. Noch nicht live.' : 'One command is on the way. Not live yet.'}</h2></div>
-      <div class="section-head__more"><p class="lead">${de ? 'PULSE 0.11.0 hat 23 Live-Befehle. /radar ist das nächste Stück und steht deshalb außerhalb des Live-Explorers. Kein Datum versprochen.' : 'PULSE 0.11.0 is live with 23 commands. /radar is the next piece, so it sits outside the live explorer. No date is promised.'}</p>${linkArrow('/roadmap', de ? 'Zur Roadmap' : 'Read the full roadmap')}</div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? '29 von 30 Plätzen belegt' : '29 of 30 slots used'}</span><h2 id="planned-title">${de ? 'Ein Befehlsplatz bleibt offen.' : 'One command slot stays open.'}</h2></div>
+      <div class="section-head__more"><p class="lead">${de ? 'PULSE 2.0.0 nutzt 29 der 30 Slash-Befehlsplätze von Discord. Es ist kein Befehl in Arbeit; der letzte Platz bleibt für eine spätere Idee offen, ohne Datum.' : 'PULSE 2.0.0 uses 29 of Discord’s 30 slash command slots. No command is in build; the last slot stays open for a later idea, with no date promised.'}</p>${linkArrow('/roadmap', de ? 'Zur Roadmap' : 'Read the full roadmap')}</div>
     </div>
-    <div class="planned-grid reveal-group">
-      ${PLANNED_COMMANDS.map((c) => `<article class="cmd-tile cmd-tile--planned"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(de ? c.lineDe || c.line : c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--preview">${esc(de ? c.stageDe || c.stage : c.stage)}</span><span class="tag tag--ghost">${de ? 'Nicht live in 0.11.0' : 'Not live in 0.11.0'}</span></div></div></article>`).join('\n      ')}
-    </div>
+    <div class="note-card" style="max-width:820px"><span class="example-tag">${de ? '29 live · 1 offen' : '29 live · 1 open'}</span>${de ? '<b>Alle 29 Befehle stehen im Explorer oben.</b><p>/collection, /mydata, /friends und /history sind neu in 2.0.0; /radar und /recap kamen mit 1.0.0.</p>' : '<b>All 29 commands sit in the explorer above.</b><p>/collection, /mydata, /friends and /history are new in 2.0.0; /radar and /recap arrived with 1.0.0.</p>'}</div>
   </div>`;
 }
 
@@ -244,9 +266,9 @@ function commandsPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Command explorer', title: 'Find the command you need.',
-    lead: `${COMMANDS.length} live slash commands in 0.11.0, including four new ones for records, achievements, goals and streaks. Search by name, option or job. Filter by group. Copy any example in one tap. /radar is in build for 1.0 and listed apart.`,
+    lead: `${COMMANDS.length} live slash commands in bot 2.0.0, including four new ones: /collection, /mydata, /friends and /history. /profile is now your PULSE profile. Search by name, option or job. Filter by group. Copy any example in one tap.`,
     crumbs: crumbs([['Home', '/'], ['Commands', '/commands']]),
-    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--preview">${PLANNED_COMMANDS.length} in build</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values.</p>`,
+    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">29 of 30 slots used</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values.</p>`,
   })}
 <section class="section section--tight" id="explorer" aria-label="Command search">
   ${commandExplorer('en')}

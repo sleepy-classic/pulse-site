@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { ROOT_DIR, SITE_URL, PAGES, DE_PAGES } from './data.mjs';
 
-const CARDS = ['card-pulse', 'card-timeline', 'card-heatmap', 'card-records', 'card-radar', 'card-profile', 'card-ask'];
+const CARDS = ['card-pulse', 'card-timeline', 'card-heatmap', 'card-records', 'card-radar', 'card-profile', 'card-ask', 'profile-share-720', 'profile-share-720-de'];
 const FONTS = ['familjen-grotesk-latin.woff2', 'space-mono-400-latin.woff2', 'space-mono-700-latin.woff2'];
 const REQUIRED = [
   ...CARDS.map((n) => `assets/img/${n}.webp`),

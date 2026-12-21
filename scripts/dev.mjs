@@ -5,7 +5,7 @@ import { readFile, stat, mkdir, writeFile } from 'node:fs/promises';
 import { join, normalize, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES, DE_PAGES } from './data.mjs';
-import { ogHtml } from './og.mjs';
+import { ogHtml, profileShareHtml } from './og.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -54,6 +54,30 @@ const server = createServer(async (req, res) => {
       const list = [...OG_META.keys()].map((s) => `<li><a href="/_og/${s}">${s}</a></li>`).join('');
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(`<!doctype html><meta charset="utf-8"><title>OG renders</title><ul>${list}</ul>`);
+      return;
+    }
+    if (pathname === '/_share' || pathname === '/_share/') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end('<!doctype html><meta charset="utf-8"><title>Share renders</title><ul><li><a href="/_share/en">en</a></li><li><a href="/_share/de">de</a></li></ul>');
+      return;
+    }
+    if (pathname === '/_share/save' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req));
+      const lang = String(body && body.lang || '');
+      if (lang !== 'en' && lang !== 'de') { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"unknown lang"}'); return; }
+      const b64 = String(body.png || '').replace(/^data:image\/png;base64,/, '');
+      const buf = Buffer.from(b64, 'base64');
+      if (buf.length < 1000 || buf.subarray(1, 4).toString() !== 'PNG') { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"not a png"}'); return; }
+      await mkdir(join(ROOT, 'shots/share'), { recursive: true });
+      const name = lang === 'de' ? 'profile-share-720-de.png' : 'profile-share-720.png';
+      await writeFile(join(ROOT, 'shots/share', name), buf);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, lang, bytes: buf.length }));
+      return;
+    }
+    if (pathname === '/_share/en' || pathname === '/_share/de') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(profileShareHtml(pathname.endsWith('/de') ? 'de' : 'en'));
       return;
     }
     if (pathname === '/_og/save' && req.method === 'POST') {
