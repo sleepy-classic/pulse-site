@@ -8,7 +8,8 @@ import { playgroundPage, discoverPage } from './pages/playground.mjs';
 import { comparePage, privacyPage, setupPage, changelogPage, faqPage, aboutPage, statusPage, roadmapPage, notFoundPage } from './pages/info.mjs';
 import { deHome, deFeatures, deCommands, deScore, dePrivacy, deSetup, deFaq } from './pages/de.mjs';
 import { profilePage, friendsPage, historyPage, myDataPage } from './pages/social.mjs';
-import { deProfile, deFriends, deHistory, deMyData } from './pages/de-social.mjs';
+import { differentPage, firstMinutePage } from './pages/different.mjs';
+import { deProfile, deFriends, deHistory, deMyData, deDifferent, deFirstMinute } from './pages/de-social.mjs';
 
 const DIST = join(ROOT_DIR, 'dist');
 const SITE = join(ROOT_DIR, 'site');
@@ -18,11 +19,13 @@ const BUILDERS = {
   setup: setupPage, changelog: changelogPage, faq: faqPage, about: aboutPage, status: statusPage,
   roadmap: roadmapPage, 404: notFoundPage,
   profile: profilePage, friends: friendsPage, history: historyPage, 'my-data': myDataPage,
+  different: differentPage, 'first-minute': firstMinutePage,
 };
 const DE_BUILDERS = {
   index: deHome, features: deFeatures, commands: deCommands, score: deScore,
   privacy: dePrivacy, setup: deSetup, faq: deFaq,
   profile: deProfile, friends: deFriends, history: deHistory, 'my-data': deMyData,
+  different: deDifferent, 'first-minute': deFirstMinute,
 };
 
 function copyDir(from, to) {
@@ -53,7 +56,7 @@ const imgCount = copyDir(join(SITE, 'assets/img'), join(DIST, 'assets/img'));
 const ogCount = copyDir(join(SITE, 'assets/og'), join(DIST, 'assets/og'));
 copyDir(join(SITE, 'assets/js'), join(DIST, 'assets/js'));
 
-/* Pages: 19 English + 11 German (30 total, 404 is noindex). */
+/* Pages: 21 English + 13 German (34 total, 404 is noindex). */
 let pageCount = 0;
 for (const page of PAGES) {
   const builder = BUILDERS[page.slug];
@@ -96,7 +99,7 @@ const status = {
   cardSystem: 'Pulse Glass 2',
   next: 'One command slot open (29 of 30)',
   commands: 29,
-  note: 'Bot 2.0.0 is live: 29 slash commands, profile, friends, history and /mydata. Site 2.1.0. A release updates status.json; nothing here claims a live connection.',
+  note: `Bot ${CONFIG.botVersion} is live: 29 slash commands, faster cards inside Discord's 3 second window, five written card states, a five-event usage log and the weekly private owner DM "Your three numbers". Site ${CONFIG.siteVersion}. A release updates status.json; nothing here claims a live connection.`,
   siteVersion: `${SITE_VERSION} · static multi-page build`,
   updated: today,
 };

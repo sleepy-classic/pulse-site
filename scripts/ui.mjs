@@ -25,6 +25,12 @@ export function inviteButton(label, cls = 'btn btn--primary') {
   return `<a class="${cls}" href="${att(CONFIG.inviteUrl)}" target="_blank" rel="noopener">${esc(label)} ${arrow}</a>`;
 }
 
+/* One-line trust note that sits under every invite button. */
+export const TRUST_NOTE = { en: 'Free · Opt-in · Read-only · Your own numbers only.', de: 'Kostenlos · Freiwillig · Nur Lesen · Nur deine eigenen Zahlen.' };
+export function trustNote(lang = 'en', cls = '') {
+  return `<p class="trust-note${cls ? ' ' + cls : ''}">${esc(lang === 'de' ? TRUST_NOTE.de : TRUST_NOTE.en)}</p>`;
+}
+
 /* Small plain-words block next to an Add button. */
 export function inviteAskBlock(lang = 'en', cls = '') {
   const de = lang === 'de';
@@ -112,8 +118,8 @@ export const DE_CHROME = {
   ],
   footerBlurb: 'Privater Nur-Lese-Roblox-Tracker für Discord. Ein blaues Glass-System. Kein Passwort. Keine Spielaktionen. Keine Emoji.',
   footerGroups: [
-    { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Profil', '/profile'], ['Freunde', '/friends'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
-    { title: 'Vertrauen', links: [['Datenschutz', '/privacy'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
+    { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Deine erste Minute', '/first-minute'], ['Profil', '/profile'], ['Freunde', '/friends'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
+    { title: 'Vertrauen', links: [['Wie PULSE anders ist', '/different'], ['Datenschutz', '/privacy'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
     { title: 'Mehr', links: [['Einrichtung', '/setup'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['Über PULSE', '/about'], ['GitHub', CONFIG.githubRepo]] },
   ],
   footerNote: 'Keine Tracker. Keine externen Schriften. Beispieldaten sind gekennzeichnet.',
@@ -196,13 +202,13 @@ export function header(activeKey, { lang = 'en', chrome = EN_CHROME } = {}) {
     <nav class="nav-links" aria-label="${lang === 'de' ? 'Hauptnavigation' : 'Primary'}">${links}</nav>
     <div class="nav-actions">
       ${langSwitch}
-      <span class="nav-cta">${inviteButton(chrome.inviteShort, 'btn btn--primary btn--sm')}</span>
+      <span class="nav-cta"><span class="nav-cta__stack">${inviteButton(chrome.inviteShort, 'btn btn--primary btn--sm')}${trustNote(lang, 'trust-note--nav')}</span></span>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-toggle__bars" aria-hidden="true"></span>${esc(chrome.menu)}</button>
     </div>
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="${lang === 'de' ? 'Mobile Navigation' : 'Mobile'}" hidden>
     ${mobileLinks}
-    <div class="mobile-nav__cta">${inviteButton(chrome.inviteCta, 'btn btn--primary btn--sm')}</div>
+    <div class="mobile-nav__cta"><span class="mobile-nav__stack">${inviteButton(chrome.inviteCta, 'btn btn--primary btn--sm')}${trustNote(lang, 'trust-note--nav')}</span></div>
   </nav>
 </header>`;
 }
@@ -267,6 +273,7 @@ export function ctaSection(lang = 'en') {
         ${inviteButton(de ? 'PULSE zu Discord hinzufügen' : 'Add PULSE to Discord', 'btn btn--ink btn--lg')}
         <a class="link-arrow" href="${setupHref}" style="color:#050B18">${de ? 'Zur Einrichtung' : 'Open the setup guide'} <span class="arr" aria-hidden="true">→</span></a>
       </div>
+      ${trustNote(lang, 'trust-note--cta')}
       <span class="neo-cta__stamp" aria-hidden="true">PULSE</span>
     </div>
   </div>

@@ -7,7 +7,7 @@
   "inviteUrl": "https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=bot+applications.commands&permissions=19456",
   "invitePermissions": "19456",
   "inviteScopes": "bot applications.commands",
-  "botVersion": "2.0.0",
+  "botVersion": "2.1.0",
   "botReleaseDate": "2026-12-21",
-  "siteVersion": "2.1.0"
+  "siteVersion": "2.2.0"
 }

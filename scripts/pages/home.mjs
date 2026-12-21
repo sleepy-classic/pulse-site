@@ -1,5 +1,5 @@
 import { EXAMPLE, TIMELINE, ACHIEVEMENTS, FAQS, SITE_VERSION } from '../data.mjs';
-import { esc, att, layout, pageMeta, particles, inviteButton, inviteAskBlock, ctaSection, chips, pixelSvg, linkArrow } from '../ui.mjs';
+import { esc, att, layout, pageMeta, particles, inviteButton, inviteAskBlock, trustNote, ctaSection, chips, pixelSvg, linkArrow } from '../ui.mjs';
 import { cardStack } from '../cards.mjs';
 
 /* Split-flap sample board (example data). */
@@ -21,33 +21,36 @@ export function flapBoard(lang = 'en') {
   </div>`;
 }
 
-/* Isometric sample chart, drawn inline as SVG (all shades of blue). */
+/* Isometric sample chart of the last 7 days, drawn inline as SVG (all shades of blue).
+   It uses the same fixed example week as the timeline, so Wednesday and Sunday show as zero gaps. */
 export function isoSvg(lang = 'en') {
   const de = lang === 'de';
   const u = { x: 0.866, y: -0.5 }, v = { x: -0.866, y: -0.5 };
-  const heights = [48, 74, 62, 112, 86];
-  const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-  const d = 19;
+  const minutes = TIMELINE.map((t) => t.minutes);
+  const maxMin = Math.max(...minutes, 1);
+  const labels = de ? ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const d = 16;
   let grid = '';
-  for (let i = 0; i < 6; i++) {
-    const gx = 62 + i * 54;
-    grid += `<line x1="${gx}" y1="228" x2="${gx + 74}" y2="185" stroke="rgba(125,211,252,.18)" stroke-width="1"/>`;
-    grid += `<line x1="${gx - 30}" y1="194" x2="${gx + 48}" y2="237" stroke="rgba(125,211,252,.13)" stroke-width="1"/>`;
+  for (let i = 0; i < 7; i++) {
+    const gx = 46 + i * 50;
+    grid += `<line x1="${gx}" y1="228" x2="${gx + 66}" y2="192" stroke="rgba(125,211,252,.18)" stroke-width="1"/>`;
+    grid += `<line x1="${gx - 26}" y1="196" x2="${gx + 40}" y2="232" stroke="rgba(125,211,252,.13)" stroke-width="1"/>`;
   }
   let bars = '';
-  heights.forEach((h, i) => {
-    const px = 82 + i * 55, py = 222;
+  minutes.forEach((m, i) => {
+    const h = m === 0 ? 4 : Math.round(14 + (m / maxMin) * 100);
+    const px = 60 + i * 50, py = 222;
     const up = { x: 0, y: -h };
     const P = (a, b) => `${(px + a).toFixed(1)},${(py + b).toFixed(1)}`;
     const dU = { x: u.x * d, y: u.y * d }, dV = { x: v.x * d, y: v.y * d };
     const left = [P(0, 0), P(dV.x, dV.y), P(dV.x + up.x, dV.y + up.y), P(up.x, up.y)].join(' ');
     const right = [P(0, 0), P(dU.x, dU.y), P(dU.x + up.x, dU.y + up.y), P(up.x, up.y)].join(' ');
     const top = [P(up.x, up.y), P(dU.x + up.x, dU.y + up.y), P(dU.x + dV.x + up.x, dU.y + dV.y + up.y), P(dV.x + up.x, dV.y + up.y)].join(' ');
-    bars += `<g><polygon points="${left}" fill="#1D4ED8"/><polygon points="${right}" fill="#0EA5E9"/><polygon points="${top}" fill="#7DD3FC" stroke="rgba(234,247,255,.55)" stroke-width="1"/><text x="${px}" y="246" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="#BAE6FD">${labels[i]}</text></g>`;
+    bars += `<g><polygon points="${left}" fill="${m === 0 ? '#0B2B6B' : '#1D4ED8'}"/><polygon points="${right}" fill="${m === 0 ? '#0A2444' : '#0EA5E9'}"/><polygon points="${top}" fill="${m === 0 ? '#0E4A7A' : '#7DD3FC'}" stroke="rgba(234,247,255,.55)" stroke-width="1"/><text x="${px}" y="246" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="#BAE6FD">${labels[i]}</text></g>`;
   });
   const aria = de
-    ? 'Isometrisches Beispiel-Balkendiagramm für fünf Beispieltage: 48, 74, 62, 112 und 86 Minuten.'
-    : 'Isometric example bar chart for five sample weekdays: 48, 74, 62, 112 and 86 minutes.';
+    ? 'Isometrisches Beispiel-Balkendiagramm für die letzten 7 Tage: Montag 48 Minuten, Dienstag 36, Mittwoch 0, Donnerstag 62, Freitag 54, Samstag 100, Sonntag 0. Beispieldaten.'
+    : 'Isometric example bar chart for the last 7 days: Monday 48 minutes, Tuesday 36, Wednesday 0, Thursday 62, Friday 54, Saturday 100, Sunday 0. Example data.';
   return `<figure class="iso-stage" aria-label="${aria}">
     <svg viewBox="0 0 420 266" role="img" aria-hidden="true" focusable="false">
       <defs><radialGradient id="isoGlow" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="rgba(56,189,248,.32)"/><stop offset="100%" stop-color="rgba(56,189,248,0)"/></radialGradient></defs>
@@ -55,7 +58,7 @@ export function isoSvg(lang = 'en') {
       ${grid}${bars}
       <text x="404" y="252" text-anchor="end" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="#9DBAD6">${de ? 'BEISPIELDATEN' : 'EXAMPLE DATA'}</text>
     </svg>
-    <figcaption class="tag tag--ghost">${de ? 'Isometrisches Beispieldiagramm · Beispieldaten' : 'Isometric sample chart · example data'}</figcaption>
+    <figcaption class="tag tag--ghost">${de ? 'Fenster: letzte 7 Tage · Mittwoch und Sonntag sind Lücken · Beispieldaten' : 'Window: last 7 days · Wednesday and Sunday are gaps · example data'}</figcaption>
   </figure>`;
 }
 
@@ -116,18 +119,19 @@ export function homePage() {
         <span class="hero-line"><span class="k-word" style="--i:2">Roblox</span> <span class="k-word" style="--i:3">play.</span></span>
         <span class="hero-line"><span class="k-word" style="--i:4">Read</span> <span class="k-word grad-text" style="--i:5">Pulse</span> <span class="k-word grad-text" style="--i:6">Glass</span> <span class="k-word grad-text" style="--i:7">cards.</span></span>
       </h1>
-      <p class="hero-sub">PULSE is a private, read-only Discord bot that turns your play status, sessions, records and goals into one clean card. 2.0 adds a profile, approved friends, nine history views and /mydata. No password. No game actions. No emoji.</p>
+      <p class="hero-sub">PULSE is a private, read-only Discord bot that turns your play status, sessions, records and goals into one clean card. 2.1 adds faster cards inside Discord's 3 second window, five clear card states and a private weekly note for the owner. No password. No game actions. No emoji.</p>
       <div class="hero-cta-row">
         <div class="btn-row hero-actions">
           ${inviteButton('Add PULSE to your server', 'btn btn--primary btn--lg')}
           <a class="btn btn--ghost btn--lg" href="#card-demo">Try the live card demo <span class="arr" aria-hidden="true">↓</span></a>
         </div>
+        ${trustNote('en')}
         ${inviteAskBlock('en')}
       </div>
       <div class="hero-facts">
         <span class="hero-fact">Read-only Roblox guard</span>
         <span class="hero-fact">29 slash commands live</span>
-        <span class="hero-fact">Bot 2.0.0 live</span>
+        <span class="hero-fact">Bot 2.1.0 live</span>
       </div>
     </div>
     ${cardStack('en')}
@@ -188,34 +192,41 @@ export function homePage() {
         <a class="feature-tile__link" href="/features#records-goals">See the four new cards <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑</span><span class="tag">Live in 2.0.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Radar picks</h3>
         <p>Trending, upcoming, rated and keyword picks, each with a reason line and a method line, so a new-game pick is never a black box.</p>
         <a class="feature-tile__link" href="/discover#radar">See radar picks <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">New in 2.0.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Your PULSE profile</h3>
         <p>A hero card with banner, bio, favourite game, level bar, badges and milestones, one Edit modal and a 720 px Share image.</p>
         <a class="feature-tile__link" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●●</span><span class="tag">New in 2.0.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●●</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Friends and compare</h3>
         <p>Approved connections, a five-part hub, two 28-day heatmaps and challenges built from real past stats.</p>
         <a class="feature-tile__link" href="/friends">See how friends work <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">New in 2.0.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">Live in 2.1.0</span></div>
         <h3>History in nine views</h3>
         <p>Sessions, notes, capsules, Session DNA, eras, pairings, a mystery metric, a wheel and a calendar.</p>
         <a class="feature-tile__link" href="/history">Browse the nine views <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">New in 2.0.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">Live in 2.1.0</span></div>
         <h3>My data and switches</h3>
         <p>/mydata lists what is stored, gives seven privacy switches, removes your cookie and exports or deletes your data.</p>
         <a class="feature-tile__link" href="/my-data">See privacy and my data <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo" id="new-here">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Live in 2.1.0</span></div>
+        <h3>New here? See the difference first.</h3>
+        <p>How PULSE differs from game-stat, verification and server-stat bots, and what your first minute looks like: one welcome, one button, one real card. Both pages are in English and German.</p>
+        <a class="feature-tile__link" href="/different">How PULSE is different <span class="arr" aria-hidden="true">→</span></a>
+        <a class="feature-tile__link" href="/first-minute">Your first minute <span class="arr" aria-hidden="true">→</span></a>
       </article>
     </div>
   </div>
@@ -242,7 +253,7 @@ export function homePage() {
         <div class="week-bars">
           ${bars7('en')}
         </div>
-        <p class="small muted mt-8">What your week looks like · example week: 5h 00m across 5 active days. Example data.</p>
+        <p class="small muted mt-8">Window: last 7 days · example week: 5h 00m across 5 active days · average per day: last 7 days 43 min · last 28 days 41 min. Example data.</p>
       </div>
       <div class="glass panel reveal" style="display:grid;gap:16px;align-content:start">
         <div class="tag-row" style="justify-content:space-between"><h3 style="font-size:1.3rem">Split-flap sample board</h3><span class="example-tag">Example data</span></div>
@@ -288,7 +299,7 @@ export function homePage() {
   <div class="dots-edge dots-edge--bottom" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Achievements · live in 2.0.0</span><h2 id="ach-title">24 badges. 26 profile milestones.</h2></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Achievements · live in 2.1.0</span><h2 id="ach-title">24 badges. 26 profile milestones.</h2></div>
       <div class="section-head__more"><p class="lead">The /achievements command shows a 24-badge catalogue, and /profile adds 26 profile milestones, 8 of them long-term. Every one comes from stored counted sessions only. Eight example badges are shown here.</p><span class="example-tag">8 of 24 shown · example data</span></div>
     </div>
     <div class="pixel-strip reveal-group">
@@ -341,12 +352,12 @@ export function homePage() {
 <section class="section" id="two-point-oh" aria-labelledby="two-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.0.0 · live now</span><h2 id="two-title">Profile, friends and history are live.</h2></div>
-      <div class="section-head__more"><p class="lead">Version 2.0.0 adds /profile, /collection, /friends, /history and /mydata: 29 slash commands live. Connections need approval from both sides; a friend sees only what you allow; a profile is friends-only by default. The cards below are clearly marked examples.</p><a class="link-arrow" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.1.0 · live now</span><h2 id="two-title">Profile, friends and history are live.</h2></div>
+      <div class="section-head__more"><p class="lead">PULSE 2.1.0 keeps /profile, /collection, /friends, /history and /mydata: 29 slash commands live, now with faster cards inside Discord's 3 second window, five written card states and a private weekly note for the owner. Connections need approval from both sides; a friend sees only what you allow; a profile is friends-only by default. The cards below are clearly marked examples.</p><a class="link-arrow" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
-      <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, live in 2.0.0, example data">
-        <div class="wrapped-top"><span class="wrapped-kicker">Wrapped · sample month</span><span class="tag">Live in 2.0.0</span></div>
+      <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, live in 2.1.0, example data">
+        <div class="wrapped-top"><span class="wrapped-kicker">Wrapped · sample month</span><span class="tag">Live in 2.1.0</span></div>
         <div class="wrapped-big">22h 40m</div>
         <p class="wrapped-sub">counted in this example month. Top game: Harbor Builder, 8h 40m. Built only from example data, never predictions.</p>
         <div class="wrapped-grid">
@@ -359,10 +370,10 @@ export function homePage() {
         </div>
         <div class="wrapped-foot"><span class="example-tag">Example data</span><a class="link-arrow" href="/playground#wrapped">Open the sample wrapped <span class="arr" aria-hidden="true">→</span></a></div>
       </article>
-      <div class="profile-frame friends-frame reveal" aria-label="Friends sample cards, live in 2.0.0, example data">
+      <div class="profile-frame friends-frame reveal" aria-label="Friends sample cards, live in 2.1.0, example data">
         <span class="deco-corner deco-corner--tl" aria-hidden="true"></span><span class="deco-corner deco-corner--tr" aria-hidden="true"></span><span class="deco-corner deco-corner--bl" aria-hidden="true"></span><span class="deco-corner deco-corner--br" aria-hidden="true"></span>
         <div style="padding:8px;display:grid;gap:12px">
-          <div class="tag-row" style="justify-content:space-between"><span class="eyebrow">Friends · live in 2.0.0</span><span class="tag">Friends only, example data</span></div>
+          <div class="tag-row" style="justify-content:space-between"><span class="eyebrow">Friends · live in 2.1.0</span><span class="tag">Friends only, example data</span></div>
           ${[['Example friend A', 'A', 'Level 18 · Harbor Builder', '4h 20m this week'], ['Example friend B', 'B', 'Level 9 · Neon Obby Rush', '7-day streak'], ['Example friend C', 'C', 'Level 14 · Skyforge Tycoon', 'Score 71']].map(([name, ini, meta, stat]) => `<div class="friend-card"><div class="friend-card__top"><span class="avatar-disc" aria-hidden="true">${ini}</span><div><h4>${esc(name)}</h4><span class="friend-card__meta">${esc(meta)}</span></div></div><p>${esc(stat)} · shared with you in this example</p></div>`).join('')}
           <p class="small muted">Friends only, example data. Connections need approval from both sides; a friend sees only what you allow; blocking hides both ways and tells nobody. No live status on the site: PULSE never shows another person's live Roblox status or play history.</p>
         </div>

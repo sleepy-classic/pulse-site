@@ -1,6 +1,7 @@
 import { EXAMPLE, TIMELINE, HEATMAP, DAY_SHORT, DAYS_LONG, HOUR_LABEL, EIGHT_WEEKS, RECORDS, RADAR_PICKS, ACHIEVEMENTS, EXAMPLE_ACHIEVEMENTS, EXAMPLE_GOAL, EXAMPLE_STREAK } from './data.mjs';
 import { esc, att } from './ui.mjs';
 import { gCardProfileHero, gCardCollection, gCardFriends, gCardHistory, gCardMyData } from './cards2.mjs';
+import { gActions } from './cards3.mjs';
 
 const DE_DAY_SHORT = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 const DE_DAY_LONG = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
@@ -23,6 +24,7 @@ export function gCardPulse(lang = 'en') {
   return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /pulse' : 'Pulse Glass 2 example card for /pulse'}">
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">●</span>PULSE · GLASS 2</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name g-name--big">PULSE</div>
+  <div class="g-window">${de ? 'Fenster: letzte 7 Tage · Beispieldaten' : 'Window: last 7 days · example data'}</div>
   <div class="g-score-row">
     <div>
       <div class="g-big">${EXAMPLE.score}<small> / 100</small></div>
@@ -38,6 +40,7 @@ export function gCardPulse(lang = 'en') {
       <div class="g-progress" aria-hidden="true"><span style="--p:62.5%"></span></div>
     </div>
   </div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Nur Spielgewohnheiten. Kein Gesundheitsrat.' : 'Example data · Play habits only. Not health advice.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -54,13 +57,16 @@ export function gCardTimeline(lang = 'en') {
   return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /timeline' : 'Pulse Glass 2 example card for /timeline'}">
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">≡</span>TIMELINE</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? 'LETZTE 7 BERLINER TAGE' : 'LAST 7 BERLIN DAYS'}</div>
+  <div class="g-window">${de ? 'Fenster: letzte 7 Tage ·' : 'Window: last 7 days ·'} <time datetime="2026-12-14">${de ? '14. Dez 2026' : '14 Dec 2026'}</time> – <time datetime="2026-12-20">${de ? '20. Dez 2026' : '20 Dec 2026'}</time></div>
   <div>${rows}</div>
+  <div class="g-avg">${de ? 'Durchschnitt pro Tag · letzte 7 Tage 43 min · letzte 28 Tage 41 min' : 'Average per day · last 7 days 43 min · last 28 days 41 min'}</div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Kurze Blicke getrennt · 18m offen, noch nicht gezählt.' : 'Example data · Quick looks listed separately · 18m open, not counted yet.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
 
 function heatGlyphRow(d) {
-  return HEATMAP.grid[d].map((v) => (v === 0 ? '·' : v < 18 ? '+' : '■')).join('');
+  return HEATMAP.grid[d].map((v) => (v === 0 ? '·' : v < 10 ? '░' : v < 20 ? '▒' : v < 34 ? '▓' : '█')).join('');
 }
 
 export function gCardHeatmap(lang = 'en') {
@@ -69,11 +75,15 @@ export function gCardHeatmap(lang = 'en') {
   return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /heatmap' : 'Pulse Glass 2 example card for /heatmap'}">
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">▦</span>HEATMAP</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? '8 WOCHEN · WOCHENTAG × STUNDE' : '8 WEEKS · WEEKDAY × HOUR'}</div>
-  <pre class="g-code" aria-label="${de ? 'Beispiel-Heatmap als Zeichenraster: Wochentage nach Stunden' : 'Example heatmap glyph grid: weekdays by hour'}">${esc(lines)}</pre>
+  <div class="g-window">${de ? 'Fenster: letzte 8 Wochen' : 'Window: last 8 weeks'}</div>
+  <pre class="g-code" aria-label="${de ? 'Beispiel-Heatmap als Zeichenraster aus Blöcken: Wochentage nach Stunden, 24 Zeichen pro Zeile; Beispieldaten' : 'Example heatmap glyph grid from blocks: weekdays by hour, 24 cells per row; example data'}">${esc(lines)}</pre>
+  <div class="g-scale">${de ? 'Skala: · null  ░ leicht  ▒ mittel  ▓ hoch  █ Spitze  (leer = Lücke)' : 'Scale: · zero  ░ light  ▒ steady  ▓ high  █ peak  (blank = gap)'}</div>
+  <div class="g-range">${de ? 'Letzte 8 Wochen ·' : 'Last 8 weeks ·'} <time datetime="2026-10-25">${de ? '25. Okt 2026' : '25 Oct 2026'}</time> – <time datetime="2026-12-20">${de ? '20. Dez 2026' : '20 Dec 2026'}</time> · ${de ? 'Beispieldaten' : 'example data'}</div>
   <div class="g-body">
     <div class="g-line"><span>${de ? 'Aktivste Stunde' : 'Busiest hour'}</span><b>20:00</b></div>
     <div class="g-line"><span>${de ? 'Aktivster Wochentag' : 'Busiest weekday'}</span><b>${de ? 'Samstag' : 'Saturday'}</b></div>
   </div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Unter 3 Sitzungen? PULSE sagt es.' : 'Example data · Under 3 sessions? PULSE says so.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -88,7 +98,9 @@ export function gCardRecords(lang = 'en') {
   return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /records: persönliche Bestwerte mit Datum' : 'Pulse Glass 2 example card for /records: personal records with dates'}. ${de ? 'Beispieldaten' : 'Example data'}.">
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">↑↑</span>RECORDS</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? 'PERSÖNLICHE BESTWERTE' : 'PERSONAL RECORDS'}</div>
+  <div class="g-window">${de ? 'Fenster: seit Beginn der Aufzeichnung · Beispieldaten' : 'Window: since tracking began · example data'}</div>
   <div class="g-board">${rows}</div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Das Datum zeigt, wann jeder Bestwert aufgestellt wurde.' : 'Example data · The date shows when each record was set.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -100,12 +112,14 @@ export function gCardAchievements(lang = 'en') {
   return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /achievements: 3 von 7 Fortschritt, 24 insgesamt' : 'Pulse Glass 2 example card for /achievements: 3 of 7 progress, 24 total'}. ${de ? 'Beispieldaten' : 'Example data'}.">
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">✓</span>${de ? 'ERRUNGENSCHAFTEN' : 'ACHIEVEMENTS'}</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? 'ERRUNGENSCHAFTEN' : 'ACHIEVEMENTS'}</div>
+  <div class="g-window">${de ? 'Fenster: seit Beginn der Aufzeichnung · Beispieldaten' : 'Window: since tracking began · example data'}</div>
   <div class="g-body">
     <div class="g-line"><span>${esc(de ? EXAMPLE_ACHIEVEMENTS.labelDe : EXAMPLE_ACHIEVEMENTS.label)}</span><b>${esc(de ? EXAMPLE_ACHIEVEMENTS.progressDe : EXAMPLE_ACHIEVEMENTS.progress)}</b></div>
     <div class="g-progress g-progress--lg" aria-hidden="true"><span style="--p:${EXAMPLE_ACHIEVEMENTS.pct}%"></span></div>
     <div class="g-line"><span>${esc(de ? EXAMPLE_ACHIEVEMENTS.catalogueDe : EXAMPLE_ACHIEVEMENTS.catalogue)}</span><b>${esc(de ? EXAMPLE_ACHIEVEMENTS.totalDe : EXAMPLE_ACHIEVEMENTS.total)}</b></div>
   </div>
   <div class="g-chips">${earned}</div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Nur durch gezählte Sitzungen verdient.' : 'Example data · Earned from counted sessions only.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -116,6 +130,7 @@ export function gCardGoals(lang = 'en') {
   return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /goals: 2h 10m diese Woche übrig' : 'Pulse Glass 2 example card for /goals: 2h 10m left this week'}. ${de ? 'Beispieldaten' : 'Example data'}.">
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">▲</span>GOALS</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? 'WOCHENZIEL' : 'WEEKLY GOAL'}</div>
+  <div class="g-window">${de ? 'Fenster: diese Woche · Beispieldaten' : 'Window: this week · example data'}</div>
   <div class="g-big g-big--mid">${esc(de ? EXAMPLE_GOAL.bigDe : EXAMPLE_GOAL.big)}</div>
   <div class="g-band">${esc(de ? EXAMPLE_GOAL.bandDe : EXAMPLE_GOAL.band)}</div>
   <div class="g-body">
@@ -123,6 +138,7 @@ export function gCardGoals(lang = 'en') {
     <div class="g-progress" aria-hidden="true"><span style="--p:${EXAMPLE_GOAL.pct}%"></span></div>
     <div class="g-line"><span>${de ? 'Offen' : 'Still open'}</span><b>${esc(de ? EXAMPLE_GOAL.bigDe : EXAMPLE_GOAL.big)}</b></div>
   </div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Kein Tadel für einen verpassten Tag.' : 'Example data · No punishment for a missed day.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -134,12 +150,14 @@ export function gCardStreak(lang = 'en') {
   return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /streak: 14 Tage in Folge, 14-Tage-Reihe' : 'Pulse Glass 2 example card for /streak: 14-day streak, 14-day mark row'}. ${de ? 'Beispieldaten' : 'Example data'}.">
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">≡</span>STREAK</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? 'AKTUELLE SERIE' : 'CURRENT STREAK'}</div>
+  <div class="g-window">${de ? 'Fenster: letzte 14 Tage · Beispieldaten' : 'Window: last 14 days · example data'}</div>
   <div class="g-big g-big--mid">${EXAMPLE_STREAK.current}<small> ${de ? 'Tage' : 'days'}</small></div>
   <div class="g-band">${de ? 'Tage in Folge' : 'days in a row'}</div>
   <div class="g-marks" role="img" aria-label="${de ? '14-Tage-Reihe: 14 von 14 Tagen gezählt. Beispieldaten.' : '14-day mark row: 14 of 14 days counted. Example data.'}">${marks}</div>
   <div class="g-body">
     <div class="g-line"><span>${de ? 'Beste Serie' : 'Best streak'}</span><b>${EXAMPLE_STREAK.best} ${de ? 'Tage' : 'days'}</b></div>
   </div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Heute zählt, solange heute läuft.' : 'Example data · Today counts while it is still today.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -151,12 +169,14 @@ export function gCardRadar(lang = 'en') {
     <div class="g-pick__reason">${esc(de ? p.reasonDe : p.reason)}</div>
     <div class="g-pick__match">${esc(de ? p.matchDe : p.match)}</div>
   </div>`).join('\n  ');
-  return `<article class="g-card" aria-label="${de ? 'Beispiel-Radarkarte, live in 2.0.0' : 'Example radar card, live in 2.0.0'}. ${de ? 'Beispieldaten' : 'Example data'}.">
-  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">↑</span>RADAR</span><span class="tag">${de ? 'Live in 2.0.0' : 'Live in 2.0.0'}</span></div>
+  return `<article class="g-card" aria-label="${de ? 'Beispiel-Radarkarte, live in 2.1.0' : 'Example radar card, live in 2.1.0'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">↑</span>RADAR</span><span class="tag">${de ? 'Live in 2.1.0' : 'Live in 2.1.0'}</span></div>
   <div class="g-name">${de ? 'NEU FÜR DICH' : 'NEW TO YOU'}</div>
+  <div class="g-window">${de ? 'Fenster: aktuelle öffentliche Roblox-Listen · Beispieldaten' : 'Window: current public Roblox lists · example data'}</div>
   <div>${picks}</div>
   <div class="g-line g-line--soft"><span>${de ? 'Ansichten' : 'Views'}</span><b>trending · upcoming · rated · keyword</b></div>
-  <div class="g-foot"><span>${de ? 'Beispieldaten · /radar ist live in 2.0.0.' : 'Example data · /radar is live in 2.0.0.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+  ${gActions(lang)}
+  <div class="g-foot"><span>${de ? 'Beispieldaten · /radar ist live in 2.1.0.' : 'Example data · /radar is live in 2.1.0.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
 
@@ -165,12 +185,14 @@ export function gCardDigest() {
   return `<article class="g-card" aria-label="Pulse Glass 2 example card: daily digest. Example data.">
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">●</span>DAILY DIGEST</span><span class="tag tag--ghost">Private</span></div>
   <div class="g-name">EXAMPLE DAY</div>
+  <div class="g-window">Window: today · example day</div>
   <div class="g-big g-big--sm">1h 40m<small> counted today</small></div>
   <div class="g-body">
     <div class="g-line"><span>Top game</span><b>Harbor Builder · 64m</b></div>
     <div class="g-line"><span>Current streak</span><b>12 days</b></div>
     <div class="g-line"><span>Open play</span><b>18m · not counted yet</b></div>
   </div>
+  ${gActions('en')}
   <div class="g-foot"><span>Example data · Quick looks stay separate.</span><b>Read only.</b></div>
 </article>`;
 }
@@ -192,7 +214,7 @@ export function cardStack(lang = 'en') {
   <div class="device-orbit" aria-hidden="true"></div>
   <div class="device" data-card-tabs>
     <div class="device-top">
-      <span class="device-top__brand"><span class="brand-mark" aria-hidden="true"></span>${de ? 'Pulse Glass 2 · Live 2.0.0' : 'Pulse Glass 2 · live 2.0.0'}</span>
+      <span class="device-top__brand"><span class="brand-mark" aria-hidden="true"></span>${de ? 'Pulse Glass 2 · Live 2.1.0' : 'Pulse Glass 2 · live 2.1.0'}</span>
     </div>
     <div class="device-tabs" role="tablist" aria-label="${de ? 'Pulse-Glass-2-Beispielkarten' : 'Pulse Glass 2 example cards'}">
       ${tabButtons}
@@ -201,73 +223,74 @@ export function cardStack(lang = 'en') {
       ${panelHtml}
     </div>
     <div class="device-foot">
-      <span>${de ? 'Feste Beispieldaten, kein echtes Konto. 29 Befehle sind in Bot 2.0.0 live.' : 'Fixed example data, not a real account. 29 commands are live in bot 2.0.0.'}</span>
+      <span>${de ? 'Feste Beispieldaten, kein echtes Konto. 29 Befehle sind in Bot 2.1.0 live.' : 'Fixed example data, not a real account. 29 commands are live in bot 2.1.0.'}</span>
       <a class="link-arrow" href="${de ? '/playground' : '/playground'}">${de ? 'Zum Playground' : 'Open the playground'} <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </div>`;
 }
 
-/* Twelve full example cards for the playground card wall: seven from 0.11.0 plus five from 2.0.0. */
+/* Twelve full example cards for the playground card wall: seven from 0.11.0 plus five from 2.1.0. */
 export function cardWall() {
   return [
-    { id: 'pulse', title: '/pulse hero', tag: 'Live now · 2.0.0', html: gCardPulse('en') },
-    { id: 'timeline', title: '/timeline week', tag: 'Live now · 2.0.0', html: gCardTimeline('en') },
+    { id: 'pulse', title: '/pulse hero', tag: 'Live now · 2.1.0', html: gCardPulse('en') },
+    { id: 'timeline', title: '/timeline week', tag: 'Live now · 2.1.0', html: gCardTimeline('en') },
     { id: 'digest', title: 'Daily digest', tag: 'Digest sample', html: gCardDigest() },
-    { id: 'records', title: '/records board', tag: 'Live now · 2.0.0', html: gCardRecords('en') },
-    { id: 'achievements', title: '/achievements', tag: 'Live now · 2.0.0', html: gCardAchievements('en') },
-    { id: 'goals', title: '/goals', tag: 'Live now · 2.0.0', html: gCardGoals('en') },
-    { id: 'streak', title: '/streak', tag: 'Live now · 2.0.0', html: gCardStreak('en') },
-    { id: 'profile', title: '/profile hero', tag: 'New in 2.0.0', html: gCardProfileHero('en') },
-    { id: 'collection', title: '/collection', tag: 'New in 2.0.0', html: gCardCollection('en') },
-    { id: 'friends', title: '/friends hub', tag: 'New in 2.0.0', html: gCardFriends('en') },
-    { id: 'mydata', title: '/mydata', tag: 'New in 2.0.0', html: gCardMyData('en') },
-    { id: 'history', title: '/history hub', tag: 'New in 2.0.0', html: gCardHistory('en') },
+    { id: 'records', title: '/records board', tag: 'Live now · 2.1.0', html: gCardRecords('en') },
+    { id: 'achievements', title: '/achievements', tag: 'Live now · 2.1.0', html: gCardAchievements('en') },
+    { id: 'goals', title: '/goals', tag: 'Live now · 2.1.0', html: gCardGoals('en') },
+    { id: 'streak', title: '/streak', tag: 'Live now · 2.1.0', html: gCardStreak('en') },
+    { id: 'profile', title: '/profile hero', tag: 'Live in 2.1.0', html: gCardProfileHero('en') },
+    { id: 'collection', title: '/collection', tag: 'Live in 2.1.0', html: gCardCollection('en') },
+    { id: 'friends', title: '/friends hub', tag: 'Live in 2.1.0', html: gCardFriends('en') },
+    { id: 'mydata', title: '/mydata', tag: 'Live in 2.1.0', html: gCardMyData('en') },
+    { id: 'history', title: '/history hub', tag: 'Live in 2.1.0', html: gCardHistory('en') },
   ];
 }
 
-/* Five honest card states, each with its own copy and glyph. */
+/* Five written states on every panel: loading, empty first use, no match, failed, done.
+   Each state has its own copy and glyph, and no empty state ever says "No data". */
 export const CARD_STATES = [
   {
-    id: 'first-day', glyph: '◊', kicker: 'FIRST DAY', name: 'NOTHING COUNTED YET',
+    id: 'loading', glyph: '≡', kicker: 'LOADING', name: 'BUILDING YOUR CARD', state: 'loading',
+    big: 'One read',
+    lines: [['Step 1', 'Ask Roblox once'], ['Step 2', 'Count finished sessions']],
+    note: 'Wait for this card to finish. If the read fails, it changes to the failed state with the reason in plain words.',
+    foot: 'Loading state',
+    loading: true,
+  },
+  {
+    id: 'first-day', glyph: '◊', kicker: 'EMPTY FIRST USE', name: 'NOTHING COUNTED YET', state: 'empty first use',
     big: '0m counted',
     lines: [['Today', 'No counted session yet'], ['What counts', '2 minutes or more, finished']],
-    note: 'Play for 2 minutes or more, then finish the session. A quick look under 2 minutes stays separate. Nothing is lost: today has not ended.',
-    foot: 'First-day state',
+    note: 'Play for 2 minutes or more, then finish the session. A quick look under 2 minutes stays separate. Nothing is lost: today has not ended, and this card will fill in by itself.',
+    foot: 'Empty first use state',
   },
   {
-    id: 'all-done', glyph: '✓', kicker: 'ALL DONE', name: 'EVERYTHING IS COUNTED',
-    big: '1h 40m counted',
-    lines: [['Today', 'Goal reached'], ['Open sessions', 'None waiting']],
-    note: 'Every finished session is on the card and nothing is waiting to count. Come back tomorrow; today keeps its numbers.',
-    foot: 'All-done state',
-  },
-  {
-    id: 'nothing-found', glyph: '›', kicker: 'NOTHING FOUND', name: 'NO MATCH IN THIS VIEW',
+    id: 'nothing-found', glyph: '›', kicker: 'NO MATCH', name: 'NO MATCH IN THIS VIEW', state: 'no match',
     big: '0 results',
     lines: [['Looked for', 'Mythic Rng · last Tuesday'], ['Found', 'No counted session']],
     note: 'PULSE looked for that game in that window and found nothing. Try a wider window or another spelling. It says what it looked for instead of showing a fake zero.',
-    foot: 'Nothing-found state',
+    foot: 'No match state',
   },
   {
-    id: 'error', glyph: '▲', kicker: 'ERROR', name: 'ROBLOX DID NOT ANSWER',
+    id: 'error', glyph: '▲', kicker: 'FAILED', name: 'ROBLOX DID NOT ANSWER', state: 'failed',
     big: 'Read failed',
     lines: [['Reason', 'Presence request timed out'], ['Stored cards', 'Still work']],
     note: 'PULSE says what failed and why in one line, then offers a retry. A failed read never becomes a zero or an old status.',
-    foot: 'Error state',
+    foot: 'Failed state',
   },
   {
-    id: 'loading', glyph: '≡', kicker: 'LOADING', name: 'BUILDING YOUR CARD',
-    big: 'One read',
-    lines: [['Step 1', 'Ask Roblox once'], ['Step 2', 'Count finished sessions']],
-    note: 'Wait for this card to finish. If the read fails, it changes to the error state with the reason in plain words.',
-    foot: 'Loading state',
-    loading: true,
+    id: 'all-done', glyph: '✓', kicker: 'DONE', name: 'EVERYTHING IS COUNTED', state: 'done',
+    big: '1h 40m counted',
+    lines: [['Today', 'Goal reached'], ['Open sessions', 'None waiting']],
+    note: 'Every finished session is on the card and nothing is waiting to count. Come back tomorrow; today keeps its numbers.',
+    foot: 'Done state',
   },
 ];
 
 export function stateCards() {
-  return CARD_STATES.map((s) => `<article class="g-card state-card" data-state="${s.id}" aria-label="Example card state: ${att(s.kicker)} (${att(s.foot)}). Example data."${s.loading ? ' aria-busy="true"' : ''}>
+  return CARD_STATES.map((s) => `<article class="g-card state-card" data-state="${s.id}" data-written-state="${att(s.state)}" aria-label="Example card, state: ${att(s.state)} (${att(s.foot)}). Example data."${s.loading ? ' aria-busy="true"' : ''}>
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">${s.glyph}</span>${esc(s.kicker)}</span><span class="tag tag--ghost">Example data</span></div>
   <div class="g-name">${esc(s.name)}</div>
   <div class="g-big g-big--mid g-big--state">${esc(s.big)}</div>
@@ -297,7 +320,8 @@ export function timelineDemo() {
   const sat = TIMELINE[5];
   return `<div class="demo-grid">
   <div>
-    <div class="tl-chart reveal" id="tl-chart" role="group" aria-label="Example 7-day counted play chart. Pick a day to see its detail.">
+    <p class="small muted" style="margin-bottom:8px">Window: last 7 days · average per day: last 7 days 43 min · last 28 days 41 min. Example data.</p>
+    <div class="tl-chart reveal" id="tl-chart" role="group" aria-label="Example counted play chart for the last 7 days. Pick a day to see its detail.">
     ${buttons}
     </div>
     <p class="small muted mt-8">Tap a bar or use the arrow keys. Heights use sample counted minutes; Wednesday and Sunday are real gaps.</p>
@@ -349,6 +373,7 @@ export function heatmapDemo() {
       <span class="wk__label">${w.week}</span>
     </div>`).join('\n    ');
   return `<div id="heatmap-demo">
+  <p class="small muted" style="margin-bottom:8px">Window: last 8 weeks · 25 Oct – 20 Dec 2026 · example data.</p>
   <div class="hm-blocks">
     ${heatBlock(0, 11, peak)}
     ${heatBlock(12, 23, peak)}
@@ -368,7 +393,7 @@ export function heatmapDemo() {
   <div class="hm-summary">
     <span class="tag tag--ghost">Busiest hour: 20:00</span>
     <span class="tag tag--ghost">Busiest day: Saturday</span>
-    <span class="tag tag--ghost">8-week grid</span>
+    <span class="tag tag--ghost">Last 8 weeks</span>
     <span class="example-tag">Example data</span>
   </div>
   <div class="mt-16">

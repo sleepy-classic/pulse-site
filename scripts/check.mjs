@@ -18,8 +18,8 @@ const enPathFor = (key) => (key === 'index' ? '/' : `/${key}`);
 const dePathFor = (key) => (key === 'index' ? '/de/' : `/de/${key}`);
 
 /* ---------- 1. File presence + WebP signatures ---------- */
-ok('data: 19 English + 11 German pages in the registry (30 total)', PAGES.length === 19 && DE_PAGES.length === 11);
-ok('dist has all 30 HTML pages', ALL_PAGES.every((p) => exists(p.file)), ALL_PAGES.filter((p) => !exists(p.file)).map((p) => p.file).join(', '));
+ok('data: 21 English + 13 German pages in the registry (34 total)', PAGES.length === 21 && DE_PAGES.length === 13);
+ok('dist has all 34 HTML pages', ALL_PAGES.every((p) => exists(p.file)), ALL_PAGES.filter((p) => !exists(p.file)).map((p) => p.file).join(', '));
 for (const p of ALL_PAGES) {
   const f = `assets/og/${p.slug}.webp`;
   const good = exists(f) && readFileSync(join(DIST, f)).subarray(0, 4).toString() === 'RIFF' && readFileSync(join(DIST, f)).subarray(8, 12).toString() === 'WEBP';
@@ -132,11 +132,23 @@ ok('[commands] 2.0.0 commands carry their one-line purpose', ['/collection', '/m
 ok('[commands] no planned command cards; one slot open note present', (cmdPage.match(/cmd-tile--planned/g) || []).length === 0 && cmdPage.includes('One command slot stays open.') && cmdPage.includes('29 of 30 slots used'));
 ok('[commands] copy examples and search present', ['command-search', 'Ctrl K', 'Copy example'].every((t) => cmdPage.includes(t)));
 for (const p of ALL_PAGES.map((x) => x.file).filter((f) => f !== 'changelog.html')) {
-  ok(`[${p}] has no stale 0.11.0 version reference`, !read(p).includes('0.11.0'));
+  ok(`[${p}] has no old version reference outside the changelog`, !/\b(?:2\.0\.0|1\.0\.0|0\.13\.0|0\.12\.0|0\.11\.0)\b/.test(read(p)));
   ok(`[${p}] has no stale 23-command count`, !/\b23 (slash|live|commands|Befehle|Live-Befehle)/i.test(read(p)));
+}
+for (const p of ALL_PAGES.map((x) => x.file).filter((f) => f !== '404.html')) {
+  const h = read(p);
+  const de = p.startsWith('de/');
+  const trust = de ? 'Kostenlos · Freiwillig · Nur Lesen · Nur deine eigenen Zahlen.' : 'Free · Opt-in · Read-only · Your own numbers only.';
+  ok(`[${p}] trust note present under header CTA and CTA section`, h.includes('trust-note--nav') && h.includes('trust-note--cta') && h.includes(trust));
+  const invitePage = ['index.html', 'features.html', 'setup.html', 'de/index.html', 'de/features.html', 'de/setup.html'].includes(p);
+  ok(`[${p}] trust note sits under every invite (${invitePage ? '4' : '3'}+ places)`, (h.split(trust).length - 1) >= (invitePage ? 4 : 3), String(h.split(trust).length - 1));
+  ok(`[${p}] footer links to both new pages in the page language`, de ? (h.includes('href="/de/different"') && h.includes('href="/de/first-minute"')) : (h.includes('href="/different"') && h.includes('href="/first-minute"')));
+  ok(`[${p}] no leftover placeholder text`, !/lorem ipsum|\bTODO\b|\bTBD\b|coming soon/i.test(h));
 }
 ok('[features] 29 live commands overview', (pageData.get('features.html').html.match(/class="cmd-tile"/g) || []).length === 29);
 ok('[features] 2.0.0 section has 5 command blocks and 6 drawn cards', ['new-20', '/collection', '/friends', '/history', '/mydata', '/profile'].every((t) => pageData.get('features.html').html.includes(t)) && (pageData.get('features.html').html.match(/class="g-card/g) || []).length >= 6);
+ok('[features] New in 2.1.0 section has four blocks and both drawn cards', ['new-21', 'New in 2.1.0', 'Reply guard and budgets', 'Five written states', 'Your three numbers', 'Usage log'].every((t) => pageData.get('features.html').html.includes(t)) && pageData.get('features.html').html.includes('g-trend') && pageData.get('features.html').html.includes('g-three'));
+ok('[de-features] Neu in 2.1.0 section has four blocks and both drawn cards', ['new-21', 'Neu in 2.1.0', 'Antwortbremse und Budgets', 'Fünf geschriebene Zustände', 'Deine drei Zahlen', 'Nutzungsprotokoll'].every((t) => pageData.get('de/features.html').html.includes(t)) && pageData.get('de/features.html').html.includes('g-trend') && pageData.get('de/features.html').html.includes('g-three'));
 ok('[features] 2.0.0 cards show profile, collection, friends, history, mydata and switches', ['Example data · Friends only · No live status.', 'Example data · Member-made categories.', 'Example data · Only shared stats count.', 'Example data · Notes you', 'Example data · Cookie never shown, logged or exported.', 'Example data · You choose each switch.'].every((t) => pageData.get('features.html').html.includes(t)));
 ok('[features] new feature blocks for records, achievements, goals, streaks', ['records', 'achievements', 'goals', 'streak'].every((id) => pageData.get('features.html').ids.has(id)) && ['/records', '/achievements', '/goals', '/streak'].every((n) => pageData.get('features.html').html.includes(`<h3 class="mt-12">${n}</h3>`)));
 ok('[features] four new Pulse Glass 2 cards shown', ['/records: personal records with dates', '/achievements: 3 of 7 progress, 24 total', '/goals: 2h 10m left this week', '/streak: 14-day streak, 14-day mark row'].every((t) => pageData.get('features.html').html.includes(t)));
@@ -152,17 +164,17 @@ ok('[playground] records board has a date under each record', ['Longest session'
 ok('[playground] achievements card shows 3 of 7 progress and 24 total', pg.includes('3 of 7') && pg.includes('24 total'));
 ok('[playground] goal card shows 2h 10m left this week', pg.includes('2h 10m') && pg.includes('left this week'));
 ok('[playground] streak card has a 14-day mark row', pg.includes('14-day mark row: 14 of 14 days counted') && (pg.split('g-mark"').length - 1) >= 14);
-ok('[playground] profile demo says friends only, example data + no live status on the site', /friends only, example data/i.test(pg) && /no live status on the site/i.test(pg) && pg.includes('PULSE Wrapped is live in bot 2.0.0'));
-ok('[playground] five card states with own copy', (pg.match(/data-state="/g) || []).length === 5 && ['FIRST DAY', 'ALL DONE', 'NOTHING FOUND', 'ERROR', 'LOADING'].every((t) => pg.includes(t)));
-ok('[playground] each card state has its own sentence', ['first-day state', 'all-done state', 'nothing-found state', 'error state', 'loading state'].every((t) => pg.toLowerCase().includes(t)) && pg.includes('Play for 2 minutes or more, then finish the session.') && pg.includes('Every finished session is on the card and nothing is waiting to count.') && pg.includes('It says what it looked for instead of showing a fake zero.') && pg.includes('A failed read never becomes a zero or an old status.') && pg.includes('it changes to the error state with the reason in plain words.'));
+ok('[playground] profile demo says friends only, example data + no live status on the site', /friends only, example data/i.test(pg) && /no live status on the site/i.test(pg) && pg.includes('PULSE Wrapped is live in bot 2.1.0'));
+ok('[playground] five written card states: loading, empty first use, no match, failed, done', (pg.match(/data-written-state="/g) || []).length === 5 && ['data-written-state="loading"', 'data-written-state="empty first use"', 'data-written-state="no match"', 'data-written-state="failed"', 'data-written-state="done"'].every((t) => pg.includes(t)) && ['Loading state', 'Empty first use state', 'No match state', 'Failed state', 'Done state'].every((t) => pg.includes(t)));
+ok('[playground] state copy keeps five own sentences and no state card says No data', ['Play for 2 minutes or more, then finish the session.', 'Nothing is lost: today has not ended', 'Try a wider window or another spelling. It says what it looked for instead of showing a fake zero.', 'A failed read never becomes a zero or an old status.', 'Every finished session is on the card and nothing is waiting to count.', 'it changes to the failed state with the reason in plain words.'].every((t) => pg.includes(t)) && (() => { const cards = [...pg.matchAll(/<article[^>]*class="g-card state-card"[\s\S]*?<\/article>/g)].map((x) => x[0]); return cards.length === 5 && cards.every((c) => !/No data|Keine Daten/i.test(c)); })());
 
 /* Changelog + status */
 const cl = pageData.get('changelog.html').html;
-ok('[changelog] 2.0.0 entry lists the four new commands and the profile, exactly one current tag', cl.includes('v2.0.0') && ['/collection', '/mydata', '/friends', '/history'].every((n) => cl.includes(n)) && cl.includes('Current live version') && (cl.match(/Current live version/g) || []).length === 1);
-ok('[changelog] 1.0.0, 0.13.0 and 0.12.0 entries present', ['v1.0.0', 'v0.13.0', 'v0.12.0'].every((t) => cl.includes(t)) && cl.includes('/radar') && cl.includes('/recap'));
-ok('[changelog] site v2.1 note present', cl.includes('Site v2.1'));
+ok('[changelog] newest entry is 2.1.0 in plain words with exactly one current tag', CHANGELOG[0].version === '2.1.0' && cl.includes('v2.1.0') && cl.includes('Current live version') && (cl.match(/Current live version/g) || []).length === 1 && ['3 second window', 'up to 60 characters', 'three fields', '6,000 characters', 'five written states', 'never says "No data"', 'Refresh, Chart, Overview and Window', 'last 7 days', '7-day and 28-day', 'usage log records five events', 'failed log never breaks a command', 'Your three numbers', 'Monday after 09:00 Berlin', 'not enough data yet', 'never names a member', 'never buys, trades, joins games'].every((t) => CHANGELOG[0].items.join(' ').includes(t)) && ['/collection', '/mydata', '/friends', '/history'].every((n) => cl.includes(n)));
+ok('[changelog] older entries stay historical: 2.0.0, 1.0.0, 0.13.0 and 0.12.0', ['v2.0.0', 'v1.0.0', 'v0.13.0', 'v0.12.0'].every((t) => cl.includes(t)) && cl.includes('/radar') && cl.includes('/recap'));
+ok('[changelog] site v2.2 note present with 34 pages', cl.includes('Site v2.2') && cl.includes('34 pages'));
 const st = pageData.get('status.html').html;
-ok('[status] static text shows 2.0.0 + 29 commands + open slot + site v2.1', ['Version 2.0.0 is live', '29 slash commands live', 'One command slot open (29 of 30)', 'v2.1 · static multi-page build'].every((t) => st.includes(t)));
+ok('[status] static text shows 2.1.0 + 29 commands + open slot + site v2.2', ['Version 2.1.0 is live', '29 slash commands live', 'One command slot open (29 of 30)', 'v2.2 · static multi-page build', 'reply guard inside 3 seconds', 'Five written states'].every((t) => st.includes(t)));
 
 /* Invite + ask block on setup, English and German */
 for (const [f, ask] of [['setup.html', 'What PULSE asks for'], ['de/setup.html', 'Was PULSE braucht']]) {
@@ -179,8 +191,8 @@ for (const f of ['privacy.html', 'de/privacy.html']) {
 }
 
 /* FAQ counts + German pages */
-ok('[faq] lists all 20 answers', (pageData.get('faq.html').html.match(/<details class="faq-item"/g) || []).length === FAQS.length && FAQS.length === 20);
-ok('[de-faq] lists all 20 German answers', (pageData.get('de/faq.html').html.match(/<details class="faq-item"/g) || []).length === FAQ_DE.length && FAQ_DE.length === 20);
+ok('[faq] lists all 24 answers', (pageData.get('faq.html').html.match(/<details class="faq-item"/g) || []).length === FAQS.length && FAQS.length === 24);
+ok('[de-faq] lists all 24 German answers', (pageData.get('de/faq.html').html.match(/<details class="faq-item"/g) || []).length === FAQ_DE.length && FAQ_DE.length === 24);
 ok('[de-commands] all 29 commands in German with new command copy', (pageData.get('de/commands.html').html.match(/data-command="/g) || []).length === 29 && ['collection', 'mydata', 'friends', 'history'].every((n) => pageData.get('de/commands.html').html.includes(`id="cmd-${n}"`)) && pageData.get('de/commands.html').html.includes('29 von 30 Plätzen belegt'));
 ok('[de-score] German calculator hook + bands', pageData.get('de/score.html').html.includes('id="score-calc" data-lang="de"') && ['Eine ruhige Woche bisher', 'Sehr aktive Spielwoche', 'Eine volle Spielwoche'].every((t) => pageData.get('de/score.html').html.includes(t)));
 ok('[de-privacy] German rules + site section', ['Kauft nie.', 'Kein Live-Status für andere.', 'Standardmäßig nur für Freunde', 'Diese Website'].every((t) => pageData.get('de/privacy.html').html.includes(t)));
@@ -212,12 +224,97 @@ ok('[history] rules: notes private, capsules fixed, no actions', ['Notes are for
 const deHx = pageData.get('de/history.html').html;
 ok('[de-history] German nine subsections + calendar chart + example labels', HIST_IDS.every((id) => pageData.get('de/history.html').ids.has('h-' + id)) && deHx.includes('Sitzungs-DNA') && deHx.includes('PULSE-Epochen') && deHx.includes('Paar-Finder') && deHx.includes('Rätselwert') && deHx.includes('Rotationsrad') && deHx.includes('<pre class="g-cal"') && deHx.includes('Skala: · null'));
 const md = pageData.get('my-data.html').html;
-ok('[my-data] /mydata lists stored data, four actions and export JSON example', ['WHAT PULSE STORES', 'List data', 'Remove cookie', 'Export JSON', 'Delete all', 'pulse-data.json', 'pulse-data.json export file'].every((t) => md.includes(t)) && md.includes('class="json-example"') && md.includes('&quot;cookie&quot;: &quot;never included&quot;'));
+ok('[my-data] /mydata lists stored data, four allowed actions and export JSON example', ['WHAT PULSE STORES', 'List data', 'Remove cookie', 'Export JSON', 'Delete all', 'Refresh', 'Chart', 'Overview', 'Window', 'pulse-data.json', 'pulse-data.json export file'].every((t) => md.includes(t)) && md.includes('class="json-example"') && md.includes('&quot;cookie&quot;: &quot;never included&quot;'));
 ok('[my-data] seven privacy switches with states + friends-only default', (md.match(/class="g-switch"/g) || []).length === 7 && ['Profile visibility', 'Show stats', 'Show play history', 'Show activity status', 'Friend requests', 'Profile visits', 'Cheers'].every((t) => md.includes(t)) && md.includes('Friends only') && md.includes('Friends only by default.') && md.includes('Default: off'));
 ok('[my-data] encrypted cookie vault + never shown/logged/exported + delete confirmation', ['AES-256-GCM', 'Never shown.', 'Never exported.', 'Delete all means all of it.', 'This cannot be undone.', 'No leftover profile.'].every((t) => md.includes(t)));
 ok('[my-data] site section: no accounts, example data only, read only', ['No login, no cookies', 'Every demo is fixed', 'Nothing acts for you'].every((t) => md.includes(t)));
 const deMd = pageData.get('de/my-data.html').html;
 ok('[de-my-data] German seven switches + privacy lines + export + delete', (deMd.match(/class="g-switch"/g) || []).length === 7 && PRIVACY_LINES_DE.every((t) => deMd.includes(t)) && ['Profil-Sichtbarkeit', 'Statistiken zeigen', 'Spielverlauf zeigen', 'Aktivitätsstatus zeigen', 'Freundesanfragen', 'Profilbesuche', 'Aufmunterungen'].every((t) => deMd.includes(t)) && deMd.includes('pulse-data.json') && deMd.includes('ALLES LÖSCHEN') && deMd.includes('Beispieldaten'));
+
+/* ---------- 3c. PULSE 2.1.0 rules: trust note, /help terms, money line, card actions, windows, averages, new pages ---------- */
+const HELP_EN = 'PULSE never buys, trades, joins games, sends messages or adds friends.';
+const HELP_DE = 'PULSE kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Nachrichten und fügt keine Freunde hinzu.';
+for (const [f, s] of [['commands.html', HELP_EN], ['setup.html', HELP_EN], ['de/commands.html', HELP_DE], ['de/setup.html', HELP_DE], ['first-minute.html', HELP_EN], ['de/first-minute.html', HELP_DE]]) {
+  ok(`[${f}] /help terms: never buys, trades, joins games, sends messages or adds friends`, pageData.get(f).html.includes(s), s);
+}
+ok('[profile] money line: PULSE never shows a money figure or an estimated revenue (EN + DE)', prof.includes('PULSE never shows a money figure or an estimated revenue.') && deProf.includes('PULSE zeigt nie einen Geldbetrag oder einen geschätzten Umsatz.'));
+ok('[features] 2.1.0 facts present (usage log five events, three numbers DM, reply guard + budgets, five states)', ['records five events only. A failed log never breaks a command.', 'Monday after 09:00 Berlin', 'not enough data yet', 'up to 60 characters, three fields, up to 6,000 characters', 'Five written states'].every((t) => pageData.get('features.html').html.includes(t)) && ['nur fünf Ereignisse', 'Montag nach 09:00 Berlin', 'Noch nicht genug Daten', 'bis 60 Zeichen, drei Felder, zusammen bis 6.000 Zeichen', 'Fünf geschriebene Zustände'].every((t) => pageData.get('de/features.html').html.includes(t)));
+
+/* Every long card mock: at most four actions, only the four allowed names, no buttons inside a card */
+const ALLOWED_ACTIONS = { en: ['Refresh', 'Chart', 'Overview', 'Window'], de: ['Aktualisieren', 'Diagramm', 'Überblick', 'Fenster'] };
+const actionErrors = [];
+let actionBlocks = 0;
+for (const p of ALL_PAGES) {
+  const h = pageData.get(p.file).html;
+  const de = isDe(p);
+  for (const m of h.matchAll(/<div class="g-actions"[^>]*>([\s\S]*?)<\/div>/g)) {
+    actionBlocks++;
+    const labels = [...m[1].matchAll(/<span class="g-action"><span aria-hidden="true">[^<]*<\/span>([^<]+)<\/span>/g)].map((x) => x[1]);
+    if (labels.length < 1 || labels.length > 4) actionErrors.push(`${p.file}: ${labels.length} actions`);
+    for (const l of labels) if (!ALLOWED_ACTIONS[de ? 'de' : 'en'].includes(l)) actionErrors.push(`${p.file}: action "${l}" not allowed`);
+    if ((m[1].match(/class="g-action"/g) || []).length !== labels.length) actionErrors.push(`${p.file}: g-action span count mismatch`);
+    if (/<(?:button|a)\b/.test(m[1])) actionErrors.push(`${p.file}: button or link inside card actions`);
+  }
+  for (const m of h.matchAll(/<article class="g-card[\s\S]*?<\/article>/g)) {
+    if (/<button\b/.test(m[0])) actionErrors.push(`${p.file}: <button> inside a g-card mock`);
+  }
+  const stray = [...h.matchAll(/class="g-action"[^>]*>(?:<span[^>]*>[^<]*<\/span>)?([^<]*)</g)].map((x) => x[1].trim());
+  for (const l of stray) if (l && !ALLOWED_ACTIONS[de ? 'de' : 'en'].includes(l)) actionErrors.push(`${p.file}: stray g-action label "${l}"`);
+}
+ok('card mocks: at most four actions named Refresh/Chart/Overview/Window (DE: Aktualisieren/Diagramm/Überblick/Fenster), no extra buttons', actionBlocks >= 60 && actionErrors.length === 0, actionErrors.slice(0, 8).join(' | '));
+info.push(`${actionBlocks} action rows checked (four labels each, no extra buttons)`);
+
+/* Every card window line names its window in words */
+const windowErrors = [];
+let windowCount = 0;
+for (const p of ALL_PAGES) {
+  const h = pageData.get(p.file).html;
+  for (const m of h.matchAll(/<div class="g-window">([\s\S]*?)<\/div>/g)) {
+    windowCount++;
+    const t = m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!/(Window|Fenster):/.test(t)) windowErrors.push(`${p.file}: "${t.slice(0, 40)}" missing Window:/Fenster:`);
+    if (!/(last \d+ (days?|weeks?)|this week|today|since tracking began|current public|letzte \d+ (Tage|Wochen)|diese Woche|heute|seit Beginn der Aufzeichnung|aktuelle öffentliche)/i.test(t)) windowErrors.push(`${p.file}: "${t.slice(0, 50)}" has no window in words`);
+  }
+}
+ok('every card window line names its window in words (last 7 days, last 28 days, last 8 weeks ...)', windowCount >= 30 && windowErrors.length === 0, windowErrors.slice(0, 8).join(' | '));
+info.push(`${windowCount} card window lines checked`);
+ok('[index] week bars, isometric chart and DE versions carry the window in words + both averages', ['Window: last 7 days', 'average per day: last 7 days 43 min · last 28 days 41 min', 'Window: last 7 days · Wednesday and Sunday are gaps'].every((t) => pageData.get('index.html').html.includes(t)) && ['Fenster: letzte 7 Tage', 'Durchschnitt pro Tag: letzte 7 Tage 43 min · letzte 28 Tage 41 min', 'Fenster: letzte 7 Tage · Mittwoch und Sonntag sind Lücken'].every((t) => pageData.get('de/index.html').html.includes(t)));
+ok('[playground] timeline and heatmap demos carry window words + both averages', ['Window: last 7 days · average per day: last 7 days 43 min · last 28 days 41 min. Example data.', 'Window: last 8 weeks · 25 Oct – 20 Dec 2026 · example data.'].every((t) => pg.includes(t)));
+/* Every average anywhere shows the 7-day and 28-day average together */
+const avgErrors = [];
+const textOf = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ');
+for (const p of ALL_PAGES) {
+  const t = textOf(pageData.get(p.file).html);
+  const re = /average|durchschnitt/gi;
+  let m;
+  while ((m = re.exec(t))) {
+    const ctx = t.slice(Math.max(0, m.index - 200), m.index + 260);
+    const seven = /(last 7 days|letzte[n]? 7 Tage|7[- ]day|7-Tage|7 und 28 Tage|7 and 28 days)/i.test(ctx);
+    const twentyEight = /(last 28 days|letzte[n]? 28 Tage|28[- ]day|28-Tage|7 und 28 Tage|7 and 28 days)/i.test(ctx);
+    if (!(seven && twentyEight)) avgErrors.push(`${p.file}: "${ctx.slice(150, 240).replace(/\s+/g, ' ')}"`);
+  }
+}
+ok('every average on the site shows the 7-day and 28-day average together', avgErrors.length === 0, avgErrors.slice(0, 6).join(' | '));
+
+/* New pages: How PULSE is different + Your first minute (EN + DE) */
+const diff = pageData.get('different.html').html;
+const deDiff = pageData.get('de/different.html').html;
+ok('[different] hero says the difference in one sentence (EN + DE)', diff.includes('They count a game for an owner. PULSE counts a member for that member.') && deDiff.includes('Die zählen ein Spiel für einen Inhaber. PULSE zählt ein Mitglied für dieses Mitglied.'));
+ok('[different] compares four bot kinds in plain words (EN + DE)', ['RoLive-style stat channels', 'Bloxlink-style verification', 'RoStats-style game stats and revenue', 'Statbot-style server stats'].every((t) => diff.includes(t)) && ['RoLive-artige Statistik-Kanäle', 'Bloxlink-artige Verifizierung', 'RoStats-artige Spielstatistik und Umsatzdaten', 'Statbot-artige Serverstatistik'].every((t) => deDiff.includes(t)));
+ok('[different] four no-lines: no verification, no role binds, no server locks, no money figures (EN + DE)', ['No verification', 'No role binds', 'No server locks', 'No money figures', 'PULSE never shows a money figure or an estimated revenue.'].every((t) => diff.includes(t)) && ['Keine Verifizierung', 'Keine Rollenbindungen', 'Keine Server-Sperren', 'Keine Geldbeträge', 'PULSE zeigt nie einen Geldbetrag oder einen geschätzten Umsatz.'].every((t) => deDiff.includes(t)));
+ok('[different] no competitor logos or images; names mark the kind of bot (EN + DE)', /no logos/i.test(diff) && /mark the kind of bot/i.test(diff) && /keine Logos/i.test(deDiff) && /Art des Bots/i.test(deDiff) && !/<img\b/.test(diff) && !/<img\b/.test(deDiff));
+for (const id of ['who', 'never', 'instead', 'check']) ok(`[different] section #${id} present in EN and DE`, pageData.get('different.html').ids.has(id) && pageData.get('de/different.html').ids.has(id));
+ok('[different] drawn trend card and weekly note, example data labelled, links to first-minute (EN + DE)', diff.includes('g-trend') && diff.includes('g-three') && diff.includes('href="/first-minute"') && deDiff.includes('href="/de/first-minute"') && diff.includes('Example data') && deDiff.includes('Beispieldaten'));
+const fm = pageData.get('first-minute.html').html;
+const deFm = pageData.get('de/first-minute.html').html;
+ok('[first-minute] hero: one welcome, one button, one card (EN + DE)', fm.includes('One welcome. One button. One card.') && deFm.includes('Eine Begrüßung. Ein Knopf. Eine Karte.'));
+ok('[first-minute] drawn welcome mock has exactly one button + first card + blocked notice, example data labelled', (fm.match(/class="g-btn"/g) || []).length === 1 && (deFm.match(/class="g-btn"/g) || []).length === 1 && ['g-welcome', 'g-first', 'g-blocked'].every((c) => fm.includes(c) && deFm.includes(c)) && fm.includes('Example data') && deFm.includes('Beispieldaten'));
+ok('[first-minute] blocked channel explains Send Messages permission, nothing lost and the 3 second window (EN + DE)', ['Send Messages permission', 'Nothing is lost', '3 second window'].every((t) => fm.includes(t)) && ['Berechtigung „Nachrichten senden“', 'Es geht nichts verloren', '3-Sekunden-Fenster'].every((t) => deFm.includes(t)));
+for (const id of ['welcome', 'card', 'blocked', 'docs']) ok(`[first-minute] section #${id} present in EN and DE`, pageData.get('first-minute.html').ids.has(id) && pageData.get('de/first-minute.html').ids.has(id));
+const docsEn = (fm.match(/<section[^>]*id="docs"[\s\S]*?<\/section>/) || [''])[0];
+const docsDe = (deFm.match(/<section[^>]*id="docs"[\s\S]*?<\/section>/) || [''])[0];
+ok('[first-minute] docs section has exactly one link: /setup (EN) and /de/setup (DE)', (docsEn.match(/<a\b/g) || []).length === 1 && (docsEn.match(/href="\/setup"/g) || []).length === 1 && (docsDe.match(/<a\b/g) || []).length === 1 && (docsDe.match(/href="\/de\/setup"/g) || []).length === 1, `${(docsEn.match(/<a\b/g) || []).length}/${(docsDe.match(/<a\b/g) || []).length}`);
+ok('[index] one home page card links both new pages (EN + DE)', pageData.get('index.html').html.includes('id="new-here"') && pageData.get('index.html').html.includes('href="/different"') && pageData.get('index.html').html.includes('href="/first-minute"') && pageData.get('de/index.html').html.includes('href="/de/different"') && pageData.get('de/index.html').html.includes('href="/de/first-minute"'));
 
 /* Text chart rules: blocks and braille only, max 32 cells wide, blank gap, thin mark zero, scale + range */
 function chartIssues(html) {
@@ -228,6 +325,19 @@ function chartIssues(html) {
     if (cells.length > 32) issues.push('heat row wider than 32 cells');
     if (!/^[·░▒▓█ ]+$/.test(m[1])) issues.push('heat row uses a symbol outside blocks, thin mark and blank');
   }
+  for (const m of html.matchAll(/<pre class="g-code"[^>]*>([^<]*)<\/pre>/g)) {
+    for (const raw of m[1].split('\n')) {
+      const line = raw.replace(/^[A-Za-zÄÖÜäöü]{2,3} /, '');
+      if ([...line].length > 32) issues.push('g-code row wider than 32 cells');
+      if (!/^[·░▒▓█ ]+$/.test(line)) issues.push('g-code row uses a symbol outside blocks, thin mark and blank');
+    }
+  }
+  for (const m of html.matchAll(/<pre class="g-trend__row"[^>]*>([^<]*)<\/pre>/g)) {
+    const cells = [...m[1]];
+    if (cells.length !== 28) issues.push(`trend row has ${cells.length} cells`);
+    if (!/^[·░▒▓█ ]+$/.test(m[1])) issues.push('trend row uses a symbol outside blocks, thin mark and blank');
+    if (!/·/.test(m[1]) || !/ /.test(m[1]) || !/[░▒▓█]/.test(m[1])) issues.push('trend example needs zero mark, blank gap and blocks');
+  }
   for (const m of html.matchAll(/<pre class="g-cal"[^>]*>([^<]*)<\/pre>/g)) {
     for (const line of m[1].split('\n').slice(1)) {
       if ([...line].length > 32) issues.push('calendar row wider than 32 cells');
@@ -237,8 +347,9 @@ function chartIssues(html) {
   }
   return issues;
 }
-const chartErrs = [...chartIssues(fr).map((e) => 'friends: ' + e), ...chartIssues(deFr).map((e) => 'de/friends: ' + e), ...chartIssues(hx).map((e) => 'history: ' + e), ...chartIssues(deHx).map((e) => 'de/history: ' + e)];
-ok('text charts use blocks only, max 32 cells, blank gap, thin mark zero, 28-cell heatmaps', chartErrs.length === 0, chartErrs.slice(0, 6).join(' | '));
+const chartErrs = [...chartIssues(fr).map((e) => 'friends: ' + e), ...chartIssues(deFr).map((e) => 'de/friends: ' + e), ...chartIssues(hx).map((e) => 'history: ' + e), ...chartIssues(deHx).map((e) => 'de/history: ' + e), ...chartIssues(pageData.get('different.html').html).map((e) => 'different: ' + e), ...chartIssues(pageData.get('de/different.html').html).map((e) => 'de/different: ' + e), ...chartIssues(pageData.get('features.html').html).map((e) => 'features: ' + e), ...chartIssues(pageData.get('de/features.html').html).map((e) => 'de/features: ' + e), ...chartIssues(pg).map((e) => 'playground: ' + e), ...chartIssues(fm).map((e) => 'first-minute: ' + e)];
+ok('text charts use blocks only, max 32 cells, blank gap, thin mark zero, 28-cell heatmaps and trend rows', chartErrs.length === 0, chartErrs.slice(0, 8).join(' | '));
+ok('drawn trend card carries a 28-cell row, scale, range and both averages (EN + DE)', ['g-trend__row', 'Scale: · zero  ░ light  ▒ steady  ▓ high  █ peak  (blank = gap)', 'Last 28 days ·', 'Average per day · last 7 days', 'Average per day · last 28 days'].every((t) => pageData.get('features.html').html.includes(t)) && ['g-trend__row', 'Skala: · null  ░ leicht  ▒ mittel  ▓ hoch  █ Spitze  (leer = Lücke)', 'Letzte 28 Tage ·', 'Durchschnitt pro Tag · letzte 7 Tage', 'Durchschnitt pro Tag · letzte 28 Tage'].every((t) => pageData.get('de/features.html').html.includes(t)));
 ok('friends compare has scale line and time range under the heatmaps (EN + DE)', ['Scale: · zero  ░ light  ▒ steady  ▓ high  █ peak  (blank = gap)', 'Last 28 days ·', '23 Nov 2026', '20 Dec 2026'].every((t) => fr.includes(t)) && ['Skala: · null  ░ leicht  ▒ mittel  ▓ hoch  █ Spitze  (leer = Lücke)', 'Letzte 28 Tage ·', '23. Nov. 2026', '20. Dez. 2026'].every((t) => deFr.includes(t)));
 ok('[de-setup] German steps + permissions + cookie', ['Schritt 01', 'Schritt 03', 'Kanäle sehen · 1024', 'Warum braucht die Spielzeit ein Cookie?'].every((t) => pageData.get('de/setup.html').html.includes(t)));
 
@@ -323,7 +434,7 @@ const allJs = read('assets/js/pulse.js') + read('assets/js/demos.js');
 ok('no tracker or analytics strings in built HTML/CSS/JS', !/cloudflareinsights|beacon\.min\.js|google-analytics|googletagmanager|gtag\(|plausible\.io|umami/i.test(htmlAll + css + allJs));
 ok('no external fonts loaded at runtime (only local @font-face)', (css.match(/@font-face/g) || []).length === 3 && !/fonts\.googleapis|fonts\.gstatic|use\.typekit/i.test(htmlAll + css));
 ok('built pages use local CSS + JS only', !/<script[^>]+src="https?:/i.test(htmlAll) && ALL_PAGES.every((p) => read(p.file).includes('/assets/css/pulse.css')));
-ok('source files other than site.config.json do not contain the invite client id', !/1584219921997635698/.test(['scripts/build.mjs', 'scripts/data.mjs', 'scripts/ui.mjs', 'scripts/cards.mjs', 'scripts/pages/home.mjs', 'scripts/pages/core.mjs', 'scripts/pages/playground.mjs', 'scripts/pages/info.mjs', 'scripts/pages/de.mjs', 'site/assets/js/pulse.js', 'site/assets/js/demos.js', 'site/assets/css/07-extra.css'].map((f) => existsSync(join(ROOT_DIR, f)) ? readFileSync(join(ROOT_DIR, f), 'utf8') : '').join('\n')));
+ok('source files other than site.config.json do not contain the invite client id', !/1584219921997635698/.test(['scripts/build.mjs', 'scripts/data.mjs', 'scripts/ui.mjs', 'scripts/cards.mjs', 'scripts/cards2.mjs', 'scripts/cards3.mjs', 'scripts/pages/home.mjs', 'scripts/pages/core.mjs', 'scripts/pages/playground.mjs', 'scripts/pages/info.mjs', 'scripts/pages/de.mjs', 'scripts/pages/different.mjs', 'scripts/pages/social.mjs', 'site/assets/js/pulse.js', 'site/assets/js/demos.js', 'site/assets/css/07-extra.css', 'site/assets/css/09-v22.css'].map((f) => existsSync(join(ROOT_DIR, f)) ? readFileSync(join(ROOT_DIR, f), 'utf8') : '').join('\n')));
 ok('German score page loads the calculator script', pageData.get('de/score.html').html.includes('src="/assets/js/demos.js"') && pageData.get('de/score.html').html.includes('id="score-calc" data-lang="de"'));
 
 /* ---------- 6. Emoji scan (allowed drawn text symbols pass) ---------- */
@@ -364,12 +475,12 @@ const expectedLocs = [
   ...PAGES.filter((p) => !p.noindex).map((p) => `${SITE_URL}${p.path}`),
   ...DE_PAGES.map((p) => `${SITE_URL}${p.path}`),
 ];
-ok('sitemap has all 29 indexable pages (18 EN + 11 DE), no 404', locs.length === 29 && expectedLocs.every((l) => locs.includes(l)) && !locs.some((l) => l.includes('404')), locs.join(', '));
-ok('sitemap is valid XML with xhtml hreflang alternates + lastmod', sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>') && sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">') && (sitemap.match(/hreflang="de"/g) || []).length === 29 && (sitemap.match(/hreflang="en"/g) || []).length === 29 && sitemap.includes('<lastmod>2026-12-21</lastmod>') && sitemap.trim().endsWith('</urlset>'));
+ok('sitemap has all 33 indexable pages (20 EN + 13 DE), including both new pages in EN and DE, no 404', locs.length === 33 && expectedLocs.length === 33 && expectedLocs.every((l) => locs.includes(l)) && ['/different', '/first-minute', '/de/different', '/de/first-minute'].every((s) => locs.includes(`${SITE_URL}${s}`)) && !locs.some((l) => l.includes('404')), `${locs.length} locs`);
+ok('sitemap is valid XML with xhtml hreflang alternates + lastmod', sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>') && sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">') && (sitemap.match(/hreflang="de"/g) || []).length === 33 && (sitemap.match(/hreflang="en"/g) || []).length === 33 && sitemap.includes('<lastmod>2026-12-21</lastmod>') && sitemap.trim().endsWith('</urlset>'));
 const robots = read('robots.txt');
 ok('robots.txt allows site and points to sitemap', /User-agent: \*/i.test(robots) && /Allow: \//i.test(robots) && robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`));
 const status = JSON.parse(read('status.json'));
-ok('status.json reports bot 2.0.0, 29 commands, open slot, site v2.1', status.botVersion === '2.0.0' && status.lastRelease === '2026-12-21 · v2.0.0' && status.next === 'One command slot open (29 of 30)' && status.siteVersion === 'v2.1 · static multi-page build' && status.commands === 29 && ['botStateLabel', 'statusLabel', 'cardSystem', 'note'].every((k) => typeof status[k] === 'string' && status[k].length > 2));
+ok('status.json reports bot 2.1.0, 29 commands, open slot, site v2.2', status.botVersion === '2.1.0' && status.lastRelease === '2026-12-21 · v2.1.0' && status.next === 'One command slot open (29 of 30)' && status.siteVersion === 'v2.2 · static multi-page build' && status.commands === 29 && ['botStateLabel', 'statusLabel', 'cardSystem', 'note'].every((k) => typeof status[k] === 'string' && status[k].length > 2) && /five written card states/.test(status.note) && /five-event usage log/.test(status.note));
 ok('status page includes data-status hooks for status.json', ['botVersion', 'statusLabel', 'lastRelease', 'cardSystem', 'next', 'siteVersion'].every((k) => st.includes(`data-status="${k}"`)));
 
 /* ---------- 9. Data and rule checks ---------- */
@@ -383,8 +494,8 @@ ok('invite URL literal appears in no source file outside site.config.json', !(()
 ok('bot facts: 29 commands incl. the 2.0.0 names', COMMANDS.length === 29 && ['profile', 'collection', 'mydata', 'friends', 'history', 'radar', 'recap'].every((n) => COMMANDS.some((c) => c.name === n)));
 ok('bot facts: no command remains planned; one slot stays open', PLANNED_COMMANDS.length === 0);
 ok('bot facts: 24 achievements; 24 badges + 26 milestones on home', ACHIEVEMENTS.length === 24 && pageData.get('index.html').html.includes('24 badges') && pageData.get('index.html').html.includes('26 profile milestones') && pageData.get('de/index.html').html.includes('24 Abzeichen') && pageData.get('de/index.html').html.includes('26 Profil-Meilensteine'));
-ok('data: changelog newest entry is 2.0.0 with the four commands and profile', CHANGELOG[0].version === '2.0.0' && CHANGELOG[0].tag === 'Current live version' && ['/collection', '/mydata', '/friends', '/history', '/profile'].every((n) => CHANGELOG[0].items.join(' ').includes(n)) && CHANGELOG.filter((c) => c.tag === 'Current live version').length === 1);
-ok('data: German page set is the 11 translated slugs', DE_TRANSLATED_KEYS.join(',') === 'index,features,commands,score,privacy,setup,faq,profile,friends,history,my-data');
+ok('data: changelog newest entry is 2.1.0 with plain-words facts and one current tag', CHANGELOG[0].version === '2.1.0' && CHANGELOG[0].tag === 'Current live version' && ['reply guard', 'five written states', 'usage log', 'Your three numbers', 'not enough data yet', 'never names a member'].every((t) => CHANGELOG[0].items.join(' ').includes(t)) && CHANGELOG.filter((c) => c.tag === 'Current live version').length === 1 && CHANGELOG[0].items.length === 6);
+ok('data: German page set is the 13 translated slugs', DE_TRANSLATED_KEYS.join(',') === 'index,features,commands,score,privacy,setup,faq,profile,friends,history,my-data,different,first-minute');
 ok('German pages live under /de/ and keep English pages English', DE_PAGES.every((p) => p.file.startsWith('de/') && p.path.startsWith('/de')) && PAGES.every((p) => p.lang === undefined && !p.path.startsWith('/de')));
 ok('German footer and chrome are localized', pageData.get('de/index.html').html.includes('Gebaut von sleepy-classic') && pageData.get('de/index.html').html.includes('Zum Hauptinhalt springen') && !pageData.get('de/index.html').html.includes('Skip to main content'));
 ok('German buttons use plain German labels', ['PULSE hinzufügen', 'PULSE zu Discord hinzufügen', 'Zum Rechner', 'Zur Einrichtung', 'Beispiel kopieren', 'Suche starten'].every((t) => pageData.get('de/index.html').html.includes(t) || pageData.get('de/score.html').html.includes(t) || pageData.get('de/commands.html').html.includes(t)));
@@ -399,12 +510,12 @@ for (const dir of ['assets/img', 'assets/og', 'assets/fonts']) {
   const total = files.reduce((n, f) => n + statSync(join(DIST, dir, f)).size, 0);
   info.push(`${dir}: ${files.length} files, ${(total / 1024).toFixed(0)} KB`);
 }
-ok('og folder has 30 WebP images (19 EN + 11 DE)', readdirSync(join(DIST, 'assets/og')).filter((f) => f.endsWith('.webp')).length === 30);
-ok('README, config and manifest state site 2.1.0 / bot 2.0.0 / 29 commands / 30 pages', (() => {
+ok('og folder has 34 WebP images (21 EN + 13 DE)', readdirSync(join(DIST, 'assets/og')).filter((f) => f.endsWith('.webp')).length === 34);
+ok('README, config and manifest state site 2.2.0 / bot 2.1.0 / 29 commands / 34 pages', (() => {
   const rd = readFileSync(join(ROOT_DIR, 'README.md'), 'utf8');
   const pkg = JSON.parse(readFileSync(join(ROOT_DIR, 'package.json'), 'utf8'));
   const cfg = JSON.parse(readFileSync(join(ROOT_DIR, 'site.config.json'), 'utf8'));
-  return pkg.version === '2.1.0' && cfg.botVersion === '2.0.0' && cfg.siteVersion === '2.1.0' && /29/.test(rd) && /2\.0\.0/.test(rd) && /2\.1\.0|v2\.1/.test(rd) && /30/.test(rd) && !/0\.11\.0|\b23 (slash|commands|live)/.test(rd);
+  return pkg.version === '2.2.0' && cfg.botVersion === '2.1.0' && cfg.siteVersion === '2.2.0' && /29/.test(rd) && /2\.1\.0/.test(rd) && /2\.2\.0|v2\.2/.test(rd) && /34/.test(rd) && /different/.test(rd) && /first-minute/.test(rd) && !/0\.11\.0|\b23 (slash|commands|live)/.test(rd);
 })());
 ok('sitemap lastmod + status date match today (2026-12-21)', sitemap.includes('<lastmod>2026-12-21</lastmod>') && JSON.parse(read('status.json')).lastRelease.startsWith('2026-12-21'));
 ok('no source-only folders copied into dist', !exists('refs') && !exists('scripts') && !exists('node_modules'));

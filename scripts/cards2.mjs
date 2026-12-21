@@ -1,8 +1,9 @@
-/* PULSE 2.0.0 drawn cards and examples (profile, friends, history, my data, collection).
+/* PULSE 2.1.0 drawn cards and examples (profile, friends, history, my data, collection).
    Every value is fixed example data and every card says so on its face.
    Text charts use blocks and braille only, at most 32 cells wide, a blank for a gap,
    a thin mark for zero, a scale line under every heatmap and a time range under every chart. */
 import { esc, att } from './ui.mjs';
+import { gActions } from './cards3.mjs';
 
 export const EXAMPLE_DATE = { iso: '2026-12-20', en: '20 Dec 2026', de: '20. Dez. 2026' };
 const L = (lang, en, de) => (lang === 'de' ? de : en);
@@ -210,6 +211,7 @@ export function gCardProfileHero(lang = 'en') {
   <div class="g-chips">${badges}</div>
   <div class="g-subhead">${de ? 'Meilensteine' : 'Milestones'} · ${esc(de ? p.milestones.de : p.milestones.en)}</div>
   <div class="g-chips">${milestones}</div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Nur Freunde · Kein Live-Status.' : 'Example data · Friends only · No live status.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -260,6 +262,7 @@ export function gCardCollection(lang = 'en') {
   <div class="g-board">${cats}</div>
   <div class="g-line g-line--soft"><span>${de ? 'Nicht einsortiert' : 'Uncategorised'}</span><b>${de ? '0 · alles sortiert' : '0 · all sorted'}</b></div>
   <p class="g-note">${de ? 'Leerer Zustand: „Noch keine Kategorie. Drücke Neue Kategorie.“' : 'Empty state: “No category yet. Press New category.”'}</p>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Kategorien von Mitgliedern gemacht.' : 'Example data · Member-made categories.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -276,12 +279,7 @@ export function gCardMyData(lang = 'en') {
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">✓</span>MY DATA</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? 'WAS PULSE SPEICHERT' : 'WHAT PULSE STORES'}</div>
   <div class="g-board">${rows}</div>
-  <div class="g-actions">
-    <span class="g-action">◊ ${de ? 'Daten auflisten' : 'List data'}</span>
-    <span class="g-action">▤ ${de ? 'Cookie entfernen' : 'Remove cookie'}</span>
-    <span class="g-action">↓ ${de ? 'JSON exportieren' : 'Export JSON'}</span>
-    <span class="g-action g-action--danger">× ${de ? 'Alles löschen' : 'Delete all'}</span>
-  </div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Cookie nie gezeigt, protokolliert oder exportiert.' : 'Example data · Cookie never shown, logged or exported.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -300,6 +298,7 @@ export function gCardSwitches(lang = 'en') {
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">◊</span>${de ? 'SIEBEN SCHALTER' : 'SEVEN SWITCHES'}</span><span class="tag tag--ghost">${de ? 'Beispielzustände' : 'Example states'}</span></div>
   <div class="g-name">${de ? 'DU ENTSCHEIDEST' : 'YOU CHOOSE'}</div>
   <div class="g-switches">${rows}</div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Du wählst jeden Schalter.' : 'Example data · You choose each switch.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -322,6 +321,7 @@ export function gCardFriends(lang = 'en') {
   <div class="g-name">${de ? 'DEIN FREUNDE-HUB' : 'YOUR FRIENDS HUB'}</div>
   <div class="g-board">${rows}</div>
   <div class="g-note">${de ? 'Eine Verbindung braucht die Zustimmung beider Seiten. Ein Freund sieht nur, was du erlaubst.' : 'A connection needs approval from both sides. A friend sees only what you allow.'}</div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Nur geteilte Daten zählen.' : 'Example data · Only shared stats count.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -358,6 +358,7 @@ export function gCardCompare(lang = 'en') {
     <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${de ? 'Gemeinsame Meilensteine' : 'Shared milestones'}</span><b>${de ? 'Sieben-Tage-Serie' : 'Seven-Day Streak'}</b></div></div>
     <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${de ? 'Profilbesuche' : 'Profile visits'}</span><b>4 · ${de ? 'Schalter an' : 'switch on'}</b></div></div>
   </div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Nur was jeder teilt · Kein Live-Status.' : 'Example data · Only what each allows · No live status.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -367,7 +368,7 @@ export function gCardChallenge(lang = 'en') {
   return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte Freundes-Herausforderung: mehr Sitzungen über 7 Tage' : 'Pulse Glass 2 example card Friend Challenge: more sessions over 7 days'}. ${de ? 'Beispieldaten' : 'Example data'}.">
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">▲</span>CHALLENGE</span><span class="tag tag--ghost">${de ? 'Beispiel' : 'Example'}</span></div>
   <div class="g-name">${de ? 'MEHR SITZUNGEN' : 'MORE SESSIONS'}</div>
-  <div class="g-range">${de ? 'Fenster: 7 Tage' : 'Window: 7 days'} · ${tt('2026-12-14', de ? '14. Dez 2026' : '14 Dec 2026')} – ${tt('2026-12-20', de ? '20. Dez 2026' : '20 Dec 2026')}</div>
+  <div class="g-range">${de ? 'Fenster: letzte 7 Tage' : 'Window: last 7 days'} · ${tt('2026-12-14', de ? '14. Dez 2026' : '14 Dec 2026')} – ${tt('2026-12-20', de ? '20. Dez 2026' : '20 Dec 2026')}</div>
   <div class="g-board">
     <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">ExamplePlayer</span><b>14 ${de ? 'Sitzungen' : 'sessions'}</b></div></div>
     <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${de ? 'Beispiel-Freund A' : 'Example friend A'}</span><b>11 ${de ? 'Sitzungen' : 'sessions'}</b></div></div>
@@ -375,6 +376,7 @@ export function gCardChallenge(lang = 'en') {
   </div>
   <div class="g-note">${de ? 'Startet aus echten früheren Werten, läuft 7 Tage, endet sauber mit eingefrorenem Ergebnis. Keine Vorhersage, keine automatische Nachricht.' : 'Starts from real past stats, runs for 7 days and expires cleanly with a frozen result. No prediction and no automatic message.'}</div>
   <div class="g-chips"><span class="g-chip">${de ? 'Sitzungen' : 'Sessions'}</span><span class="g-chip">${de ? 'Längste Sitzung' : 'Longest session'}</span><span class="g-chip">${de ? 'Mehr Spiele' : 'More games'}</span><span class="g-chip">${de ? 'Höherer Score' : 'Higher score'}</span><span class="g-chip">${de ? 'Mehr Abzeichen' : 'More achievements'}</span></div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Nur echte frühere Werte.' : 'Example data · Real past stats only.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
@@ -394,6 +396,7 @@ export function gCardHistory(lang = 'en') {
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">≡</span>HISTORY</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? 'DEIN SPIELVERLAUF' : 'YOUR PLAY HISTORY'}</div>
   <div class="g-board">${rows}</div>
+  ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Notizen nur für dich.' : 'Example data · Notes you only.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }

@@ -6,6 +6,18 @@ import { join, normalize, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES, DE_PAGES } from './data.mjs';
 import { ogHtml, profileShareHtml } from './og.mjs';
+import { gCardPulse, gCardTimeline, gCardHeatmap, gCardRecords, gCardRadar } from './cards.mjs';
+import { gCardProfileHero } from './cards2.mjs';
+
+/* Dev-only: current drawn cards rendered alone for the local card WebP images. */
+const CARD_RENDER = {
+  pulse: () => gCardPulse('en'),
+  timeline: () => gCardTimeline('en'),
+  heatmap: () => gCardHeatmap('en'),
+  records: () => gCardRecords('en'),
+  radar: () => gCardRadar('en'),
+  profile: () => gCardProfileHero('en'),
+};
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -50,6 +62,43 @@ const server = createServer(async (req, res) => {
     if (pathname.includes('\0')) throw new Error('bad path');
 
     /* Dev-only: OG share card render + save */
+    /* Dev-only: save an audit screenshot into shots/ (name limited to safe characters) */
+    if (pathname === '/_shot/save' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req));
+      const name = String(body && body.name || '');
+      if (!/^[a-z0-9-]{3,60}$/.test(name)) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"bad name"}'); return; }
+      const b64 = String(body.png || '').replace(/^data:image\/png;base64,/, '');
+      const buf = Buffer.from(b64, 'base64');
+      if (buf.length < 1000 || buf.subarray(1, 4).toString() !== 'PNG') { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"not a png"}'); return; }
+      await mkdir(join(ROOT, 'shots'), { recursive: true });
+      await writeFile(join(ROOT, 'shots', name + '.png'), buf);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, name, bytes: buf.length }));
+      return;
+    }
+    /* Dev-only: single card render + save */
+    if (pathname === '/_card/save' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req));
+      const name = String(body && body.name || '');
+      if (!CARD_RENDER[name]) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"unknown card"}'); return; }
+      const b64 = String(body.png || '').replace(/^data:image\/png;base64,/, '');
+      const buf = Buffer.from(b64, 'base64');
+      if (buf.length < 1000 || buf.subarray(1, 4).toString() !== 'PNG') { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"not a png"}'); return; }
+      await mkdir(join(ROOT, 'shots/cards'), { recursive: true });
+      await writeFile(join(ROOT, 'shots/cards', 'card-' + name + '.png'), buf);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, name, bytes: buf.length }));
+      return;
+    }
+    if (pathname.startsWith('/_card/')) {
+      const name = pathname.slice('/_card/'.length).replace(/\/$/, '');
+      if (CARD_RENDER[name]) {
+        const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PULSE card ${name}</title><link rel="stylesheet" href="/assets/css/pulse.css"><style>html,body{margin:0;padding:0;background:#050B18}body{width:380px;overflow:hidden}.shot-card{padding:0}.shot-card .g-card{width:380px;height:auto;margin:0}</style></head><body><div class="shot-card">${CARD_RENDER[name]()}</div></body></html>`;
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(html);
+        return;
+      }
+    }
     if (pathname === '/_og' || pathname === '/_og/') {
       const list = [...OG_META.keys()].map((s) => `<li><a href="/_og/${s}">${s}</a></li>`).join('');
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });

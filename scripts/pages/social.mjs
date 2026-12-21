@@ -1,4 +1,4 @@
-/* English pages for PULSE 2.0.0: Profile, Friends, History, Privacy / My Data. */
+/* English pages for PULSE 2.1.0: Profile, Friends, History, Privacy / My Data. */
 import { layout, pageMeta, pageHero, crumbs, ctaSection, esc, linkArrow, EN_CHROME, DE_CHROME } from '../ui.mjs';
 import { DE_PAGES } from '../data.mjs';
 const metaFor = (key, de) => (de ? DE_PAGES.find((p) => p.key === key) : pageMeta(key));
@@ -18,7 +18,7 @@ const PROFILE_ANATOMY = [
   ['Top 3 games', 'Your three most-played games by counted time, with hours.'],
   ['Account age', 'How old the linked account is, with the date it started.'],
   ['Badges', 'Earned achievements only. The catalogue has 24 badges.'],
-  ['Milestones', '9 of 26 profile milestones in the example, plus 8 long-term ones added in 2.0.'],
+  ['Milestones', '9 of 26 profile milestones in the example, plus 8 long-term ones.'],
 ];
 
 const FRIEND_SUB_CARDS = [
@@ -52,11 +52,11 @@ export function profilePage(lang = 'en') {
   const meta = metaFor('profile', de);
   const body = `
 ${pageHero({
-  eyebrow: de ? 'Profil · PULSE 2.0.0' : 'Profile · PULSE 2.0.0',
+  eyebrow: de ? 'Profil · PULSE 2.1.0' : 'Profile · PULSE 2.1.0',
   title: de ? 'Deine Karte. Ein Formular. Ein Teilen-Bild.' : 'Your card. One modal. One share image.',
   lead: de
-    ? 'PULSE 2.0.0 macht /profile zu deinem eigenen PULSE-Profil: Banner, Name, Bio, angeheftetes Lieblingsspiel, Levelbalken, Top 3 Spiele, Kontoalter, Abzeichen und Meilensteine. Ein Bearbeiten-Formular ändert alles, ein Share-Bild macht es teilbar.'
-    : 'PULSE 2.0.0 turns /profile into your own PULSE profile: banner, name, bio, pinned favourite game, level bar, top 3 games, account age, badges and milestones. One Edit modal changes it all, and one Share image makes it shareable.',
+    ? 'PULSE 2.1.0 macht /profile zu deinem eigenen PULSE-Profil: Banner, Name, Bio, angeheftetes Lieblingsspiel, Levelbalken, Top 3 Spiele, Kontoalter, Abzeichen und Meilensteine. Ein Bearbeiten-Formular ändert alles, ein Share-Bild macht es teilbar.'
+    : 'PULSE 2.1.0 turns /profile into your own PULSE profile: banner, name, bio, pinned favourite game, level bar, top 3 games, account age, badges and milestones. One Edit modal changes it all, and one Share image makes it shareable.',
   crumbs: crumbs([[de ? 'Start' : 'Home', de ? '/de/' : '/'], [de ? 'Profil' : 'Profile', de ? '/de/profile' : '/profile']]),
   extra: `<div class="tag-row"><span class="example-tag">${de ? 'Beispieldaten in jeder Karte' : 'Example data in every card'}</span><span class="tag tag--ghost">${de ? 'Standardmäßig nur für Freunde' : 'Friends only by default'}</span><span class="tag tag--ghost">${de ? '29 Befehle live' : '29 commands live'}</span></div>`,
 })}
@@ -87,7 +87,7 @@ ${pageHero({
             'Top 3 games': 'Deine drei meistgespielten Spiele nach gezählter Zeit, mit Stunden.',
             'Account age': 'Wie alt das verknüpfte Konto ist, mit dem Startdatum.',
             'Badges': 'Nur verdiente Abzeichen. Der Katalog hat 24 Abzeichen.',
-            'Milestones': '9 von 26 Profil-Meilensteinen im Beispiel, plus 8 langfristige aus 2.0.',
+            'Milestones': '9 von 26 Profil-Meilensteinen im Beispiel, plus 8 langfristige.',
           }[name]) : line}</span></div></li>`).join('\n          ')}
         </ol>
       </div>
@@ -151,9 +151,9 @@ ${pageHero({
     <div class="grid grid--3">
       <article class="info-card holo"><span class="tag">${de ? 'Levelbalken' : 'Level bar'}</span><h3 class="mt-12">${de ? 'Level aus Meilensteinen' : 'Level from milestones'}</h3><p>${de ? 'Der Levelbalken zeigt Level, XP und den Weg bis zum nächsten Level. XP kommt nur aus erreichten Profil-Meilensteinen und Abzeichen, nie aus Käufen.' : 'The level bar shows level, XP and the way to the next level. XP comes only from reached profile milestones and badges, never from purchases.'}</p><p class="small muted">${de ? 'Im Beispiel: Level 18, 2.040 / 3.000 XP, 68 %. Beispieldaten.' : 'In the example: level 18, 2,040 / 3,000 XP, 68%. Example data.'}</p></article>
       <article class="info-card holo"><span class="tag">${de ? 'Abzeichen' : 'Badges'}</span><h3 class="mt-12">${de ? '24 Abzeichen insgesamt' : '24 badges in the catalogue'}</h3><p>${de ? '/achievements zeigt Fortschritt und den ganzen Katalog mit 24 Abzeichen. Jedes Abzeichen kommt aus gespeicherten gezählten Sitzungen. Die Karte zeigt nur verdiente Abzeichen.' : '/achievements shows progress and the full catalogue of 24 badges. Every badge comes from stored counted sessions. The card shows earned badges only.'}</p><p class="small muted">${de ? 'Beispielkarte: Erste Stunde, Sieben-Tage-Serie, Lange Sitzung, Zehn Stunden. Beispieldaten.' : 'Example card: First Hour, Seven-Day Streak, Longest Session, Ten Hours. Example data.'}</p></article>
-      <article class="info-card holo"><span class="tag">${de ? 'Meilensteine' : 'Milestones'}</span><h3 class="mt-12">${de ? '26 Profil-Meilensteine' : '26 profile milestones'}</h3><p>${de ? 'PULSE 2.0.0 hat 26 Profil-Meilensteine, davon 8 langfristige. Die Karte zeigt, wie viele du erreicht hast, und drei Beispiele als Chips.' : 'PULSE 2.0.0 has 26 profile milestones, including 8 long-term ones. The card shows how many you reached and three example chips.'}</p><p class="small muted">${de ? 'Im Beispiel: 9 von 26 erreicht. Beispieldaten.' : 'In the example: 9 of 26 reached. Example data.'}</p></article>
+      <article class="info-card holo"><span class="tag">${de ? 'Meilensteine' : 'Milestones'}</span><h3 class="mt-12">${de ? '26 Profil-Meilensteine' : '26 profile milestones'}</h3><p>${de ? 'PULSE 2.1.0 hat 26 Profil-Meilensteine, davon 8 langfristige. Die Karte zeigt, wie viele du erreicht hast, und drei Beispiele als Chips.' : 'PULSE 2.1.0 has 26 profile milestones, including 8 long-term ones. The card shows how many you reached and three example chips.'}</p><p class="small muted">${de ? 'Im Beispiel: 9 von 26 erreicht. Beispieldaten.' : 'In the example: 9 of 26 reached. Example data.'}</p></article>
     </div>
-    <div class="note-card mt-16"><b>${de ? 'Standardmäßig nur für Freunde.' : 'Friends only by default.'}</b> ${de ? 'Dein Profil ist für andere Mitglieder geschlossen, bis du eine Verbindung beidseitig freigibst. Ein Freund sieht nur, was du erlaubst; Blockieren versteckt in beide Richtungen und sagt niemandem etwas.' : 'Your profile stays closed to other members until you approve a connection from both sides. A friend sees only what you allow; blocking hides both ways and tells nobody.'} ${linkArrow('/friends', de ? 'So funktionieren Freunde' : 'How friends work')} ${linkArrow('/my-data', de ? 'Alle Schalter' : 'All seven switches')}</div>
+    <div class="note-card mt-16"><b>${de ? 'Standardmäßig nur für Freunde.' : 'Friends only by default.'}</b> ${de ? 'Dein Profil ist für andere Mitglieder geschlossen, bis du eine Verbindung beidseitig freigibst. Ein Freund sieht nur, was du erlaubst; Blockieren versteckt in beide Richtungen und sagt niemandem etwas.' : 'Your profile stays closed to other members until you approve a connection from both sides. A friend sees only what you allow; blocking hides both ways and tells nobody.'} ${de ? 'PULSE zeigt nie einen Geldbetrag oder einen geschätzten Umsatz.' : 'PULSE never shows a money figure or an estimated revenue.'} ${linkArrow('/friends', de ? 'So funktionieren Freunde' : 'How friends work')} ${linkArrow('/my-data', de ? 'Alle Schalter' : 'All seven switches')}</div>
   </div>
 </section>
 
@@ -181,11 +181,11 @@ export function friendsPage(lang = 'en') {
   ];
   const body = `
 ${pageHero({
-  eyebrow: de ? 'Freunde · PULSE 2.0.0' : 'Friends · PULSE 2.0.0',
+  eyebrow: de ? 'Freunde · PULSE 2.1.0' : 'Friends · PULSE 2.1.0',
   title: de ? 'Freunde, mit Zustimmung beider Seiten.' : 'Friends, by approval on both sides.',
   lead: de
-    ? 'PULSE 2.0.0 bringt /friends: ein privater Hub mit fünf Bereichen, einer Vergleichskarte, zwei 28-Tage-Heatmaps und Herausforderungen, die nur aus echten gespeicherten Werten gebaut sind.'
-    : 'PULSE 2.0.0 adds /friends: one private hub with five subsections, a compare card, two 28-day heatmaps and friendly challenges built only from real stored stats.',
+    ? 'PULSE 2.1.0 bringt /friends: ein privater Hub mit fünf Bereichen, einer Vergleichskarte, zwei 28-Tage-Heatmaps und Herausforderungen, die nur aus echten gespeicherten Werten gebaut sind.'
+    : 'PULSE 2.1.0 adds /friends: one private hub with five subsections, a compare card, two 28-day heatmaps and friendly challenges built only from real stored stats.',
   crumbs: crumbs([[de ? 'Start' : 'Home', de ? '/de/' : '/'], [de ? 'Freunde' : 'Friends', de ? '/de/friends' : '/friends']]),
   extra: `<div class="tag-row"><span class="example-tag">${de ? 'Beispieldaten in jeder Karte' : 'Example data in every card'}</span><span class="tag tag--ghost">${de ? 'Zustimmung beider Seiten' : 'Approval from both sides'}</span><span class="tag tag--ghost">${de ? 'Keine Roblox-Freundschaftsanfragen' : 'No Roblox friend adds'}</span></div>`,
 })}
@@ -315,11 +315,11 @@ export function historyPage(lang = 'en') {
   const meta = metaFor('history', de);
   const body = `
 ${pageHero({
-  eyebrow: de ? 'Verlauf · PULSE 2.0.0' : 'History · PULSE 2.0.0',
+  eyebrow: de ? 'Verlauf · PULSE 2.1.0' : 'History · PULSE 2.1.0',
   title: de ? 'Neun Wege in deinen eigenen Spielverlauf.' : 'Nine ways into your own play history.',
   lead: de
-    ? 'PULSE 2.0.0 bringt /history: neun Bereiche, die nur deine eigenen beendeten gezählten Sitzungen lesen. Jeder Block zeigt ein festes Beispiel mit Beispieldaten.'
-    : 'PULSE 2.0.0 adds /history: nine subsections that read only your own finished counted sessions. Every block carries a fixed example labelled as example data.',
+    ? 'PULSE 2.1.0 bringt /history: neun Bereiche, die nur deine eigenen beendeten gezählten Sitzungen lesen. Jeder Block zeigt ein festes Beispiel mit Beispieldaten.'
+    : 'PULSE 2.1.0 adds /history: nine subsections that read only your own finished counted sessions. Every block carries a fixed example labelled as example data.',
   crumbs: crumbs([[de ? 'Start' : 'Home', de ? '/de/' : '/'], [de ? 'Verlauf' : 'History', de ? '/de/history' : '/history']]),
   extra: `<div class="tag-row"><span class="example-tag">${de ? 'Beispieldaten in jeder Karte' : 'Example data in every card'}</span><span class="tag tag--ghost">${de ? 'Nur eigene Daten' : 'Your own data only'}</span><span class="tag tag--ghost">${de ? 'Notizen nur für dich' : 'Notes you only'}</span></div>`,
 })}
@@ -441,8 +441,8 @@ ${pageHero({
   eyebrow: de ? 'Datenschutz · Meine Daten' : 'Privacy · My data',
   title: de ? 'Deine Daten, aufgelistet. Deine Schalter, deine Wahl.' : 'Your data, listed. Your switches, yours.',
   lead: de
-    ? 'PULSE 2.0.0 bringt /mydata: liste, was PULSE für dich speichert, setze sieben Datenschutz-Schalter, entferne dein Cookie, exportiere pulse-data.json oder lösche alles. Ein Profil ist standardmäßig nur für Freunde sichtbar.'
-    : 'PULSE 2.0.0 adds /mydata: list what PULSE stores for you, set seven privacy switches, remove your cookie, export pulse-data.json or delete everything. A profile is friends-only by default.',
+    ? 'PULSE 2.1.0 bringt /mydata: liste, was PULSE für dich speichert, setze sieben Datenschutz-Schalter, entferne dein Cookie, exportiere pulse-data.json oder lösche alles. Ein Profil ist standardmäßig nur für Freunde sichtbar.'
+    : 'PULSE 2.1.0 adds /mydata: list what PULSE stores for you, set seven privacy switches, remove your cookie, export pulse-data.json or delete everything. A profile is friends-only by default.',
   crumbs: crumbs([[de ? 'Start' : 'Home', de ? '/de/' : '/'], [de ? 'Datenschutz' : 'Privacy', de ? '/de/privacy' : '/privacy'], [de ? 'Meine Daten' : 'My data', de ? '/de/my-data' : '/my-data']]),
   extra: `<div class="tag-row"><span class="example-tag">${de ? 'Beispieldaten in jeder Karte' : 'Example data in every card'}</span><span class="tag tag--ghost">${de ? 'Standardmäßig nur für Freunde' : 'Friends only by default'}</span><span class="tag tag--ghost">${de ? 'Cookie nie exportiert' : 'Cookie never exported'}</span></div>`,
 })}
@@ -607,7 +607,7 @@ ${pageHero({
       <article class="info-card holo"><span class="tag">${de ? 'Nur Beispieldaten' : 'Example data only'}</span><h3 class="mt-12">${de ? 'Jede Demo ist fest' : 'Every demo is fixed'}</h3><p>${de ? 'Jede Karte und jeder Screenshot nutzt feste Beispieldaten und ist direkt daneben als Beispiel markiert. Die Website zeigt nie echte Spielerdaten und nie den Live-Status einer anderen Person.' : 'Every card and screenshot uses fixed example data, labelled as example beside it. The site never shows real player data and never another person’s live status.'}</p></article>
       <article class="info-card holo"><span class="tag">${de ? 'Nur Lesen' : 'Read only'}</span><h3 class="mt-12">${de ? 'Nichts handelt für dich' : 'Nothing acts for you'}</h3><p>${de ? 'PULSE kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Roblox-Nachrichten und fügt keine Roblox-Freunde hinzu. Es liest nur Roblox-Daten und postet Karten in Discord.' : 'PULSE never buys, trades, joins games, sends Roblox messages or adds Roblox friends. It only reads Roblox data and posts cards in Discord.'}</p></article>
     </div>
-    <div class="note-card mt-16">${linkArrow('/privacy', de ? 'Datenschutz und Nur-Lese-Versprechen' : 'Privacy and the read-only promise')} ${linkArrow('/friends', de ? 'Freunde und Zustimmung' : 'Friends and approval')} ${linkArrow('/changelog', de ? 'Was 2.0.0 gebracht hat' : 'What 2.0.0 brought')}</div>
+    <div class="note-card mt-16">${linkArrow('/privacy', de ? 'Datenschutz und Nur-Lese-Versprechen' : 'Privacy and the read-only promise')} ${linkArrow('/friends', de ? 'Freunde und Zustimmung' : 'Friends and approval')} ${linkArrow('/changelog', de ? 'Was 2.1.0 gebracht hat' : 'What 2.1.0 brought')} ${linkArrow('/different', de ? 'Wie PULSE anders ist' : 'How PULSE is different')}</div>
   </div>
 </section>
 

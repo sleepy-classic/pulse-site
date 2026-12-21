@@ -21,7 +21,7 @@ export function ogHtml(meta) {
     ? 'Privater Nur-Lese-Discord-Bot. Alle Zahlen auf dieser Seite sind Beispieldaten.'
     : 'Private, read-only Discord bot. Every number on this site is example data.';
   const plateA = de ? 'NUR BEISPIELDATEN' : 'EXAMPLE DATA ONLY';
-  const plateB = 'PULSE GLASS 2 · LIVE 2.0.0';
+  const plateB = 'PULSE GLASS 2 · LIVE 2.1.0';
   const footLeft = de ? '<b>Beispieldaten</b> in jedem Demo' : '<b>Example data</b> on every demo';
   const dateLine = `${de ? 'DATENSTAND' : 'DATA DATE'} · ${de ? '20. DEZ. 2026' : '20 DEC 2026'}`;
   const size = title.length > 56 ? 48 : title.length > 42 ? 54 : 60;
