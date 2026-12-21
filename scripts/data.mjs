@@ -158,13 +158,37 @@ export const COMMANDS = [
     example: '/settings language:de', note: 'Language is saved per person and members may change only the language here. The confirmation card arrives in the new language. de-DE uses 1.234,5 for numbers, TT.MM.JJJJ for dates and 24-hour time. Other settings stay with the owner.',
   },
   {
-    name: 'foryou', glyph: '◈', cat: 'discover', catLabel: 'Discover', access: 'Member', visibility: 'Public card (owner\'s server or DMs)', isNew: true,
+    name: 'foryou', glyph: '◈', cat: 'discover', catLabel: 'Discover', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
     line: 'Three games from trending sorts in your top played genres this month, built from your own counted playtime only, with sponsored rows marked.',
     options: [], example: '/foryou', note: 'Reads only your own counted playtime this month. Cached 15 minutes; on 429 it shows older data with the fetch time and a clear line.',
     de: {
       catLabel: 'Entdecken', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Besitzers oder DMs)',
       line: 'Drei Spiele aus Trend-Sortierungen in deinen meistgespielten Genres dieses Monats, nur aus deiner eigenen gezählten Spielzeit, gesponserte Zeilen markiert.',
       note: 'Liest nur deine eigene gezählte Spielzeit dieses Monats. 15 Minuten zwischengespeichert; bei 429 erscheinen ältere Daten mit Abrufzeit und klarer Zeile.',
+    },
+  },
+  {
+    name: 'search', glyph: '◎', cat: 'discover', catLabel: 'Discover', access: 'Member', visibility: 'Ephemeral (only you)', isNew: true,
+    line: 'Search a public Roblox player profile by username or display name: username, display name, user id, created date, verified badge, one short description line and headshot. Play activity stays private.',
+    options: [{ name: 'player', text: 'name: Roblox username or display name, 1–60 characters' }],
+    example: '/search player name:ExamplePlayer', note: 'Public profile info only. Another person’s online, in-game or offline state, play time, game history, friends and inventory are never shown; an activity request gets one clear line. Cached one hour; on 429 or a failed refresh older data stays with its fetch time.',
+    de: {
+      catLabel: 'Entdecken', access: 'Mitglied', visibility: 'Nur für dich (ephemeral)',
+      line: 'Suche ein öffentliches Roblox-Spielerprofil nach Benutzername oder Anzeigename: Name, Anzeigename, Nutzer-ID, Beitrittsdatum, Verifiziert-Abzeichen, eine kurze Beschreibungszeile und Kopfbild. Spielaktivität bleibt privat.',
+      note: 'Nur öffentliche Profilangaben. Online-, Im-Spiel- oder Offline-Status, Spielzeit, Spielverlauf, Freunde und Inventar einer anderen Person werden nie gezeigt; eine Aktivitätsabfrage bekommt eine klare Zeile. Eine Stunde zwischengespeichert; bei 429 oder fehlgeschlagenem Abruf bleiben ältere Daten mit Abrufzeit.',
+      optionsDe: ['name: Roblox-Benutzername oder Anzeigename, 1–60 Zeichen'],
+    },
+  },
+  {
+    name: 'privacy', glyph: '■', cat: 'settings', catLabel: 'Settings', access: 'Member', visibility: 'Always private', isNew: true,
+    line: 'Turn privacy mode on or off, open the privacy buttons, and show your own status card from the tracker. When privacy mode is on, your status says Private.',
+    options: [{ name: 'mode', text: 'on | off' }, { name: 'show', text: 'Turn privacy on/off and Show my status buttons' }, { name: 'status', text: 'your own status card with the last update in Berlin time' }],
+    example: '/privacy status', note: 'Saved per person and off by default. Only you see this card. With privacy mode on, every card that could show live activity says Private; numbers stay.',
+    de: {
+      catLabel: 'Einstellungen', access: 'Mitglied', visibility: 'Immer privat',
+      line: 'Schalte den Privatmodus ein oder aus, öffne die Privatmodus-Knöpfe und zeig deine eigene Statuskarte aus dem Tracker. Mit Privatmodus an steht in deinem Status Privat.',
+      note: 'Pro Person gespeichert und standardmäßig aus. Nur du siehst diese Karte. Mit Privatmodus an sagt jede Karte, die Live-Aktivität zeigen könnte, Privat; die Zahlen bleiben.',
+      optionsDe: ['on | off', 'Knöpfe „Privatmodus an/aus“ und „Meinen Status zeigen“', 'deine eigene Statuskarte mit letzter Aktualisierung in Berliner Zeit'],
     },
   },
 ];
@@ -674,7 +698,14 @@ export const FAQ_DE = [
 /* Changelog, summarised from the real bot CHANGELOG.md                 */
 /* ------------------------------------------------------------------ */
 export const CHANGELOG = [
-  { version: '2.5.0', date: '2026-12-21', title: 'Rest days, first times, a Monday week card, /foryou and patterns', tag: 'Current live version', items: [
+  { version: '2.6.0', date: '2026-12-21', title: 'Jump in links, public player search, own status and privacy mode', tag: 'Current live version', items: [
+    'Jump in links: one helper builds only https://www.roblox.com/games/start?placeId=<rootPlaceId>. No roblox:// links, no game instance, no private server links and no auto-join. Link buttons labelled Jump in (German Losspielen) appear on every card that shows games.',
+    '/search player <name>: looks up a public Roblox username or display name and shows only username, display name, user id, created date, verified badge, one short description line and the headshot. Results cache for one hour with honest read time, cache-hit age and 429 or failed-refresh stale lines. It never shows another person\'s online, in-game or offline state, play time, game history, friends or inventory; an activity request returns one clear line in English and German.',
+    'Own status card: /privacy status, the Show my status button and a synthetic /status alias show the tracked owner\'s state from the tracker: in a game with the game name and Jump in, online, in Studio, offline or no update yet, plus the last update in Berlin time. With privacy mode on, or for anyone other than the owner, it says Private and shows nothing else.',
+    'Privacy mode: /privacy mode on|off and /privacy show with Turn privacy on/off and Show my status buttons, saved per person and off by default. When it is on, the status card and every card that would print live activity says Private; weekly reports and records omit live presence lines while all numbers stay. /stats, /history and /records keep working.',
+    'Command footprint and tests: /search (subcommand player, option name) and /privacy (subcommands mode, show, status) join the command spec, both private member commands. Full suite 502 tests pass (486 existing plus 16 new); 33 of 35 slash commands used (under Discord\'s 100); version 2.6.0 in package files, lock, constants, help and footers. The HUB is not part of this release.',
+  ] },
+  { version: '2.5.0', date: '2026-12-21', title: 'Rest days, first times, a Monday week card, /foryou and patterns', items: [
     'Streak freezes: every 7th played day in a running streak earns one freeze, banked up to 2. A missed day spends one automatically and the streak continues; a missed day with an empty bank ends the streak. The streak card names it in one line and /records keeps earned, spent and left counts, tested with the member\'s own time zone.',
     'First-time cards: a game is marked NEW THIS WEEK in /history, /week and the week cards when its counted time in the person\'s own record reaches 10 minutes. /alerts records on|off (off by default) sends one private DM card per game with a Show my record button; it is never posted to a public channel.',
     'Monday week card: /alerts week on|off (off by default) sends one private card on Monday from 08:00 in the member\'s own time zone, respecting quiet hours and quiet mode and never repeated in the same week. It shows this week against last week, days played, best day, longest session, top game and the streak with freezes.',
@@ -823,7 +854,7 @@ export const CHANGELOG = [
 export const PAGES = [
   { slug: 'index', path: '/', file: 'index.html', title: 'PULSE — Read-only Roblox tracking in Pulse Glass 2 cards', short: 'Home', desc: 'PULSE is a private, read-only Discord bot that turns your Roblox play into clear cards: profile, friends, history, Pulse Score and more. Example data.', kicker: 'READ-ONLY ROBLOX TRACKING FOR DISCORD', ogSub: 'Track your Roblox play. Read Pulse Glass cards.', glyph: '●' },
   { slug: 'features', path: '/features', file: 'features.html', title: 'Features — PULSE for Discord', short: 'Features', desc: `Pulse Glass 2 cards, timeline, heatmap, Pulse Score, records, profile, friends, history, radar, /demo and every live PULSE command. ${BOT_FACTS.commands} commands. Example data.`, kicker: 'WHAT PULSE DOES', ogSub: 'One living pulse system for every Roblox stat.', glyph: '▦' },
-  { slug: 'commands', path: '/commands', file: 'commands.html', title: `Commands — all ${BOT_FACTS.commands} PULSE slash commands`, short: 'Commands', desc: `Search all ${BOT_FACTS.commands} live PULSE slash commands, options and copyable examples. /foryou, /demo, /friends, /history and /mydata are live. Example data.`, kicker: 'COMMAND EXPLORER', ogSub: `${BOT_FACTS.commands} live commands. Profile, friends, history and more.`, glyph: '›' },
+  { slug: 'commands', path: '/commands', file: 'commands.html', title: `Commands — all ${BOT_FACTS.commands} PULSE slash commands`, short: 'Commands', desc: `Search all ${BOT_FACTS.commands} live PULSE slash commands, options and copyable examples. /search, /privacy, /foryou, /demo, /friends, /history and /mydata are live. Example data.`, kicker: 'COMMAND EXPLORER', ogSub: `${BOT_FACTS.commands} live commands. Profile, friends, history and more.`, glyph: '›' },
   { slug: 'score', path: '/score', file: 'score.html', title: 'Pulse Score calculator — PULSE', short: 'Pulse Score', desc: 'Try the real Pulse Score formula: time 50, consistency 30, variety 20. Example inputs, real formula, live result. Example data.', kicker: 'PULSE SCORE · 0–100', ogSub: 'Example inputs. Real formula. See your score live.', glyph: '●' },
   { slug: 'playground', path: '/playground', file: 'playground.html', title: 'Playground — PULSE demos with example data', short: 'Playground', desc: 'Play with a sample timeline, an 8-week heatmap, a profile builder, a wrapped card, eleven Pulse Glass 2 cards, five card states and a quiz. All example data.', kicker: 'PLAYGROUND · EXAMPLE DATA', ogSub: 'Timeline, heatmap, profile builder, five states. Example data.', glyph: '▦' },
   { slug: 'discover', path: '/discover', file: 'discover.html', title: 'Radar and Ask AI — PULSE', short: 'Discover', desc: 'See how PULSE radar picks games with a reason and a method line, and six example /ask answers from tracked facts. Radar is live. Example data.', kicker: 'RADAR + ASK AI', ogSub: 'Radar picks with reasons. AI answers from your own facts.', glyph: '↑' },
@@ -865,7 +896,7 @@ export const PAGES = [
 export const DE_PAGES = [
   { slug: 'de-index', key: 'index', path: '/de/', file: 'de/index.html', lang: 'de', title: 'PULSE — Roblox-Spielzeit als klare Pulse-Glass-Karten', short: 'Start', desc: 'PULSE ist ein privater Nur-Lese-Discord-Bot, der deine Roblox-Spielzeit in klare Karten fasst: Profil, Freunde, Verlauf und mehr. Beispieldaten in jeder Demo.', kicker: 'PRIVATER ROBLOX-TRACKER FÜR DISCORD', ogSub: 'Verfolge dein Roblox-Spiel. Lies klare Pulse-Glass-Karten.', glyph: '●' },
   { slug: 'de-features', key: 'features', path: '/de/features', file: 'de/features.html', lang: 'de', title: 'Funktionen — PULSE für Discord', short: 'Funktionen', desc: `Pulse-Glass-2-Karten, Zeitachse, Heatmap, Pulse Score, Bestwerte, Profil, Freunde, Verlauf, Radar, KI, /demo und alle ${BOT_FACTS.commands} Befehle. Beispieldaten.`, kicker: 'WAS PULSE KANN', ogSub: 'Ein lebendiges Puls-System für jede Roblox-Statistik.', glyph: '▦' },
-  { slug: 'de-commands', key: 'commands', path: '/de/commands', file: 'de/commands.html', lang: 'de', title: `Befehle — alle ${BOT_FACTS.commands} PULSE-Slash-Befehle`, short: 'Befehle', desc: `Durchsuche alle ${BOT_FACTS.commands} Live-Befehle von PULSE mit Optionen und Beispielen. /foryou, /settings, /alerts streak, /profile settings und /profile share sind live. Beispieldaten.`, kicker: 'BEFEHLS-EXPLORER', ogSub: `${BOT_FACTS.commands} Live-Befehle. Profil, Freunde, Verlauf und mehr.`, glyph: '›' },
+  { slug: 'de-commands', key: 'commands', path: '/de/commands', file: 'de/commands.html', lang: 'de', title: `Befehle — alle ${BOT_FACTS.commands} PULSE-Slash-Befehle`, short: 'Befehle', desc: `Durchsuche alle ${BOT_FACTS.commands} Live-Befehle mit Optionen und Beispielen. /search, /privacy, /foryou und /settings sind live. Beispieldaten.`, kicker: 'BEFEHLS-EXPLORER', ogSub: `${BOT_FACTS.commands} Live-Befehle. Profil, Freunde, Verlauf und mehr.`, glyph: '›' },
   { slug: 'de-score', key: 'score', path: '/de/score', file: 'de/score.html', lang: 'de', title: 'Pulse Score Rechner — PULSE', short: 'Pulse Score', desc: 'Probiere die echte Pulse-Score-Formel: Zeit 50, Beständigkeit 30, Vielfalt 20. Beispielwerte, echte Formel, sofortiges Ergebnis. Beispieldaten.', kicker: 'PULSE SCORE · 0–100', ogSub: 'Beispielwerte rein. Echte Formel. Ergebnis sofort sehen.', glyph: '●' },
   { slug: 'de-datenschutz', key: 'privacy', path: '/de/datenschutz', file: 'de/datenschutz.html', lang: 'de', title: 'Datenschutzerklärung — was PULSE speichert und nie sieht', short: 'Datenschutz', desc: 'Datenschutz bei PULSE: jedes gespeicherte Feld, Speicherort, Dauer, Sichtbarkeit und Löschung. Klar geregelt, was PULSE nie sehen kann. Beispieldaten.', kicker: 'DATENSCHUTZ · KLARE LISTE', ogSub: 'Jedes Feld, wo es liegt, wie lange, wer es sieht.', glyph: '✓' },
   { slug: 'de-setup', key: 'setup', path: '/de/setup', file: 'de/setup.html', lang: 'de', title: 'Einrichtung — vom Einladen bis zur ersten Sitzung', short: 'Einrichtung', desc: 'Drei Schritte von PULSE auf deinem Server bis zur ersten gezählten Sitzung: echte Rechte 19456, klare Hinweise und Beispielkarten. Beispieldaten.', kicker: 'EINRICHTUNG', ogSub: 'Drei Schritte bis zur ersten gezählten Sitzung.', glyph: '▲' },

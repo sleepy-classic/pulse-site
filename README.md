@@ -6,7 +6,7 @@ Public static website for PULSE, the read-only Roblox tracking Discord bot. It h
 - Preview: <https://pulse-li3x7n-preview.freebuff.site>
 - Host: Freebuff Sites (site ID in `site-id.txt`)
 
-Current facts on the site: bot **2.5.0** (read from the bot repo), **31 of 35 command slots used** (**31 live commands**), **486 tests**, share PNGs **112 KB** and **183 KB**, **24 achievements**, **26 profile milestones**, site version **v3.2** (`3.2.0`, heartbeat world plus the PULSE world pages). If a newer bot release lands in the bot repo before deploy, `site.config.json`, `COMMANDS` and `CHANGELOG` are updated from that repo and the checks enforce the same numbers everywhere.
+Current facts on the site: bot **2.6.0** (read from the bot repo), **33 of 35 command slots used** (**33 live commands**), **502 tests**, share PNGs **112 KB** and **183 KB**, **24 achievements**, **26 profile milestones**, site version **v3.2** (`3.2.0`, heartbeat world plus the PULSE world pages). If a newer bot release lands in the bot repo before deploy, `site.config.json`, `COMMANDS` and `CHANGELOG` are updated from that repo and the checks enforce the same numbers everywhere.
 
 ## Pages
 
@@ -15,8 +15,8 @@ Current facts on the site: bot **2.5.0** (read from the bot repo), **31 of 35 co
 | Page | Clean URL | What it does |
 | --- | --- | --- |
 | Home | `/` | 8-word headline visible at full state, preloaded 9 KB hero still, live 5-card Pulse Glass 2 stack, German block, real invite button, examples, features, setup, FAQ and CTA |
-| Features | `/features` | Card gallery, timeline, heatmap, score, radar, AI, 2.1.0 and 2.4.0 blocks, the profile section and the ASCII panel (31 commands) |
-| Commands | `/commands` | Search all 31 live commands, filter by group, copy examples; 31 of 35 slots used; `/foryou` and every new command; `/help` terms line; German block |
+| Features | `/features` | Card gallery, timeline, heatmap, score, radar, AI, 2.1.0 and 2.4.0 blocks, the profile section and the ASCII panel (33 commands) |
+| Commands | `/commands` | Search all 33 live commands, filter by group, copy examples; 33 of 35 slots used; `/search`, `/privacy` and every other command; `/help` terms line; German block |
 | Demo command | `/commands/demo` | `/demo`: drawn example card with `Example data` label, three steps, what it never does |
 | Hub | `/hub` | The PULSE HUB as a phone-width HTML/CSS mock with example data: greeting and local time, status line, game tiles with Jump in, follow row, buttons Games, Quests, Party, Search, Passport; exact Jump in line under it; home hero CTA points here |
 | Portal | `/portal` | How Jump in works: Roblox start link for the game place, app on a phone, game page on desktop, no auto-join, no private servers; what a game card shows |
@@ -38,7 +38,7 @@ Current facts on the site: bot **2.5.0** (read from the bot repo), **31 of 35 co
 | Glass and depth demo | `/glass` | Three glass tiers, five depth levels, three springs with a Replay button, card with motion on and off |
 | Playground | `/playground` | Timeline, heatmap, profile builder, wrapped sample, quiz, 12-card wall, five written card states, honesty line in the profile builder |
 | Discover | `/discover` | Radar method with sample picks and six example `/ask` answers |
-| Compare | `/compare` | PULSE 2.5.0 today vs a password-based bot |
+| Compare | `/compare` | PULSE 2.6.0 today vs a password-based bot |
 | Listing | `/listing` | The bot's own listing words from `listing.json`: pitch, description opening, five tags, five listing images with captions, invite link with permissions 19456 |
 | Privacy | `/privacy` | Real policy: seven stored fields with where/how long/who sees, never-sees list, cookie vault, delete steps, site privacy |
 | Imprint | `/imprint` | Operator block ("Operator details to be added before public listing") filled from one `imprint` value in `site.config.json`, contact email, no dispute-platform link |
@@ -46,11 +46,11 @@ Current facts on the site: bot **2.5.0** (read from the bot repo), **31 of 35 co
 | Accessibility | `/accessibility` | Aiming for WCAG 2.1 AA / EN 301 549 v3.2.1: what was tested and what was not, no conformance claim |
 | What PULSE never does | `/what-pulse-never-does` | Six short lines with drawn glyphs, no emoji |
 | Setup | `/setup` | Welcome with two buttons, three steps ending in a real card under 30 seconds, real invite 19456, cookie explainer |
-| Changelog | `/changelog` | Real bot versions, newest first (2.5.0 current, 2.4.1, 2.4.0, 2.3.0, 2.2.0, ...), plus the site v3.2 note for the new PULSE world and the earlier site v3.1 note |
+| Changelog | `/changelog` | Real bot versions, newest first (2.6.0 current, 2.5.0, 2.4.1, 2.4.0, 2.3.0, ...), plus the site v3.2 note for the new PULSE world and the earlier site v3.1 note |
 | FAQ | `/faq` | 24 short answers, with FAQPage structured data |
 | About | `/about` | Who builds PULSE and how this site is made |
-| Status | `/status` | Reads `/status.json`; falls back to static text: 2.5.0, 31 of 35 commands, 486 tests, 112/183 KB, v3.2, 73 pages |
-| Roadmap | `/roadmap` | Live in 2.5.0, 31 of 35 slots used (6 open), ideas beyond 2.5.0 (ideas only) |
+| Status | `/status` | Reads `/status.json`; falls back to static text: 2.6.0, 33 of 35 commands, 502 tests, 112/183 KB, v3.2, 73 pages |
+| Roadmap | `/roadmap` | Live in 2.6.0, 33 of 35 slots used (2 open), ideas beyond 2.6.0 (ideas only) |
 | 404 | `/404` | Styled not-found page; unknown paths return this page with HTTP 404 |
 
 ### German (35)
@@ -59,9 +59,10 @@ Home `/de/`, features `/de/features`, commands `/de/commands`, demo `/de/command
 
 German pages use the same layout as English, plain German button labels, a header language switch that stays on the same page, and `hreflang` tags both ways. The old `/de/privacy` path redirects to `/de/datenschutz` in the Worker. Accessibility (`/accessibility`) and what PULSE never does (`/what-pulse-never-does`) stay English and are linked from the German footer.
 
-## Bot 2.5.0 and the PULSE world on the site
+## Bot 2.6.0 and the PULSE world on the site
 
-- Bot 2.5.0 adds streak freezes (every 7th played day earns one, banked up to 2), first-time cards at 10 counted minutes, a Monday week card via `/alerts week on|off`, `/foryou` with sponsored rows marked, and the pattern card in `/stats`. It uses 31 of 35 command slots (under Discord's 100) and the suite runs 486 tests. Every number is read from the bot repo or `site.config.json`.
+- Bot 2.6.0 adds Jump in links (only `https://www.roblox.com/games/start?placeId=<rootPlaceId>`, no `roblox://`, no game instance, no private servers, no auto-join), `/search player name:<name>` (public Roblox profile fields only, never another person's play activity), the owner's own status card (`/privacy status` and a synthetic `/status` alias), and per-person privacy mode (`/privacy mode on|off`, `/privacy show`, off by default). It uses 33 of 35 command slots (under Discord's 100) and the suite runs 502 tests (486 existing plus 16 new). The HUB is not part of 2.6.0. Every number is read from the bot repo or `site.config.json`.
+- Bot 2.5.0 added streak freezes (every 7th played day earns one, banked up to 2), first-time cards at 10 counted minutes, a Monday week card via `/alerts week on|off`, `/foryou` with sponsored rows marked, and the pattern card in `/stats`.
 - Seven new pages in English and German: Hub, Portal, Friends, Quests, Passport, Search and Creator. The HUB is a phone-width HTML/CSS card with example data; Jump in opens a Roblox start link and never joins a game; friends never see play time; quests have no leaderboards, no buying, no nagging; `/pause streak` stops the counter with nothing lost; Passport and every profile mock keep the exact honesty line; Search shows public profile info only; Creator shows public numbers only, never revenue.
 - Home hero: the Hub button sits next to Add to server in the same bold primary style. New command cards come from the bot repo command facts, never guessed. Nav and footer list the seven pages in the same order in both languages.
 - The 3.1.0 heartbeat world stays exactly: warm obsidian, bone text, crimson light, glass heart, beat clock, tiers, speed numbers.
@@ -146,7 +147,7 @@ Deploy steps:
 - Bot version, release date and site version: `site.config.json` (`botVersion`, `botReleaseDate`, `siteVersion`), `SITE_VERSION` in `scripts/data.mjs`, `package.json` and `package-lock.json`.
 - Changelog versions, command list, achievements, FAQ and roadmap: `scripts/data.mjs` (English and German fields).
 - Bot facts fields in `site.config.json`: `botVersion`, `botReleaseDate`, `botTests`, `botSlotsUsed`, `botSlotsMax`. The command count is `COMMANDS.length` in `scripts/data.mjs` (every command comes from the bot's `src/command-spec.js`). These four facts are the only source for version, command count and test count on home, features, commands, changelog, status, status.json and checks.
-- Status values: generated from `scripts/data.mjs`, `BOT_FACTS` and `site.config.json` into `dist/status.json` during `npm run build` (2.5.0, 31 commands, 31 of 35 slots, 486 tests, share PNGs 112/183 KB).
+- Status values: generated from `scripts/data.mjs`, `BOT_FACTS` and `site.config.json` into `dist/status.json` during `npm run build` (2.6.0, 33 commands, 33 of 35 slots, 502 tests, share PNGs 112/183 KB).
 - Sitemap: 72 indexable URLs (37 English + 35 German); translated pairs carry `hreflang` alternates for en, de and x-default.
 
 The site prints no invented user counts, uptime percentages, latency numbers or review scores.
