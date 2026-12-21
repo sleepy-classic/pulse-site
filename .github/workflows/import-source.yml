@@ -1,0 +1,39 @@
+name: Import source snapshot
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download the PULSE 0.11.0 source snapshot from the preview site
+        run: |
+          curl -fsSL --retry 5 --retry-delay 5 https://pulse-li3x7n-preview.freebuff.site/assets/_sync/pulse-site.tar.gz -o /tmp/pulse-site.tar.gz
+          echo "snapshot sha256: $(sha256sum /tmp/pulse-site.tar.gz | cut -c1-16)"
+          tar -xzf /tmp/pulse-site.tar.gz -C .
+          rm -f .github/workflows/import-source.yml
+      - name: Build and run static checks
+        run: |
+          npm run build
+          npm run check
+      - name: Commit the imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Import PULSE 0.11.0 site source with real invite, German pages and binary assets"
+          git push
