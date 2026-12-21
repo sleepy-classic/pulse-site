@@ -21,7 +21,8 @@ jobs:
           curl -fsSL --retry 5 --retry-delay 5 https://pulse-li3x7n-preview.freebuff.site/assets/_sync/pulse-site.tar.gz -o /tmp/pulse-site.tar.gz
           echo "snapshot sha256: $(sha256sum /tmp/pulse-site.tar.gz | cut -c1-16)"
           tar -xzf /tmp/pulse-site.tar.gz -C .
-          rm -f .github/workflows/import-source.yml
+          # GITHUB_TOKEN may not push workflow file changes; assets-sync.yml is added afterwards with a user token.
+          rm -f .github/workflows/assets-sync.yml
       - name: Build and run static checks
         run: |
           npm run build
@@ -34,6 +35,10 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
+          fi
+          if git diff --cached --name-only | grep -q '^.github/workflows/'; then
+            echo "Refusing to push workflow changes from GITHUB_TOKEN."
+            exit 1
           fi
           git commit -m "Import PULSE 0.11.0 site source with real invite, German pages and binary assets"
           git push
