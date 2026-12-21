@@ -128,8 +128,8 @@ export function homePage() {
       </div>
       <div class="hero-facts">
         <span class="hero-fact">Read-only Roblox guard</span>
-        <span class="hero-fact">29 slash commands live</span>
-        <span class="hero-fact">Bot 2.1.0 live</span>
+        <span class="hero-fact">30 slash commands live</span>
+        <span class="hero-fact">Bot 2.3.0 live</span>
       </div>
     </div>
     ${cardStack('en')}
@@ -348,7 +348,7 @@ export function homePage() {
         <div class="comic-head"><h3>Your first 20 seconds with PULSE</h3><span class="tag tag--ghost">4 panels · example story</span></div>
         <div class="comic-grid">
           <article class="comic-panel"><span class="comic-panel__num">Panel 01 · 0–5 sec</span><h4>Add PULSE</h4><p>Invite with three small permissions. No Administrator. No Message Content intent.</p><div class="comic-art"><span class="comic-bubble">“No password.”</span></div></article>
-          <article class="comic-panel"><span class="comic-panel__num">Panel 02 · 5–10 sec</span><h4>Run /help</h4><p>Open the topic menu and see the real 29 commands. Start with /today.</p><div class="comic-art"><span class="comic-glyph" aria-hidden="true">›</span></div></article>
+          <article class="comic-panel"><span class="comic-panel__num">Panel 02 · 5–10 sec</span><h4>Run /help</h4><p>Open the topic menu and see the real 30 commands. Start with /today.</p><div class="comic-art"><span class="comic-glyph" aria-hidden="true">›</span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 03 · 10–15 sec</span><h4>Finish a session</h4><p>Time counts only after 2 minutes. An open play shows “Not counted yet”.</p><div class="comic-art" aria-hidden="true"><span class="comic-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:92%"></i><i style="height:70%"></i></span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 04 · 15–20 sec</span><h4>Read your first card</h4><p>Today, streak, top game. Then set a target in /settings and let PULSE watch.</p><div class="comic-art"><span class="comic-bubble">“That is 1h 40m.”</span></div></article>
         </div>
@@ -360,8 +360,8 @@ export function homePage() {
 <section class="section" id="two-point-oh" aria-labelledby="two-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.1.0 · live now</span><h2 id="two-title">Profile, friends and history are live.</h2></div>
-      <div class="section-head__more"><p class="lead">PULSE 2.2.0 keeps /profile, /collection, /friends, /history and /mydata: 29 slash commands live, with faster cards inside Discord's 3 second window, five written card states, a private weekly note for the owner and a new profile card with two Share PNGs. Sharing is private by default: nothing is shared until the member turns it on. The cards below are clearly marked examples.</p><a class="link-arrow" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.3.0 · live now</span><h2 id="two-title">Profile, friends and history are live.</h2></div>
+      <div class="section-head__more"><p class="lead">PULSE 2.3.0 adds /demo with example data and new options for /pulse, /goals, /profile and /alerts, and keeps /profile, /collection, /friends, /history and /mydata: 30 of 30 slash commands live, with faster cards inside Discord's 3 second window, five written card states, a private weekly note for the owner and a profile card with two Share PNGs at 112 KB and 183 KB. Sharing is private by default: nothing is shared until the member turns it on. The cards below are clearly marked examples.</p><a class="link-arrow" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
       <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, live in 2.1.0, example data">

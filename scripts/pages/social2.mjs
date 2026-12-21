@@ -239,7 +239,7 @@ ${toc([['friends', L('Friends list', 'Freundesliste')], ['board', L('One board a
     <div class="grid grid--3">
       <article class="info-card"><h3>${L('Friends and boards', 'Freunde und Boards')}</h3><p>${L('The full page with drawn mocks: friends list, one board, compare row and leave button.', 'Die ganze Seite mit gezeichneten Mocks: Freundesliste, ein Board, Vergleichszeile und Verlassen-Knopf.')}</p><p class="mt-12">${linkArrow(base + '/boards', L('Open friends and boards', 'Freunde und Boards öffnen'))}</p></article>
       <article class="info-card"><h3>${L('What you share', 'Was du teilst')}</h3><p>${L('The three switches, what each shows and to whom.', 'Die drei Schalter, was jeder zeigt und für wen.')}</p><p class="mt-12">${linkArrow(base + '/what-you-share', L('Open what you share', 'Was du teilst öffnen'))}</p></article>
-      <article class="info-card"><h3>${L('Privacy', 'Datenschutz')}</h3><p>${L('The full privacy promise in plain words.', 'Das ganze Datenschutz-Versprechen in klaren Worten.')}</p><p class="mt-12">${linkArrow(base + '/privacy', L('Open privacy', 'Datenschutz öffnen'))}</p></article>
+      <article class="info-card"><h3>${L('Privacy', 'Datenschutz')}</h3><p>${L('The full privacy promise in plain words.', 'Das ganze Datenschutz-Versprechen in klaren Worten.')}</p><p class="mt-12">${linkArrow(base ? base + '/datenschutz' : '/privacy', L('Open privacy', 'Datenschutz öffnen'))}</p></article>
     </div>
   </div>
 </section>
@@ -262,7 +262,7 @@ ${pageHero({
   eyebrow: L('Privacy · My data · PULSE 2.2.0', 'Datenschutz · Meine Daten · PULSE 2.2.0'),
   title: L('Your data, listed. Your switches, yours.', 'Deine Daten aufgelistet. Deine Schalter, deine Wahl.'),
   lead: L('/mydata lists what PULSE stores for you, removes your cookie, exports pulse-data.json or deletes everything. The three sharing switches live in /settings: show headshot (on by default), show streak to the server (off) and show tagline (off). Sharing starts private, and nothing is shared until you turn it on.', '/mydata listet, was PULSE für dich speichert, entfernt dein Cookie, exportiert pulse-data.json oder löscht alles. Die drei Teilen-Schalter liegen in /settings: Headshot zeigen (standardmäßig an), Serie an den Server zeigen (aus) und Tagline zeigen (aus). Teilen startet privat, und nichts wird geteilt, bis du es einschaltest.'),
-  crumbs: crumbs([[L('Home', 'Start'), base + '/'], [L('Privacy', 'Datenschutz'), base + '/privacy'], [L('My data', 'Meine Daten'), base + '/my-data']]),
+  crumbs: crumbs([[L('Home', 'Start'), base + '/'], [L('Privacy', 'Datenschutz'), base ? base + '/datenschutz' : '/privacy'], [L('My data', 'Meine Daten'), base + '/my-data']]),
   extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">${L('Private by default', 'Standardmäßig privat')}</span><span class="tag tag--ghost">${L('Cookie never exported', 'Cookie nie exportiert')}</span></div>${trustNote(lang)}`,
 })}
 ${toc([['list', L('What is stored', 'Was gespeichert ist')], ['switches', L('Three switches', 'Drei Schalter')], ['cookie', L('Cookie', 'Cookie')], ['export', L('Export', 'Export')], ['delete', L('Delete', 'Löschen')], ['site', L('This site', 'Diese Website')]])}
@@ -329,7 +329,7 @@ ${toc([['list', L('What is stored', 'Was gespeichert ist')], ['switches', L('Thr
       <div class="big-callout">
         <p>“${L('Read only. No buying, no trading, no joins, no messages, no Roblox friend adds.', 'Nur Lesen. Kein Kaufen, kein Handeln, kein Beitritt, keine Nachricht, keine Roblox-Freundschaftsanfrage.')}”</p>
         <cite>${L('The read-only promise', 'Das Nur-Lese-Versprechen')}</cite>
-        <div class="mt-16">${linkArrow(base + '/privacy', L('Read the full promise', 'Das ganze Versprechen lesen'))}</div>
+        <div class="mt-16">${linkArrow(base ? base + '/datenschutz' : '/privacy', L('Read the full promise', 'Das ganze Versprechen lesen'))}</div>
       </div>
     </div>
   </div>
@@ -396,7 +396,7 @@ ${toc([['list', L('What is stored', 'Was gespeichert ist')], ['switches', L('Thr
       <div class="big-callout">
         <p>“${L('No cookies. No login. No member data on a public page.', 'Keine Cookies. Kein Login. Keine Mitgliedsdaten auf einer öffentlichen Seite.')}”</p>
         <cite>${L('This static site', 'Diese statische Website')}</cite>
-        <div class="mt-16">${linkArrow(base + '/privacy', L('Read the privacy promise', 'Das Datenschutz-Versprechen lesen'))}</div>
+        <div class="mt-16">${linkArrow(base ? base + '/datenschutz' : '/privacy', L('Read the privacy promise', 'Das Datenschutz-Versprechen lesen'))}</div>
       </div>
     </div>
   </div>

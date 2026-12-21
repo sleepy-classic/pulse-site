@@ -1,0 +1,14 @@
+/* 12-trust: lean text-first trust pages and the /demo glyph card. No blur recipes here. */
+.never-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:none}
+.never-item{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(4,11,24,.45)}
+.never-item .glyph{flex:0 0 auto;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(125,211,252,.28);background:rgba(56,189,248,.10);color:#BAE6FD;font-size:1.05rem;line-height:1}
+.never-item b{display:block;font-size:1.02rem;line-height:1.35}
+.never-item p{margin:3px 0 0}
+.imprint-pending{border-color:rgba(250,204,21,.4)}
+.g-rows{display:grid;gap:6px;margin:8px 0}
+.g-row{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;border-bottom:1px solid var(--line);padding-bottom:5px}
+.g-row span{color:var(--muted,#9FB4D0)}
+.g-title{font-weight:700;font-size:1.05rem;margin:4px 0 2px}
+@media (prefers-reduced-motion: reduce){.never-item{transition:none}}
+.g-btn--ghost{background:rgba(56,189,248,.14);color:#E6F1FF;border:1px solid rgba(125,211,252,.4)}
+.g-welcome__two{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft)}

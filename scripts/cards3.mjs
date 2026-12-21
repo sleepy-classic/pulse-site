@@ -80,10 +80,10 @@ export function gCardThreeNumbers(lang = 'en') {
 /* One welcome message with one button. */
 export function gWelcomeMessage(lang = 'en') {
   const de = lang === 'de';
-  return `<div class="g-welcome" role="group" aria-label="${de ? 'Beispiel-Begrüßungsnachricht von PULSE mit genau einem Knopf. Beispieldaten' : 'Example welcome message from PULSE with exactly one button. Example data'}.">
-  <div class="g-welcome__head"><span class="avatar-disc" aria-hidden="true">●</span><div><b>PULSE</b> <span class="tag tag--ghost">${de ? 'Bot · Beispiel' : 'Bot · example'}</span><span class="g-handle">${de ? 'Private Nachricht · Beispieldaten' : 'Direct message · example data'}</span></div></div>
-  <p class="g-welcome__text">${de ? 'Willkommen bei PULSE. Drücke den Knopf, um deine Hilfe-Karte zu öffnen. PULSE liest nur Roblox-Daten.' : 'Welcome to PULSE. Press the button to open your help card. PULSE only reads Roblox data.'}</p>
-  <div class="g-welcome__one"><span class="g-btn"><span aria-hidden="true">▸</span> ${de ? 'PULSE öffnen' : 'Open PULSE'}</span><span class="tiny-label">${de ? 'Ein Knopf · Beispieldaten' : 'One button · example data'}</span></div>
+  return `<div class="g-welcome" role="group" aria-label="${de ? 'Beispiel-Begrüßungsnachricht von PULSE mit zwei Knöpfen: Try it und Setup. Sonst wird beim Beitritt nichts gepostet. Beispieldaten' : 'Example welcome message from PULSE with two buttons: Try it and Setup. Nothing else is posted on join. Example data'}.">
+  <div class="g-welcome__head"><span class="avatar-disc" aria-hidden="true">●</span><div><b>PULSE</b> <span class="tag tag--ghost">${de ? 'Bot · Beispiel' : 'Bot · example'}</span><span class="g-handle">${de ? 'Eine Nachricht beim Beitritt · Beispieldaten' : 'One message on join · example data'}</span></div></div>
+  <p class="g-welcome__text">${de ? 'Willkommen. PULSE liest nur Roblox-Daten. <b>Try it</b> zeigt Beispieldaten, <b>Setup</b> führt in drei Schritten zu deiner ersten echten Karte.' : 'Welcome. PULSE reads Roblox data only. <b>Try it</b> shows example data, <b>Setup</b> makes your first real card in three steps.'}</p>
+  <div class="g-welcome__two"><span class="g-btn"><span aria-hidden="true">▸</span> Try it</span><span class="g-btn g-btn--ghost">Setup</span><span class="tiny-label">${de ? 'Zwei Knöpfe · sonst nichts beim Beitritt · Beispieldaten' : 'Two buttons · nothing else on join · example data'}</span></div>
 </div>`;
 }
 

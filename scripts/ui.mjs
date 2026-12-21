@@ -1,4 +1,4 @@
-import { CONFIG, SITE_URL, PAGES, FOOTER_GROUPS, SITE_VERSION, DE_TRANSLATED_KEYS } from './data.mjs';
+import { CONFIG, SITE_URL, PAGES, DE_PAGES, FOOTER_GROUPS, SITE_VERSION, DE_TRANSLATED_KEYS } from './data.mjs';
 
 /* German pages that exist. The header switch, footer link and hreflang tags follow this set. */
 export const DE_TRANSLATED = new Set(DE_TRANSLATED_KEYS);
@@ -14,8 +14,10 @@ export function pageMeta(key) {
 }
 
 export function routeFor(key, lang = 'en') {
-  if (lang === 'de' && DE_TRANSLATED.has(key)) return key === 'index' ? '/de/' : `/de/${key}`;
-  if (key === 'index') return '/';
+  if (key === 'index') return lang === 'de' ? '/de/' : '/';
+  if (lang === 'de') { const d = DE_PAGES.find((p) => p.key === key); if (d) return d.path; }
+  const en = PAGES.find((p) => p.slug === key);
+  if (en) return en.path;
   return `/${key}`;
 }
 
@@ -150,7 +152,7 @@ export const DE_CHROME = {
   footerBlurb: 'Privater Nur-Lese-Roblox-Tracker für Discord. Ein blaues Glass-System. Kein Passwort. Keine Spielaktionen. Keine Emoji.',
   footerGroups: [
     { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Deine erste Minute', '/first-minute'], ['Glas- und Tiefen-Demo', '/glass'], ['Profil', '/profile'], ['Profilkarte', '/profile-card'], ['Freunde', '/friends'], ['Freunde und Boards', '/boards'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
-    { title: 'Vertrauen', links: [['Wie PULSE anders ist', '/different'], ['Datenschutz', '/privacy'], ['Was du teilst', '/what-you-share'], ['Teilen-Bilder', '/share-cards'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
+    { title: 'Vertrauen', links: [['Wie PULSE anders ist', '/different'], ['Datenschutz', '/privacy'], ['Was du teilst', '/what-you-share'], ['Teilen-Bilder', '/share-cards'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Was PULSE nie tut', '/what-pulse-never-does'], ['Impressum', '/imprint'], ['AGB', '/terms'], ['Barrierefreiheit', '/accessibility'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
     { title: 'Mehr', links: [['Einrichtung', '/setup'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['Über PULSE', '/about'], ['GitHub', CONFIG.githubRepo]] },
   ],
   footerNote: 'Keine Tracker. Keine externen Schriften. Beispieldaten sind gekennzeichnet.',
@@ -171,7 +173,8 @@ export function head(meta, { lang = 'en', ogSlug = meta.slug, titleOverride, des
   const key = meta.key || meta.slug;
   let hreflang = '';
   if (DE_TRANSLATED.has(key)) {
-    const enUrl = `${SITE_URL}${key === 'index' ? '/' : `/${key}`}`;
+    const enMeta = PAGES.find((p) => p.slug === key);
+    const enUrl = `${SITE_URL}${key === 'index' ? '/' : (enMeta ? enMeta.path : `/${key}`)}`;
     const deUrl = `${SITE_URL}${routeFor(key, 'de')}`;
     hreflang = `<link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="de" href="${deUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}">`;
   }

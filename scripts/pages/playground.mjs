@@ -206,7 +206,7 @@ ${pageHero({
     <dl class="glossary">
       ${GLOSSARY.map((g) => `<div><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('\n      ')}
     </dl>
-    <p class="small muted mt-16">Want the numbers under the glass? <a href="/score">Open the Pulse Score calculator</a> or <a href="/commands">search all 29 live commands</a>.</p>
+    <p class="small muted mt-16">Want the numbers under the glass? <a href="/score">Open the Pulse Score calculator</a> or <a href="/commands">search all 30 live commands</a>.</p>
   </div>
 </section>
 

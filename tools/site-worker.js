@@ -21,6 +21,11 @@ export default {
     const isRead = request.method === 'GET' || request.method === 'HEAD';
     const head = request.method === 'HEAD';
 
+    // Old German privacy path: permanent redirect to /de/datenschutz.
+    if ((url.pathname === '/de/privacy' || url.pathname === '/de/privacy/' || url.pathname === '/de/privacy.html') && isRead) {
+      return new Response(null, { status: 301, headers: { Location: new URL('/de/datenschutz' + url.search, url).toString() } });
+    }
+
     let response = await env.ASSETS.fetch(request);
     if ((url.pathname === '/404.html' || url.pathname === '/404') && response.status === 200) {
       return secure(response, { notFound: true, head });

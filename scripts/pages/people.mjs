@@ -541,7 +541,7 @@ ${pageHero({
       ${rules.map(([h, p]) => `<article class="info-card"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('\n      ')}
     </div>
     <div class="note-card mt-16"><b>${L('Hidden means hidden.', 'Verborgen heißt verborgen.')}</b> ${L('A hidden number is never inferable by arithmetic from shown numbers. If your streak is hidden, no shown total, rank or compare row can be used to work it out. A hidden member never appears in a board or a count.', 'Eine verborgene Zahl lässt sich nie durch Rechnen aus gezeigten Zahlen ableiten. Ist deine Serie verborgen, kann keine gezeigte Summe, kein Rang und keine Vergleichszeile sie verraten. Ein verborgenes Mitglied erscheint nie in einem Board oder einer Zahl.')}</div>
-    <p class="small muted mt-16">${linkArrow(base + '/boards', L('See friends and boards in action', 'Freunde und Boards in Aktion ansehen'))} ${linkArrow(base + '/privacy', L('Read the privacy promise', 'Das Datenschutz-Versprechen lesen'))}</p>
+    <p class="small muted mt-16">${linkArrow(base + '/boards', L('See friends and boards in action', 'Freunde und Boards in Aktion ansehen'))} ${linkArrow(base ? base + '/datenschutz' : '/privacy', L('Read the privacy promise', 'Das Datenschutz-Versprechen lesen'))}</p>
   </div>
 </section>
 

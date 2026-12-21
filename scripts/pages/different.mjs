@@ -84,7 +84,8 @@ const NEVER_LINES = [
 export function differentPage(lang = 'en') {
   const de = lang === 'de';
   const meta = metaFor('different', de);
-  const href = (key) => (de ? `/de/${key}` : `/${key}`);
+  const deKey = { privacy: 'datenschutz' };
+  const href = (key) => (de ? `/de/${deKey[key] || key}` : `/${key}`);
   const body = `
 ${pageHero({
   eyebrow: de ? 'Wie PULSE anders ist' : 'How PULSE is different',
@@ -208,8 +209,8 @@ ${pageHero({
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'Selbst prüfen' : 'Check it yourself'}</span><h2 id="check-h">${de ? 'Kein Vertrauen nötig. Nur Lesen.' : 'No trust needed. Just read.'}</h2></div>
       <div class="section-head__more"><p class="lead">${de
-        ? 'Jede Behauptung auf dieser Seite passt zu Bot-Version 2.1.0 oder ist als Beispiel gekennzeichnet.'
-        : 'Every claim on this page matches live bot version 2.1.0 or is marked as an example.'}</p></div>
+        ? 'Jede Behauptung auf dieser Seite passt zu Bot-Version 2.3.0 oder ist als Beispiel gekennzeichnet.'
+        : 'Every claim on this page matches live bot version 2.3.0 or is marked as an example.'}</p></div>
     </div>
     <div class="two-col">
       <div class="info-card">
@@ -252,10 +253,10 @@ export function firstMinutePage(lang = 'en') {
   const body = `
 ${pageHero({
   eyebrow: de ? 'Deine erste Minute' : 'Your first minute',
-  title: de ? 'Eine Begrüßung. Ein Knopf. Eine Karte.' : 'One welcome. One button. One card.',
+  title: de ? 'Eine Begrüßung. Zwei Knöpfe. Eine Karte in unter 30 Sekunden.' : 'One welcome. Two buttons. One card in under 30 seconds.',
   lead: de
-    ? 'So sieht die erste Minute mit PULSE aus. Alles, was auf dieser Seite gezeichnet ist, sind Beispiele mit festen Beispieldaten. Nichts davon ist ein echtes Konto.'
-    : 'Here is what the first minute with PULSE looks like. Everything drawn on this page is an example with fixed example data. None of it is a real account.',
+    ? 'Beim Beitritt postet PULSE genau eine Nachricht mit zwei Knöpfen: Try it und Setup. Sonst wird nichts gepostet. Der Dreischritt-Setup endet in unter 30 Sekunden mit einer echten Karte. Alles Gezeichnete nutzt feste Beispieldaten.'
+    : 'On join PULSE posts one message with two buttons: Try it and Setup. Nothing else is posted. The three step setup ends with a real card in under 30 seconds. Everything drawn here uses fixed example data.',
   crumbs: crumbs([[de ? 'Start' : 'Home', de ? '/de/' : '/'], [de ? 'Deine erste Minute' : 'Your first minute', de ? '/de/first-minute' : '/first-minute']]),
   extra: `<div class="tag-row"><span class="example-tag">${de ? 'Beispieldaten in jeder Demo' : 'Example data in every mock'}</span><span class="tag tag--ghost">${de ? 'Kein Passwort' : 'No password'}</span><span class="tag tag--ghost">${de ? 'Nur Lesen' : 'Read-only'}</span></div>`,
 })}
@@ -268,17 +269,17 @@ ${pageHero({
 <section class="section section--tight anchor-section" id="welcome" aria-labelledby="welcome-h">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? '0:00 · Begrüßung' : '0:00 · Welcome'}</span><h2 id="welcome-h">${de ? 'Eine Begrüßung. Ein Knopf.' : 'One welcome message. One button.'}</h2></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? '0:00 · Begrüßung' : '0:00 · Welcome'}</span><h2 id="welcome-h">${de ? 'Eine Begrüßung. Zwei Knöpfe.' : 'One welcome message. Two buttons.'}</h2></div>
       <div class="section-head__more"><p class="lead">${de
-        ? 'Keine Einrichtungsassistenten, keine Formulare, keine Passwortabfrage. Eine kurze Nachricht sagt, was PULSE ist, und ein einziger Knopf öffnet die Hilfe-Karte.'
-        : 'No setup wizards, no forms, no password prompt. One short message says what PULSE is, and one single button opens the help card.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+        ? 'Beim Beitritt kommt genau eine Nachricht, in den wenigsten Worten, die Sinn ergeben. Try it ist der Hauptknopf und zeigt Beispieldaten, Setup ist der zweite Knopf und startet die drei Schritte. Sonst wird beim Beitritt nichts gepostet.'
+        : 'On join there is exactly one message, in the fewest words that still make sense. Try it is the primary button and shows example data, Setup is the second button and starts the three steps. Nothing else is posted on join.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
     </div>
     <div class="split-demo">
       <div class="split-demo__card">${gWelcomeMessage(lang)}</div>
       <div class="split-demo__side">
         <ul class="clean-list clean-list--arrow">
-          <li><b>${de ? 'Eine Nachricht.' : 'One message.'}</b> ${de ? 'Sie sagt in zwei Sätzen, was PULSE tut: nur Roblox-Daten lesen.' : 'It says in two sentences what PULSE does: read Roblox data only.'}</li>
-          <li><b>${de ? 'Ein Knopf.' : 'One button.'}</b> ${de ? 'Er öffnet deine Hilfe-Karte. Sonst ist nichts zu drücken.' : 'It opens your help card. There is nothing else to press.'}</li>
+          <li><b>${de ? 'Eine Nachricht.' : 'One message.'}</b> ${de ? 'Sie sagt in wenigen Worten, was PULSE tut: nur Roblox-Daten lesen.' : 'It says in a few words what PULSE does: read Roblox data only.'}</li>
+          <li><b>${de ? 'Zwei Knöpfe.' : 'Two buttons.'}</b> ${de ? '<b>Try it</b> ist der Hauptknopf (Beispieldaten), <b>Setup</b> startet die drei Schritte. Sonst nichts.' : '<b>Try it</b> is the primary button (example data), <b>Setup</b> starts the three steps. Nothing else.'}</li>
           <li><b>${de ? 'Kein Passwort.' : 'No password.'}</b> ${de ? 'PULSE fragt nie nach einem Roblox-Passwort.' : 'PULSE never asks for a Roblox password.'}</li>
         </ul>
         <div class="note-card"><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span><p>${de
@@ -293,10 +294,10 @@ ${pageHero({
   <div class="dots-edge dots-edge--top" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? '0:10 · Erste Karte' : '0:10 · First card'}</span><h2 id="card-h">${de ? 'Sofort eine echte Karte.' : 'One real card straight away.'}</h2></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? '0:05 · Drei Schritte · unter 30 Sekunden' : '0:05 · Three steps · under 30 seconds'}</span><h2 id="card-h">${de ? 'Drei Schritte. Dann eine echte Karte in unter 30 Sekunden.' : 'Three steps. Then a real card in under 30 seconds.'}</h2></div>
       <div class="section-head__more"><p class="lead">${de
-        ? 'Kein leerer Platzhalter: Schon die erste Karte ist eine echte Pulse-Glass-2-Karte. Sie zeigt nur gezählte, beendete Sitzungen. Eine offene Sitzung wartet als „Noch nicht gezählt“, und ein Besuch unter 2 Minuten bleibt ein kurzer Blick.'
-        : 'No empty placeholder: the first card is already a real Pulse Glass 2 card. It shows only counted, finished sessions. An open session waits as “Not counted yet”, and a visit under 2 minutes stays a quick look.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+        ? 'Der Setup-Knopf führt durch drei kurze Schritte: 1) Setup drücken, 2) dein Roblox-Konto im privaten Ablauf verknüpfen (16+), 3) deine erste echte Pulse-Glass-2-Karte erscheint – in unter 30 Sekunden. Jeder Schritt hat genau einen Hauptknopf. Eine offene Sitzung wartet als „Noch nicht gezählt“, und ein Besuch unter 2 Minuten bleibt ein kurzer Blick.'
+        : 'The Setup button leads through three short steps: 1) press Setup, 2) link your Roblox account in the private flow (16+), 3) your first real Pulse Glass 2 card arrives – in under 30 seconds. Each step has one primary button. An open session waits as “Not counted yet”, and a visit under 2 minutes stays a quick look.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
     </div>
     <div class="split-demo">
       <div class="split-demo__card">${gCardFirstMinute(lang)}</div>
