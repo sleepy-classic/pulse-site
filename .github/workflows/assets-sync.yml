@@ -1,0 +1,29 @@
+name: Sync binary assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch WebP and font assets from the live site
+        run: npm run assets
+      - name: Commit assets if they changed
+        run: |
+          if [ -z "$(git status --porcelain site/assets)" ]; then
+            echo "Assets already in sync."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/assets
+          git commit -m "Add binary WebP and font assets from the live site"
+          git push
