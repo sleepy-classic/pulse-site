@@ -7,7 +7,7 @@ export const CONFIG = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'u
 export const SITE_URL = CONFIG.siteUrl.replace(/\/$/, '');
 export const ROOT_DIR = ROOT;
 
-export const SITE_VERSION = 'v3.2';
+export const SITE_VERSION = 'v3.2.1';
 export const DE_TRANSLATED_KEYS = ['index', 'features', 'commands', 'score', 'playground', 'discover', 'compare', 'privacy', 'setup', 'changelog', 'faq', 'about', 'status', 'profile', 'friends', 'history', 'my-data', 'different', 'first-minute', 'glass', 'profile-card', 'boards', 'what-you-share', 'share-cards', 'commands-demo', 'imprint', 'terms', 'listing', 'roadmap', 'hub', 'portal', 'quests', 'passport', 'search', 'creator'];
 
 export const ACHIEVEMENTS = [

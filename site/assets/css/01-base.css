@@ -5,8 +5,9 @@
 /* Part B honesty line: bottom of every profile card mock and on the profile page. */
 .honesty-line{margin-top:10px;padding-top:8px;border-top:1px solid var(--line-soft);font-size:.8125rem;line-height:1.45;color:var(--muted);font-weight:500}
 .honesty-line--mini{margin-top:6px;padding-top:6px;font-size:.75rem}
-@font-face{font-family:"Familjen Grotesk";src:url("../fonts/familjen-grotesk-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Anybody";src:url("../fonts/anybody-variable-latin.woff2") format("woff2");font-weight:400 800;font-stretch:75% 125%;font-style:normal;font-display:swap}
+/* Both faces are preloaded in the page head. The optional display setting uses the real face when it is ready at first paint and never swaps late, so late fonts never move text. */
+@font-face{font-family:"Familjen Grotesk";src:url("../fonts/familjen-grotesk-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:optional}
+@font-face{font-family:"Anybody";src:url("../fonts/anybody-variable-latin.woff2") format("woff2");font-weight:400 800;font-stretch:75% 125%;font-style:normal;font-display:optional}
 
 :root{
   --ink-1000:#0e0907;--ink-950:#130c0a;--ink-900:#1e1410;--ink-850:#281a14;--ink-800:#441b10;--ink-700:#5a2619;
@@ -47,7 +48,7 @@ a:hover{color:var(--cyan-100)}
 ul,ol{list-style:none;padding:0}
 :focus-visible{outline:3px solid var(--cyan-300);outline-offset:3px;box-shadow:0 0 0 6px rgba(243,89,61,.28);border-radius:8px}
 ::selection{background:rgba(243,89,61,.4);color:var(--cyan-100)}
-h1,h2,h3,h4{font-weight:650;line-height:1.04;letter-spacing:-.035em;text-wrap:balance;color:var(--cyan-100)}
+h1,h2,h3,h4{font-weight:650;line-height:1.04;letter-spacing:-.035em;text-wrap:balance;color:var(--cyan-100);overflow-wrap:anywhere}
 h1{font-size:clamp(2.35rem,7.4vw,4.7rem);line-height:.98;letter-spacing:-.045em}
 h2{font-size:clamp(1.95rem,4.8vw,3.25rem)}
 h3{font-size:clamp(1.22rem,2.2vw,1.55rem);line-height:1.12;letter-spacing:-.022em}
@@ -150,7 +151,7 @@ hr{border:0;border-top:1px solid var(--line)}
 }
 .btn:active{transform:translateY(0) scale(.985)}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.link-arrow{display:inline-flex;align-items:center;gap:.4em;font-weight:650;color:var(--cyan-300);text-decoration:none;white-space:nowrap}
+.link-arrow{display:inline-flex;align-items:center;gap:.4em;font-weight:650;color:var(--cyan-300);text-decoration:none;white-space:normal;max-width:100%;overflow-wrap:anywhere}
 .link-arrow .arr{font-family:var(--font-mono);transition:transform .25s var(--ease)}
 .link-arrow:hover .arr{transform:translateX(3px)}
 .link-btn{appearance:none;background:none;border:0;padding:0;color:var(--cyan-300);font-weight:650;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.18em;white-space:nowrap}

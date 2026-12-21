@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T16:06:12.208Z",
+ "at": "2026-12-21T17:50:10.640Z",
  "base": "http://127.0.0.1:4181",
  "widths": [
   390,
@@ -1161,6 +1161,7 @@
    "bad": []
   }
  ],
+ "textCut": [],
  "firstScreen": [
   {
    "route": "/hub",
@@ -1306,6 +1307,183 @@
    "trustLine": true
   }
  ],
+ "mobile": {
+  "context": {
+   "maxTouch": 1,
+   "coarse": true,
+   "hoverNone": true,
+   "uaMobile": true,
+   "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+   "dpr": 2
+  },
+  "heroButtons": [
+   {
+    "width": 390,
+    "height": 844,
+    "btns": [
+     {
+      "text": "Add PULSE to Discord →",
+      "href": "https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=bot+applications.commands&permissions=19456",
+      "w": 355.7,
+      "h": 52,
+      "left": 17,
+      "right": 373,
+      "top": 497,
+      "bottom": 549,
+      "inView": true,
+      "hit": true,
+      "clipped": false,
+      "touchAction": "auto",
+      "display": "flex"
+     },
+     {
+      "text": "Open the PULSE HUB →",
+      "href": "/hub",
+      "w": 355.7,
+      "h": 52,
+      "left": 17,
+      "right": 373,
+      "top": 559,
+      "bottom": 611,
+      "inView": true,
+      "hit": true,
+      "clipped": false,
+      "touchAction": "auto",
+      "display": "flex"
+     }
+    ],
+    "overlap": [],
+    "gap": 10,
+    "hubTap": {
+     "ok": true,
+     "path": "/hub"
+    }
+   },
+   {
+    "width": 320,
+    "height": 720,
+    "btns": [
+     {
+      "text": "Add PULSE to Discord →",
+      "href": "https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=bot+applications.commands&permissions=19456",
+      "w": 288,
+      "h": 52,
+      "left": 16,
+      "right": 304,
+      "top": 518,
+      "bottom": 570,
+      "inView": true,
+      "hit": true,
+      "clipped": false,
+      "touchAction": "auto",
+      "display": "flex"
+     },
+     {
+      "text": "Open the PULSE HUB →",
+      "href": "/hub",
+      "w": 288,
+      "h": 52,
+      "left": 16,
+      "right": 304,
+      "top": 580,
+      "bottom": 632,
+      "inView": true,
+      "hit": true,
+      "clipped": false,
+      "touchAction": "auto",
+      "display": "flex"
+     }
+    ],
+    "overlap": [],
+    "gap": 10,
+    "hubTap": {
+     "ok": true,
+     "path": "/hub"
+    }
+   }
+  ],
+  "frames": [
+   {
+    "width": 390,
+    "mode": "still-fallback",
+    "bg": "still",
+    "live": false,
+    "canvasDisplay": "none",
+    "canvasCssW": 0,
+    "canvasCssH": 0,
+    "canvasPixels": [
+     300,
+     150
+    ],
+    "beatBefore": "0",
+    "beatAfter": "0",
+    "frames": 119,
+    "avgFrame": 16.67,
+    "maxFrame": 16.8,
+    "over50": 0,
+    "heroWords": 8,
+    "heroAnim": "heroWord"
+   },
+   {
+    "width": 320,
+    "mode": "still-fallback",
+    "bg": "still",
+    "live": false,
+    "canvasDisplay": "none",
+    "canvasCssW": 0,
+    "canvasCssH": 0,
+    "canvasPixels": [
+     300,
+     150
+    ],
+    "beatBefore": "0",
+    "beatAfter": "0",
+    "frames": 119,
+    "avgFrame": 16.67,
+    "maxFrame": 16.8,
+    "over50": 0,
+    "heroWords": 8,
+    "heroAnim": "heroWord"
+   }
+  ],
+  "fontSwap": [
+   {
+    "route": "/my-data",
+    "delayMs": 900,
+    "cls": 0,
+    "familjen": true,
+    "anybody": true
+   },
+   {
+    "route": "/quests",
+    "delayMs": 900,
+    "cls": 0,
+    "familjen": true,
+    "anybody": true
+   },
+   {
+    "route": "/profile",
+    "delayMs": 900,
+    "cls": 0,
+    "familjen": true,
+    "anybody": true
+   },
+   {
+    "route": "/de/commands",
+    "delayMs": 900,
+    "cls": 0,
+    "familjen": true,
+    "anybody": true
+   },
+   {
+    "route": "/passport",
+    "delayMs": 900,
+    "cls": 0,
+    "familjen": true,
+    "anybody": true
+   }
+  ]
+ },
  "screenshots": [
   "screenshots/v32/hub-390.png",
   "screenshots/v32/hub-full-390.png",

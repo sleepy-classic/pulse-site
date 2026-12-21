@@ -208,6 +208,7 @@ ${hreflang}
 <meta name="twitter:image:alt" content="${att(ogAlt)}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${key === 'index' ? '<link rel="preload" as="image" href="/assets/img/hero-bg.webp" type="image/webp" fetchpriority="high">' : ''}
 <link rel="stylesheet" href="/assets/css/pulse.css">
 <script>document.documentElement.classList.add('js');</script>

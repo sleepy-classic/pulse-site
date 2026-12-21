@@ -151,7 +151,7 @@ ${pageHero({
         <a class="btn btn--ghost btn--sm" href="${termsHref}">${L('Terms', 'AGB')} <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn--ghost btn--sm" href="${supportHref}">${L('Support FAQ', 'Hilfe-FAQ')} <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <p class="small muted mt-12">${L('Listing link paths: privacy /privacy, terms /terms, support /faq. The bot registers ${BOT_FACTS.slotsUsed} slash commands and speaks English and German.', 'Listungs-Linkpfade: Datenschutz /privacy, AGB /terms, Hilfe /faq. Der Bot registriert ${BOT_FACTS.slotsUsed} Slash-Befehle und spricht Englisch und Deutsch.')}</p>
+      <p class="small muted mt-12">${L(`Listing link paths: privacy /privacy, terms /terms, support /faq. The bot registers ${BOT_FACTS.slotsUsed} slash commands and speaks English and German.`, `Listungs-Linkpfade: Datenschutz /privacy, AGB /terms, Hilfe /faq. Der Bot registriert ${BOT_FACTS.slotsUsed} Slash-Befehle und spricht Englisch und Deutsch.`)}</p>
     </div>
   </div>
 </section>
