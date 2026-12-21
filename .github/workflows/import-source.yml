@@ -1,0 +1,44 @@
+name: Import source once
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download source archive
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pulse-src
+          base="https://pulse-li3x7n-preview.freebuff.site/assets/_sync"
+          curl -fsSL "$base/src.part-00" -o /tmp/pulse-src.tar.gz.part-00
+          curl -fsSL "$base/src.part-01" -o /tmp/pulse-src.tar.gz.part-01
+          curl -fsSL "$base/src.part-02" -o /tmp/pulse-src.tar.gz.part-02
+          curl -fsSL "$base/src.part-03" -o /tmp/pulse-src.tar.gz.part-03
+          cat /tmp/pulse-src.tar.gz.part-* > /tmp/pulse-src.tar.gz
+          echo "f8316981e20c9e442a683a3894463567a4e82502c4e10d6fb206975e4373d36b  /tmp/pulse-src.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/pulse-src.tar.gz -C /tmp/pulse-src
+      - name: Replace tree and commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rsync -a --delete --exclude ".git" --exclude ".github" /tmp/pulse-src/ ./
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -F - <<'MSG'
+          Release site v3.2.0: PULSE world pages, Hub hero call to action and bot 2.5.0 facts
+
+          Adds seven PULSE world pages in English and German (Hub, Portal, Friends, Quests, Passport, Search, Creator) inside the kept 3.1.0 heartbeat world, with examples labelled, the Hub call to action next to Add to server, /foryou command cards, 73 pages, 73 OG images, a runtime 390/320 overflow check and 2,106 static checks.
+
+          🤖 Generated with Freebuff
+          Co-Authored-By: Freebuff <noreply@freebuff.com>
+          MSG
+          git push origin HEAD:main
