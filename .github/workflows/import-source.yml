@@ -1,0 +1,36 @@
+name: Import source once
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download source archive
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pulse-src
+          base="https://pulse-li3x7n-preview.freebuff.site/assets/_sync"
+          curl -fsSL "$base/src.part-00" -o /tmp/pulse-src.tar.gz.part-00
+          curl -fsSL "$base/src.part-01" -o /tmp/pulse-src.tar.gz.part-01
+          curl -fsSL "$base/src.part-02" -o /tmp/pulse-src.tar.gz.part-02
+          cat /tmp/pulse-src.tar.gz.part-* > /tmp/pulse-src.tar.gz
+          echo "78e945f1e5a4d9f74912fb4d642e826021a698b99ed678699c0a2d35b8080ba7  /tmp/pulse-src.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/pulse-src.tar.gz -C /tmp/pulse-src
+      - name: Replace tree and commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rsync -a --delete --exclude ".git" --exclude ".github" /tmp/pulse-src/ ./
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Release site v3.1.0: heartbeat redesign with glass heart shader, live background, beat clock and 1,793 checks"
+          git push origin HEAD:main
