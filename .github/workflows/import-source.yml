@@ -8,16 +8,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Import source and push
+      - name: Download and extract source
         run: |
           set -euo pipefail
           curl -fsSL --retry 8 --retry-delay 5 https://pulse-li3x7n-preview.freebuff.site/assets/_sync/pulse-site.tar.gz -o /tmp/pulse-site.tar.gz
+          sha256sum /tmp/pulse-site.tar.gz
           tar -xzf /tmp/pulse-site.tar.gz -C .
+      - name: Build
+        run: |
+          set -euo pipefail
           node -v
           node scripts/build.mjs
-          node scripts/check.mjs
+      - name: Check
+        run: node scripts/check.mjs
+      - name: Commit and push
+        run: |
+          set -euo pipefail
           git config user.name "sleepy-classic"
           git config user.email "brojruh@gmail.com"
           git add -A -- . ':(exclude).github/workflows'
+          git status --short | head -20
           git diff --cached --quiet || git commit -m "Import site v2.5.0 source from chat"
+          git log --oneline -2
           git push origin HEAD:main
