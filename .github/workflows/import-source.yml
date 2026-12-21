@@ -1,0 +1,23 @@
+name: Import source once
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch, build, check and push source
+        run: |
+          set -euo pipefail
+          curl -fsSL https://pulse-li3x7n-preview.freebuff.site/assets/_sync/pulse-site.tar.gz -o /tmp/pulse-site.tar.gz
+          tar -xzf /tmp/pulse-site.tar.gz -C .
+          node -v
+          node scripts/build.mjs
+          node scripts/check.mjs
+          git config user.name "sleepy-classic"
+          git config user.email "brojruh@gmail.com"
+          git add -A -- . ':(exclude).github/workflows'
+          git diff --cached --quiet || git commit -m "Ship PULSE 2.0.0 site v2.1.0 with profile, friends, history and my data pages"
+          git push origin HEAD:main
