@@ -1,0 +1,664 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const CONFIG = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
+export const SITE_URL = CONFIG.siteUrl.replace(/\/$/, '');
+export const ROOT_DIR = ROOT;
+
+export const SITE_VERSION = 'v2.0';
+export const DE_TRANSLATED_KEYS = ['index', 'features', 'commands', 'score', 'privacy', 'setup', 'faq'];
+
+export const ACHIEVEMENTS = [
+  { id: 'first_hour', name: 'First Hour', nameDe: 'Erste Stunde', desc: 'Reach 1 hour of counted play.', descDe: 'Erreiche 1 Stunde gezählte Spielzeit.', target: '1h counted', targetDe: '1h gezählt', pattern: [' 3333  ', ' 3  3  ', ' 3  3  ', ' 333333 ', ' 3  3  ', ' 3  3  ', ' 3  3  ', '        '] },
+  { id: 'ten_hours', name: 'Ten Hours', nameDe: 'Zehn Stunden', desc: 'Reach 10 hours of counted play.', descDe: 'Erreiche 10 Stunden gezählte Spielzeit.', target: '10h counted', targetDe: '10h gezählt', pattern: ['   44   ', '  4444  ', ' 441144 ', '44111144', ' 441144 ', '  4444  ', '   44   ', '        '] },
+  { id: 'twenty_five_hours', name: 'Twenty-Five Hours', nameDe: 'Fünfundzwanzig Stunden', desc: 'Reach 25 hours of counted play.', descDe: 'Erreiche 25 Stunden gezählte Spielzeit.', target: '25h counted', targetDe: '25h gezählt', pattern: ['  2222  ', ' 221122 ', '22111122', '22111122', ' 221122 ', '  2222  ', ' 22  22 ', '        '] },
+  { id: 'streak_7', name: 'Seven-Day Streak', nameDe: 'Sieben-Tage-Serie', desc: 'Play on 7 days in a row.', descDe: 'Spiele an 7 Tagen in Folge.', target: '7 days', targetDe: '7 Tage', pattern: [' 111111 ', ' 1    1 ', ' 1 44 1 ', ' 1 44 1 ', ' 1    1 ', ' 1 44 1 ', ' 111111 ', '        '] },
+  { id: 'streak_30', name: 'Thirty-Day Streak', nameDe: 'Dreißig-Tage-Serie', desc: 'Play on 30 days in a row.', descDe: 'Spiele an 30 Tagen in Folge.', target: '30 days', targetDe: '30 Tage', pattern: ['   44   ', '  4224  ', ' 422224 ', ' 422224 ', ' 433334 ', '  4334  ', '   44   ', '        '] },
+  { id: 'games_25', name: 'Game Explorer', nameDe: 'Spiele-Entdecker', desc: 'See 25 different games.', descDe: 'Sieh dir 25 verschiedene Spiele an.', target: '25 games', targetDe: '25 Spiele', pattern: [' 222222 ', '2 1111 2', '2 1  1 2', '2 1111 2', '2      2', '2 2  2 2', '2 2222 2', ' 222222 '] },
+  { id: 'session_3h', name: 'Long Session', nameDe: 'Lange Sitzung', desc: 'Finish one counted session of 3 hours or more.', descDe: 'Beende eine gezählte Sitzung von 3 Stunden oder mehr.', target: '3h session', targetDe: '3h-Sitzung', pattern: ['    22  ', '   222  ', '  2222  ', ' 22222  ', ' 11111  ', ' 11111  ', ' 11111  ', '        '] },
+  { id: 'all_weekdays', name: 'Every Weekday', nameDe: 'Jeder Wochentag', desc: 'Play on all 7 weekdays.', descDe: 'Spiele an allen 7 Wochentagen.', target: '7 weekdays', targetDe: '7 Wochentage', pattern: ['1 2 3 4 ', '2 3 4 1 ', '3 4 1 2 ', '4 1 2 3 ', '1 2 3 4 ', '2 3 4 1 ', '3 4 1 2 ', '        '] },
+  { id: 'first_day', name: 'First Day', nameDe: 'Erster Tag', desc: 'Finish one counted session on your first tracked day.', descDe: 'Beende eine gezählte Sitzung an deinem ersten verfolgten Tag.', target: '1 counted day', targetDe: '1 gezählter Tag', pattern: ['        ', '  1     ', ' 111    ', '11111   ', ' 111    ', '  1     ', '        ', '        '] },
+  { id: 'five_hours', name: 'Five Hours', nameDe: 'Fünf Stunden', desc: 'Reach 5 hours of counted play.', descDe: 'Erreiche 5 Stunden gezählte Spielzeit.', target: '5h counted', targetDe: '5h gezählt', pattern: [' 22222  ', ' 2      ', ' 2      ', ' 22222  ', '     2  ', '     2  ', ' 22222  ', '        '] },
+  { id: 'fifty_hours', name: 'Fifty Hours', nameDe: 'Fünfzig Stunden', desc: 'Reach 50 hours of counted play.', descDe: 'Erreiche 50 Stunden gezählte Spielzeit.', target: '50h counted', targetDe: '50h gezählt', pattern: [' 44444  ', ' 4      ', ' 4      ', ' 44444  ', '     4  ', '     4  ', ' 44444  ', '        '] },
+  { id: 'hundred_hours', name: 'Hundred Hours', nameDe: 'Hundert Stunden', desc: 'Reach 100 hours of counted play.', descDe: 'Erreiche 100 Stunden gezählte Spielzeit.', target: '100h counted', targetDe: '100h gezählt', pattern: [' 33333  ', ' 3 1 3  ', ' 3333333', '  333   ', '   3    ', '  333   ', ' 33333  ', '        '] },
+  { id: 'session_4h', name: 'Four-Hour Session', nameDe: 'Vier-Stunden-Sitzung', desc: 'Finish one counted session of 4 hours or more.', descDe: 'Beende eine gezählte Sitzung von 4 Stunden oder mehr.', target: '4h session', targetDe: '4h-Sitzung', pattern: [' 44444  ', '  4 4   ', '   4    ', '   4    ', '  4 4   ', ' 4   4  ', ' 44444  ', '        '] },
+  { id: 'streak_3', name: 'Three-Day Streak', nameDe: 'Drei-Tage-Serie', desc: 'Play on 3 days in a row.', descDe: 'Spiele an 3 Tagen in Folge.', target: '3 days', targetDe: '3 Tage', pattern: ['   2    ', '  222   ', ' 22222  ', '   2    ', '   2    ', '  222   ', ' 22222  ', '        '] },
+  { id: 'streak_14', name: 'Fourteen-Day Streak', nameDe: 'Vierzehn-Tage-Serie', desc: 'Play on 14 days in a row.', descDe: 'Spiele an 14 Tagen in Folge.', target: '14 days', targetDe: '14 Tage', pattern: [' 11 11  ', '11111111', ' 11 11  ', ' 11 11  ', '11111111', ' 11 11  ', '        ', '        '] },
+  { id: 'streak_60', name: 'Sixty-Day Streak', nameDe: 'Sechzig-Tage-Serie', desc: 'Play on 60 days in a row.', descDe: 'Spiele an 60 Tagen in Folge.', target: '60 days', targetDe: '60 Tage', pattern: ['   33   ', '  3333  ', ' 333333 ', ' 331133 ', ' 331133 ', ' 333333 ', '  3333  ', '   33   '] },
+  { id: 'games_10', name: 'Ten Games', nameDe: 'Zehn Spiele', desc: 'See 10 different games.', descDe: 'Sieh dir 10 verschiedene Spiele an.', target: '10 games', targetDe: '10 Spiele', pattern: [' 222222 ', '2      2', '2 1111 2', '2 1  1 2', '2 1111 2', '2      2', ' 222222 ', '        '] },
+  { id: 'games_50', name: 'Fifty Games', nameDe: 'Fünfzig Spiele', desc: 'See 50 different games.', descDe: 'Sieh dir 50 verschiedene Spiele an.', target: '50 games', targetDe: '50 Spiele', pattern: [' 444444 ', '4      4', '4 2222 4', '4 2  2 4', '4 2222 4', '4      4', ' 444444 ', '        '] },
+  { id: 'weekend_5', name: 'Five Weekends', nameDe: 'Fünf Wochenenden', desc: 'Play on both Saturday and Sunday for 5 weekends.', descDe: 'Spiele an 5 Wochenenden am Samstag und am Sonntag.', target: '5 weekends', targetDe: '5 Wochenenden', pattern: ['11  22  ', '11  22  ', '11  22  ', '        ', ' 3333   ', ' 3333   ', '        ', '        '] },
+  { id: 'week_10', name: 'Ten Active Weeks', nameDe: 'Zehn aktive Wochen', desc: 'Reach 3 active days in 10 different weeks.', descDe: 'Erreiche 3 aktive Tage in 10 verschiedenen Wochen.', target: '10 weeks', targetDe: '10 Wochen', pattern: [' 1 1 1  ', '1111111 ', ' 1 1 1  ', ' 1 1 1  ', '1111111 ', ' 1 1 1  ', ' 1 1 1  ', '        '] },
+  { id: 'early_bird', name: 'Early Bird', nameDe: 'Früher Vogel', desc: 'Finish a counted session before 09:00 Berlin.', descDe: 'Beende eine gezählte Sitzung vor 09:00 Uhr Berliner Zeit.', target: 'before 09:00', targetDe: 'vor 09:00', pattern: ['   1    ', ' 1 1 1  ', '  111   ', '1111111 ', '  111   ', ' 1 1 1  ', '   1    ', '        '] },
+  { id: 'night_owl', name: 'Night Owl', nameDe: 'Nachteule', desc: 'Finish a counted session after 22:00 Berlin.', descDe: 'Beende eine gezählte Sitzung nach 22:00 Uhr Berliner Zeit.', target: 'after 22:00', targetDe: 'nach 22:00', pattern: ['  222 2 ', ' 22     ', '22   2  ', '22      ', '22   2  ', ' 22     ', '  222 2 ', '        '] },
+  { id: 'variety_week', name: 'Variety Week', nameDe: 'Abwechslungswoche', desc: 'Play 5 different games in one week.', descDe: 'Spiele in einer Woche 5 verschiedene Spiele.', target: '5 games in a week', targetDe: '5 Spiele in einer Woche', pattern: ['1 2 1 2 ', ' 2 1 2 1', '1 2 1 2 ', ' 2 1 2 1', '1 2 1 2 ', ' 2 1 2 1', '1 2 1 2 ', '        '] },
+  { id: 'perfect_week', name: 'Full Week', nameDe: 'Volle Woche', desc: 'Count play on all 7 days of one week.', descDe: 'Zähle an allen 7 Tagen einer Woche Spielzeit.', target: '7 days in a week', targetDe: '7 Tage in einer Woche', pattern: ['1111111 ', '1     1 ', '1 333 1 ', '1 3 3 1 ', '1 333 1 ', '1     1 ', '1111111 ', '        '] },
+];
+
+/* ------------------------------------------------------------------ */
+/* Real bot commands, 0.11.0. Source: sleepy-classic/roblox-tracker    */
+/* ------------------------------------------------------------------ */
+export const COMMANDS = [
+  {
+    name: 'now', glyph: '●', cat: 'play', catLabel: 'Play', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'Live check: playing now with time in game, offline with last online, or the exact reason Roblox did not answer.',
+    options: [], example: '/now', note: 'Says "Presence needs the account cookie." when the cookie is missing.',
+  },
+  {
+    name: 'today', glyph: '◊', cat: 'play', catLabel: 'Play', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'Counted play today, sessions, quick looks and your top game.',
+    options: [], example: '/today', note: 'An open session shows "Not counted yet".',
+  },
+  {
+    name: 'week', glyph: '≡', cat: 'play', catLabel: 'Play', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'Last 7 days: total, daily average, sessions, quick looks, active days and a bar chart.',
+    options: [], example: '/week', note: 'With no play yet, it shows true zero fields and a clean zero chart.',
+  },
+  {
+    name: 'pulse', glyph: '●', cat: 'cards', catLabel: 'Pulse Glass 2', access: 'Member', visibility: 'Always private',
+    line: 'Pulse Glass 2 hero card: Pulse Score out of 100, band word, today so far, streak and goal progress.',
+    options: [], example: '/pulse', note: 'Built on the Pulse Core engine. Play habits only. Not health advice.',
+  },
+  {
+    name: 'timeline', glyph: '≡', cat: 'cards', catLabel: 'Pulse Glass 2', access: 'Member', visibility: 'Always private',
+    line: 'Last 7 Berlin days as one private card with a session bar row per day, gaps kept as gaps.',
+    options: [], example: '/timeline', note: 'Quick looks are listed separately as a small count, never as play time.',
+  },
+  {
+    name: 'heatmap', glyph: '▦', cat: 'cards', catLabel: 'Pulse Glass 2', access: 'Member', visibility: 'Always private',
+    line: 'An 8-week weekday grid and a weekday-by-hour grid on one private card, with your busiest hour and weekday.',
+    options: [], example: '/heatmap', note: 'Says "Not enough play time yet to see a pattern." when data is sparse.',
+  },
+  {
+    name: 'stats', glyph: '↑', cat: 'stats', catLabel: 'Stats', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'All-time play, level and XP, streak, records, monthly spotlight, habits and goal progress, with 5 views.',
+    options: [{ name: 'view', text: 'all · today · yesterday · week · year (default: all)' }],
+    example: '/stats view:week', note: 'Week view shows last week and the change; buttons switch views in place.',
+  },
+  {
+    name: 'top', glyph: '■', cat: 'stats', catLabel: 'Stats', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'Top 5 games by counted time with plain-text share bars; a select menu compares two games.',
+    options: [], example: '/top', note: 'Ties and zero states stay as words, not guessed bars.',
+  },
+  {
+    name: 'last', glyph: '◊', cat: 'stats', catLabel: 'Stats', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'Your most recent finished play or quick look, with a TYPE field and optional game filter.',
+    options: [{ name: 'game', text: 'game name (autocomplete, optional)' }],
+    example: '/last game:Harbor Builder', note: 'Counted session and quick look are named in plain words.',
+  },
+  {
+    name: 'trending', glyph: '↑', cat: 'discover', catLabel: 'Discover', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'Top 10 trending Roblox games with players now, move markers, NEW TO YOU or PLAYED labels and a new-only filter.',
+    options: [{ name: 'filter', text: 'all · new (default: all)' }],
+    example: '/trending filter:new', note: 'Uses public Roblox Explore data with a random session id on both calls.',
+  },
+  {
+    name: 'news', glyph: '›', cat: 'discover', catLabel: 'Discover', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'Up to 3 recent official Roblox Developer Forum announcements with category and keyword filters.',
+    options: [{ name: 'category', text: 'all · updates · events · community' }, { name: 'query', text: 'keyword in titles and summaries (optional)' }],
+    example: '/news category:updates query:event', note: 'Link buttons "Read 1 →" open the source post.',
+  },
+  {
+    name: 'profile', glyph: '■', cat: 'stats', catLabel: 'Stats', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'What Roblox shows publicly about the tracked account: age, counts, groups, badges and profile change logs.',
+    options: [], example: '/profile', note: 'Friends list and badges show as unavailable when Roblox refuses without sign-in.',
+  },
+  {
+    name: 'ask', glyph: '●', cat: 'ai', catLabel: 'Ask AI', access: 'Member', visibility: 'Always private',
+    line: 'Private AI chat about your own tracked facts, in plain English, with a plain data fallback.',
+    options: [{ name: 'question', text: 'required · 3–500 characters' }],
+    example: '/ask question:What does my week look like?', note: 'AI gets compact facts only: never the cookie, tokens, file paths or other members.',
+  },
+  {
+    name: 'alerts', glyph: '▲', cat: 'owner', catLabel: 'Owner', access: 'Owner only', visibility: 'Always private',
+    line: 'Panel for the alert switch, channel, digest time and quiet hours. Everything starts off.',
+    options: [{ name: 'state', text: 'on · off' }, { name: 'channel', text: 'text channel in your own server' }, { name: 'digest', text: 'HH:MM Berlin, default 20:00' }, { name: 'quiet_start', text: 'HH:MM Berlin, default 23:00' }, { name: 'quiet_end', text: 'HH:MM Berlin, default 08:00' }],
+    example: '/alerts state:on digest:20:00 quiet_start:23:00 quiet_end:08:00', note: 'Quiet hours hold normal alerts; the digest is exempt if it falls inside them.',
+  },
+  {
+    name: 'played', glyph: '■', cat: 'owner', catLabel: 'Owner', access: 'Owner only', visibility: 'Always private',
+    line: 'Paste games played before tracking so the played list and NEW TO YOU labels stay honest.',
+    options: [{ name: 'games', text: 'names separated by commas or new lines' }, { name: 'clear', text: 'true removes names you pasted' }],
+    example: '/played games:"Game One, Game Two"', note: 'Clearing pasted names never removes games from tracked sessions.',
+  },
+  {
+    name: 'health', glyph: '●', cat: 'owner', catLabel: 'Owner', access: 'Owner only', visibility: 'Always private',
+    line: 'Private health card: uptime, memory, stored sessions, cookie state (Set or Not set), read-only switch and polls.',
+    options: [], example: '/health', note: 'Never shows the cookie value, only whether it is set.',
+  },
+  {
+    name: 'review', glyph: '▦', cat: 'owner', catLabel: 'Owner', access: 'Owner only', visibility: 'Always private',
+    line: 'One private card with every non-empty section: account, plays, records, checks, alerts and an AI ask button.',
+    options: [], example: '/review', note: 'Uses the review blue accent and stays under 1,800 characters plus fields.',
+  },
+  {
+    name: 'help', glyph: '›', cat: 'help', catLabel: 'Help', access: 'Member', visibility: 'Always private',
+    line: 'Private help hub with a topic menu: Start here, Rules, Commands, Play tracking, Alerts, Privacy, Overview and What\'s new.',
+    options: [], example: '/help', note: 'The Commands topic lists the real slash commands, not a hardcoded list.',
+  },
+  {
+    name: 'settings', glyph: '◊', cat: 'owner', catLabel: 'Owner', access: 'Owner only', visibility: 'Always private',
+    line: 'Owner hub: play goals, alert types, presets, watchlist, DM alerts, snooze, test alert and CSV export.',
+    options: [{ name: 'watch', text: 'add a game to the watchlist (autocomplete)' }, { name: 'unwatch', text: 'remove a game from the watchlist' }],
+    example: '/settings watch:Harbor Builder', note: 'CSV export attaches session history as lantern-sessions.csv.',
+  },
+];
+
+/* 0.11.0 adds four progress commands. German copy for the /de/ pages lives here. */
+const NEW_COMMANDS = [
+  {
+    name: 'records', glyph: '↑↑', cat: 'progress', catLabel: 'Progress', access: 'Member', visibility: 'Always private',
+    line: 'Your personal bests with the date each was set: longest session, best day, best streak and top game.',
+    options: [], example: '/records', note: 'Every record shows the date it was set. Records come only from stored counted sessions.',
+    de: {
+      catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat',
+      line: 'Deine persönlichen Bestwerte mit Datum: längste Sitzung, bester Tag, beste Serie und Top-Spiel.',
+      note: 'Jeder Bestwert zeigt das Datum, an dem er aufgestellt wurde. Nur gespeicherte gezählte Sitzungen zählen.',
+    },
+  },
+  {
+    name: 'achievements', glyph: '✓', cat: 'progress', catLabel: 'Progress', access: 'Member', visibility: 'Always private',
+    line: 'Badges earned from real counted sessions, with progress and the full catalogue total.',
+    options: [], example: '/achievements', note: 'Shows progress (3 of 7 in the example) and 24 total. No invented badges.',
+    de: {
+      catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat',
+      line: 'Abzeichen aus echten gezählten Sitzungen, mit Fortschritt und der Gesamtzahl des Katalogs.',
+      note: 'Zeigt Fortschritt (im Beispiel 3 von 7) und 24 insgesamt. Keine erfundenen Abzeichen.',
+    },
+  },
+  {
+    name: 'goals', glyph: '▲', cat: 'progress', catLabel: 'Progress', access: 'Member', visibility: 'Always private',
+    line: 'Daily and weekly target progress in one card, with the time left this week and no punishment for a missed day.',
+    options: [], example: '/goals', note: 'In the example, 2h 10m is left this week. Open plays count only after they finish.',
+    de: {
+      catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat',
+      line: 'Tages- und Wochenziele in einer Karte, mit der restlichen Zeit diese Woche und ohne Tadel für einen verpassten Tag.',
+      note: 'Im Beispiel bleiben diese Woche 2h 10m. Offene Sitzungen zählen erst nach dem Ende.',
+    },
+  },
+  {
+    name: 'streak', glyph: '≡', cat: 'progress', catLabel: 'Progress', access: 'Member', visibility: 'Always private',
+    line: 'Days in a row with at least one counted session, shown as a 14-day mark row with current and best streak.',
+    options: [], example: '/streak', note: 'Today counts, and yesterday keeps the streak alive until today ends.',
+    de: {
+      catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat',
+      line: 'Tage in Folge mit mindestens einer gezählten Sitzung, als 14-Tage-Reihe mit aktueller und bester Serie.',
+      note: 'Heute zählt, und gestern hält die Serie bis zum Tagesende am Leben.',
+    },
+  },
+];
+COMMANDS.push(...NEW_COMMANDS);
+
+/* German copy for the 19 commands that existed in 0.10.0. */
+const COMMAND_DE = {
+  now: { catLabel: 'Spielen', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Live-Check: spielt gerade mit Zeit im Spiel, offline mit zuletzt online, oder der genaue Grund, warum Roblox nicht geantwortet hat.', note: 'Sagt „Präsenz braucht das Account-Cookie.“, wenn das Cookie fehlt.' },
+  today: { catLabel: 'Spielen', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Gezählte Spielzeit heute, Sitzungen, kurze Blicke und dein Top-Spiel.', note: 'Eine offene Sitzung zeigt „Noch nicht gezählt“.' },
+  week: { catLabel: 'Spielen', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Letzte 7 Tage: Summe, Tagesdurchschnitt, Sitzungen, kurze Blicke, aktive Tage und ein Balkendiagramm.', note: 'Ohne Spielzeit zeigt die Karte echte Nullwerte und ein sauberes Null-Diagramm.' },
+  pulse: { catLabel: 'Pulse Glass 2', access: 'Mitglied', visibility: 'Immer privat', line: 'Die Pulse-Glass-2-Hauptkarte: Pulse Score von 100, Bandwort, heute bisher, Serie und Zielfortschritt.', note: 'Basiert auf der Pulse-Core-Engine. Nur Spielgewohnheiten. Kein Gesundheitsrat.' },
+  timeline: { catLabel: 'Pulse Glass 2', access: 'Mitglied', visibility: 'Immer privat', line: 'Die letzten 7 Berliner Tage als private Karte mit einem Sitzungsbalken pro Tag; Lücken bleiben Lücken.', note: 'Kurze Blicke stehen getrennt als kleine Zahl, nie als Spielzeit.' },
+  heatmap: { catLabel: 'Pulse Glass 2', access: 'Mitglied', visibility: 'Immer privat', line: 'Ein 8-Wochen-Raster nach Wochentag und Stunde auf einer privaten Karte, mit deiner aktivsten Stunde und deinem aktivsten Tag.', note: 'Sagt „Noch zu wenig Spielzeit für ein Muster.“, wenn die Daten dünn sind.' },
+  stats: { catLabel: 'Statistik', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Gesamte Spielzeit, Level und XP, Serie, Bestwerte, Monats-Highlight, Gewohnheiten und Zielfortschritt, mit 5 Ansichten.', note: 'Die Wochenansicht zeigt die letzte Woche und die Veränderung; Knöpfe wechseln die Ansicht.', optionsDe: ['all · today · yesterday · week · year (Standard: all)'] },
+  top: { catLabel: 'Statistik', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Top 5 Spiele nach gezählter Zeit mit Balken aus Text; ein Menü vergleicht zwei Spiele.', note: 'Gleichstände und Nullwerte bleiben Wörter, keine geratenen Balken.' },
+  last: { catLabel: 'Statistik', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Dein letzter beendeter Lauf oder kurzer Blick, mit TYP-Feld und optionalem Spielfilter.', note: 'Gezählte Sitzung und kurzer Blick werden in klaren Worten benannt.', optionsDe: ['Spielname (Autovervollständigung, optional)'] },
+  trending: { catLabel: 'Entdecken', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Top 10 trendende Roblox-Spiele mit aktuellen Spielern, Bewegungspfeilen, NEU-FÜR-DICH- oder GESPIELT-Marken und Neu-Filter.', note: 'Nutzt öffentliche Roblox-Explore-Daten mit einer zufälligen Sitzungs-ID für beide Abrufe.', optionsDe: ['all · new (Standard: all)'] },
+  news: { catLabel: 'Entdecken', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Bis zu 3 aktuelle offizielle Ankündigungen aus dem Roblox-Entwicklerforum mit Kategorie- und Stichwortfilter.', note: 'Link-Knöpfe wie „Read 1 →“ öffnen den Quellbeitrag.', optionsDe: ['all · updates · events · community', 'Stichwort in Titeln und Zusammenfassungen (optional)'] },
+  profile: { catLabel: 'Statistik', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Was Roblox öffentlich über das verfolgte Konto zeigt: Alter, Zahlen, Gruppen, Abzeichen und Profiländerungen.', note: 'Freundesliste und Abzeichen erscheinen als nicht verfügbar, wenn Roblox ohne Anmeldung ablehnt.' },
+  ask: { catLabel: 'KI fragen', access: 'Mitglied', visibility: 'Immer privat', line: 'Privater KI-Chat über deine eigenen verfolgten Fakten, in klarer Sprache, mit einfacher Datenantwort als Rückfall.', note: 'Die KI bekommt nur kompakte Fakten: nie das Cookie, Tokens, Dateipfade oder andere Mitglieder.', optionsDe: ['Pflicht · 3–500 Zeichen'] },
+  alerts: { catLabel: 'Inhaber', access: 'Nur Inhaber', visibility: 'Immer privat', line: 'Panel für Alarmschalter, Kanal, Digest-Zeit und Ruhezeiten. Alles startet ausgeschaltet.', note: 'Ruhezeiten halten normale Alarme zurück; der Digest ist ausgenommen, wenn er hineinfällt.', optionsDe: ['on · off', 'Textkanal in deinem eigenen Server', 'HH:MM Berlin, Standard 20:00', 'HH:MM Berlin, Standard 23:00', 'HH:MM Berlin, Standard 08:00'] },
+  played: { catLabel: 'Inhaber', access: 'Nur Inhaber', visibility: 'Immer privat', line: 'Trage Spiele ein, die du vor dem Tracking gespielt hast, damit die Gespielt-Liste und NEU-FÜR-DICH-Marken ehrlich bleiben.', note: 'Das Löschen eingetragener Namen entfernt nie Spiele aus verfolgten Sitzungen.', optionsDe: ['Namen, getrennt durch Kommas oder Zeilen', 'true entfernt eingetragene Namen'] },
+  health: { catLabel: 'Inhaber', access: 'Nur Inhaber', visibility: 'Immer privat', line: 'Private Gesundheitskarte: Laufzeit, Speicher, gespeicherte Sitzungen, Cookie-Status (Gesetzt oder Nicht gesetzt), Nur-Lesen-Schalter und Abfragen.', note: 'Zeigt nie den Cookie-Wert, nur ob er gesetzt ist.' },
+  review: { catLabel: 'Inhaber', access: 'Nur Inhaber', visibility: 'Immer privat', line: 'Eine private Karte mit jedem nicht leeren Abschnitt: Konto, Spielzeit, Bestwerte, Prüfungen, Alarme und einem KI-Knopf.', note: 'Nutzt den blauen Review-Akzent und bleibt unter 1.800 Zeichen plus Feldern.' },
+  help: { catLabel: 'Hilfe', access: 'Mitglied', visibility: 'Immer privat', line: 'Privater Hilfe-Hub mit Themenmenü: Start, Regeln, Befehle, Spielzeit, Alarme, Datenschutz, Überblick und Neuigkeiten.', note: 'Das Thema Befehle listet die echten Slash-Befehle, keine feste Liste.' },
+  settings: { catLabel: 'Inhaber', access: 'Nur Inhaber', visibility: 'Immer privat', line: 'Inhaber-Hub: Spielziele, Alarmarten, Vorlagen, Beobachtungsliste, DM-Alarme, Pause, Testalarm und CSV-Export.', note: 'Der CSV-Export hängt den Sitzungsverlauf als lantern-sessions.csv an.', optionsDe: ['Spiel zur Beobachtungsliste hinzufügen (Autovervollständigung)', 'Spiel von der Beobachtungsliste entfernen'] },
+};
+COMMANDS.forEach((c) => { if (!c.de && COMMAND_DE[c.name]) c.de = COMMAND_DE[c.name]; });
+
+export const COMMAND_CATS = [
+  { id: 'all', label: 'All', labelDe: 'Alle' },
+  { id: 'play', label: 'Play', labelDe: 'Spielen' },
+  { id: 'cards', label: 'Pulse Glass 2', labelDe: 'Pulse Glass 2' },
+  { id: 'progress', label: 'Progress', labelDe: 'Fortschritt' },
+  { id: 'stats', label: 'Stats', labelDe: 'Statistik' },
+  { id: 'discover', label: 'Discover', labelDe: 'Entdecken' },
+  { id: 'ai', label: 'Ask AI', labelDe: 'KI fragen' },
+  { id: 'owner', label: 'Owner', labelDe: 'Inhaber' },
+  { id: 'help', label: 'Help', labelDe: 'Hilfe' },
+];
+
+export const PLANNED_COMMANDS = [
+  { name: 'radar', glyph: '↑', line: 'Trending picks with a reason line and a method line, so a new game suggestion is never a black box.', lineDe: 'Trendende Spiele mit einer Begründung und einer Methodenzeile, damit ein neuer Vorschlag kein Rätsel bleibt.', stage: 'PULSE 1.0 · piece 5', stageDe: 'PULSE 1.0 · Teil 5' },
+];
+
+/* ------------------------------------------------------------------ */
+/* Pulse Score, exact formula from src/core/pulse-score.js             */
+/* ------------------------------------------------------------------ */
+export const SCORE_BANDS = [
+  { id: 'quiet', min: 0, max: 24, label: 'A quiet week so far' },
+  { id: 'building', min: 25, max: 49, label: 'Steady pace is building' },
+  { id: 'strong', min: 50, max: 74, label: 'A strong play week' },
+  { id: 'very_active', min: 75, max: 99, label: 'Very active play week' },
+  { id: 'full', min: 100, max: 100, label: 'A full play week' },
+];
+
+export function bandFor(score) {
+  return SCORE_BANDS.find((b) => score >= b.min && score <= b.max) || SCORE_BANDS[SCORE_BANDS.length - 1];
+}
+
+export function calcScore({ minutes, days, games }) {
+  const weeklyCap = 420; // 25,200 seconds = 7 hours
+  const dailyCap = 120; // 7,200 seconds = 2 hours per day
+  const cappedMinutes = days <= 0 ? 0 : Math.min(minutes, days * dailyCap, weeklyCap);
+  const timeRatio = Math.min(1, cappedMinutes / weeklyCap);
+  const consistencyRatio = Math.min(1, days / 7);
+  const varietyRatio = Math.min(1, games / 5);
+  const timePts = 50 * timeRatio;
+  const consistencyPts = 30 * consistencyRatio;
+  const varietyPts = 20 * varietyRatio;
+  const score = Math.max(0, Math.min(100, Math.round(timePts + consistencyPts + varietyPts)));
+  return {
+    score, cappedMinutes, minutes,
+    timePts, consistencyPts, varietyPts,
+    timeRatio, consistencyRatio, varietyRatio,
+    band: bandFor(score),
+    weeklyCap, dailyCap,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Fixed example data. Every item is labelled example data on the site.*/
+/* ------------------------------------------------------------------ */
+export const TIMELINE = [
+  { day: 'Mon', long: 'Monday', minutes: 48, sessions: 2, quickLooks: 1, top: 'Harbor Builder', open: 0, note: '32m Harbor Builder + 16m Skyforge Tycoon.' },
+  { day: 'Tue', long: 'Tuesday', minutes: 36, sessions: 1, quickLooks: 0, top: 'Neon Obby Rush', open: 0, note: 'One counted session of 36m.' },
+  { day: 'Wed', long: 'Wednesday', minutes: 0, sessions: 0, quickLooks: 0, top: 'No play', open: 0, note: 'A gap. Gaps stay as gaps in PULSE.' },
+  { day: 'Thu', long: 'Thursday', minutes: 62, sessions: 2, quickLooks: 2, top: 'Skyforge Tycoon', open: 0, note: '40m Skyforge Tycoon + 22m Mythic Rng.' },
+  { day: 'Fri', long: 'Friday', minutes: 54, sessions: 1, quickLooks: 0, top: 'Harbor Builder', open: 0, note: 'One counted session of 54m.' },
+  { day: 'Sat', long: 'Saturday', minutes: 100, sessions: 2, quickLooks: 1, top: 'Harbor Builder', open: 18, note: '64m Harbor Builder + 36m Pixel Kitchen. An 18m open play is not counted yet.' },
+  { day: 'Sun', long: 'Sunday', minutes: 0, sessions: 0, quickLooks: 0, top: 'No play', open: 0, note: 'A gap so far. A session later today can still count.' },
+];
+
+function timelineGlyphs(t) {
+  if (!t.minutes) return '·'.repeat(24);
+  let s = '··';
+  const parts = t.note.match(/\d+m/g) || [];
+  parts.slice(0, Math.max(1, t.sessions)).forEach((p) => {
+    const m = parseInt(p, 10);
+    s += '■'.repeat(Math.max(1, Math.round(m / 10))) + '·';
+  });
+  return (s + '·'.repeat(24)).slice(0, 24);
+}
+TIMELINE.forEach((t) => { t.glyphs = timelineGlyphs(t); });
+
+export const EXAMPLE = {
+  player: 'ExamplePlayer',
+  totalMinutes: 300,
+  activeDays: 5,
+  games: 5,
+  score: 77,
+  streak: 12,
+  bestStreak: 18,
+  longestSession: 108,
+  bestDay: 190,
+  weeklyGoalMinutes: 480,
+  topGame: 'Harbor Builder',
+  gamesList: ['Harbor Builder', 'Skyforge Tycoon', 'Neon Obby Rush', 'Mythic Rng', 'Pixel Kitchen'],
+};
+
+/* Deterministic fixed heatmap: weekday (Mon=0) x hour (0..23), example data. */
+function buildHeatmap() {
+  const dayFactor = [0.74, 0.84, 0.42, 0.9, 0.82, 0.7, 1.0];
+  const hourFactor = [
+    0.14, 0.05, 0, 0, 0, 0, 0.04, 0.08,
+    0.16, 0.18, 0.2, 0.22, 0.3, 0.34, 0.38, 0.42,
+    0.5, 0.62, 0.76, 0.88, 0.98, 0.82, 0.56, 0.26,
+  ];
+  const grid = [];
+  for (let d = 0; d < 7; d++) {
+    const row = [];
+    for (let h = 0; h < 24; h++) {
+      let v = Math.round(54 * dayFactor[d] * hourFactor[h] * (0.82 + ((d * 11 + h * 7) % 7) / 22));
+      if (v < 4) v = 0;
+      row.push(v);
+    }
+    grid.push(row);
+  }
+  grid[5][20] = 54; // fixed peak: Saturday 20:00
+  grid[5][21] = 47;
+  grid[5][19] = 44;
+  grid[6][20] = 46;
+  grid[6][19] = 41;
+  let max = 0; let peak = { d: 0, h: 0, v: 0 };
+  for (let d = 0; d < 7; d++) for (let h = 0; h < 24; h++) {
+    if (grid[d][h] > max) { max = grid[d][h]; peak = { d, h, v: grid[d][h] }; }
+  }
+  return { grid, max, peak };
+}
+export const HEATMAP = buildHeatmap();
+export const DAY_SHORT = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+export const DAYS_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+export const HOUR_LABEL = (h) => `${String(h).padStart(2, '0')}:00`;
+
+export const EIGHT_WEEKS = [
+  { week: 'W1', hours: 4.8, activeDays: 5, level: 4 },
+  { week: 'W2', hours: 3.2, activeDays: 4, level: 3 },
+  { week: 'W3', hours: 5.6, activeDays: 6, level: 5 },
+  { week: 'W4', hours: 4.1, activeDays: 4, level: 4 },
+  { week: 'W5', hours: 6.2, activeDays: 6, level: 5 },
+  { week: 'W6', hours: 3.8, activeDays: 4, level: 3 },
+  { week: 'W7', hours: 5.0, activeDays: 5, level: 4 },
+  { week: 'W8', hours: 4.4, activeDays: 5, level: 4 },
+];
+
+export const RECORDS = [
+  { label: 'Longest session', labelDe: 'Längste Sitzung', value: '1h 48m', valueDe: '1h 48m', sub: 'Harbor Builder', subDe: 'Harbor Builder', date: '14 Dec 2026', dateDe: '14. Dez 2026' },
+  { label: 'Best day', labelDe: 'Bester Tag', value: '3h 10m', valueDe: '3h 10m', sub: 'Saturday', subDe: 'Samstag', date: '6 Dec 2026', dateDe: '6. Dez 2026' },
+  { label: 'Best streak', labelDe: 'Beste Serie', value: '18 days', valueDe: '18 Tage', sub: 'Current: 12 days', subDe: 'Aktuell: 12 Tage', date: '30 Nov 2026', dateDe: '30. Nov 2026' },
+  { label: 'Top game', labelDe: 'Top-Spiel', value: '9h 20m', valueDe: '9h 20m', sub: 'Harbor Builder', subDe: 'Harbor Builder', date: 'Since 1 Nov 2026', dateDe: 'Seit 1. Nov 2026' },
+];
+
+/* Fixed example values for the 0.11.0 cards. All example data. */
+export const EXAMPLE_ACHIEVEMENTS = { progress: '3 of 7', progressDe: '3 von 7', pct: 42.9, total: '24 total', totalDe: '24 insgesamt', label: 'Progress', labelDe: 'Fortschritt', catalogue: 'Catalogue', catalogueDe: 'Katalog', earned: ['First Hour', 'Seven-Day Streak', 'Longest Session'] };
+export const EXAMPLE_GOAL = { big: '2h 10m', bigDe: '2h 10m', band: 'left this week', bandDe: 'diese Woche übrig', done: '5h 50m', goal: '8h 00m', pct: 72.9 };
+export const EXAMPLE_STREAK = { current: 14, best: 18, marks: Array.from({ length: 14 }, (_, i) => i + 1) };
+
+export const RADAR_PICKS = [
+  {
+    name: 'Tidepool Tactics', badge: 'New to you', badgeDe: 'Neu für dich',
+    reason: 'Strategy pace fits your 40–60 minute Saturday sessions.',
+    reasonDe: 'Das Strategie-Tempo passt zu deinen 40–60-Minuten-Samstagssitzungen.',
+    match: 'Match: Harbor Builder · session length 50m',
+    matchDe: 'Passt zu: Harbor Builder · Sitzungslänge 50m',
+  },
+  {
+    name: 'Emberkeep', badge: 'New to you', badgeDe: 'Neu für dich',
+    reason: 'Closest genre neighbour to your second most-played sample game.',
+    reasonDe: 'Nächster Genre-Nachbar zu deinem zweithäufigsten Beispielspiel.',
+    match: 'Match: Skyforge Tycoon · shared tags',
+    matchDe: 'Passt zu: Skyforge Tycoon · gleiche Tags',
+  },
+  {
+    name: 'Glasswing Racing', badge: 'New to you', badgeDe: 'Neu für dich',
+    reason: 'Short-session pick for a 36 minute midweek visit.',
+    reasonDe: 'Tipp für kurze Runden bei einem 36-Minuten-Besuch unter der Woche.',
+    match: 'Match: Neon Obby Rush · quick rounds',
+    matchDe: 'Passt zu: Neon Obby Rush · schnelle Runden',
+  },
+];
+
+export const ASK_QA = [
+  {
+    q: 'What does my week look like?',
+    a: 'You counted 5h 00m across 5 active days in this example week. Saturday was your best day at 1h 40m, and Harbor Builder was your top game. Your Pulse Score is 77: very active.',
+  },
+  {
+    q: 'Did I beat last week?',
+    a: 'This example week has 5h 00m of counted play. The sample week before had 4h 10m, so that is +50 minutes. Only finished sessions of 2 minutes or more are used.',
+  },
+  {
+    q: 'When do I usually play?',
+    a: 'In this example, Saturday evening is your strongest window. The busiest single hour is 20:00, followed by weekday evenings after 18:00.',
+  },
+  {
+    q: 'How is my streak doing?',
+    a: 'Your example current streak is 12 days. The best streak in the sample data is 18 days, and today still has time to count.',
+  },
+  {
+    q: 'How is my variety?',
+    a: 'You played 5 different games in this example week. That fills the variety part of the Pulse Score: 20 of 20 points.',
+  },
+  {
+    q: 'Which game should I try next?',
+    a: 'From the example radar picks, Tidepool Tactics is the closest match to your Saturday session length. It is marked new to you, so it would not repeat a played game.',
+  },
+];
+
+export const FRIENDS_PREVIEW = [
+  { name: 'NovaSkies', initial: 'N', level: 18, line: 'Top game: Harbor Builder', stat: '4h 20m this week', note: 'Shared with you' },
+  { name: 'Parkour Crow', initial: 'P', level: 9, line: 'Top game: Neon Obby Rush', stat: '7-day streak', note: 'Shared with you' },
+  { name: 'MintCurrent', initial: 'M', level: 14, line: 'Top game: Skyforge Tycoon', stat: 'Score 71', note: 'Shared with you' },
+];
+
+export const FRIEND_CARDS = [
+  { name: 'Example friend A', initial: 'A', level: 18, line: 'Harbor Builder', stat: '4h 20m', badge: 'Shared stats' },
+  { name: 'Example friend B', initial: 'B', level: 9, line: 'Neon Obby Rush', stat: '7-day streak', badge: 'Shared stats' },
+  { name: 'Example friend C', initial: 'C', level: 14, line: 'Skyforge Tycoon', stat: 'Score 71', badge: 'Shared stats' },
+];
+
+export const WRAPPED = {
+  month: 'Sample month', minutes: 1360, topGame: 'Harbor Builder', topGameMin: 520,
+  bestStreak: 9, bestDay: 'Sat · 3h 10m', topHour: '20:00', newGames: 3, scoreChange: '+8',
+};
+
+export const GLOSSARY = [
+  { term: 'Quick look', def: 'A Roblox visit under 2 minutes. It is counted separately, never as play time.' },
+  { term: 'Counted session', def: 'A finished session of 2 minutes or more, closed at the last time the player was seen in the game.' },
+  { term: 'Pulse Score', def: 'A 0–100 play-habit score: 50 points for time, 30 for consistency, 20 for variety, capped and rounded.' },
+  { term: 'Streak', def: 'Days in a row with at least one counted session. Today counts, and yesterday keeps it alive until today ends.' },
+  { term: 'Example data', def: 'Fixed sample numbers made for this site. They are not a real Roblox account and not live Roblox numbers.' },
+];
+
+/* ------------------------------------------------------------------ */
+/* Profile builder seed                                                */
+/* ------------------------------------------------------------------ */
+export const PROFILE_DEFAULT = {
+  name: 'ExamplePlayer',
+  bio: 'Evening builder. Mostly tycoons, sometimes a quick obby.',
+  games: ['Harbor Builder', 'Skyforge Tycoon', 'Neon Obby Rush'],
+  banner: 'mesh',
+  badges: ['first_hour', 'ten_hours', 'streak_7', 'games_25', 'session_3h'],
+};
+
+export const PROFILE_BANNERS = [
+  { id: 'mesh', label: 'Midnight mesh' },
+  { id: 'grid', label: 'Blueprint grid' },
+  { id: 'deco', label: 'Deco fan' },
+];
+
+/* ------------------------------------------------------------------ */
+/* Quiz                                                                */
+/* ------------------------------------------------------------------ */
+export const QUIZ = {
+  questions: [
+    {
+      id: 'q1', text: 'When do you usually open Roblox?',
+      options: [
+        { text: 'A quick 15 minutes when I get a break', type: 'hopper' },
+        { text: 'A planned evening block', type: 'builder' },
+        { text: 'All weekend, then barely at all on Monday', type: 'marathoner' },
+      ],
+    },
+    {
+      id: 'q2', text: 'Your game list looks most like...',
+      options: [
+        { text: 'One main game, played deeply', type: 'builder' },
+        { text: 'A new game every week', type: 'hopper' },
+        { text: 'A new game every week but in long evening blocks', type: 'marathoner' },
+      ],
+    },
+    {
+      id: 'q3', text: 'A good session ends when...',
+      options: [
+        { text: 'I hit a goal I set for myself', type: 'builder' },
+        { text: 'I have tried something new', type: 'hopper' },
+        { text: 'The clock says three hours', type: 'marathoner' },
+      ],
+    },
+  ],
+  results: {
+    builder: { title: 'The Steady Builder', tag: 'Focused · consistent', text: 'You like one world, one plan and steady progress. In PULSE this would show up as long sessions in a small set of games and a strong consistency bar.' },
+    hopper: { title: 'The Curious Hopper', tag: 'Variety · quick looks', text: 'You chase fresh maps and quick wins. PULSE would show a full variety bar, more different games and plenty of new-to-you picks on radar.' },
+    marathoner: { title: 'The Weekend Marathoner', tag: 'Big blocks · best days', text: 'You save your play for long blocks. PULSE would show taller bars on your best days and a time-heavy score once those sessions finish.' },
+    allrounder: { title: 'The All-Rounder', tag: 'A mix of everything', text: 'You mix focused sessions, new games and big days. PULSE would need a few weeks of real counted sessions to name your pattern.' },
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* FAQ                                                                 */
+/* ------------------------------------------------------------------ */
+export const FAQS = [
+  { q: 'Is PULSE safe for my Roblox account?', a: 'PULSE is read-only: it never buys, trades, joins games, sends Roblox messages or adds Roblox friends.' },
+  { q: 'Does PULSE need my Roblox password?', a: 'No. PULSE never asks for a Roblox password, and public Roblox data needs no sign-in.' },
+  { q: 'Then why does play tracking need a cookie?', a: 'Roblox serves "playing now" presence only to a signed-in session, so the owner can add their own account cookie as a host secret for that one read.' },
+  { q: 'Can PULSE get my Roblox account banned?', a: 'PULSE is built to avoid account actions entirely: one read-only allowlist, no write calls and no automation on Roblox.' },
+  { q: 'Does PULSE join games or send messages for me?', a: 'No. It only reads Roblox data and posts cards or alerts in Discord.' },
+  { q: 'Why does my play time show zero?', a: 'Time counts only after a finished session of 2 minutes or more; an open session is shown as "Not counted yet".' },
+  { q: 'What is a quick look?', a: 'A visit under 2 minutes is counted separately as a quick look, never as play time.' },
+  { q: 'Is PULSE a public bot today?', a: 'Not yet: 0.11.0 is a private bot for the owner\'s server with 23 slash commands, and the public 2.0 version with accounts, friends and /mydata is in build.' },
+  { q: 'How do I add PULSE to my server?', a: 'Press Add PULSE. The invite opens Discord with the bot and applications.commands scopes and permissions 19456: View Channels, Send Messages and Embed Links. PULSE never asks for Administrator, Manage Server or Kick.' },
+  { q: 'Where is my data stored?', a: 'In one local JSON state file with a lock; raw sessions are kept for 12 months (capped at 40,000 rows) and daily totals stay.' },
+  { q: 'Can I delete my data?', a: 'Today the owner controls the single state file and can export sessions as CSV from /settings; 2.0 adds /mydata to list, export and delete your own data.' },
+  { q: 'What are quiet hours?', a: 'Normal alerts are held from 23:00 to 08:00 Berlin; the daily digest is exempt if its time falls inside them.' },
+  { q: 'What is the Pulse Score?', a: 'A 0–100 play-habit score from time (50), consistency (30) and variety (20), using stored counted sessions only.' },
+  { q: 'Does PULSE use AI?', a: '/ask and the AI button on /review try NVIDIA, Gemini, then a keyless endpoint, and fall back to a plain data answer if none replies.' },
+  { q: 'What do /records, /achievements, /goals and /streak show?', a: '/records shows personal bests with dates. /achievements shows badge progress and the 24-badge total. /goals shows daily and weekly targets with time left. /streak shows days in a row with a 14-day mark row in the example.' },
+  { q: 'What is coming in 2.0?', a: 'A full profile, approved friends, wrapped recaps, per-user privacy and /mydata; none of these are live in 0.11.0 yet.' },
+  { q: 'Who can use PULSE?', a: 'PULSE is for players aged 16 and older, and the public 2.0 version keeps a 16+ gate.' },
+  { q: 'Does this site show real player data or a public "now playing"?', a: 'No. Every card, demo and screenshot uses fixed example data. The site never shows a real user\'s data and never a public "now playing" for another person; live presence stays on the owner\'s own private card in Discord.' },
+];
+
+export const FAQ_DE = [
+  { q: 'Ist PULSE sicher für mein Roblox-Konto?', a: 'PULSE liest nur: Es kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Roblox-Nachrichten und fügt keine Roblox-Freunde hinzu.' },
+  { q: 'Braucht PULSE mein Roblox-Passwort?', a: 'Nein. PULSE fragt nie nach einem Roblox-Passwort, und öffentliche Roblox-Daten brauchen keine Anmeldung.' },
+  { q: 'Warum braucht die Spielzeit dann ein Cookie?', a: 'Roblox zeigt „Spielt gerade“ nur mit Anmeldung. Deshalb kann der Inhaber sein eigenes Konto-Cookie als Host-Geheimnis für diesen einen Abruf hinterlegen.' },
+  { q: 'Kann PULSE mein Roblox-Konto sperren lassen?', a: 'PULSE ist so gebaut, dass es auf Roblox gar nicht handelt: eine Nur-Lese-Liste, keine Schreibaufrufe und keine Automatik auf Roblox.' },
+  { q: 'Tritt PULSE Spielen bei oder sendet es Nachrichten für mich?', a: 'Nein. Es liest nur Roblox-Daten und postet Karten oder Alarme in Discord.' },
+  { q: 'Warum zeigt meine Spielzeit null?', a: 'Zeit zählt erst nach einer beendeten Sitzung von 2 Minuten oder mehr. Eine offene Sitzung steht als „Noch nicht gezählt“ da.' },
+  { q: 'Was ist ein kurzer Blick?', a: 'Ein Besuch unter 2 Minuten zählt getrennt als kurzer Blick, nie als Spielzeit.' },
+  { q: 'Ist PULSE heute ein öffentlicher Bot?', a: 'Noch nicht: 0.11.0 ist ein privater Bot für den Server des Inhabers mit 23 Slash-Befehlen. Die öffentliche Version 2.0 mit Konten, Freunden und /mydata ist in Arbeit.' },
+  { q: 'Wie füge ich PULSE zu meinem Server hinzu?', a: 'Drücke auf PULSE hinzufügen. Die Einladung öffnet Discord mit den Berechtigungen bot und applications.commands und den Rechten 19456: Kanäle sehen, Nachrichten senden, Embeds senden. PULSE fragt nie nach Administrator, Server verwalten oder Kick.' },
+  { q: 'Wo werden meine Daten gespeichert?', a: 'In einer lokalen JSON-Datei mit Sperre. Rohe Sitzungen bleiben 12 Monate (höchstens 40.000 Zeilen), Tagessummen bleiben danach erhalten.' },
+  { q: 'Kann ich meine Daten löschen?', a: 'Heute verwaltet der Inhaber die eine Zustandsdatei und kann Sitzungen in /settings als CSV exportieren. 2.0 bringt /mydata zum Auflisten, Exportieren und Löschen deiner eigenen Daten.' },
+  { q: 'Was sind Ruhezeiten?', a: 'Normale Alarme werden von 23:00 bis 08:00 Berliner Zeit zurückgehalten. Der tägliche Digest ist ausgenommen, wenn er in diese Zeit fällt.' },
+  { q: 'Was ist der Pulse Score?', a: 'Ein Wert von 0 bis 100 für Spielgewohnheiten: Zeit (50), Beständigkeit (30) und Vielfalt (20), nur aus gespeicherten gezählten Sitzungen.' },
+  { q: 'Nutzt PULSE KI?', a: '/ask und der KI-Knopf auf /review versuchen NVIDIA, dann Gemini, dann einen kostenlosen Endpunkt und fallen auf eine einfache Datenantwort zurück.' },
+  { q: 'Was zeigen /records, /achievements, /goals und /streak?', a: '/records zeigt persönliche Bestwerte mit Datum. /achievements zeigt Abzeichen-Fortschritt und 24 insgesamt. /goals zeigt Tages- und Wochenziele mit restlicher Zeit. /streak zeigt Tage in Folge, im Beispiel als 14-Tage-Reihe.' },
+  { q: 'Was kommt in 2.0?', a: 'Ein volles Profil, freigegebene Freunde, Wrapped-Rückblicke, Datenschutz pro Nutzer und /mydata. Nichts davon ist in 0.11.0 live.' },
+  { q: 'Wer darf PULSE nutzen?', a: 'PULSE ist für Spieler ab 16 Jahren, und die öffentliche Version 2.0 behält eine 16+-Prüfung.' },
+  { q: 'Zeigt diese Website echte Spielerdaten oder ein öffentliches „Spielt gerade“?', a: 'Nein. Jede Karte, jede Demo und jeder Screenshot nutzt feste Beispieldaten. Die Website zeigt nie Daten eines echten Nutzers und nie ein öffentliches „Spielt gerade“ für eine andere Person. Der Live-Status bleibt auf der eigenen privaten Karte des Inhabers in Discord.' },
+];
+
+/* ------------------------------------------------------------------ */
+/* Changelog, summarised from the real bot CHANGELOG.md                 */
+/* ------------------------------------------------------------------ */
+export const CHANGELOG = [
+  { version: '0.11.0', date: '2026-12-20', title: 'Records, achievements, goals and streak arrive', tag: 'Current live version', items: [
+    'Four new slash commands: /records, /achievements, /goals and /streak. The bot now has 23 live slash commands.',
+    '/records shows personal bests with the date each was set: longest session, best day, best streak and top game.',
+    '/achievements shows badge progress (3 of 7 in the example) and the 24-badge catalogue total, earned from counted sessions only.',
+    '/goals shows daily and weekly targets with the time left this week (2h 10m in the example) and no punishment for a missed day.',
+    '/streak shows the current and best streak with a 14-day mark row in the example. Today counts while it is still today.',
+  ] },
+  { version: '0.10.0', date: '2026-12-20', title: 'Pulse Glass 2 cards arrive', items: [
+    'New private Pulse Glass 2 cards: /pulse, /timeline and /heatmap, all built on the Pulse Core engine.',
+    'Each card uses one shared container, a blue accent, a drawn glyph header, 1–3 short body lines and a "Read only." footer.',
+    '19 slash commands registered. The suite runs 248 tests. No new AI calls.',
+  ] },
+  { version: '0.9.0', date: '2026-12-20', title: 'Pulse Core engine under the hood', items: [
+    'Pure engine for timeline, heatmap, streaks, records, the Pulse Score (50/30/20), goals and the achievement catalogue.',
+    'Shipped behind the scenes with no new commands or card changes in this version.',
+  ] },
+  { version: '0.8.2.1', date: '2026-12-20', title: 'First-call AI provider fix', kind: 'Fixed', items: [
+    'A provider with a key and no active block window is tried on the first call.',
+    'A refused provider is skipped only for its 10-minute block window.',
+  ] },
+  { version: '0.8.2', date: '2026-12-20', title: 'NVIDIA Nemotron joins as first AI provider', items: [
+    'Provider order is NVIDIA, then Gemini, then the free public endpoint, then the plain data answer.',
+    'Gemini default moved to gemini-3.5-flash-lite; /health shows one AI line without any key text.',
+  ] },
+  { version: '0.8.1', date: '2026-12-20', title: 'AI provider recovery fixes', kind: 'Fixed', items: [
+    'Keyless endpoint pauses after a free-limit reply or HTTP 429; refused Gemini keys are skipped for 10 minutes.',
+    'If AI is busy, /ask still shows your data summary.',
+  ] },
+  { version: '0.8.0', date: '2026-12-20', title: 'Ask AI, full review card, PULSE symbols', items: [
+    'New private /ask AI chat from your tracked facts only, with an "Ask again" modal.',
+    'New owner-only /review card with every non-empty section and an "Ask the AI about this" button.',
+    'PULSE\'s own small unicode symbol set replaces emoji on cards.',
+  ] },
+  { version: '0.7.1', date: '2026-12-20', title: 'Presence recovery and the PULSE name', kind: 'Fixed', items: [
+    'Presence error cards show only while presence is failing now, and one missed check shows a quiet retry line.',
+    'Bot brand changed from Lantern to PULSE on every card, error line and doc.',
+  ] },
+  { version: '0.7.0', date: '2026-12-20', title: 'Liquid glass cards and the read-only guard', items: [
+    'Glass card refresh with wide banners, bold titles, thin dividers, glyph accents, code pills and link buttons.',
+    'Hard read-only Roblox guard: one allowlist, GET-only reads, one fixed presence POST, cookie never shown.',
+  ] },
+  { version: '0.6.0', date: '2026-12-20', title: 'Monthly recap, CSV export, record alerts', items: [
+    'Monthly recap card, CSV export from /settings, alerts for new personal records and 7/30-day streak milestones.',
+    'The 50 new features and 50 upgrades plan is complete.',
+  ] },
+  { version: '0.5.0', date: '2026-12-20', title: 'Watchlist, alert controls and weekly recap', items: [
+    'Watch games for public update and visit milestones; switch alert types, DM alerts, snooze and test alerts.',
+    'Weekly recap posts on Sunday at digest time when alerts are on.',
+  ] },
+  { version: '0.4.0', date: '2026-12-20', title: 'News filters and profile history', items: [
+    '/news gains category and keyword filters.',
+    '/profile adds account age, next anniversary and grouped change logs for names, counts, avatar and groups.',
+  ] },
+  { version: '0.3.0', date: '2026-12-20', title: 'Goals, habits and the settings hub', items: [
+    'Daily and weekly play goals with progress bars and a goal-reached alert.',
+    'Stats view for this year, habit summaries, game compare, trending history and the owner /settings hub.',
+  ] },
+  { version: '0.2.0', date: '2026-12-20', title: 'The blue pulse glass theme and /help', items: [
+    'Deep navy, cyan-blue accent and glassy panels across cards, menus and previews.',
+    '/help hub, level and XP, streak, records, monthly spotlight and plain-text bars.',
+  ] },
+  { version: '0.1.2', date: '2026-12-20', title: 'Hosting checklist', kind: 'Docs', items: [
+    'Short checklist for a free 256 MB Node host, plus env-name aliases for application and alert channel.',
+  ] },
+  { version: '0.1.1', date: '2026-12-20', title: 'Presence cookie support', items: [
+    'Optional owner cookie for the one presence read, clear cookie messages and cookie redaction before logs or cards.',
+  ] },
+  { version: '0.1.0', date: '2026-12-20', title: 'First release', items: [
+    'Private tracker for one Roblox player: 12 slash commands, 60-second presence polls, session building, JSON state, optional alerts and a first card system.',
+  ] },
+];
+
+/* ------------------------------------------------------------------ */
+/* Page registry for meta, OG images, sitemap and checks               */
+/* ------------------------------------------------------------------ */
+export const PAGES = [
+  { slug: 'index', path: '/', file: 'index.html', title: 'PULSE — Read-only Roblox tracking in Pulse Glass 2 cards', short: 'Home', desc: 'PULSE is a private, read-only Discord bot that turns your Roblox play into clear cards: status, sessions, streaks, Pulse Score and more. Example data.', kicker: 'READ-ONLY ROBLOX TRACKING FOR DISCORD', ogSub: 'Track your Roblox play. Read Pulse Glass cards.', glyph: '●' },
+  { slug: 'features', path: '/features', file: 'features.html', title: 'Features — PULSE for Discord', short: 'Features', desc: 'Pulse Glass 2 cards, timeline, heatmap, Pulse Score, records, achievements, goals, streaks, radar, AI answers and every live PULSE command. Example data.', kicker: 'WHAT PULSE DOES', ogSub: 'One blue glass system for every Roblox stat.', glyph: '▦' },
+  { slug: 'commands', path: '/commands', file: 'commands.html', title: 'Commands — all 23 PULSE slash commands', short: 'Commands', desc: 'Search all 23 live PULSE slash commands, options and copyable examples. /records, /achievements, /goals and /streak are live. Example data.', kicker: 'COMMAND EXPLORER', ogSub: '23 live commands. /records, /achievements, /goals, /streak.', glyph: '›' },
+  { slug: 'score', path: '/score', file: 'score.html', title: 'Pulse Score calculator — PULSE', short: 'Pulse Score', desc: 'Try the real Pulse Score formula: time 50, consistency 30, variety 20. Example inputs, real formula, live result. Example data.', kicker: 'PULSE SCORE · 0–100', ogSub: 'Example inputs. Real formula. See your score live.', glyph: '●' },
+  { slug: 'playground', path: '/playground', file: 'playground.html', title: 'Playground — PULSE demos with example data', short: 'Playground', desc: 'Play with a sample timeline, an 8-week heatmap, a profile builder, a wrapped card, five card states and a quiz. All example data.', kicker: 'PLAYGROUND · EXAMPLE DATA', ogSub: 'Timeline, heatmap, profile builder, five states. Example data.', glyph: '▦' },
+  { slug: 'discover', path: '/discover', file: 'discover.html', title: 'Radar and Ask AI — PULSE', short: 'Discover', desc: 'See how PULSE radar picks games with a reason and a method line, and six example /ask answers from tracked facts. Example data on this page.', kicker: 'RADAR + ASK AI', ogSub: 'Trending picks with a reason. AI answers from your facts only.', glyph: '↑' },
+  { slug: 'compare', path: '/compare', file: 'compare.html', title: 'Compare — PULSE vs password bots', short: 'Compare', desc: 'An honest comparison: PULSE today, PULSE 2.0 in build, and a generic Roblox bot that asks for your password. Example data on demos.', kicker: 'HONEST COMPARISON', ogSub: 'Read-only by design, not by promise alone.', glyph: '▲' },
+  { slug: 'privacy', path: '/privacy', file: 'privacy.html', title: 'Privacy and the read-only promise — PULSE', short: 'Privacy', desc: 'PULSE never buys, trades, joins games, sends Roblox messages or adds friends. Read what is stored, quiet hours, the 16+ rule and site privacy. Example data.', kicker: 'READ-ONLY PROMISE', ogSub: 'No buying. No trading. No joins. No messages. No friend adds.', glyph: '✓' },
+  { slug: 'setup', path: '/setup', file: 'setup.html', title: 'Setup — from invite to first tracked session', short: 'Setup', desc: 'Three steps from adding PULSE to your server to your first counted session, with real permissions 19456 and example cards. Example data.', kicker: 'SETUP GUIDE', ogSub: 'Three steps to your first counted session.', glyph: '▲' },
+  { slug: 'changelog', path: '/changelog', file: 'changelog.html', title: 'Changelog — PULSE', short: 'Changelog', desc: 'Real PULSE bot versions, newest first, grouped by what you see. Current bot version: 0.11.0 with four new commands. Example data in demos.', kicker: 'CHANGELOG', ogSub: 'Real versions. 0.11.0 adds four new commands.', glyph: '≡' },
+  { slug: 'faq', path: '/faq', file: 'faq.html', title: 'FAQ — PULSE: cookie, safety and 2.0 answers', short: 'FAQ', desc: 'Straight answers about PULSE: cookie safety, ban risk, zero play time, data storage, the real invite link and 2.0. Example data on demos.', kicker: 'QUESTIONS, ANSWERED', ogSub: 'Cookie safety, zero play time, data and 2.0.', glyph: '›' },
+  { slug: 'about', path: '/about', file: 'about.html', title: 'About — PULSE, built by sleepy-classic', short: 'About', desc: 'Who builds PULSE, how this site is made, and where to send a question. No fake team, no trackers, no real user data. Example data only.', kicker: 'ABOUT PULSE', ogSub: 'Built by sleepy-classic. No fake team. No trackers.', glyph: '●' },
+  { slug: 'status', path: '/status', file: 'status.html', title: 'Status — PULSE release version and bot state', short: 'Status', desc: 'Bot version and release status, read from a static status.json file that is updated on release. Current bot version 0.11.0. Example data on demos.', kicker: 'RELEASE STATUS', ogSub: 'Version 0.11.0. Read from status.json on release.', glyph: '▲' },
+  { slug: 'roadmap', path: '/roadmap', file: 'roadmap.html', title: 'Roadmap — PULSE 1.0, 2.0 and ideas beyond', short: 'Roadmap', desc: 'What is live in 0.11.0, what is in build for PULSE 1.0 and 2.0, and 15 ideas beyond 2.0 that are not promises. Example data on demos.', kicker: 'ROADMAP', ogSub: 'Live today. In build next. Ideas beyond 2.0.', glyph: '↑' },
+  { slug: '404', path: '/404', file: '404.html', title: 'Card not found — PULSE', short: '404', desc: 'This PULSE card is not in the deck. Head back to the home page or search the commands. Every demo uses example data.', kicker: '404 · CARD NOT FOUND', ogSub: 'This card is not in the deck.', glyph: '●', noindex: true },
+];
+
+/* Seven German pages: home, features, commands, score, privacy, setup, faq. */
+export const DE_PAGES = [
+  { slug: 'de-index', key: 'index', path: '/de/', file: 'de/index.html', lang: 'de', title: 'PULSE — Roblox-Spielzeit als klare Pulse-Glass-Karten', short: 'Start', desc: 'PULSE ist ein privater Nur-Lese-Discord-Bot, der deine Roblox-Spielzeit in klare Karten fasst. Beispieldaten in jeder Demo.', kicker: 'PRIVATER ROBLOX-TRACKER FÜR DISCORD', ogSub: 'Verfolge dein Roblox-Spiel. Lies Pulse-Glass-Karten.', glyph: '●' },
+  { slug: 'de-features', key: 'features', path: '/de/features', file: 'de/features.html', lang: 'de', title: 'Funktionen — PULSE für Discord', short: 'Funktionen', desc: 'Pulse-Glass-2-Karten, Zeitachse, Heatmap, Pulse Score, Bestwerte, Errungenschaften, Ziele, Serien, Radar, KI und alle 23 Befehle. Beispieldaten.', kicker: 'WAS PULSE KANN', ogSub: 'Ein blaues Glas-System für jede Roblox-Statistik.', glyph: '▦' },
+  { slug: 'de-commands', key: 'commands', path: '/de/commands', file: 'de/commands.html', lang: 'de', title: 'Befehle — alle 23 PULSE-Slash-Befehle', short: 'Befehle', desc: 'Durchsuche alle 23 Live-Befehle von PULSE mit Optionen und Beispielen. /records, /achievements, /goals und /streak sind live. Beispieldaten.', kicker: 'BEFEHLS-EXPLORER', ogSub: '23 Live-Befehle. /records, /achievements, /goals, /streak.', glyph: '›' },
+  { slug: 'de-score', key: 'score', path: '/de/score', file: 'de/score.html', lang: 'de', title: 'Pulse Score Rechner — PULSE', short: 'Pulse Score', desc: 'Probiere die echte Pulse-Score-Formel: Zeit 50, Beständigkeit 30, Vielfalt 20. Beispielwerte, echte Formel, sofortiges Ergebnis. Beispieldaten.', kicker: 'PULSE SCORE · 0–100', ogSub: 'Beispielwerte. Echte Formel. Ergebnis sofort.', glyph: '●' },
+  { slug: 'de-privacy', key: 'privacy', path: '/de/privacy', file: 'de/privacy.html', lang: 'de', title: 'Datenschutz und Nur-Lese-Versprechen — PULSE', short: 'Datenschutz', desc: 'PULSE kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Nachrichten und fügt keine Freunde hinzu. Was gespeichert wird und was nie passiert. Beispieldaten.', kicker: 'NUR-LESE-VERSPRECHEN', ogSub: 'Kein Kaufen. Kein Handeln. Kein Beitritt. Keine Nachricht.', glyph: '✓' },
+  { slug: 'de-setup', key: 'setup', path: '/de/setup', file: 'de/setup.html', lang: 'de', title: 'Einrichtung — vom Einladen bis zur ersten Sitzung', short: 'Einrichtung', desc: 'Drei Schritte von PULSE auf deinem Server bis zur ersten gezählten Sitzung: echte Rechte 19456, klare Hinweise und Beispielkarten. Beispieldaten.', kicker: 'EINRICHTUNG', ogSub: 'Drei Schritte bis zur ersten gezählten Sitzung.', glyph: '▲' },
+  { slug: 'de-faq', key: 'faq', path: '/de/faq', file: 'de/faq.html', lang: 'de', title: 'Häufige Fragen — PULSE: Cookie, Sicherheit und 2.0', short: 'FAQ', desc: 'Klare Antworten zu PULSE: Cookie-Sicherheit, Sperrrisiko, Null-Spielzeit, Speicherung, Einladungslink und 2.0. Beispieldaten in jeder Demo.', kicker: 'FRAGEN, BEANTWORTET', ogSub: 'Cookie-Sicherheit, Null-Spielzeit, Daten und 2.0.', glyph: '›' },
+];
+
+export const NAV_LINKS = [
+  { href: '/features', label: 'Features', key: 'features' },
+  { href: '/commands', label: 'Commands', key: 'commands' },
+  { href: '/score', label: 'Score', key: 'score' },
+  { href: '/playground', label: 'Playground', key: 'playground' },
+  { href: '/discover', label: 'Discover', key: 'discover' },
+  { href: '/setup', label: 'Setup', key: 'setup' },
+  { href: '/faq', label: 'FAQ', key: 'faq' },
+];
+
+export const FOOTER_GROUPS = [
+  { title: 'Product', links: [['Features', '/features'], ['Commands', '/commands'], ['Pulse Score', '/score'], ['Playground', '/playground'], ['Discover', '/discover']] },
+  { title: 'Trust', links: [['Privacy', '/privacy'], ['Read-only promise', '/privacy#promise'], ['Compare', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
+  { title: 'More', links: [['Setup', '/setup'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['About', '/about'], ['GitHub', CONFIG.githubRepo]] },
+];

@@ -1,0 +1,375 @@
+import { EXAMPLE, TIMELINE, HEATMAP, DAY_SHORT, DAYS_LONG, HOUR_LABEL, EIGHT_WEEKS, RECORDS, RADAR_PICKS, ACHIEVEMENTS, EXAMPLE_ACHIEVEMENTS, EXAMPLE_GOAL, EXAMPLE_STREAK } from './data.mjs';
+import { esc, att } from './ui.mjs';
+
+const DE_DAY_SHORT = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+const DE_DAY_LONG = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+const dayIdx = (t) => ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(t.day);
+const shortDay = (t, lang) => (lang === 'de' ? DE_DAY_SHORT[dayIdx(t)] : t.day);
+const longDay = (t, lang) => (lang === 'de' ? DE_DAY_LONG[dayIdx(t)] : t.long);
+function minLabel(min, lang) {
+  if (!min) return '0m';
+  const h = Math.floor(min / 60), m = min % 60;
+  return (h ? h + 'h ' : '') + String(m).padStart(2, '0') + 'm';
+}
+
+/* ---------------------------------------------------------------- */
+/* Pulse Glass 2 card mock — the same markup powers the home demo,   */
+/* the card wall on the playground and the feature page.             */
+/* Every value is fixed example data and says so on the card.        */
+/* ---------------------------------------------------------------- */
+export function gCardPulse(lang = 'en') {
+  const de = lang === 'de';
+  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /pulse' : 'Pulse Glass 2 example card for /pulse'}">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">●</span>PULSE · GLASS 2</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
+  <div class="g-name g-name--big">PULSE</div>
+  <div class="g-score-row">
+    <div>
+      <div class="g-big">${EXAMPLE.score}<small> / 100</small></div>
+      <div class="g-band">${de ? 'Sehr aktive Spielwoche' : 'Very active play week'}</div>
+    </div>
+    <div class="score-orbit" style="--score:${EXAMPLE.score}" aria-hidden="true"><div class="score-orbit__inner"><b>${EXAMPLE.score}</b><span>/100</span></div></div>
+  </div>
+  <div class="g-body">
+    <div class="g-line"><span>${de ? 'Heute bisher' : 'Today so far'}</span><b>1h 40m</b></div>
+    <div class="g-line"><span>${de ? 'Aktuelle Serie' : 'Current streak'}</span><b>${EXAMPLE.streak} ${de ? 'Tage' : 'days'}</b></div>
+    <div>
+      <div class="g-line"><span>${de ? 'Wochenziel' : 'Weekly goal'}</span><b>5h 00m / 8h 00m</b></div>
+      <div class="g-progress" aria-hidden="true"><span style="--p:62.5%"></span></div>
+    </div>
+  </div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Nur Spielgewohnheiten. Kein Gesundheitsrat.' : 'Example data · Play habits only. Not health advice.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+</article>`;
+}
+
+export function gCardTimeline(lang = 'en') {
+  const de = lang === 'de';
+  const rows = TIMELINE.map((t) => {
+    const aria = `${longDay(t, lang)}: ${t.minutes} ${de ? 'Minuten' : 'minutes'}, ${de ? 'Beispieldaten' : 'example data'}`;
+    return `<div class="g-tl-row">
+    <div class="g-tl-row__head"><span>${esc(shortDay(t, lang))}</span><b>${minLabel(t.minutes, lang)}</b></div>
+    <pre class="g-code" aria-label="${att(aria)}">${esc(t.glyphs)}</pre>
+  </div>`;
+  }).join('\n  ');
+  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /timeline' : 'Pulse Glass 2 example card for /timeline'}">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">≡</span>TIMELINE</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
+  <div class="g-name">${de ? 'LETZTE 7 BERLINER TAGE' : 'LAST 7 BERLIN DAYS'}</div>
+  <div>${rows}</div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Kurze Blicke getrennt · 18m offen, noch nicht gezählt.' : 'Example data · Quick looks listed separately · 18m open, not counted yet.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+</article>`;
+}
+
+function heatGlyphRow(d) {
+  return HEATMAP.grid[d].map((v) => (v === 0 ? '·' : v < 18 ? '+' : '■')).join('');
+}
+
+export function gCardHeatmap(lang = 'en') {
+  const de = lang === 'de';
+  const lines = HEATMAP.grid.map((_, d) => `${(de ? DE_DAY_SHORT[d] : DAY_SHORT[d])} ${heatGlyphRow(d)}`).join('\n');
+  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /heatmap' : 'Pulse Glass 2 example card for /heatmap'}">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">▦</span>HEATMAP</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
+  <div class="g-name">${de ? '8 WOCHEN · WOCHENTAG × STUNDE' : '8 WEEKS · WEEKDAY × HOUR'}</div>
+  <pre class="g-code" aria-label="${de ? 'Beispiel-Heatmap als Zeichenraster: Wochentage nach Stunden' : 'Example heatmap glyph grid: weekdays by hour'}">${esc(lines)}</pre>
+  <div class="g-body">
+    <div class="g-line"><span>${de ? 'Aktivste Stunde' : 'Busiest hour'}</span><b>20:00</b></div>
+    <div class="g-line"><span>${de ? 'Aktivster Wochentag' : 'Busiest weekday'}</span><b>${de ? 'Samstag' : 'Saturday'}</b></div>
+  </div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Unter 3 Sitzungen? PULSE sagt es.' : 'Example data · Under 3 sessions? PULSE says so.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+</article>`;
+}
+
+/* /records board: four records, each with the date it was set. */
+export function gCardRecords(lang = 'en') {
+  const de = lang === 'de';
+  const rows = RECORDS.map((r) => `<div class="g-board__row">
+    <div class="g-board__top"><span class="g-board__label">${esc(de ? r.labelDe : r.label)}</span><b>${esc(de ? r.valueDe : r.value)}</b></div>
+    <small class="g-board__date">${esc(de ? r.subDe : r.sub)} · ${esc(de ? r.dateDe : r.date)}</small>
+  </div>`).join('\n  ');
+  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /records: persönliche Bestwerte mit Datum' : 'Pulse Glass 2 example card for /records: personal records with dates'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">↑↑</span>RECORDS</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
+  <div class="g-name">${de ? 'PERSÖNLICHE BESTWERTE' : 'PERSONAL RECORDS'}</div>
+  <div class="g-board">${rows}</div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Das Datum zeigt, wann jeder Bestwert aufgestellt wurde.' : 'Example data · The date shows when each record was set.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+</article>`;
+}
+
+/* /achievements card: "3 of 7" progress and "24 total". */
+export function gCardAchievements(lang = 'en') {
+  const de = lang === 'de';
+  const earned = ['first_hour', 'streak_7', 'games_25'].map((id) => ACHIEVEMENTS.find((a) => a.id === id)).map((a) => `<span class="g-chip">✓ ${esc(de ? a.nameDe : a.name)}</span>`).join('');
+  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /achievements: 3 von 7 Fortschritt, 24 insgesamt' : 'Pulse Glass 2 example card for /achievements: 3 of 7 progress, 24 total'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">✓</span>${de ? 'ERRUNGENSCHAFTEN' : 'ACHIEVEMENTS'}</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
+  <div class="g-name">${de ? 'ERRUNGENSCHAFTEN' : 'ACHIEVEMENTS'}</div>
+  <div class="g-body">
+    <div class="g-line"><span>${esc(de ? EXAMPLE_ACHIEVEMENTS.labelDe : EXAMPLE_ACHIEVEMENTS.label)}</span><b>${esc(de ? EXAMPLE_ACHIEVEMENTS.progressDe : EXAMPLE_ACHIEVEMENTS.progress)}</b></div>
+    <div class="g-progress g-progress--lg" aria-hidden="true"><span style="--p:${EXAMPLE_ACHIEVEMENTS.pct}%"></span></div>
+    <div class="g-line"><span>${esc(de ? EXAMPLE_ACHIEVEMENTS.catalogueDe : EXAMPLE_ACHIEVEMENTS.catalogue)}</span><b>${esc(de ? EXAMPLE_ACHIEVEMENTS.totalDe : EXAMPLE_ACHIEVEMENTS.total)}</b></div>
+  </div>
+  <div class="g-chips">${earned}</div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Nur durch gezählte Sitzungen verdient.' : 'Example data · Earned from counted sessions only.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+</article>`;
+}
+
+/* /goals card: "2h 10m left this week". */
+export function gCardGoals(lang = 'en') {
+  const de = lang === 'de';
+  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /goals: 2h 10m diese Woche übrig' : 'Pulse Glass 2 example card for /goals: 2h 10m left this week'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">▲</span>GOALS</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
+  <div class="g-name">${de ? 'WOCHENZIEL' : 'WEEKLY GOAL'}</div>
+  <div class="g-big g-big--mid">${esc(de ? EXAMPLE_GOAL.bigDe : EXAMPLE_GOAL.big)}</div>
+  <div class="g-band">${esc(de ? EXAMPLE_GOAL.bandDe : EXAMPLE_GOAL.band)}</div>
+  <div class="g-body">
+    <div class="g-line"><span>${de ? 'Bisher gezählt' : 'Counted so far'}</span><b>${EXAMPLE_GOAL.done} / ${EXAMPLE_GOAL.goal}</b></div>
+    <div class="g-progress" aria-hidden="true"><span style="--p:${EXAMPLE_GOAL.pct}%"></span></div>
+    <div class="g-line"><span>${de ? 'Offen' : 'Still open'}</span><b>${esc(de ? EXAMPLE_GOAL.bigDe : EXAMPLE_GOAL.big)}</b></div>
+  </div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Kein Tadel für einen verpassten Tag.' : 'Example data · No punishment for a missed day.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+</article>`;
+}
+
+/* /streak card: a 14-day mark row. */
+export function gCardStreak(lang = 'en') {
+  const de = lang === 'de';
+  const marks = EXAMPLE_STREAK.marks.map((n) => `<span class="g-mark"><b aria-hidden="true">■</b><i>${n}</i></span>`).join('');
+  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /streak: 14 Tage in Folge, 14-Tage-Reihe' : 'Pulse Glass 2 example card for /streak: 14-day streak, 14-day mark row'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">≡</span>STREAK</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
+  <div class="g-name">${de ? 'AKTUELLE SERIE' : 'CURRENT STREAK'}</div>
+  <div class="g-big g-big--mid">${EXAMPLE_STREAK.current}<small> ${de ? 'Tage' : 'days'}</small></div>
+  <div class="g-band">${de ? 'Tage in Folge' : 'days in a row'}</div>
+  <div class="g-marks" role="img" aria-label="${de ? '14-Tage-Reihe: 14 von 14 Tagen gezählt. Beispieldaten.' : '14-day mark row: 14 of 14 days counted. Example data.'}">${marks}</div>
+  <div class="g-body">
+    <div class="g-line"><span>${de ? 'Beste Serie' : 'Best streak'}</span><b>${EXAMPLE_STREAK.best} ${de ? 'Tage' : 'days'}</b></div>
+  </div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Heute zählt, solange heute läuft.' : 'Example data · Today counts while it is still today.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+</article>`;
+}
+
+export function gCardRadar(lang = 'en') {
+  const de = lang === 'de';
+  const picks = RADAR_PICKS.map((p) => `<div class="g-pick">
+    <div class="g-pick__top"><span class="g-pick__name">${esc(p.name)}</span><span class="tag tag--ghost">${esc(de ? p.badgeDe : p.badge)}</span></div>
+    <div class="g-pick__reason">${esc(de ? p.reasonDe : p.reason)}</div>
+    <div class="g-pick__match">${esc(de ? p.matchDe : p.match)}</div>
+  </div>`).join('\n  ');
+  return `<article class="g-card" aria-label="${de ? 'Beispiel-Radarkarte, geplant für 1.0' : 'Example radar card, planned for 1.0'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">↑</span>RADAR</span><span class="tag tag--preview">${de ? '1.0 Vorschau' : '1.0 preview'}</span></div>
+  <div class="g-name">${de ? 'NEU FÜR DICH' : 'NEW TO YOU'}</div>
+  <div>${picks}</div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Geplant für 1.0' : 'Example data · Planned for 1.0'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+</article>`;
+}
+
+/* Digest example card for the playground wall. */
+export function gCardDigest() {
+  return `<article class="g-card" aria-label="Pulse Glass 2 example card: daily digest. Example data.">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">●</span>DAILY DIGEST</span><span class="tag tag--ghost">Private</span></div>
+  <div class="g-name">EXAMPLE DAY</div>
+  <div class="g-big g-big--sm">1h 40m<small> counted today</small></div>
+  <div class="g-body">
+    <div class="g-line"><span>Top game</span><b>Harbor Builder · 64m</b></div>
+    <div class="g-line"><span>Current streak</span><b>12 days</b></div>
+    <div class="g-line"><span>Open play</span><b>18m · not counted yet</b></div>
+  </div>
+  <div class="g-foot"><span>Example data · Quick looks stay separate.</span><b>Read only.</b></div>
+</article>`;
+}
+
+export function cardStack(lang = 'en') {
+  const de = lang === 'de';
+  const tabs = [
+    ['pulse', '/pulse'], ['timeline', '/timeline'], ['heatmap', '/heatmap'], ['records', '/records'], ['radar', '/radar'],
+  ];
+  const panels = [
+    ['pulse', gCardPulse(lang)], ['timeline', gCardTimeline(lang)], ['heatmap', gCardHeatmap(lang)], ['records', gCardRecords(lang)], ['radar', gCardRadar(lang)],
+  ];
+  const tabButtons = tabs.map(([id, label], i) => `<button type="button" class="tab" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${i === 0 ? 'true' : 'false'}" tabindex="${i === 0 ? '0' : '-1'}" data-tab="${id}">${label}</button>`).join('\n      ');
+  const panelHtml = panels.map(([id, html], i) => `<section class="g-panel${i === 0 ? ' is-active' : ''}" id="panel-${id}" role="tabpanel" aria-labelledby="tab-${id}" data-card-panel="${id}"${i === 0 ? ' aria-hidden="false"' : ' aria-hidden="true" inert'}>
+      ${html}
+      </section>`).join('\n      ');
+  return `<div class="device-wrap" id="card-demo">
+  <span class="example-tag example-pop">${de ? 'Beispieldaten' : 'Example data'}</span>
+  <div class="device-orbit" aria-hidden="true"></div>
+  <div class="device" data-card-tabs>
+    <div class="device-top">
+      <span class="device-top__brand"><span class="brand-mark" aria-hidden="true"></span>${de ? 'Pulse-Glass-2-Vorschau' : 'Pulse Glass 2 preview'}</span>
+    </div>
+    <div class="device-tabs" role="tablist" aria-label="${de ? 'Pulse-Glass-2-Beispielkarten' : 'Pulse Glass 2 example cards'}">
+      ${tabButtons}
+    </div>
+    <div class="device-stage">
+      ${panelHtml}
+    </div>
+    <div class="device-foot">
+      <span>${de ? 'Feste Beispieldaten, kein echtes Konto. /radar ist für 1.0 in Arbeit.' : 'Fixed example data, not a real account. /radar is in build for 1.0.'}</span>
+      <a class="link-arrow" href="${de ? '/playground' : '/playground'}">${de ? 'Zum Playground' : 'Open the playground'} <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>`;
+}
+
+/* Seven full example cards for the playground card wall. */
+export function cardWall() {
+  return [
+    { id: 'pulse', title: '/pulse hero', tag: 'Live now · 0.11.0', html: gCardPulse('en') },
+    { id: 'timeline', title: '/timeline week', tag: 'Live now · 0.11.0', html: gCardTimeline('en') },
+    { id: 'digest', title: 'Daily digest', tag: 'Digest sample', html: gCardDigest() },
+    { id: 'records', title: '/records board', tag: 'Live now · 0.11.0', html: gCardRecords('en') },
+    { id: 'achievements', title: '/achievements', tag: 'Live now · 0.11.0', html: gCardAchievements('en') },
+    { id: 'goals', title: '/goals', tag: 'Live now · 0.11.0', html: gCardGoals('en') },
+    { id: 'streak', title: '/streak', tag: 'Live now · 0.11.0', html: gCardStreak('en') },
+  ];
+}
+
+/* Five honest card states, each with its own copy and glyph. */
+export const CARD_STATES = [
+  {
+    id: 'first-day', glyph: '◊', kicker: 'FIRST DAY', name: 'NOTHING COUNTED YET',
+    big: '0m counted',
+    lines: [['Today', 'No counted session yet'], ['What counts', '2 minutes or more, finished']],
+    note: 'Play for 2 minutes or more, then finish the session. A quick look under 2 minutes stays separate. Nothing is lost: today has not ended.',
+    foot: 'First-day state',
+  },
+  {
+    id: 'all-done', glyph: '✓', kicker: 'ALL DONE', name: 'EVERYTHING IS COUNTED',
+    big: '1h 40m counted',
+    lines: [['Today', 'Goal reached'], ['Open sessions', 'None waiting']],
+    note: 'Every finished session is on the card and nothing is waiting to count. Come back tomorrow; today keeps its numbers.',
+    foot: 'All-done state',
+  },
+  {
+    id: 'nothing-found', glyph: '›', kicker: 'NOTHING FOUND', name: 'NO MATCH IN THIS VIEW',
+    big: '0 results',
+    lines: [['Looked for', 'Mythic Rng · last Tuesday'], ['Found', 'No counted session']],
+    note: 'PULSE looked for that game in that window and found nothing. Try a wider window or another spelling. It says what it looked for instead of showing a fake zero.',
+    foot: 'Nothing-found state',
+  },
+  {
+    id: 'error', glyph: '▲', kicker: 'ERROR', name: 'ROBLOX DID NOT ANSWER',
+    big: 'Read failed',
+    lines: [['Reason', 'Presence request timed out'], ['Stored cards', 'Still work']],
+    note: 'PULSE says what failed and why in one line, then offers a retry. A failed read never becomes a zero or an old status.',
+    foot: 'Error state',
+  },
+  {
+    id: 'loading', glyph: '≡', kicker: 'LOADING', name: 'BUILDING YOUR CARD',
+    big: 'One read',
+    lines: [['Step 1', 'Ask Roblox once'], ['Step 2', 'Count finished sessions']],
+    note: 'Wait for this card to finish. If the read fails, it changes to the error state with the reason in plain words.',
+    foot: 'Loading state',
+    loading: true,
+  },
+];
+
+export function stateCards() {
+  return CARD_STATES.map((s) => `<article class="g-card state-card" data-state="${s.id}" aria-label="Example card state: ${att(s.kicker)} (${att(s.foot)}). Example data."${s.loading ? ' aria-busy="true"' : ''}>
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">${s.glyph}</span>${esc(s.kicker)}</span><span class="tag tag--ghost">Example data</span></div>
+  <div class="g-name">${esc(s.name)}</div>
+  <div class="g-big g-big--mid g-big--state">${esc(s.big)}</div>
+  <div class="g-body">
+    ${s.lines.map(([k, v]) => `<div class="g-line"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('\n    ')}
+  </div>
+  ${s.loading ? '<div class="g-skel" aria-hidden="true"><i></i><i></i><i></i></div>' : ''}
+  <p class="state-note">${esc(s.note)}</p>
+  <div class="g-foot"><span>Example data · ${esc(s.foot)}</span><b>Read only.</b></div>
+</article>`).join('\n');
+}
+
+/* ---------------------------------------------------------------- */
+/* Timeline demo                                                     */
+/* ---------------------------------------------------------------- */
+export function timelineDemo() {
+  const max = Math.max(...TIMELINE.map((t) => t.minutes), 1);
+  const buttons = TIMELINE.map((t, i) => {
+    const h = Math.max(5, Math.round((t.minutes / max) * 100));
+    const val = t.minutes ? (t.minutes >= 60 ? Math.floor(t.minutes / 60) + 'h ' + String(t.minutes % 60).padStart(2, '0') : t.minutes + 'm') : '0m';
+    return `<button type="button" class="tl-day" data-index="${i}" aria-pressed="${i === 5 ? 'true' : 'false'}"${t.minutes === 0 ? ' data-zero="true"' : ''} style="--h:${h}%;--i:${i}" aria-label="${esc(t.long)}: ${val}, ${t.sessions} counted sessions, ${t.quickLooks} quick looks. Example data.">
+      <span class="tl-day__val">${val}</span>
+      <span class="tl-day__track" aria-hidden="true"><span class="tl-day__fill"></span></span>
+      <span class="tl-day__label">${esc(t.day)}</span>
+    </button>`;
+  }).join('\n    ');
+  const sat = TIMELINE[5];
+  return `<div class="demo-grid">
+  <div>
+    <div class="tl-chart reveal" id="tl-chart" role="group" aria-label="Example 7-day counted play chart. Pick a day to see its detail.">
+    ${buttons}
+    </div>
+    <p class="small muted mt-8">Tap a bar or use the arrow keys. Heights use sample counted minutes; Wednesday and Sunday are real gaps.</p>
+  </div>
+  <div class="tl-detail" aria-live="polite">
+    <div class="tl-detail__head"><h3 id="tl-day-title">${esc(sat.long)}</h3><span class="tl-detail__total" id="tl-total">1h 40m</span></div>
+    <div class="tl-detail__stats">
+      <div class="tl-stat"><span>Counted sessions</span><b id="tl-sessions">${sat.sessions}</b></div>
+      <div class="tl-stat"><span>Quick looks</span><b id="tl-quick">${sat.quickLooks}</b></div>
+      <div class="tl-stat"><span>Top game</span><b id="tl-top">${esc(sat.top)}</b></div>
+    </div>
+    <p id="tl-note">${esc(sat.note)}</p>
+    <span class="tl-open" id="tl-open">Open play: 18m in an open session. Not counted yet.</span>
+  </div>
+</div>
+<script type="application/json" id="timeline-data">${JSON.stringify(TIMELINE)}</script>`;
+}
+
+/* ---------------------------------------------------------------- */
+/* Heatmap demo (transposed: hours as rows, weekdays as columns)     */
+/* ---------------------------------------------------------------- */
+function heatLevel(v) {
+  if (v <= 0) return 0;
+  return Math.max(1, Math.min(5, Math.ceil((v / HEATMAP.max) * 5)));
+}
+
+function heatBlock(start, end, peak) {
+  const head = `<div class="hm-row" aria-hidden="true"><span class="hm-hour"></span>${DAY_SHORT.map((d) => `<span class="hm-head">${d}</span>`).join('')}</div>`;
+  let rows = '';
+  for (let h = start; h <= end; h++) {
+    let cells = '';
+    for (let d = 0; d < 7; d++) {
+      const v = HEATMAP.grid[d][h];
+      const isPeak = d === peak.d && h === peak.h;
+      const label = `${DAYS_LONG[d]} ${HOUR_LABEL(h)}: ${v} ${v === 1 ? 'minute' : 'minutes'} over 8 weeks. Example data.`;
+      cells += `<button type="button" class="hm-cell${isPeak ? ' is-active' : ''}" data-d="${d}" data-h="${h}" data-v="${v}" data-level="${heatLevel(v)}" tabindex="${isPeak ? '0' : '-1'}" aria-label="${att(label)}"></button>`;
+    }
+    rows += `<div class="hm-row"><span class="hm-hour">${HOUR_LABEL(h)}</span>${cells}</div>`;
+  }
+  return `<div class="hm-block"><div class="hm-block__title">${HOUR_LABEL(start)} – ${HOUR_LABEL(end + 1)}</div><div class="hm-grid">${head}${rows}</div></div>`;
+}
+
+export function heatmapDemo() {
+  const peak = HEATMAP.peak;
+  const maxWeek = Math.max(...EIGHT_WEEKS.map((w) => w.hours));
+  const weeks = EIGHT_WEEKS.map((w) => `<div class="wk" title="${w.week}: ${w.hours} sample hours, ${w.activeDays} active days">
+      <span class="wk__hrs">${w.hours.toFixed(1)}h</span>
+      <span class="wk__track" aria-hidden="true"><span class="wk__fill" style="--h:${Math.round((w.hours / maxWeek) * 100)}%"></span></span>
+      <span class="wk__label">${w.week}</span>
+    </div>`).join('\n    ');
+  return `<div id="heatmap-demo">
+  <div class="hm-blocks">
+    ${heatBlock(0, 11, peak)}
+    ${heatBlock(12, 23, peak)}
+  </div>
+  <div class="hm-legend" aria-label="Colour legend: darker means more sample minutes">
+    <span>Less</span>
+    <span class="hm-legend__swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span>More</span>
+    <span>·</span>
+    <span>Each cell is one weekday and one hour, added up over 8 sample weeks.</span>
+  </div>
+  <div class="hm-detail" aria-live="polite">
+    <span class="hm-detail__slot" id="hm-slot">Saturday · 20:00</span>
+    <span class="hm-detail__mins" id="hm-mins">54 min in this slot over 8 weeks</span>
+    <span class="hm-detail__note" id="hm-note">Example data: 54 sample minutes across 8 weeks. Busiest slot: Saturday 20:00 with 54 min.</span>
+  </div>
+  <div class="hm-summary">
+    <span class="tag tag--ghost">Busiest hour: 20:00</span>
+    <span class="tag tag--ghost">Busiest day: Saturday</span>
+    <span class="tag tag--ghost">8-week grid</span>
+    <span class="example-tag">Example data</span>
+  </div>
+  <div class="mt-16">
+    <h3 style="font-size:1.0625rem;margin-bottom:8px">Eight weeks at a glance</h3>
+    <div class="week-strip" role="img" aria-label="Example 8-week totals: 4.8, 3.2, 5.6, 4.1, 6.2, 3.8, 5.0 and 4.4 hours.">
+    ${weeks}
+    </div>
+  </div>
+</div>
+<script type="application/json" id="heat-data">${JSON.stringify({ max: HEATMAP.max, peak })}</script>`;
+}

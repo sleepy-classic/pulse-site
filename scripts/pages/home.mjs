@@ -1,0 +1,365 @@
+import { EXAMPLE, TIMELINE, ACHIEVEMENTS, FAQS, SITE_VERSION } from '../data.mjs';
+import { esc, att, layout, pageMeta, particles, inviteButton, inviteAskBlock, ctaSection, chips, pixelSvg, linkArrow } from '../ui.mjs';
+import { cardStack } from '../cards.mjs';
+
+/* Split-flap sample board (example data). */
+export function flapBoard(lang = 'en') {
+  const de = lang === 'de';
+  let n = 0;
+  const row = (text) => text.split('').map((ch) => {
+    if (ch === ' ') return '<span class="flap flap--space" aria-hidden="true"> </span>';
+    const idx = n++;
+    return `<span class="flap" style="--n:${idx}" aria-hidden="true">${esc(ch)}</span>`;
+  }).join('');
+  const aria = de
+    ? 'Beispiel-Split-Flap-Tafel: 5 Stunden 0 Minuten gezählt, 12 Tage Serie, Score 77 von 100'
+    : 'Example split-flap board: 5 hours 0 minutes counted, 12 day streak, score 77 out of 100';
+  return `<div class="flap-board" role="group" aria-label="${aria}">
+    <div class="flap-group"><div class="flap-label"><span>${de ? 'Gezählte Spielzeit · Beispielwoche' : 'Counted play · example week'}</span><span>5h 00m</span></div><div class="flap-row" aria-hidden="true">${row('5h 00m')}</div></div>
+    <div class="flap-group"><div class="flap-label"><span>${de ? 'Aktuelle Serie · Beispieldaten' : 'Current streak · example data'}</span><span>12 ${de ? 'Tage' : 'days'}</span></div><div class="flap-row" aria-hidden="true">${row(de ? '12 Tage' : '12 days')}</div></div>
+    <div class="flap-group"><div class="flap-label"><span>${de ? 'Pulse Score · Beispieldaten' : 'Pulse Score · example data'}</span><span>77 / 100</span></div><div class="flap-row" aria-hidden="true">${row('77 / 100')}</div></div>
+  </div>`;
+}
+
+/* Isometric sample chart, drawn inline as SVG (all shades of blue). */
+export function isoSvg(lang = 'en') {
+  const de = lang === 'de';
+  const u = { x: 0.866, y: -0.5 }, v = { x: -0.866, y: -0.5 };
+  const heights = [48, 74, 62, 112, 86];
+  const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  const d = 19;
+  let grid = '';
+  for (let i = 0; i < 6; i++) {
+    const gx = 62 + i * 54;
+    grid += `<line x1="${gx}" y1="228" x2="${gx + 74}" y2="185" stroke="rgba(125,211,252,.18)" stroke-width="1"/>`;
+    grid += `<line x1="${gx - 30}" y1="194" x2="${gx + 48}" y2="237" stroke="rgba(125,211,252,.13)" stroke-width="1"/>`;
+  }
+  let bars = '';
+  heights.forEach((h, i) => {
+    const px = 82 + i * 55, py = 222;
+    const up = { x: 0, y: -h };
+    const P = (a, b) => `${(px + a).toFixed(1)},${(py + b).toFixed(1)}`;
+    const dU = { x: u.x * d, y: u.y * d }, dV = { x: v.x * d, y: v.y * d };
+    const left = [P(0, 0), P(dV.x, dV.y), P(dV.x + up.x, dV.y + up.y), P(up.x, up.y)].join(' ');
+    const right = [P(0, 0), P(dU.x, dU.y), P(dU.x + up.x, dU.y + up.y), P(up.x, up.y)].join(' ');
+    const top = [P(up.x, up.y), P(dU.x + up.x, dU.y + up.y), P(dU.x + dV.x + up.x, dU.y + dV.y + up.y), P(dV.x + up.x, dV.y + up.y)].join(' ');
+    bars += `<g><polygon points="${left}" fill="#1D4ED8"/><polygon points="${right}" fill="#0EA5E9"/><polygon points="${top}" fill="#7DD3FC" stroke="rgba(234,247,255,.55)" stroke-width="1"/><text x="${px}" y="246" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="#BAE6FD">${labels[i]}</text></g>`;
+  });
+  const aria = de
+    ? 'Isometrisches Beispiel-Balkendiagramm für fünf Beispieltage: 48, 74, 62, 112 und 86 Minuten.'
+    : 'Isometric example bar chart for five sample weekdays: 48, 74, 62, 112 and 86 minutes.';
+  return `<figure class="iso-stage" aria-label="${aria}">
+    <svg viewBox="0 0 420 266" role="img" aria-hidden="true" focusable="false">
+      <defs><radialGradient id="isoGlow" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="rgba(56,189,248,.32)"/><stop offset="100%" stop-color="rgba(56,189,248,0)"/></radialGradient></defs>
+      <ellipse cx="210" cy="160" rx="180" ry="102" fill="url(#isoGlow)"/>
+      ${grid}${bars}
+      <text x="404" y="252" text-anchor="end" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="#9DBAD6">${de ? 'BEISPIELDATEN' : 'EXAMPLE DATA'}</text>
+    </svg>
+    <figcaption class="tag tag--ghost">${de ? 'Isometrisches Beispieldiagramm · Beispieldaten' : 'Isometric sample chart · example data'}</figcaption>
+  </figure>`;
+}
+
+/* Wireframe 3D section divider (isometric wire cubes). */
+function wireDivider() {
+  let cubes = '';
+  for (let i = 0; i < 9; i++) {
+    const x = 24 + i * 122, y = 74 + (i % 2 ? -18 : 14);
+    const s = 34;
+    const top = `${x},${y - s} ${x + s},${y} ${x},${y + s} ${x - s},${y}`;
+    cubes += `<g fill="none" stroke="rgba(125,211,252,${i % 3 === 1 ? '.62' : '.34'})" stroke-width="1.2">
+      <polygon points="${top}"/>
+      <polyline points="${x - s},${y} ${x - s},${y + s * 1.15} ${x},${y + s * 2.15} ${x + s},${y + s * 1.15} ${x + s},${y}"/>
+      <line x1="${x}" y1="${y + s}" x2="${x}" y2="${y + s * 2.15}"/>
+      <polyline points="${x - s},${y + s * 1.15} ${x},${y + s * 0.2} ${x + s},${y + s * 1.15}" stroke="rgba(56,189,248,.48)"/>
+    </g>`;
+  }
+  return `<div class="wire-divider" aria-hidden="true"><svg viewBox="0 0 1140 180" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs><linearGradient id="wireFade" x1="0" x2="1"><stop offset="0" stop-color="rgba(56,189,248,0)"/><stop offset=".2" stop-color="rgba(125,211,252,.8)"/><stop offset=".8" stop-color="rgba(125,211,252,.8)"/><stop offset="1" stop-color="rgba(56,189,248,0)"/></linearGradient></defs>
+    <line x1="0" y1="116" x2="1140" y2="116" stroke="url(#wireFade)" stroke-width="1.2"/>
+    ${cubes}
+  </svg></div>`;
+}
+
+export function bars7(lang = 'en') {
+  const de = lang === 'de';
+  const max = Math.max(...TIMELINE.map((t) => t.minutes), 1);
+  const short = de ? { Mon: 'Mo', Tue: 'Di', Wed: 'Mi', Thu: 'Do', Fri: 'Fr', Sat: 'Sa', Sun: 'So' } : null;
+  const aria = de
+    ? 'Beispielreihe für 7 Tage: Montag 48 Minuten, Dienstag 36, Mittwoch 0, Donnerstag 62, Freitag 54, Samstag 100, Sonntag 0.'
+    : 'Example 7-day strip: Monday 48 minutes, Tuesday 36, Wednesday 0, Thursday 62, Friday 54, Saturday 100, Sunday 0.';
+  return `<div class="bars7 reveal" role="img" aria-label="${aria}">
+    ${TIMELINE.map((t, i) => `<div class="bar7" data-zero="${t.minutes === 0}" data-today="${t.day === 'Sat'}" style="--h:${Math.max(t.minutes ? 6 : 4, Math.round((t.minutes / max) * 100))}%;--i:${i}">
+      <span class="bar7__track" aria-hidden="true"><span class="bar7__fill"></span></span>
+      <span class="bar7__day" aria-hidden="true">${esc(short ? short[t.day] : t.day)}</span>
+    </div>`).join('')}
+  </div>`;
+}
+
+export function homePage() {
+  const meta = pageMeta('index');
+  const body = `
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-atmos" aria-hidden="true">
+    <div class="hero-mesh"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="blob blob--a"></div>
+    <div class="blob blob--b"></div>
+    <div class="blob blob--c"></div>
+    ${particles(18, 11)}
+    <div class="dots-edge dots-edge--bottom"></div>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Private Roblox tracking for Discord</span>
+      <h1 class="hero-title" id="hero-title">
+        <span class="hero-line"><span class="k-word" style="--i:0">Track</span> <span class="k-word" style="--i:1">your</span></span>
+        <span class="hero-line"><span class="k-word" style="--i:2">Roblox</span> <span class="k-word" style="--i:3">play.</span></span>
+        <span class="hero-line"><span class="k-word" style="--i:4">Read</span> <span class="k-word grad-text" style="--i:5">Pulse</span> <span class="k-word grad-text" style="--i:6">Glass</span> <span class="k-word grad-text" style="--i:7">cards.</span></span>
+      </h1>
+      <p class="hero-sub">PULSE is a private, read-only Discord bot that turns your play status, sessions, records, goals and streaks into one clean card. No password. No game actions. No emoji.</p>
+      <div class="hero-cta-row">
+        <div class="btn-row hero-actions">
+          ${inviteButton('Add PULSE to your server', 'btn btn--primary btn--lg')}
+          <a class="btn btn--ghost btn--lg" href="#card-demo">Try the live card demo <span class="arr" aria-hidden="true">↓</span></a>
+        </div>
+        ${inviteAskBlock('en')}
+      </div>
+      <div class="hero-facts">
+        <span class="hero-fact">Read-only Roblox guard</span>
+        <span class="hero-fact">23 slash commands live</span>
+        <span class="hero-fact">Public 2.0 in build</span>
+      </div>
+    </div>
+    ${cardStack('en')}
+  </div>
+</section>
+
+<section class="section section--tight" id="promise" aria-labelledby="promise-title">
+  <div class="wrap">
+    <div class="section-head section-head--split reveal-group" style="margin-bottom:20px">
+      <div class="stack" style="gap:8px"><span class="eyebrow">The read-only promise</span><h2 id="promise-title">It reads. It never acts.</h2></div>
+      <div class="section-head__more"><p class="small muted" style="max-width:46ch">Every Roblox request passes one allowlist in code. No buying, no trades, no launches, no messages, no friend requests.</p><a class="link-arrow" href="/privacy">Read the privacy page <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="promise-strip reveal">
+      ${[['No buying', 'Never spends Robux or buys items.'], ['No trading', 'No trades, no catalog writes, no actions.'], ['No joining games', 'Never launches or joins a Roblox game.'], ['No Roblox messages', 'Never sends chats or private messages.'], ['No friend adds', 'Never adds friends or sends requests.']].map(([t, d]) => `<div class="promise" title="${att(d)}"><span class="promise__x" aria-hidden="true">×</span><span>${esc(t)}</span></div>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--mesh" id="features" aria-labelledby="features-title">
+  <div class="dots-edge dots-edge--top" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px">
+        <span class="eyebrow">What you get</span>
+        <h2 id="features-title" class="kinetic-scroll"><span class="k-word" style="--i:0">One</span> <span class="k-word" style="--i:1">blue</span> <span class="k-word" style="--i:2">glass</span> <span class="k-word" style="--i:3">system</span> <span class="k-word" style="--i:4">for</span> <span class="k-word" style="--i:5">every</span> <span class="k-word" style="--i:6">stat.</span></h2>
+      </div>
+      <div class="section-head__more"><p class="lead">Pulse Glass 2 is the card system. Pulse Core is the engine. Pulse Glass cards share one container, one blue accent and one plain-English voice.</p><a class="link-arrow" href="/features">See all features <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="feature-grid reveal-group">
+      <article class="feature-tile holo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●</span><span class="tag">Live now</span></div>
+        <h3>Pulse Score</h3>
+        <p>A 0–100 play-habit score you can check: time 50, consistency 30, variety 20. No mystery maths, no health claims.</p>
+        <a class="feature-tile__link" href="/score">Try the calculator <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▦</span><span class="tag">Live now</span></div>
+        <h3>Pulse Glass 2 cards</h3>
+        <p>Private /pulse, /timeline, /heatmap and /records cards built on one shared glass container with a drawn glyph header.</p>
+        <a class="feature-tile__link" href="/features#pulse-glass">See the card gallery <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">Live now</span></div>
+        <h3>Timeline + heatmap</h3>
+        <p>Seven Berlin days as honest rows, or eight weeks by weekday and hour. Gaps stay gaps, quick looks stay separate.</p>
+        <a class="feature-tile__link" href="/playground#heatmap">Play with the demos <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">›</span><span class="tag">Live now</span></div>
+        <h3>Ask AI</h3>
+        <p>Ask about your own tracked facts in plain English. If every AI provider is busy, a plain data answer still comes back.</p>
+        <a class="feature-tile__link" href="/discover#ask">Read six example answers <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑↑</span><span class="tag">Live now</span></div>
+        <h3>Records, goals + streaks</h3>
+        <p>Four new private cards: bests with dates, badge progress with 24 total, the time left this week and a 14-day mark row.</p>
+        <a class="feature-tile__link" href="/features#records-goals">See the four new cards <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑</span><span class="tag tag--preview">1.0 preview</span></div>
+        <h3>Radar picks</h3>
+        <p>Trending games with a reason line and a method line, so a new-game pick is never a black box.</p>
+        <a class="feature-tile__link" href="/discover#radar">See sample picks <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+  ${wireDivider()}
+</section>
+
+<section class="section section--deep" id="week" aria-labelledby="week-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Example data · your week</span><h2 id="week-title">Your week, in one glance.</h2></div>
+      <div class="section-head__more"><p class="lead">A daily digest card, a seven-day strip and a split-flap sample board. Fixed example numbers, clear labels, real formats.</p></div>
+    </div>
+    <div class="week-grid">
+      <div class="digest-card reveal">
+        <div class="digest-head"><span class="digest-title">Daily Digest · example day</span><span class="example-tag">Example data</span></div>
+        <div class="digest-h">1h 40m counted today</div>
+        <p class="small muted" style="max-width:44ch">Saturday in the sample week. One 18m open play stays “not counted yet”.</p>
+        <div class="digest-lines">
+          <div class="digest-line"><b>Top game</b><span>Harbor Builder · 64m counted, plus 36m Pixel Kitchen</span></div>
+          <div class="digest-line"><b>Streak</b><span>12 days current · 18 days best in the sample</span></div>
+          <div class="digest-line"><b>On this day</b><span>A sample memory: two sessions, 1h 10m, saved in the digest</span></div>
+          <div class="digest-line"><b>Radar</b><span>1 sample pick ready: Tidepool Tactics, new to you</span></div>
+        </div>
+        <div class="week-bars">
+          ${bars7('en')}
+        </div>
+        <p class="small muted mt-8">What your week looks like · example week: 5h 00m across 5 active days. Example data.</p>
+      </div>
+      <div class="glass panel reveal" style="display:grid;gap:16px;align-content:start">
+        <div class="tag-row" style="justify-content:space-between"><h3 style="font-size:1.3rem">Split-flap sample board</h3><span class="example-tag">Example data</span></div>
+        <p class="small muted">Rolling sample counter: <strong data-countup="300">300</strong> sample minutes this week. Tiles flip in on scroll; they are not live numbers.</p>
+        ${flapBoard('en')}
+        <hr class="neon-line">
+        <div class="btn-row"><a class="btn btn--ghost btn--sm" href="/playground#timeline">Open the 7-day timeline demo <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="score-preview" aria-labelledby="score-preview-title">
+  <div class="wrap">
+    <div class="blueprint reveal">
+      <div class="blueprint__inner">
+        <div class="stack" style="gap:14px">
+          <span class="eyebrow">Pulse Score · example inputs, real formula</span>
+          <h2 id="score-preview-title" class="kinetic-scroll" style="font-size:clamp(1.85rem,4.2vw,2.9rem)"><span class="k-word" style="--i:0">A</span> <span class="k-word" style="--i:1">score</span> <span class="k-word" style="--i:2">you</span> <span class="k-word" style="--i:3">can</span> <span class="k-word" style="--i:4">check</span> <span class="k-word" style="--i:5">line</span> <span class="k-word" style="--i:6">by</span> <span class="k-word" style="--i:7">line.</span></h2>
+          <p>No hidden weighting. Time is capped at 2 hours per local day and 7 hours per week. Only finished sessions of 2 minutes or more count.</p>
+          <div class="formula-box">
+            <div class="formula-box__label">The real formula · src/core/pulse-score.js</div>
+            <code><span class="c">round</span>(
+  <span class="m">50</span> × min(weeklyCappedSec, <span class="m">25200</span>) / <span class="m">25200</span>
++ <span class="m">30</span> × activeDays / <span class="m">7</span>
++ <span class="m">20</span> × min(distinctGames, <span class="m">5</span>) / <span class="m">5</span>
+)</code>
+          </div>
+          <div class="weight-list" aria-label="Pulse Score weights">
+            <div class="weight-row"><span>Time</span><div class="weight-track" aria-hidden="true"><span style="--w:100%"></span></div><b>50</b></div>
+            <div class="weight-row"><span>Consistency</span><div class="weight-track" aria-hidden="true"><span style="--w:60%"></span></div><b>30</b></div>
+            <div class="weight-row"><span>Variety</span><div class="weight-track" aria-hidden="true"><span style="--w:40%"></span></div><b>20</b></div>
+          </div>
+          <div class="btn-row"><a class="btn btn--primary" href="/score">Open the calculator <span class="arr" aria-hidden="true">→</span></a><span class="tag tag--ghost">Example score: 77</span></div>
+        </div>
+        ${isoSvg('en')}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mesh" id="achievements" aria-labelledby="ach-title">
+  <div class="dots-edge dots-edge--bottom" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Achievements · live in 0.11.0</span><h2 id="ach-title">24 milestones. Zero invented badges.</h2></div>
+      <div class="section-head__more"><p class="lead">The /achievements command is live with a 24-badge catalogue in Pulse Core. Each badge comes from stored counted sessions only. Eight example badges are shown here.</p><span class="example-tag">8 of 24 shown · example data</span></div>
+    </div>
+    <div class="pixel-strip reveal-group">
+      ${ACHIEVEMENTS.slice(0, 8).map((a) => `<article class="pixel-badge"><span class="pixel-art" aria-hidden="true">${pixelSvg(a.pattern)}</span><div><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p><span class="pixel-badge__meta">${esc(a.target)}</span></div></article>`).join('\n      ')}
+    </div>
+    <p class="small muted mt-12">The example /achievements card shows 3 of 7 progress and 24 total. <a href="/playground#wall">See it on the card wall</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="setup-preview" aria-labelledby="setup-preview-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Setup · three steps</span><h2 id="setup-preview-title">Three steps. No guesswork.</h2></div>
+      <div class="section-head__more"><p class="lead">From invite to your first counted session. Permissions stay minimal and no privileged intent is needed.</p><a class="link-arrow" href="/setup">Open the setup guide <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="steps reveal-group">
+      <article class="step"><span class="step__geom step__geom--circle" aria-hidden="true"></span><span class="step__num">01</span><h3>Add PULSE to your server</h3><p>The invite asks for View Channels, Send Messages and Embed Links only (permissions 19456). No Administrator, no Manage Server, no Kick. No Message Content intent.</p>${linkArrow('/setup#invite', 'See the invite details')}</article>
+      <article class="step"><span class="step__geom step__geom--square" aria-hidden="true"></span><span class="step__num">02</span><h3>Run /help and /today</h3><p>Public Roblox cards work without a cookie. Play tracking needs the owner's own account cookie for the one presence read, stored as a host secret and never printed.</p>${chips(['/help', '/today'])}</article>
+      <article class="step"><span class="step__geom step__geom--tri" aria-hidden="true"></span><span class="step__num">03</span><h3>Finish one 2+ minute session</h3><p>Then run /week, /timeline or /pulse. An open session stays “Not counted yet” until it ends; gaps never get filled with guesses.</p>${linkArrow('/playground#timeline', 'See a sample 7-day timeline')}</article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep" id="feels" aria-labelledby="feels-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Before PULSE · with PULSE</span><h2 id="feels-title">From guessing to a glass card.</h2></div>
+      <div class="section-head__more"><p class="lead">A retro tape for the old way, a four-panel comic for the first twenty seconds. The comic is an example story, not a user quote.</p></div>
+    </div>
+    <div class="ba-grid">
+      <article class="vhs reveal" aria-label="Before PULSE: retro VHS style panel">
+        <div class="vhs__osd"><b>● REC</b><span>Before PULSE · tape 01</span></div>
+        <h3>Was I playing? For how long? No idea.</h3>
+        <p>Scattered memory and vibes. No timeline, no streak, no honest zero. Just a blur of sessions you cannot check.</p>
+        <div class="vhs__tape"><span class="tag tag--ghost">No timeline</span><span class="tag tag--ghost">No streak</span><span class="tag tag--ghost">No proof</span></div>
+      </article>
+      <div class="comic-wrap reveal" aria-label="Comic strip: your first 20 seconds with PULSE">
+        <div class="comic-head"><h3>Your first 20 seconds with PULSE</h3><span class="tag tag--ghost">4 panels · example story</span></div>
+        <div class="comic-grid">
+          <article class="comic-panel"><span class="comic-panel__num">Panel 01 · 0–5 sec</span><h4>Add PULSE</h4><p>Invite with three small permissions. No Administrator. No Message Content intent.</p><div class="comic-art"><span class="comic-bubble">“No password.”</span></div></article>
+          <article class="comic-panel"><span class="comic-panel__num">Panel 02 · 5–10 sec</span><h4>Run /help</h4><p>Open the topic menu and see the real 23 commands. Start with /today.</p><div class="comic-art"><span class="comic-glyph" aria-hidden="true">›</span></div></article>
+          <article class="comic-panel"><span class="comic-panel__num">Panel 03 · 10–15 sec</span><h4>Finish a session</h4><p>Time counts only after 2 minutes. An open play shows “Not counted yet”.</p><div class="comic-art" aria-hidden="true"><span class="comic-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:92%"></i><i style="height:70%"></i></span></div></article>
+          <article class="comic-panel"><span class="comic-panel__num">Panel 04 · 15–20 sec</span><h4>Read your first card</h4><p>Today, streak, top game. Then set a target in /settings and let PULSE watch.</p><div class="comic-art"><span class="comic-bubble">“That is 1h 40m.”</span></div></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="two-point-oh" aria-labelledby="two-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.0 · in build</span><h2 id="two-title">Profile, friends and wrapped are next.</h2></div>
+      <div class="section-head__more"><p class="lead">Not live in 0.11.0 yet. The cards below are clearly marked samples. Private stays private: a connection will need approval from both people.</p><a class="link-arrow" href="/roadmap">See the full roadmap <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="two-col">
+      <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, coming in 2.0, example data">
+        <div class="wrapped-top"><span class="wrapped-kicker">Wrapped · sample month</span><span class="tag tag--preview">Coming in 2.0</span></div>
+        <div class="wrapped-big">22h 40m</div>
+        <p class="wrapped-sub">counted in this example month. Top game: Harbor Builder, 8h 40m. Built only from example data, never predictions.</p>
+        <div class="wrapped-grid">
+          <div class="wrapped-stat"><span>Best streak</span><b>9 days</b></div>
+          <div class="wrapped-stat"><span>Best day</span><b>Sat · 3h 10m</b></div>
+          <div class="wrapped-stat"><span>Top hour</span><b>20:00</b></div>
+          <div class="wrapped-stat"><span>New games</span><b>3</b></div>
+          <div class="wrapped-stat"><span>Score change</span><b>+8 points</b></div>
+          <div class="wrapped-stat"><span>Top game</span><b>Harbor Builder</b></div>
+        </div>
+        <div class="wrapped-foot"><span class="example-tag">Example data</span><a class="link-arrow" href="/playground#wrapped">Open the sample wrapped <span class="arr" aria-hidden="true">→</span></a></div>
+      </article>
+      <div class="profile-frame friends-frame reveal" aria-label="Friends teaser, coming in 2.0, example cards">
+        <span class="deco-corner deco-corner--tl" aria-hidden="true"></span><span class="deco-corner deco-corner--tr" aria-hidden="true"></span><span class="deco-corner deco-corner--bl" aria-hidden="true"></span><span class="deco-corner deco-corner--br" aria-hidden="true"></span>
+        <div style="padding:8px;display:grid;gap:12px">
+          <div class="tag-row" style="justify-content:space-between"><span class="eyebrow">Friends · 2.0</span><span class="tag tag--preview">Friends only, example data</span></div>
+          ${[['Example friend A', 'A', 'Level 18 · Harbor Builder', '4h 20m this week'], ['Example friend B', 'B', 'Level 9 · Neon Obby Rush', '7-day streak'], ['Example friend C', 'C', 'Level 14 · Skyforge Tycoon', 'Score 71']].map(([name, ini, meta, stat]) => `<div class="friend-card"><div class="friend-card__top"><span class="avatar-disc" aria-hidden="true">${ini}</span><div><h4>${esc(name)}</h4><span class="friend-card__meta">${esc(meta)}</span></div></div><p>${esc(stat)} · shared with you in this example</p></div>`).join('')}
+          <p class="small muted">Friends only, example data. Connections need approval from both. Users choose which stats are visible; private stays private. No live status on the site: PULSE never shows a public “now playing” for another person.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mesh" id="home-faq" aria-labelledby="home-faq-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Straight answers</span><h2 id="home-faq-title">No password. No write calls. No surprises.</h2></div>
+      <div class="section-head__more"><a class="btn btn--ghost btn--sm" href="/faq">Read all ${FAQS.length} answers <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="faq-list reveal-group">
+      ${FAQS.slice(0, 4).map((f, i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><div class="faq-item__body"><p>${esc(f.a)}</p></div></details>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+${ctaSection('en')}
+`;
+  return layout(meta, { body, activeKey: 'index', scripts: ['pulse.js'] });
+}

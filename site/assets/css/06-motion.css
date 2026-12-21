@@ -1,0 +1,109 @@
+/* PULSE site — 06 motion, reveal states, small-screen polish, reduced motion */
+@keyframes pulseRing{0%{transform:scale(.88);opacity:.85}72%{opacity:0}100%{transform:scale(1.62);opacity:0}}
+@keyframes blobA{0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}50%{transform:translate3d(5vw,4vh,0) scale(1.08) rotate(14deg)}100%{transform:translate3d(-2vw,7vh,0) scale(.96) rotate(-10deg)}}
+@keyframes blobB{0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}50%{transform:translate3d(-6vw,6vh,0) scale(1.1) rotate(-16deg)}100%{transform:translate3d(2vw,-3vh,0) scale(.94) rotate(9deg)}}
+@keyframes blobC{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-5vw,-5vh,0) scale(1.12)}100%{transform:translate3d(5vw,2vh,0) scale(.95)}}
+@keyframes drift{0%{transform:translate3d(0,0,0);opacity:.32}100%{transform:translate3d(var(--dx,14px),var(--dy,-22px),0);opacity:.72}}
+@keyframes wordIn{from{opacity:0;transform:translate3d(0,.62em,0) rotate(1.8deg)}to{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}}
+@keyframes cardIn{from{opacity:0;transform:translate3d(0,10px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes menuIn{from{opacity:0;transform:translate3d(0,-8px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes scan{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,480%,0)}}
+@keyframes flapIn{from{opacity:.15;transform:perspective(420px) rotateX(-68deg)}to{opacity:1;transform:perspective(420px) rotateX(0deg)}}
+@keyframes softPulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes driftCue{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,5px,0)}}
+
+/* JS-gated reveal states: with no JS, everything stays visible. */
+.js .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s var(--ease-soft),transform .65s var(--ease);will-change:transform,opacity}
+.js .reveal.is-in{opacity:1;transform:translate3d(0,0,0)}
+.js .reveal-group{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s var(--ease-soft),transform .6s var(--ease);will-change:transform,opacity}
+.js .reveal-group.is-in{opacity:1;transform:translate3d(0,0,0)}
+.js .hero-title .k-word{opacity:0;transform:translate3d(0,.62em,0) rotate(1.8deg);animation:wordIn .78s var(--ease) forwards;animation-delay:calc(120ms + var(--i,0) * 62ms);will-change:transform,opacity}
+.js .hero-sub,.js .hero-actions,.js .hero-facts{animation:wordIn .7s var(--ease) both;animation-delay:.48s}
+.js .hero-actions{animation-delay:.58s}
+.js .hero-facts{animation-delay:.68s}
+.js .device-wrap{animation:cardIn .9s var(--ease) both;animation-delay:.24s}
+.js .kinetic-scroll .k-word{display:inline-block;opacity:0;transform:translate3d(0,.55em,0) rotate(1.2deg);transition:opacity .55s var(--ease-soft),transform .72s var(--ease);transition-delay:calc(var(--i,0) * 46ms);will-change:transform,opacity}
+.js .kinetic-scroll.is-in .k-word{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}
+.js .bars7 .bar7__fill{transform:scaleY(.04);transform-origin:center bottom;transition:transform .72s var(--ease);transition-delay:calc(var(--i,0) * 52ms)}
+.js .bars7.is-in .bar7__fill,.js .is-in .bars7 .bar7__fill{transform:scaleY(1)}
+.js .flap-board .flap{animation:flapIn .5s var(--ease) both;animation-delay:calc(120ms + var(--n,0) * 42ms)}
+.js .tl-day__fill{transform:scaleY(.08);transform-origin:center bottom;transition:transform .55s var(--ease);transition-delay:calc(var(--i,0) * 40ms)}
+.js .tl-chart.is-in .tl-day__fill{transform:scaleY(1)}
+.js .tl-day[data-zero="true"] .tl-day__fill{transform:none}
+.vhs__osd b{display:inline-flex;align-items:center;gap:6px;animation:softPulse 2.4s var(--ease-soft) infinite}
+.device:hover .device-orbit{transform:rotate(-4deg) scale(1.02)}
+.device-orbit{transition:transform .6s var(--ease)}
+
+/* Small-screen polish */
+@media (max-width:420px){
+  .device{padding:8px;border-radius:28px}
+  .device-top{padding:3px 4px 8px}
+  .device-tabs{gap:5px;padding:4px;border-radius:14px}
+  .tab{font-size:.8125rem;padding:7px 8px;min-height:40px}
+  .g-card{padding:15px 12px 12px 16px;border-radius:18px}
+  .g-name{font-size:1.2rem}
+  .g-name--big{font-size:1.35rem}
+  .g-code{font-size:.8125rem;padding:7px 7px;line-height:1.34}
+  .g-foot{font-size:.75rem}
+  .g-tl-row__head{font-size:.75rem}
+  .device-foot{font-size:.8125rem;padding:9px 4px 1px}
+  .example-pop{right:0;top:-10px}
+  .flap{min-width:24px;height:38px;font-size:1.15rem;padding:0 5px}
+  .flap--word{font-size:.8125rem;padding-inline:8px}
+  .flap-row{gap:4px}
+  .step__num{margin-bottom:22px}
+  .tl-day__track{height:126px}
+  .tl-day__val{font-size:.75rem}
+  .tl-day__label{font-size:.75rem}
+  .tl-chart{gap:4px;padding:10px 6px 6px}
+  .hm-block{padding:8px}
+  .hm-row{grid-template-columns:2.25rem repeat(7,minmax(0,1fr));gap:3px}
+  .hm-hour,.hm-head{font-size:.75rem}
+  .hm-cell{height:26px;border-radius:6px}
+  .profile-card__body{padding:0 12px 14px}
+  .profile-stage__label{gap:6px}
+  .btn--lg{min-height:50px;padding:13px 18px;font-size:1rem}
+  .neo-cta{box-shadow:7px 7px 0 var(--ink-800),10px 10px 0 rgba(56,189,248,.35)}
+  .search-box{padding-left:10px}
+  .filter-chip{font-size:.875rem;padding:8px 10px}
+  .band-row{grid-template-columns:56px minmax(0,1fr);gap:4px 10px}
+  .band-row__pts{grid-column:2;font-size:.75rem}
+}
+@media (max-width:360px){
+  .brand{font-size:1.08rem;letter-spacing:.1em}
+  .brand-mark{width:26px;height:26px}
+  .menu-toggle{padding:8px 11px;font-size:.875rem}
+  .hero-facts{gap:6px 12px}
+  .tl-detail__stats{grid-template-columns:1fr}
+  .pixel-strip{grid-template-columns:1fr}
+  .profile-game{grid-template-columns:24px minmax(0,1fr) auto;gap:6px}
+  .g-score-row{gap:8px}
+  .score-orbit{width:76px;height:76px}
+  .score-orbit__inner{width:60px;height:60px}
+  .score-orbit__inner b{font-size:1.25rem}
+}
+
+/* Desktop pointer polish */
+@media (hover:hover) and (min-width:1100px){
+  .device-wrap{transform:perspective(1200px) rotateY(-3deg) rotateX(1.2deg);transform-style:preserve-3d;transition:transform .6s var(--ease)}
+  .device-wrap:hover{transform:perspective(1200px) rotateY(0deg) rotateX(0deg)}
+  .js .device-wrap{animation:cardIn .9s var(--ease) both;animation-delay:.24s}
+}
+
+/* Reduced motion: everything static and fully visible. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:.001ms!important;transition-delay:0ms!important}
+  .blob,.particle,.vhs::after,.brand-mark::before,.vhs__osd b{animation:none!important}
+  .particles{transform:none!important}
+  .js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}
+  .js .hero-title .k-word,.js .hero-sub,.js .hero-actions,.js .hero-facts,.js .device-wrap,.js .kinetic-scroll .k-word{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+  .js .bars7 .bar7__fill,.js .tl-day__fill,.js .tl-chart.is-in .tl-day__fill,.js .tl-day[data-zero="true"] .tl-day__fill{transform:none!important;transition:none!important}
+  .js .flap-board .flap{animation:none!important;opacity:1!important;transform:none!important}
+  .g-panel.is-active,.quiz-result{animation:none!important;opacity:1!important;transform:none!important}
+  .mobile-nav{animation:none!important}
+  .device-wrap{transform:none!important}
+  .gauge-fill,.part__bar span{transition:none!important}
+  .hm-cell:hover{transform:none}
+  .vhs::after{display:none}
+}

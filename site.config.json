@@ -1,0 +1,13 @@
+{
+  "siteName": "PULSE",
+  "siteUrl": "https://pulse-li3x7n.freebuff.site",
+  "previewUrl": "https://pulse-li3x7n-preview.freebuff.site",
+  "githubRepo": "https://github.com/sleepy-classic/pulse-site",
+  "issuesUrl": "https://github.com/sleepy-classic/pulse-site/issues",
+  "inviteUrl": "https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=bot+applications.commands&permissions=19456",
+  "invitePermissions": "19456",
+  "inviteScopes": "bot applications.commands",
+  "botVersion": "0.11.0",
+  "botReleaseDate": "2026-12-20",
+  "siteVersion": "2.0.0"
+}

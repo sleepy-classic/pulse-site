@@ -1,0 +1,419 @@
+import { COMMANDS, COMMAND_CATS, PLANNED_COMMANDS, SCORE_BANDS } from '../data.mjs';
+import { esc, att, layout, pageMeta, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, ctaSection } from '../ui.mjs';
+import { gCardRecords, gCardAchievements, gCardGoals, gCardStreak, gCardRadar } from '../cards.mjs';
+
+const ASCII_LOGO = String.raw`
+ ____  _   _ _     ____ _____
+|  _ \| | | | |   / ___| ____|
+| |_) | | | | |   \___ \  _|
+|  __/| |_| | |___ ___) | |___
+|_|    \___/|_____|____/|_____|`;
+
+/* ---------------------------------------------------------------- */
+/* FEATURES                                                          */
+/* ---------------------------------------------------------------- */
+const SHOTS = [
+  {
+    id: 'pulse-glass', glyph: '●', tag: 'Pulse Glass 2 · live now',
+    title: 'One card. Your whole week in focus.',
+    text: 'The /pulse hero card is built on the Pulse Core engine. It shows your Pulse Score out of 100, the band word, today so far, your current streak and goal progress when a goal is set. Everything sits in one shared glass container with a blue accent, a drawn glyph header and a plain “Read only.” footer.',
+    points: ['23 slash commands live in 0.11.0.', 'Pulse Score weights: time 50, consistency 30, variety 20.', 'Private card. “Play habits only. Not health advice.”'],
+    images: [['/assets/img/card-pulse.webp', 'Example Pulse Glass 2 /pulse card showing score 77, 1h 40m today and a 12-day streak. Example data.']],
+    links: [['/score', 'Try the score calculator'], ['/#card-demo', 'Switch cards on the home page']],
+  },
+  {
+    id: 'timeline-heatmap', glyph: '≡', tag: 'Timeline + heatmap · live now',
+    title: 'Seven days, eight weeks, zero invented minutes.',
+    text: '/timeline shows the last 7 Berlin days as a row of text blocks with total time per day, gaps kept as gaps and quick looks listed separately. /heatmap adds an 8-week grid plus a weekday-by-hour grid, the busiest hour and weekday in words, and a plain “Not enough play time yet” line when data is sparse.',
+    points: ['Quick looks under 2 minutes never count as play time.', 'Open plays stay “Not counted yet”.', 'Phone-first rows fit without wrapping or clipping.'],
+    images: [['/assets/img/card-timeline.webp', 'Example /timeline card showing seven Berlin days with text-block bars and gaps. Example data.'], ['/assets/img/card-heatmap.webp', 'Example /heatmap card with a weekday by hour glyph grid. Example data.']],
+    links: [['/playground#timeline', 'Try the timeline demo'], ['/playground#heatmap', 'Try the heatmap demo']],
+  },
+  {
+    id: 'radar', glyph: '↑', tag: 'Radar · in build for 1.0',
+    title: 'Radar picks are next in line.',
+    text: '/radar is the one command still in build for 1.0. It will show trending picks with a reason line and a method line, so a suggestion never feels like a black box. The example card here is a preview, not a live card.',
+    points: ['Radar compares public trending data with your own played list.', 'Every pick names the match in a method line.', 'The preview card is marked “1.0 preview” and uses example data here.'],
+    images: [['/assets/img/card-radar.webp', 'Example /radar preview card with three sample picks and reason lines. Example data.']],
+    links: [['/discover#radar', 'See the radar method'], ['/roadmap', 'See what is in build']],
+  },
+  {
+    id: 'ask-profile', glyph: '›', tag: 'Ask + profile · live now',
+    title: 'Ask your own facts. Meet your public Roblox face.',
+    text: '/ask is a private AI chat that answers only from your tracked facts. It tries NVIDIA, then Gemini, then a free public endpoint, and falls back to a plain data answer when nothing answers. /profile shows what Roblox publishes publicly about the tracked account, with change logs for names, counts, avatar and groups.',
+    points: ['AI requests never include the cookie, tokens, file paths or other members.', 'Identical questions are cached for 10 minutes.', 'Unavailable Roblox answers are named, never shown as a fake zero.'],
+    images: [['/assets/img/card-ask.webp', 'Example /ask card with a sample question and plain-English sample answer. Example data.'], ['/assets/img/card-profile.webp', 'Example profile preview card in an art deco blue frame. Example data.']],
+    links: [['/discover#ask', 'Read six example answers'], ['/playground#profile', 'Build an example profile']],
+  },
+];
+
+const NEW_BLOCKS = [
+  {
+    id: 'records', glyph: '↑↑', name: 'records', title: 'Records with dates',
+    text: 'Your personal bests on one board: longest session, best day, best streak and top game. Each record shows the date it was set, so a big number always has a when.',
+  },
+  {
+    id: 'achievements', glyph: '✓', name: 'achievements', title: 'Achievements with real progress',
+    text: 'Badge progress and the full catalogue total. In the example card: 3 of 7 progress and 24 total. Badges come only from stored counted sessions, never from guesses.',
+  },
+  {
+    id: 'goals', glyph: '▲', name: 'goals', title: 'Goals with time left',
+    text: 'Daily and weekly target progress in one card. The example shows 2h 10m left this week. A missed day is never punished, and open plays count only after they finish.',
+  },
+  {
+    id: 'streak', glyph: '≡', name: 'streak', title: 'Streaks as a mark row',
+    text: 'Days in a row with at least one counted session. The card shows a 14-day mark row plus current and best streak. Today counts while it is still today, and yesterday keeps it alive.',
+  },
+];
+
+function featuresPage() {
+  const meta = pageMeta('features');
+  const body = `
+${pageHero({
+    eyebrow: 'Features', title: 'Every Roblox stat. One blue glass system.',
+    lead: 'PULSE turns read-only Roblox data into a small set of cards you can read on a phone in seconds. Here is what is live in 0.11.0, and what is marked in build for 1.0.',
+    crumbs: crumbs([['Home', '/'], ['Features', '/features']]),
+    extra: `<div class="page-hero__actions">${inviteButton('Add PULSE to your server', 'btn btn--primary')}${linkArrow('/commands', 'Search all 23 commands')}</div><div class="tag-row"><span class="tag">Live version 0.11.0</span><span class="tag tag--ghost">23 commands</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Read-only guard</span></div>`,
+  })}
+<section class="section section--tight" aria-label="Feature gallery">
+  <div class="wrap">
+    <div class="shot-list">
+      ${SHOTS.map((s, i) => `<article class="shot-row reveal${i === 0 ? ' is-in' : ''}" id="${s.id}">
+        <div class="shot-copy">
+          <div class="tag-row"><span class="tag-row"><span class="tag${s.tag.includes('build') ? ' tag--preview' : ''}">${esc(s.tag)}</span></span><span class="glyph glyph--sm" aria-hidden="true">${esc(s.glyph)}</span></div>
+          <h2>${esc(s.title)}</h2>
+          <p>${esc(s.text)}</p>
+          <ul class="shot-points">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+          <div class="btn-row">${s.links.map(([href, label], j) => `<a class="btn ${j === 0 ? 'btn--primary' : 'btn--ghost'} btn--sm" href="${href}">${esc(label)} <span class="arr" aria-hidden="true">→</span></a>`).join('')}</div>
+        </div>
+        <div class="shot-frame${s.images.length > 1 ? ' shot-frame--pair' : ''}">
+          ${s.images.map(([src, alt]) => `<img src="${src}" alt="${att(alt)}" width="390" height="520" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async">`).join('')}
+        </div>
+      </article>`).join('\n      ')}
+    </div>
+    <p class="small muted mt-16">All screenshots on this page are local WebP images of the site's own HTML/CSS Pulse Glass 2 mocks, built from fixed example data. They are not screenshots of a real Discord account.</p>
+  </div>
+</section>
+
+<section class="section section--tight" id="records-goals" aria-labelledby="progress-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">New in 0.11.0</span><h2 id="progress-title">Records, achievements, goals and streaks.</h2></div>
+      <div class="section-head__more"><p class="lead">Four new private cards in the same Pulse Glass 2 style. Every one is a live command today. The cards below are live HTML with fixed example data.</p><span class="example-tag">Example data</span></div>
+    </div>
+    <div class="grid grid--4 feature-blocks reveal-group">
+      ${NEW_BLOCKS.map((b) => `<article class="info-card holo" id="${b.id}">
+        <div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">${esc(b.glyph)}</span><span class="tag">Live now</span></div>
+        <h3 class="mt-12">/${esc(b.name)}</h3>
+        <p class="small muted" style="margin-top:-4px">${esc(b.title)}</p>
+        <p class="mt-8">${esc(b.text)}</p>
+        <div class="mt-12">${chips(['/' + b.name])}</div>
+      </article>`).join('\n      ')}
+    </div>
+    <div class="wall-grid wall-grid--cards wall-grid--four reveal-group mt-16" aria-label="Four new example cards, all example data">
+      ${gCardRecords('en')}
+      ${gCardAchievements('en')}
+      ${gCardGoals('en')}
+      ${gCardStreak('en')}
+    </div>
+    <p class="small muted mt-12">Every card above says example data on its face. Nothing here is a real Roblox account, and the site never shows a public “now playing” for another person.</p>
+  </div>
+</section>
+
+<section class="section section--deep" id="commands-overview" aria-labelledby="cmd-overview-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Every live command</span><h2 id="cmd-overview-title">${COMMANDS.length} live commands. One glass tile each.</h2></div>
+      <div class="section-head__more"><p class="lead">Each command answers with one card. Activity commands work for members in the owner's server and in the owner's DMs. Owner commands stay private.</p>${linkArrow('/commands', 'Open the command explorer')}</div>
+    </div>
+    <div class="cmd-tile-grid reveal-group">
+      ${COMMANDS.map((c) => `<article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--ghost">${esc(c.catLabel)}</span><span class="tag${c.access === 'Owner only' ? ' tag--preview' : ''}">${esc(c.access)}</span></div></div></article>`).join('\n      ')}
+    </div>
+    <div class="section-head" style="margin-top:48px;margin-bottom:18px"><span class="eyebrow">In build for 1.0</span><h2 style="font-size:clamp(1.6rem,3.6vw,2.3rem)">One more is coming. Not live yet.</h2></div>
+    <div class="planned-grid reveal-group">
+      ${PLANNED_COMMANDS.map((c) => `<article class="cmd-tile cmd-tile--planned"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--preview">${esc(c.stage)}</span><span class="tag tag--ghost">Not live in 0.11.0</span></div></div></article>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--mesh" aria-labelledby="layers-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Under the glass</span><h2 id="layers-title">Three layers. One promise.</h2></div>
+      <div class="section-head__more"><p class="lead">A hard read-only guard, a pure data engine, and a card system that says what it means in plain English.</p></div>
+    </div>
+    <div class="grid grid--3 reveal-group">
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><h3 class="mt-12">The guard</h3><p>Every Roblox request passes one allowlist in code. GET-only reads, plus one fixed presence POST that Roblox requires. Off-list URLs never reach fetch, and the cookie is never printed.</p><p><a href="/privacy">Read the privacy page</a></p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">≡</span><h3 class="mt-12">The engine</h3><p>Pulse Core is pure and testable: timelines, heatmaps, streaks, records, goals, the 24-badge catalogue and the Pulse Score. It uses stored counted plays only and never invents a missing minute.</p><p><a href="/score">Open the score calculator</a></p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">The voice</h3><p>One blue accent. Drawn text symbols. No emoji, no exclamation marks, no guessed numbers. Failures start with “Roblox did not answer” and give the reason in one line.</p><p><a href="/changelog">Read the real changelog</a></p></article>
+    </div>
+    <div class="ascii-panel reveal" aria-label="ASCII art PULSE logo in a terminal-style panel">
+      <div class="ascii-panel__bar"><span class="ascii-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>pulse --read-only</span><span class="tag tag--ghost">ASCII art</span></div>
+      <pre aria-hidden="true">${ASCII_LOGO}</pre>
+      <p class="ascii-panel__line">23 live commands · 0 write calls · 1 allowlist · example data only</p>
+    </div>
+  </div>
+</section>
+
+${ctaSection('en')}
+`;
+  return layout(meta, { body, activeKey: 'features' });
+}
+
+/* ---------------------------------------------------------------- */
+/* COMMANDS (shared by the English and German command explorers)     */
+/* ---------------------------------------------------------------- */
+export function commandCard(c, lang = 'en') {
+  const de = lang === 'de';
+  const t = de && c.de ? c.de : null;
+  const catLabel = t ? t.catLabel : c.catLabel;
+  const access = t ? t.access : c.access;
+  const visibility = t ? t.visibility : c.visibility;
+  const line = t ? t.line : c.line;
+  const note = t ? t.note : c.note;
+  const optTexts = t && t.optionsDe ? t.optionsDe : c.options.map((o) => o.text);
+  const search = [c.name, catLabel, c.access, access, line, note, visibility, c.catLabel, c.line, c.note, ...c.options.map((o) => o.name + ' ' + o.text), ...optTexts].join(' ').toLowerCase();
+  const privateCard = /Always private|Immer privat/.test(visibility);
+  const copyOpts = de ? { copied: 'Kopiert', failed: 'Auswählen und kopieren' } : {};
+  return `<article class="command-card" data-command="${esc(c.name)}" data-cat="${esc(c.cat)}" data-search="${att(search)}" aria-labelledby="cmd-${esc(c.name)}">
+  <div class="command-card__head">
+    <span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span>
+    <h2 class="command-card__name" id="cmd-${esc(c.name)}">/${esc(c.name)}</h2>
+    <span class="tag tag--ghost">${esc(catLabel)}</span>
+    <span class="tag${privateCard ? ' tag--solid' : ''}">${privateCard ? (de ? 'Private Karte' : 'Private card') : (de ? 'Server-Karte' : 'Server card')}</span>
+    <span class="tag${/Owner only|Nur Inhaber/.test(access) ? ' tag--preview' : ''}">${esc(access)}</span>
+  </div>
+  <p class="command-card__desc">${esc(line)}</p>
+  <div class="command-card__opts">${c.options.length ? c.options.map((o, i) => `<span class="option-pill"><b>${esc(o.name)}</b> ${esc(optTexts[i] || o.text)}</span>`).join('') : `<span class="option-pill">${de ? 'Keine Optionen' : 'No options'}</span>`}</div>
+  <div class="command-card__example">${chip(c.example, de ? 'Beispiel kopieren' : 'Copy example', copyOpts)}<span class="tiny-label">${de ? 'Kopierbares Beispiel · nur Beispielwerte' : 'Copyable example · example values only'}</span></div>
+  <p class="command-card__note"><b>${de ? 'Gut zu wissen:' : 'Good to know:'}</b> ${esc(note)} <span class="muted">· ${esc(visibility)}</span></p>
+</article>`;
+}
+
+export function commandExplorer(lang = 'en') {
+  const de = lang === 'de';
+  const catLabel = (c) => (de ? c.labelDe || c.label : c.label);
+  const counts = {};
+  COMMANDS.forEach((c) => { counts[c.cat] = (counts[c.cat] || 0) + 1; });
+  return `<div class="wrap">
+    <div class="explorer-toolbar">
+      <div class="search-box">
+        <span class="search-box__glyph" aria-hidden="true">›</span>
+        <label class="sr-only" for="command-search">${de ? 'Live-Befehle von PULSE durchsuchen' : 'Search live PULSE commands'}</label>
+        <input id="command-search" type="search" placeholder="${de ? 'Befehle, Optionen oder Aufgaben suchen…' : 'Search commands, options or jobs…'}" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="command-search-hint">
+        <button type="button" class="search-clear" id="command-clear" aria-label="${de ? 'Suche leeren' : 'Clear search'}" hidden>×</button>
+        <kbd>Ctrl K</kbd>
+      </div>
+      <p class="sr-only" id="command-search-hint">${de ? 'Ergebnisse aktualisieren sich beim Tippen. Strg K oder Schrägstrich springt zur Suche. Escape leert die Suche.' : 'Results update as you type. Press Control K or slash to focus the search. Press Escape to clear.'}</p>
+      <div class="filter-row" role="group" aria-label="${de ? 'Befehle nach Gruppe filtern' : 'Filter commands by category'}">
+        ${COMMAND_CATS.map((c) => `<button type="button" class="filter-chip" data-filter="${c.id}" aria-pressed="${c.id === 'all' ? 'true' : 'false'}">${esc(catLabel(c))} <span>${c.id === 'all' ? COMMANDS.length : (counts[c.id] || 0)}</span></button>`).join('\n        ')}
+      </div>
+    </div>
+    <div class="results-meta">
+      <span><b id="command-count">${COMMANDS.length} ${de ? 'Live-Befehle' : 'live commands'}</b></span>
+      <span>${de ? 'Zeigt nur Befehle aus Bot 0.11.0. Drücke <span class="mono">Strg K</span> oder <span class="mono">/</span> zum Suchen.' : 'Showing only commands live in bot 0.11.0. Press <span class="mono">Ctrl K</span> or <span class="mono">/</span> to search.'}</span>
+    </div>
+    <p class="sr-only" id="command-status" role="status" aria-live="polite"></p>
+    <div class="cmd-list" id="cmd-list" data-total-label="${de ? '{total} Live-Befehle' : '{total} live commands'}" data-some-label="${de ? '{shown} von {total} Live-Befehlen' : '{shown} of {total} live commands'}" data-one-label="${de ? '1 Befehl angezeigt' : '1 command shown'}" data-many-label="${de ? '{shown} Befehle angezeigt' : '{shown} commands shown'}" data-for-label="${de ? ' für „{q}“' : ' for &quot;{q}&quot;'}">
+      ${COMMANDS.map((c) => commandCard(c, lang)).join('\n      ')}
+    </div>
+    <div class="no-results" id="command-empty" hidden>
+      <span class="glyph" aria-hidden="true">›</span>
+      <h3>${de ? 'Kein Live-Befehl passt dazu.' : 'No live command matches that.'}</h3>
+      <p>${de ? 'Versuche ein kürzeres Wort wie „goal“, „heat“ oder „ask“, oder leere die Filter. Ein Befehl für 1.0 steht direkt darunter.' : 'Try a shorter word like “goal”, “heat” or “ask”, or clear the filters. One command in build for 1.0 is listed just below.'}</p>
+      <button type="button" class="btn btn--primary btn--sm" id="command-empty-reset">${de ? 'Suche und Filter leeren' : 'Clear search and filters'}</button>
+    </div>
+  </div>`;
+}
+
+export function plannedSection(lang = 'en') {
+  const de = lang === 'de';
+  return `<div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'Für 1.0 in Arbeit' : 'In build for 1.0'}</span><h2 id="planned-title">${de ? 'Ein Befehl kommt noch. Noch nicht live.' : 'One command is on the way. Not live yet.'}</h2></div>
+      <div class="section-head__more"><p class="lead">${de ? 'PULSE 0.11.0 hat 23 Live-Befehle. /radar ist das nächste Stück und steht deshalb außerhalb des Live-Explorers. Kein Datum versprochen.' : 'PULSE 0.11.0 is live with 23 commands. /radar is the next piece, so it sits outside the live explorer. No date is promised.'}</p>${linkArrow('/roadmap', de ? 'Zur Roadmap' : 'Read the full roadmap')}</div>
+    </div>
+    <div class="planned-grid reveal-group">
+      ${PLANNED_COMMANDS.map((c) => `<article class="cmd-tile cmd-tile--planned"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(de ? c.lineDe || c.line : c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--preview">${esc(de ? c.stageDe || c.stage : c.stage)}</span><span class="tag tag--ghost">${de ? 'Nicht live in 0.11.0' : 'Not live in 0.11.0'}</span></div></div></article>`).join('\n      ')}
+    </div>
+  </div>`;
+}
+
+function commandsPage() {
+  const meta = pageMeta('commands');
+  const body = `
+${pageHero({
+    eyebrow: 'Command explorer', title: 'Find the command you need.',
+    lead: `${COMMANDS.length} live slash commands in 0.11.0, including four new ones for records, achievements, goals and streaks. Search by name, option or job. Filter by group. Copy any example in one tap. /radar is in build for 1.0 and listed apart.`,
+    crumbs: crumbs([['Home', '/'], ['Commands', '/commands']]),
+    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--preview">${PLANNED_COMMANDS.length} in build</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values.</p>`,
+  })}
+<section class="section section--tight" id="explorer" aria-label="Command search">
+  ${commandExplorer('en')}
+</section>
+
+<section class="section section--deep" id="planned" aria-labelledby="planned-title">
+  ${plannedSection('en')}
+</section>
+
+<section class="section" aria-labelledby="shortcuts-title">
+  <div class="wrap wrap--narrow">
+    <div class="info-card">
+      <span class="eyebrow">Keyboard + copy</span>
+      <h2 id="shortcuts-title" class="mt-8">Shortcuts that work on this page.</h2>
+      <div class="grid grid--2 mt-16">
+        <ul class="clean-list clean-list--arrow">
+          <li><b>Ctrl K</b> or <b>Cmd K</b> jumps to the search box.</li>
+          <li><b>/</b> jumps to search when you are not typing.</li>
+          <li><b>Esc</b> clears the search, then leaves the box.</li>
+        </ul>
+        <ul class="clean-list clean-list--arrow">
+          <li><b>Tab</b> reaches every filter, copy button and card.</li>
+          <li><b>Copy example</b> uses the clipboard and falls back to selection if blocked.</li>
+          <li><b>Example values</b> in chips are marked so nobody mistakes them for live data.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+${ctaSection('en')}
+`;
+  return layout(meta, { body, activeKey: 'commands' });
+}
+
+/* ---------------------------------------------------------------- */
+/* PULSE SCORE                                                       */
+/* ---------------------------------------------------------------- */
+function scorePage() {
+  const meta = pageMeta('score');
+  const body = `
+${pageHero({
+    eyebrow: 'Pulse Score · 0–100', title: 'A score you can check. Every time.',
+    lead: 'Pulse Score is a play-habit score built from stored counted sessions. Time is 50 points, consistency 30 and variety 20. Move the example sliders and watch the real formula answer live.',
+    crumbs: crumbs([['Home', '/'], ['Pulse Score', '/score']]),
+    extra: `<div class="tag-row"><span class="example-tag">Example inputs, real formula</span><span class="tag tag--ghost">Source: src/core/pulse-score.js</span><span class="tag tag--ghost">Play habits only. Not health advice.</span></div>`,
+  })}
+<section class="section section--tight" id="calculator" aria-label="Pulse Score calculator">
+  <div class="wrap">
+    <div class="calc-layout" id="score-calc" data-lang="en">
+      <div class="calc-panel">
+        <div class="tag-row" style="justify-content:space-between;margin-bottom:8px"><h2>Example inputs</h2><span class="example-tag">Example data</span></div>
+        <p>These sliders are not connected to any Roblox account. They use fixed example inputs with the exact Pulse Score function. Time is spread evenly across your chosen active days.</p>
+        <div class="control">
+          <div class="control__label"><label for="score-time">Counted play this week</label><output class="control__value" id="val-time" for="score-time">5h 00m</output></div>
+          <input class="range" type="range" id="score-time" min="0" max="20" step="0.5" value="5" aria-describedby="hint-time">
+          <p class="control__hint" id="hint-time">0–20 hours. Each active day is capped at 2h, then the week at 7h.</p>
+        </div>
+        <div class="control">
+          <div class="control__label"><label for="score-days">Active days this week</label><output class="control__value" id="val-days" for="score-days">5 days</output></div>
+          <input class="range" type="range" id="score-days" min="0" max="7" step="1" value="5" aria-describedby="hint-days">
+          <p class="control__hint" id="hint-days">0–7 days. An active day needs at least one counted session; 7 is full consistency.</p>
+        </div>
+        <div class="control" style="margin-bottom:12px">
+          <div class="control__label"><label for="score-games">Different games</label><output class="control__value" id="val-games" for="score-games">5 games</output></div>
+          <input class="range" type="range" id="score-games" min="0" max="10" step="1" value="5" aria-describedby="hint-games">
+          <p class="control__hint" id="hint-games">0–10 games. 5 games fills variety; a sixth game adds no extra points.</p>
+        </div>
+        <div class="calc-actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="score-example">Load the example week</button>
+          <span class="tiny-label">Example week: 5h, 5 active days, 5 games.</span>
+        </div>
+        <div class="method-line" style="margin-top:16px"><b>Real caps:</b><span>7,200 seconds per local day (2h), then 25,200 seconds per 7-day window (7h). In this calculator, raw minutes are capped by min(minutes, active days × 120, 420).</span></div>
+      </div>
+      <div class="calc-panel" aria-labelledby="live-result-title">
+        <div class="tag-row" style="justify-content:space-between;margin-bottom:6px"><h2 id="live-result-title">Live result</h2><span class="tag">Real formula</span></div>
+        <div class="gauge-wrap" aria-hidden="true">
+          <svg viewBox="0 0 120 120" focusable="false">
+            <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="55%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs>
+            <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+            <circle class="gauge-fill" id="score-gauge-fill" cx="60" cy="60" r="52" stroke="url(#gaugeGrad)" stroke-dasharray="326.73" stroke-dashoffset="75.15"></circle>
+          </svg>
+          <div class="gauge-center"><span class="gauge-num" id="score-num">77</span><span class="gauge-total">/ 100</span></div>
+        </div>
+        <p class="result-band" id="score-band">Very active play week</p>
+        <div class="parts">
+          <div class="part">
+            <div class="part__top"><b>Time · 50 points</b><span class="part__pts" id="part-time-pts">35.71 / 50</span></div>
+            <div class="part__bar" aria-hidden="true"><span id="part-time-bar" style="--ratio:.7143"></span></div>
+          </div>
+          <div class="part">
+            <div class="part__top"><b>Consistency · 30 points</b><span class="part__pts" id="part-days-pts">21.43 / 30</span></div>
+            <div class="part__bar" aria-hidden="true"><span id="part-days-bar" style="--ratio:.7143"></span></div>
+          </div>
+          <div class="part">
+            <div class="part__top"><b>Variety · 20 points</b><span class="part__pts" id="part-games-pts">20.00 / 20</span></div>
+            <div class="part__bar" aria-hidden="true"><span id="part-games-bar" style="--ratio:1"></span></div>
+          </div>
+        </div>
+        <div class="calc-tip" id="calc-tip"><b>Variety is full.</b> 5 games fill the 20 variety points. Time and consistency are both at 71.4%.</div>
+        <div class="formula-live" id="formula-live" aria-label="Formula with current example inputs">round( 50 × 300 / 420 + 30 × 5 / 7 + 20 × 5 / 5 )<br>= round( 35.71 + 21.43 + 20.00 ) = 77</div>
+        <p class="small muted mt-12">Example inputs, real formula. Values are rounded to a whole number only at the end, just like the bot. Play habits only. Not health advice.</p>
+        <p class="sr-only" id="score-announce" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mesh" id="how" aria-labelledby="how-title">
+  <div class="dots-edge dots-edge--top" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="blueprint reveal">
+      <div class="blueprint__inner">
+        <div class="stack" style="gap:14px">
+          <span class="eyebrow">Formula, caps and bands</span>
+          <h2 id="how-title">The exact function, in the open.</h2>
+          <p>PULSE builds the score from the last 7 Berlin day keys. Daily play is capped at 7,200 seconds before the weekly sum, then the week is capped at 25,200 seconds. Only counted sessions of 2 minutes or more are used.</p>
+          <div class="formula-box">
+            <div class="formula-box__label">src/core/pulse-score.js · buildPulseScore</div>
+            <code><span class="c">round</span>(
+  <span class="m">50</span> × min(weeklyCappedSec, <span class="m">25200</span>) / <span class="m">25200</span>
++ <span class="m">30</span> × activeDays / <span class="m">7</span>
++ <span class="m">20</span> × min(distinctGames, <span class="m">5</span>) / <span class="m">5</span>
+)</code>
+          </div>
+          <ul class="score-notes">
+            <li><b>Time (50):</b> daily cap 7,200s, weekly cap 25,200s.</li>
+            <li><b>Consistency (30):</b> 7 active days target.</li>
+            <li><b>Variety (20):</b> 5 different games target.</li>
+            <li>The score is clamped to 0–100 and describes play habits only. It is not health advice.</li>
+          </ul>
+          ${chips(['/pulse', '/today', '/timeline'])}
+        </div>
+        <div class="stack" style="gap:8px">
+          <h3 style="font-size:1.15rem">The five bands</h3>
+          <div class="bands" aria-label="Pulse Score bands">
+            ${SCORE_BANDS.map((b) => `<div class="band-row${b.id === 'very_active' ? ' is-current' : ''}" data-band="${esc(b.label)}"><span class="band-row__range">${b.min}–${b.max}</span><span class="band-row__label">${esc(b.label)}</span><span class="band-row__pts">score ${b.min}–${b.max}</span></div>`).join('\n            ')}
+          </div>
+          <p class="small muted mt-8">Current band highlight follows the live calculator above.</p>
+          <div class="iso-note panel--inset" style="padding:14px;margin-top:8px">
+            <h3 style="font-size:1.05rem;margin-bottom:4px">Worked example</h3>
+            <p class="small">5h 00m counted (300 min, under the 7h cap) + 5 active days + 5 games = round(35.71 + 21.43 + 20.00) = <strong>77</strong>, “Very active play week”.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="counts-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">How PULSE counts</span><h2 id="counts-title">Honest inputs make an honest score.</h2></div>
+      <div class="section-head__more"><p class="lead">Four counting rules keep the number tied to real finished sessions.</p></div>
+    </div>
+    <div class="grid grid--4 reveal-group">
+      <article class="info-card"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">◊</span><h3 class="mt-12">2-minute rule</h3><p>A finished session of 2 minutes or more counts. A visit under 2 minutes is a “quick look” and stays out of play time.</p></article>
+      <article class="info-card"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">▦</span><h3 class="mt-12">Berlin days</h3><p>Day and week boundaries use Europe/Berlin wall-clock time. The 7-day window ends on today's Berlin date.</p></article>
+      <article class="info-card"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">Open plays wait</h3><p>While a session is open, cards show it as “Not counted yet”. Time arrives only from finished sessions.</p></article>
+      <article class="info-card"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">↑</span><h3 class="mt-12">No fake zero</h3><p>If Roblox does not answer, PULSE says so and gives the reason. It never fills a gap with a guess.</p></article>
+    </div>
+  </div>
+</section>
+
+${ctaSection('en')}
+`;
+  return layout(meta, { body, activeKey: 'score', scripts: ['pulse.js', 'demos.js'] });
+}
+
+export { featuresPage, commandsPage, scorePage, inviteAskBlock, gCardRadar };

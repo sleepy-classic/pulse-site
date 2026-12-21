@@ -1,0 +1,113 @@
+/* Tiny zero-dependency static server for local preview. Serves dist/ with a real 404 status.
+   Dev-only OG render routes: GET /_og/<slug> renders the share card, POST /_og/save writes shots/og/<slug>.png. */
+import { createServer } from 'node:http';
+import { readFile, stat, mkdir, writeFile } from 'node:fs/promises';
+import { join, normalize, extname, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PAGES, DE_PAGES } from './data.mjs';
+import { ogHtml } from './og.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = join(ROOT, 'dist');
+const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || '0.0.0.0';
+const OG_META = new Map([...PAGES, ...DE_PAGES].map((p) => [p.slug, p]));
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json',
+};
+
+async function tryFile(path) {
+  try {
+    const st = await stat(path);
+    if (st.isFile()) return path;
+    if (st.isDirectory()) {
+      const idx = join(path, 'index.html');
+      const st2 = await stat(idx);
+      if (st2.isFile()) return idx;
+    }
+  } catch { /* not found */ }
+  return null;
+}
+
+async function readBody(req, limit = 12 * 1024 * 1024) {
+  const chunks = []; let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > limit) throw new Error('payload too large');
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, 'http://localhost');
+    let pathname = decodeURIComponent(url.pathname);
+    if (pathname.includes('\0')) throw new Error('bad path');
+
+    /* Dev-only: OG share card render + save */
+    if (pathname === '/_og' || pathname === '/_og/') {
+      const list = [...OG_META.keys()].map((s) => `<li><a href="/_og/${s}">${s}</a></li>`).join('');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(`<!doctype html><meta charset="utf-8"><title>OG renders</title><ul>${list}</ul>`);
+      return;
+    }
+    if (pathname === '/_og/save' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req));
+      const slug = String(body && body.slug || '');
+      if (!OG_META.has(slug)) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"unknown slug"}'); return; }
+      const b64 = String(body.png || '').replace(/^data:image\/png;base64,/, '');
+      const buf = Buffer.from(b64, 'base64');
+      if (buf.length < 1000 || buf.subarray(1, 4).toString() !== 'PNG') { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"not a png"}'); return; }
+      await mkdir(join(ROOT, 'shots/og'), { recursive: true });
+      await writeFile(join(ROOT, 'shots/og', slug + '.png'), buf);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, slug, bytes: buf.length }));
+      return;
+    }
+    if (pathname.startsWith('/_og/')) {
+      const slug = pathname.slice('/_og/'.length).replace(/\/$/, '');
+      const meta = OG_META.get(slug);
+      if (meta) {
+        const html = ogHtml({ slug: meta.slug, kicker: meta.kicker, ogSub: meta.ogSub, glyph: meta.glyph, lang: meta.lang || 'en', title: meta.title });
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(html);
+        return;
+      }
+    }
+
+    let rel = normalize(pathname).replace(/^([/\\])+/, '');
+    if (rel.startsWith('..')) rel = '';
+    let file = null;
+    const direct = join(DIST, rel);
+    if (!rel) file = await tryFile(join(DIST, 'index.html'));
+    else {
+      file = await tryFile(direct);
+      if (!file && !extname(rel)) file = await tryFile(join(DIST, rel + '.html'));
+      if (!file) file = await tryFile(join(DIST, rel, 'index.html'));
+    }
+    let status = 200;
+    if (!file || rel === '404' || rel === '404.html') { file = join(DIST, '404.html'); status = 404; }
+    const data = await readFile(file);
+    const type = MIME[extname(file).toLowerCase()] || 'application/octet-stream';
+    res.writeHead(status, {
+      'Content-Type': type,
+      'Content-Length': data.length,
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    if (req.method === 'HEAD') { res.end(); return; }
+    res.end(data);
+  } catch (err) {
+    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Server error: ' + (err && err.message ? err.message : 'unknown'));
+  }
+});
+
+server.listen(PORT, HOST, () => {
+  console.log(`PULSE dev server: http://localhost:${PORT} (bound ${HOST}, serving dist/)`);
+});
