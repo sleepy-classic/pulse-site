@@ -76,6 +76,20 @@ const server = createServer(async (req, res) => {
       res.end(JSON.stringify({ ok: true, name, bytes: buf.length }));
       return;
     }
+    /* Dev-only: save a repo screenshot into screenshots/ (390 px motion on/off shots for the glass demo and home) */
+    if (pathname === '/_shot/repo' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req));
+      const name = String(body && body.name || '');
+      if (!/^[a-z0-9-]{3,60}$/.test(name)) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"bad name"}'); return; }
+      const b64 = String(body.png || '').replace(/^data:image\/png;base64,/, '');
+      const buf = Buffer.from(b64, 'base64');
+      if (buf.length < 1000 || buf.subarray(1, 4).toString() !== 'PNG') { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"not a png"}'); return; }
+      await mkdir(join(ROOT, 'screenshots'), { recursive: true });
+      await writeFile(join(ROOT, 'screenshots', name + '.png'), buf);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, name, bytes: buf.length }));
+      return;
+    }
     /* Dev-only: single card render + save */
     if (pathname === '/_card/save' && req.method === 'POST') {
       const body = JSON.parse(await readBody(req));

@@ -71,6 +71,36 @@ export function pixelSvg(pattern = []) {
   return `<svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${rects}</svg>`;
 }
 
+/* Live background (CSS only): gradient glow + two slow drifting blurred shapes + 2% grain.
+   All three moving layers share one 36 s period so they never beat against each other.
+   The layer sits inside the hero or page hero; scripts pause it off screen and on a hidden tab. */
+export function liveBg() {
+  return `<div class="live-bg" aria-hidden="true">
+    <span class="lb-move live-bg__glow"></span>
+    <span class="lb-move live-bg__shape live-bg__shape--a"></span>
+    <span class="lb-move live-bg__shape live-bg__shape--b"></span>
+    <span class="live-bg__grain"></span>
+  </div>`;
+}
+
+/* One SVG refraction map for the liquid-glass tier. One feDisplacementMap, scale 30, sRGB. */
+export function refractDefs() {
+  return `<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>`;
+}
+
+/* Bottom phone dock: one glass bar for a row of drawn glyph links (hidden from 760 px up). */
+export function phoneDock(lang = 'en', activeKey = 'index') {
+  const de = lang === 'de';
+  const items = [
+    ['index', '●', de ? 'Start' : 'Home'],
+    ['features', '▦', de ? 'Funktionen' : 'Features'],
+    ['commands', '›', de ? 'Befehle' : 'Commands'],
+    ['profile', '■', de ? 'Profil' : 'Profile'],
+    ['playground', '≡', 'Playground'],
+  ];
+  return `<nav class="phone-dock lg lg-blur lg-glow" aria-label="${de ? 'Schnellzugriff' : 'Quick links'}">${items.map(([key, glyph, label]) => `<a href="${routeFor(key, lang)}"${key === activeKey ? ' aria-current="page"' : ''}><span class="phone-dock__glyph" aria-hidden="true">${glyph}</span><span>${esc(label)}</span></a>`).join('')}</nav>`;
+}
+
 /* Deterministic particle field; slow float via CSS custom properties. */
 export function particles(count = 18, seed = 7) {
   let s = seed;
@@ -116,9 +146,10 @@ export const DE_CHROME = {
     ['features', 'Funktionen'], ['commands', 'Befehle'], ['profile', 'Profil'], ['friends', 'Freunde'],
     ['history', 'Verlauf'], ['playground', 'Playground'], ['faq', 'FAQ'],
   ],
+  dockLabel: 'Schnellzugriff',
   footerBlurb: 'Privater Nur-Lese-Roblox-Tracker für Discord. Ein blaues Glass-System. Kein Passwort. Keine Spielaktionen. Keine Emoji.',
   footerGroups: [
-    { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Deine erste Minute', '/first-minute'], ['Profil', '/profile'], ['Freunde', '/friends'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
+    { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Deine erste Minute', '/first-minute'], ['Glas- und Tiefen-Demo', '/glass'], ['Profil', '/profile'], ['Freunde', '/friends'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
     { title: 'Vertrauen', links: [['Wie PULSE anders ist', '/different'], ['Datenschutz', '/privacy'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
     { title: 'Mehr', links: [['Einrichtung', '/setup'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['Über PULSE', '/about'], ['GitHub', CONFIG.githubRepo]] },
   ],
@@ -196,7 +227,7 @@ export function header(activeKey, { lang = 'en', chrome = EN_CHROME } = {}) {
     <a href="${enHref}" hreflang="en" lang="en"${lang === 'en' ? ' aria-current="true"' : ''}>EN</a>
     <a href="${deHref}" hreflang="de" lang="de"${lang === 'de' ? ' aria-current="true"' : ''}>DE</a>
   </div>`;
-  return `<header class="site-header">
+  return `<header class="site-header lg lg-blur">
   <div class="wrap nav">
     ${brand(lang)}
     <nav class="nav-links" aria-label="${lang === 'de' ? 'Hauptnavigation' : 'Primary'}">${links}</nav>
@@ -247,12 +278,14 @@ export function layout(meta, { body, lang = 'en', activeKey = meta.key || meta.s
   const jsonLdTag = jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : '';
   return `${head(meta, { lang, ogSlug, titleOverride, descOverride })}
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
+${refractDefs()}
 <a class="skip-link" href="#main">${esc(chrome.skip)}</a>
 ${header(activeKey, { lang, chrome })}
 <main id="main">
 ${body}
 </main>
 ${footer({ lang, chrome, activeKey })}
+${phoneDock(lang, activeKey)}
 ${scripts.map((s) => `<script src="/assets/js/${s}" defer></script>`).join('\n')}
 ${jsonLdTag}
 </body>
@@ -282,6 +315,7 @@ export function ctaSection(lang = 'en') {
 
 export function pageHero({ eyebrow, title, titleHtml, lead, extra = '', wide = false, mesh = true, crumbs = '' }) {
   return `<section class="page-hero${mesh ? ' page-hero--mesh' : ''}${wide ? ' page-hero--wide' : ''}">
+  ${liveBg()}
   <div class="dots-edge dots-edge--top" aria-hidden="true"></div>
   <div class="wrap page-hero__inner">
     ${crumbs}

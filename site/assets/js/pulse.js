@@ -87,41 +87,144 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* Hero particles react to scroll with one transform on the layer. */
-  var parallaxLayers = $all('[data-parallax]');
-  if (parallaxLayers.length && !reduced()) {
-    var pTick = false;
-    var moveLayers = function () {
-      var y = Math.min(window.scrollY || 0, 900);
-      parallaxLayers.forEach(function (layer) { layer.style.transform = 'translate3d(0,' + (y * parseFloat(layer.getAttribute('data-parallax') || '0.08')).toFixed(2) + 'px,0)'; });
-      pTick = false;
+  /* Live background: pause when its section is off screen or the tab is hidden.
+     Hold a still frame for prefers-reduced-motion or saveData. Motion is transform and opacity only. */
+  var liveBgs = $all('.live-bg');
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var stillQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function liveStill() { return saveData || !!(stillQuery && stillQuery.matches); }
+  if (liveBgs.length) {
+    var pageVisible = !document.hidden;
+    var setLive = function (el) {
+      var off = el._inView === false;
+      el.setAttribute('data-live-state', liveStill() ? 'still' : ((!pageVisible || off) ? 'paused' : 'running'));
     };
-    on(window, 'scroll', function () { if (!pTick) { pTick = true; window.requestAnimationFrame(moveLayers); } }, { passive: true });
-    moveLayers();
+    if ('IntersectionObserver' in window) {
+      var lio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { entry.target._inView = entry.isIntersecting; setLive(entry.target); });
+      }, { rootMargin: '40px 0px' });
+      liveBgs.forEach(function (el) { lio.observe(el); setLive(el); });
+    } else {
+      liveBgs.forEach(function (el) { el._inView = true; setLive(el); });
+    }
+    on(document, 'visibilitychange', function () {
+      pageVisible = !document.hidden;
+      liveBgs.forEach(setLive);
+    });
+    if (stillQuery && stillQuery.addEventListener) stillQuery.addEventListener('change', function () { liveBgs.forEach(setLive); });
   }
 
-  /* Small rolling counter (example data), runs once when visible. */
-  if (!reduced() && 'IntersectionObserver' in window) {
-    var counters = $all('[data-countup]');
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target; cio.unobserve(el);
-        var target = parseInt(el.getAttribute('data-countup'), 10) || 0;
-        var start = null; var dur = 900;
-        var step = function (ts) {
-          if (start === null) start = ts;
-          var p = Math.min(1, (ts - start) / dur);
-          var eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(target * eased));
-          if (p < 1) window.requestAnimationFrame(step);
-        };
-        el.textContent = '0';
-        window.requestAnimationFrame(step);
+  /* Pointer glow on glass controls: desktop pointer only, at most 12% alpha. */
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    on(document, 'pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      var target = e.target && e.target.closest ? e.target.closest('.lg-glow') : null;
+      if (!target) return;
+      var rect = target.getBoundingClientRect();
+      var x = (((e.clientX - rect.left) / Math.max(1, rect.width)) * 100).toFixed(1) + '%';
+      var y = (((e.clientY - rect.top) / Math.max(1, rect.height)) * 100).toFixed(1) + '%';
+      if (target._glowRaf) return;
+      target._glowRaf = window.requestAnimationFrame(function () {
+        target._glowRaf = 0;
+        target.style.setProperty('--gx', x);
+        target.style.setProperty('--gy', y);
       });
-    }, { threshold: 0.4 });
-    counters.forEach(function (el) { cio.observe(el); });
+    }, { passive: true });
   }
+
+  /* 3D tilt with glare: pointer only, never scroll. Returns exactly flat on leave or finger lift. */
+  var tiltEls = $all('[data-tilt], .lg-tilt');
+  if (tiltEls.length && !reduced() && !saveData) {
+    var TILT_RX = 4, TILT_RY = 6, TILT_TOUCH = 0.45;
+    tiltEls.forEach(function (card) {
+      var glare = document.createElement('i');
+      glare.className = 'tilt-glare';
+      glare.setAttribute('aria-hidden', 'true');
+      card.appendChild(glare);
+      var active = false, raf = 0, lastX = 0, lastY = 0, touch = false;
+      function apply() {
+        raf = 0;
+        if (!active) return;
+        var rect = card.getBoundingClientRect();
+        var nx = Math.max(-1, Math.min(1, (((lastX - rect.left) / Math.max(1, rect.width)) - 0.5) * 2));
+        var ny = Math.max(-1, Math.min(1, (((lastY - rect.top) / Math.max(1, rect.height)) - 0.5) * 2));
+        var f = touch ? TILT_TOUCH : 1;
+        card.style.setProperty('--rx', (-ny * TILT_RX * f).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', (nx * TILT_RY * f).toFixed(2) + 'deg');
+        card.style.setProperty('--gx', (50 - nx * 34 * f).toFixed(1) + '%');
+        card.style.setProperty('--gy', (50 - ny * 34 * f).toFixed(1) + '%');
+        if (touch) card.style.setProperty('--tz', '6px');
+      }
+      function start(e) {
+        touch = e.pointerType === 'touch';
+        active = true; lastX = e.clientX; lastY = e.clientY;
+        card.classList.add('is-tilting');
+        if (!raf) raf = window.requestAnimationFrame(apply);
+      }
+      function move(e) {
+        if (!active) { if (e.pointerType === 'touch') return; start(e); return; }
+        lastX = e.clientX; lastY = e.clientY;
+        if (!raf) raf = window.requestAnimationFrame(apply);
+      }
+      function end() {
+        if (!active) return;
+        active = false;
+        if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+        card.classList.remove('is-tilting');
+        card.style.removeProperty('--rx'); card.style.removeProperty('--ry');
+        card.style.removeProperty('--tz'); card.style.removeProperty('--gx'); card.style.removeProperty('--gy');
+      }
+      on(card, 'pointerenter', function (e) { if (e.pointerType !== 'touch') start(e); });
+      on(card, 'pointermove', move);
+      on(card, 'pointerdown', function (e) { if (e.pointerType === 'touch') start(e); });
+      on(card, 'pointerleave', end);
+      on(card, 'pointerup', end);
+      on(card, 'pointercancel', end);
+    });
+  }
+
+  /* A number that changes ticks once in 300 to 500 ms and then stops. Nothing counts up on load. */
+  function tickNumber(el, to, dur, format) {
+    if (!el) return;
+    to = Number(to) || 0;
+    var from = parseInt(String(el.textContent).replace(/[^0-9-]/g, ''), 10);
+    if (isNaN(from)) from = to;
+    if (from === to || reduced()) { if (format) el.textContent = format(to); return; }
+    if (el._tickRaf) window.cancelAnimationFrame(el._tickRaf);
+    var ms = Math.max(300, Math.min(500, dur || 380));
+    var startTs = null;
+    var step = function (ts) {
+      if (startTs === null) startTs = ts;
+      var p = Math.min(1, (ts - startTs) / ms);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = Math.round(from + (to - from) * eased);
+      el.textContent = format ? format(val) : String(val);
+      if (p < 1) el._tickRaf = window.requestAnimationFrame(step);
+      else { el.textContent = format ? format(to) : String(to); el._tickRaf = 0; }
+    };
+    el._tickRaf = window.requestAnimationFrame(step);
+  }
+  window.PULSE_TICK = tickNumber;
+
+  /* Spring replay on the glass demo: press Replay to run press, card and sheet springs again. */
+  $all('[data-spring-replay]').forEach(function (btn) {
+    var root = btn.closest('[data-springs]') || document;
+    var tickEl = $('[data-spring-tick]', root);
+    var resetTimer = null;
+    on(btn, 'click', function () {
+      if (reduced() || saveData) return;
+      root.classList.remove('is-replaying');
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { root.classList.add('is-replaying'); });
+      });
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(function () { root.classList.remove('is-replaying'); }, 640);
+      if (tickEl) {
+        var cur = parseInt(tickEl.textContent, 10) || 77;
+        tickNumber(tickEl, cur === 77 ? 78 : 77, 380);
+      }
+    });
+  });
 
   /* Pulse Glass 2 card stack tabs */
   $all('[data-card-tabs]').forEach(function (root) {

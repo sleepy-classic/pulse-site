@@ -30,7 +30,7 @@
 .js .tl-day__fill{transform:scaleY(.08);transform-origin:center bottom;transition:transform .55s var(--ease);transition-delay:calc(var(--i,0) * 40ms)}
 .js .tl-chart.is-in .tl-day__fill{transform:scaleY(1)}
 .js .tl-day[data-zero="true"] .tl-day__fill{transform:none}
-.vhs__osd b{display:inline-flex;align-items:center;gap:6px;animation:softPulse 2.4s var(--ease-soft) infinite}
+.vhs__osd b{display:inline-flex;align-items:center;gap:6px;animation:none}
 .device:hover .device-orbit{transform:rotate(-4deg) scale(1.02)}
 .device-orbit{transition:transform .6s var(--ease)}
 

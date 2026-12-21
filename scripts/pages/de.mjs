@@ -1,5 +1,5 @@
 import { CONFIG, DE_PAGES, COMMANDS, PLANNED_COMMANDS, FAQ_DE, ACHIEVEMENTS, SCORE_BANDS } from '../data.mjs';
-import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, pixelSvg, particles, DE_CHROME } from '../ui.mjs';
+import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, pixelSvg, liveBg, DE_CHROME } from '../ui.mjs';
 import { cardStack, gCardRecords, gCardAchievements, gCardGoals, gCardStreak } from '../cards.mjs';
 import { gCardTrend, gCardThreeNumbers } from '../cards3.mjs';
 import { flapBoard, isoSvg, bars7 } from './home.mjs';
@@ -26,13 +26,11 @@ function deHome() {
   const meta = metaFor('index');
   const body = `
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-atmos" aria-hidden="true">
-    <div class="hero-mesh"></div>
-    <div class="hero-grid-lines"></div>
-    <div class="blob blob--a"></div>
-    <div class="blob blob--b"></div>
-    <div class="blob blob--c"></div>
-    ${particles(18, 11)}
+  <div class="hero-atmos" data-px-scene aria-hidden="true">
+    <div class="px-layer px-layer--mesh" data-speed="1.1" style="--px-amp:18px"><div class="hero-mesh"></div></div>
+    <div class="px-layer px-layer--glow" data-speed="1.22" style="--px-amp:30px"><div class="hero-glow"></div></div>
+    <div class="px-layer px-layer--live" data-speed="1.36" style="--px-amp:44px">${liveBg()}</div>
+    <div class="px-layer px-layer--grid" data-speed="1.5" style="--px-amp:60px"><div class="hero-grid-lines"></div></div>
     <div class="dots-edge dots-edge--bottom"></div>
   </div>
   <div class="wrap hero-grid">
@@ -86,72 +84,78 @@ function deHome() {
       <div class="section-head__more"><p class="lead">Pulse Glass 2 ist das Kartensystem, Pulse Core die Engine. Pulse-Glass-Karten teilen einen Container, einen blauen Akzent und eine klare Sprache.</p><a class="link-arrow" href="/de/features">Alle Funktionen ansehen <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="feature-grid reveal-group">
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●</span><span class="tag">Jetzt live</span></div>
         <h3>Pulse Score</h3>
         <p>Ein Wert von 0 bis 100 für Spielgewohnheiten, den du prüfen kannst: Zeit 50, Beständigkeit 30, Vielfalt 20. Keine geheime Rechnung, kein Gesundheitsrat.</p>
         <a class="feature-tile__link" href="/de/score">Zum Rechner <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▦</span><span class="tag">Jetzt live</span></div>
         <h3>Pulse-Glass-2-Karten</h3>
         <p>Private Karten /pulse, /timeline, /heatmap und /records auf einem gemeinsamen Glass-Container mit gezeichnetem Glyph-Kopf.</p>
         <a class="feature-tile__link" href="/de/features#pulse-glass">Zur Karten-Galerie <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">Jetzt live</span></div>
         <h3>Zeitachse + Heatmap</h3>
         <p>Sieben Berliner Tage als ehrliche Reihen oder acht Wochen nach Wochentag und Stunde. Lücken bleiben Lücken, kurze Blicke bleiben getrennt.</p>
         <a class="feature-tile__link" href="/playground#heatmap">Mit den Demos spielen <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">›</span><span class="tag">Jetzt live</span></div>
         <h3>KI fragen</h3>
         <p>Frag in klarer Sprache nach deinen eigenen verfolgten Fakten. Wenn jede KI ausfällt, kommt trotzdem eine einfache Datenantwort.</p>
         <a class="feature-tile__link" href="/discover#ask">Sechs Beispielantworten lesen <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑↑</span><span class="tag">Jetzt live</span></div>
         <h3>Bestwerte, Ziele + Serien</h3>
         <p>Vier neue private Karten: Bestwerte mit Datum, Abzeichen-Fortschritt mit 24 insgesamt, Restzeit diese Woche und eine 14-Tage-Reihe.</p>
         <a class="feature-tile__link" href="/de/features#records-goals">Die vier neuen Karten ansehen <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Radar-Vorschläge</h3>
         <p>Trendende, kommende, bewertete und Stichwort-Vorschläge, jeder mit Begründung und Methodenzeile. So bleibt kein Vorschlag ein Rätsel.</p>
         <a class="feature-tile__link" href="/discover#radar">Radar-Vorschläge ansehen <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Dein PULSE-Profil</h3>
         <p>Eine Heldenkarte mit Banner, Bio, Lieblingsspiel, Levelbalken, Abzeichen und Meilensteinen, ein Bearbeiten-Formular und ein 720-px-Teilenbild.</p>
         <a class="feature-tile__link" href="/de/profile">Profilseite öffnen <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●●</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Freunde und Vergleich</h3>
         <p>Freigegebene Verbindungen, ein Hub mit fünf Bereichen, zwei 28-Tage-Heatmaps und Herausforderungen aus echten früheren Werten.</p>
         <a class="feature-tile__link" href="/de/friends">Freunde-Seite öffnen <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Verlauf in neun Ansichten</h3>
         <p>Sitzungen, Notizen, Kapseln, Sitzungs-DNA, Epochen, Paare, Rätselwert, Rad und Kalender.</p>
         <a class="feature-tile__link" href="/de/history">Die neun Ansichten ansehen <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Meine Daten und Schalter</h3>
         <p>/mydata listet, was gespeichert ist, gibt sieben Datenschutz-Schalter, entfernt dein Cookie und exportiert oder löscht deine Daten.</p>
         <a class="feature-tile__link" href="/de/my-data">Datenschutz und meine Daten <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo" id="new-here">
+      <article class="feature-tile holo lg-tilt lg-glow" id="new-here">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Neu hier? Sieh zuerst den Unterschied.</h3>
         <p>Wie PULSE sich von Spielstatistik-, Verifizierungs- und Serverstatistik-Bots unterscheidet, und wie deine erste Minute aussieht: eine Begrüßung, ein Knopf, eine echte Karte. Beide Seiten gibt es auf Deutsch und Englisch.</p>
         <a class="feature-tile__link" href="/de/different">Wie PULSE anders ist <span class="arr" aria-hidden="true">→</span></a>
         <a class="feature-tile__link" href="/de/first-minute">Deine erste Minute <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow" id="glass-demo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Website v2.3</span></div>
+        <h3>Glas- und Tiefen-Demo</h3>
+        <p>Sieh dir den neuen Look aus der Nähe an: drei Glas-Stufen, fünf Tiefen-Ebenen, drei Federn mit Replay-Knopf und eine Karte mit Bewegung an und aus.</p>
+        <a class="feature-tile__link" href="/de/glass">Glas-Demo öffnen <span class="arr" aria-hidden="true">→</span></a>
       </article>
     </div>
   </div>
@@ -179,9 +183,9 @@ function deHome() {
         </div>
         <p class="small muted mt-8">Fenster: letzte 7 Tage · Beispielwoche: 5h 00m an 5 aktiven Tagen · Durchschnitt pro Tag: letzte 7 Tage 43 min · letzte 28 Tage 41 min. Beispieldaten.</p>
       </div>
-      <div class="glass panel reveal" style="display:grid;gap:16px;align-content:start">
+      <div class="panel panel--plain reveal" style="display:grid;gap:16px;align-content:start">
         <div class="tag-row" style="justify-content:space-between"><h3 style="font-size:1.3rem">Split-Flap-Beispieltafel</h3><span class="example-tag">Beispieldaten</span></div>
-        <p class="small muted">Laufender Beispielzähler: <strong data-countup="300">300</strong> Beispielminuten diese Woche. Die Kacheln klappen beim Scrollen ein; es sind keine Live-Zahlen.</p>
+        <p class="small muted">Beispielzähler: <strong>300</strong> Beispielminuten diese Woche. Die Kacheln klappen beim Scrollen ein; es sind keine Live-Zahlen.</p>
         ${flapBoard('de')}
         <hr class="neon-line">
         <div class="btn-row"><a class="btn btn--ghost btn--sm" href="/playground#timeline">7-Tage-Zeitachse öffnen <span class="arr" aria-hidden="true">→</span></a></div>
@@ -213,7 +217,11 @@ function deHome() {
           </div>
           <div class="btn-row"><a class="btn btn--primary" href="/de/score">Zum Rechner <span class="arr" aria-hidden="true">→</span></a><span class="tag tag--ghost">Beispielwert: 77</span></div>
         </div>
-        ${isoSvg('de')}
+        <div class="px-scene px-scene--iso" data-px-scene>
+          <span class="px-layer px-iso__grid" data-speed="1.12" style="--px-amp:14px" aria-hidden="true"></span>
+          <span class="px-layer px-iso__halo" data-speed="1.28" style="--px-amp:28px" aria-hidden="true"></span>
+          <div class="px-layer px-iso__fig" data-speed="1.5" style="--px-amp:46px">${isoSvg('de')}</div>
+        </div>
       </div>
     </div>
   </div>

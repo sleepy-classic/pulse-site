@@ -1,22 +1,23 @@
 # PULSE website
 
-Public static website for PULSE, the read-only Roblox tracking Discord bot. It has 34 pages (21 English, 13 German), one blue glass design system and no runtime dependencies.
+Public static website for PULSE, the read-only Roblox tracking Discord bot. It has 36 pages (22 English, 14 German), one blue glass design system and no runtime dependencies.
 
 - Production: <https://pulse-li3x7n.freebuff.site>
 - Preview: <https://pulse-li3x7n-preview.freebuff.site>
 - Host: Freebuff Sites (site ID in `site-id.txt`)
 
-Current facts on the site: bot **2.1.0**, **29 live slash commands** (one command slot stays open), **24 achievements**, **26 profile milestones** (8 long-term), site version **v2.2**.
+Current facts on the site: bot **2.1.0**, **29 live slash commands** (one command slot stays open), **24 achievements**, **26 profile milestones** (8 long-term), site version **v2.3**.
 
 ## Pages
 
-### English (21)
+### English (22)
 
 | Page | Clean URL | What it does |
 | --- | --- | --- |
 | Home | `/` | 8-word headline, live 5-card Pulse Glass 2 stack, real invite button with the "What PULSE asks for" block, examples, features, a new-here card linking both new pages, setup, FAQ and CTA |
 | How PULSE is different | `/different` | Plain-words comparison with game-stat, verification, game-revenue and server-stat bots; no verification, no role binds, no server locks, no money figures |
 | Your first minute | `/first-minute` | One welcome message, one button, one real card, what happens if a channel blocks posting, one link to the setup guide |
+| Glass and depth demo | `/glass` | Site v2.3 look demo: three glass tiers side by side, five depth levels, three springs with a Replay button, one card with motion on and off |
 | Features | `/features` | Card gallery, styles, timeline, heatmap, score, radar, AI, New in 2.1.0 section (reply guard, five states, three numbers, usage log) with two drawn cards, the profile section and the ASCII panel |
 | Commands | `/commands` | Search all 29 live commands, filter by group, copy examples; one slot stays open; `/help` terms line |
 | Score | `/score` | Live calculator that uses the real Pulse Score formula from the bot |
@@ -29,16 +30,16 @@ Current facts on the site: bot **2.1.0**, **29 live slash commands** (one comman
 | Compare | `/compare` | PULSE 2.1.0 today vs a password-based bot, plus a link to `/different` |
 | Privacy | `/privacy` | Read-only promise, stored data, the cookie vault, usage log and owner note, quiet hours, 16+ rule and the site privacy rules |
 | Setup | `/setup` | Three steps, real invite with permissions 19456 and trust note, sign-in explainer and first-session checklist |
-| Changelog | `/changelog` | Real bot versions, newest first (2.1.0 in plain words, 2.0.0, 1.0.0, 0.13.0, ...), plus the site v2.2 note |
+| Changelog | `/changelog` | Real bot versions, newest first (2.1.0 in plain words, 2.0.0, 1.0.0, 0.13.0, ...), plus the site v2.3 note |
 | FAQ | `/faq` | 24 short answers, with FAQPage structured data |
 | About | `/about` | Who builds PULSE and how this site is made |
 | Status | `/status` | Reads `/status.json` at runtime; falls back to the static text if the fetch fails |
 | Roadmap | `/roadmap` | Live today (2.1.0), one open command slot, and 8 bot ideas beyond 2.1.0 (ideas only) |
 | 404 | `/404` | Styled not-found page; any unknown path returns this page with HTTP 404 |
 
-### German (13)
+### German (14)
 
-Home `/de/`, features `/de/features`, commands `/de/commands`, score `/de/score`, profile `/de/profile`, friends `/de/friends`, history `/de/history`, my data `/de/my-data`, how PULSE is different `/de/different`, your first minute `/de/first-minute`, privacy `/de/privacy`, setup `/de/setup`, FAQ `/de/faq`.
+Home `/de/`, features `/de/features`, commands `/de/commands`, score `/de/score`, profile `/de/profile`, friends `/de/friends`, history `/de/history`, my data `/de/my-data`, how PULSE is different `/de/different`, your first minute `/de/first-minute`, glass and depth demo `/de/glass`, privacy `/de/privacy`, setup `/de/setup`, FAQ `/de/faq`.
 
 German pages use the same layout as English, the same content in the same order, plain German button labels, a header language switch that stays on the same page, and `hreflang` tags both ways. All other pages stay English; their language switch points to `/de/`. The translated page keys live in `DE_TRANSLATED_KEYS` (`scripts/data.mjs`); the header switch and `hreflang` tags follow that list.
 
@@ -61,7 +62,7 @@ Needs Node 20 or newer. `npm run build` and `npm run check` use Node built-ins o
 ```sh
 npm install        # only needed for images (sharp) and local QA
 npm run assets     # fetch missing WebP/font files from the live site (use after a clone without binaries)
-npm run build      # writes dist/: 34 pages, CSS, JS, fonts, WebP images, robots.txt, sitemap.xml, status.json
+npm run build      # writes dist/: 36 pages, CSS, JS, fonts, WebP images, robots.txt, sitemap.xml, status.json
 npm run dev        # http://localhost:3000, clean URLs, real 404 status
 npm run check      # static checks; run after npm run build
 npm run images     # converts PNGs in shots/cards, shots/share and shots/og to WebP with sharp
@@ -81,7 +82,7 @@ The site runs as one Worker plus static assets:
 Deploy steps:
 
 1. Run `npm run build && npm run check`.
-2. Deploy `sites.manifest.json` to the **preview** environment. Check the preview URL (`/`, `/de/`, `/different`, `/first-minute`, `/de/different`, `/de/first-minute`, an unknown path for 404, `/robots.txt`, `/sitemap.xml`, `/status.json`).
+2. Deploy `sites.manifest.json` to the **preview** environment. Check the preview URL (`/`, `/de/`, `/different`, `/first-minute`, `/glass`, `/de/different`, `/de/first-minute`, `/de/glass`, an unknown path for 404, `/robots.txt`, `/sitemap.xml`, `/status.json`).
 3. Deploy the same manifest to **production**. Confirm `published: true` in the site's production environment.
 4. Upload only `dist/` output. Never upload `refs/`, `plans/`, `shots/`, `node_modules/` or `.git`.
 
@@ -98,7 +99,7 @@ Deploy steps:
 - Bot version and release date: `site.config.json` (`botVersion`, `botReleaseDate`), plus `SITE_VERSION` in `scripts/data.mjs` for the site's own version.
 - Changelog versions, command list, achievements, FAQ and roadmap: `scripts/data.mjs` (English and German fields).
 - Status values: generated from `scripts/data.mjs` and `site.config.json` into `dist/status.json` during `npm run build`.
-- Sitemap: 33 indexable URLs (20 English + 13 German), each with `hreflang` alternates for en, de and x-default.
+- Sitemap: 35 indexable URLs (21 English + 14 German), each with `hreflang` alternates for en, de and x-default.
 
 The site prints no invented user counts, uptime percentages, latency numbers or review scores.
 
@@ -106,7 +107,7 @@ The site prints no invented user counts, uptime percentages, latency numbers or 
 
 - Local WebP card images: `site/assets/img/card-{pulse,timeline,heatmap,records,radar,profile,ask}.webp` (7 files).
 - Local 720 px profile share images: `site/assets/img/profile-share-720.webp` and `profile-share-720-de.webp`, both rendered at 720x960 and under 600 KB.
-- Local OG images: `site/assets/og/{slug}.webp` (34 files: 21 English + 13 German `de-*`, 1200x630). Every OG image carries "Example data" or "Beispieldaten" text and "PULSE GLASS 2 · LIVE 2.1.0".
+- Local OG images: `site/assets/og/{slug}.webp` (36 files: 22 English + 14 German `de-*`, 1200x630). Every OG image carries "Example data" or "Beispieldaten" text and "PULSE GLASS 2 · LIVE 2.1.0".
 - `scripts/og.mjs` holds the OG card template and the 720 px profile share template. They are rendered in a browser to `shots/og/<slug>.png` and `shots/share/*.png`, and `scripts/images.mjs` converts raw PNGs in `shots/cards/*.png`, `shots/share/*.png` and `shots/og/*.png` to WebP in `site/assets/`. `dist/` is built from `site/`.
 - `npm run assets` downloads any missing card, share, OG or font file from the production URL into `site/assets/`. Use it after a clone that does not include the binary files, then run `npm run build`. The manual workflow `.github/workflows/assets-sync.yml` runs the same script and commits the fetched binary files to `main`.
 - Fonts are local WOFF2 files in `site/assets/fonts/`: Familjen Grotesk and Space Mono (both SIL Open Font License). There are no external font or script requests.
@@ -119,7 +120,7 @@ Home HTML + CSS + JS stays under the 200 KB gzip budget. Images are excluded fro
 ## Structure
 
 ```text
-scripts/build.mjs          Build dist/ (34 pages, CSS concat, assets, robots, sitemap, status.json)
+scripts/build.mjs          Build dist/ (36 pages, CSS concat, assets, robots, sitemap, status.json)
 scripts/fetch-assets.mjs   Fetch missing WebP/font assets from the live site (npm run assets)
 scripts/data.mjs           Page registry (EN + DE), DE_TRANSLATED_KEYS, commands, FAQ, changelog, roadmap, status content
 scripts/ui.mjs             Head/meta/OG, hreflang, header with language switch, footer, invite CTA, ask block, trust note, helpers
@@ -131,12 +132,13 @@ scripts/pages/home.mjs     Home
 scripts/pages/core.mjs     Features, commands, score
 scripts/pages/social.mjs   Profile, friends, history, my data (EN copy, both languages via argument)
 scripts/pages/different.mjs  How PULSE is different and Your first minute (both languages via argument)
-scripts/pages/de-social.mjs  German wrappers for profile, friends, history, my data and the two new pages
+scripts/pages/de-social.mjs  German wrappers for profile, friends, history, my data and the two 2.1.0 pages
+scripts/pages/glass.mjs     Glass and depth demo (both languages via argument)
 scripts/pages/playground.mjs  Playground and discover
 scripts/pages/info.mjs     Compare, privacy, setup, changelog, FAQ, about, status, roadmap, 404
 scripts/pages/de.mjs       Seven older German pages (/de/, features, commands, score, privacy, setup, faq)
-scripts/dev.mjs            Local static server with clean URLs, real 404 and dev-only /_og and /_share render routes
-scripts/check.mjs          Static checks (34 pages, links, anchors, meta, hreflang, OG files, invite rules, trust notes, card actions, windows, averages, emoji scan, text charts, resources, budget)
+scripts/dev.mjs            Local static server with clean URLs, real 404 and dev-only /_og, /_share, /_card and /_shot save routes
+scripts/check.mjs          Static checks (36 pages, links, anchors, meta, hreflang, OG files, invite rules, trust notes, card actions, windows, averages, emoji scan, text charts, resources, budget, glass tokens, depth levels, springs, live background, tilt, parallax, screenshots)
 scripts/images.mjs         PNG to WebP conversion (sharp)
 scripts/qa.mjs             Local Playwright audit (optional)
 site/assets/css/           CSS source partials (concatenated to pulse.css)
@@ -149,7 +151,21 @@ site.config.json           Site URL, GitHub links, real invite URL and permissio
 
 ## Languages
 
-English (21 pages) and German (13 pages). `DE_TRANSLATED_KEYS` in `scripts/data.mjs` lists the keys that have a German page. `DE_PAGES` holds their slugs, paths, meta and OG text. German chrome (navigation, buttons, footer) lives in `DE_CHROME` in `scripts/ui.mjs`; German page copy lives in `scripts/pages/de.mjs`, `scripts/pages/de-social.mjs` and `scripts/pages/different.mjs`; German command lines, FAQ, achievements, roadmap and record labels live next to their English data. The language switch and `hreflang` tags follow `DE_TRANSLATED_KEYS`, so untranslated English pages send their switch to `/de/`.
+English (22 pages) and German (14 pages). `DE_TRANSLATED_KEYS` in `scripts/data.mjs` lists the keys that have a German page. `DE_PAGES` holds their slugs, paths, meta and OG text. German chrome (navigation, buttons, footer) lives in `DE_CHROME` in `scripts/ui.mjs`; German page copy lives in `scripts/pages/de.mjs`, `scripts/pages/de-social.mjs`, `scripts/pages/different.mjs` and `scripts/pages/glass.mjs`; German command lines, FAQ, achievements, roadmap and record labels live next to their English data. The language switch and `hreflang` tags follow `DE_TRANSLATED_KEYS`, so untranslated English pages send their switch to `/de/`.
+
+## Look and motion (site v2.3)
+
+All tokens live in `site/assets/css/10-glass3.css`. One recipe, one light, one spring set.
+
+- **Liquid glass:** 5.5% white tint, backdrop blur 18 px with saturate 180% and brightness 1.1, a top-down white gradient that fades at 55%, an inset bevel, a 1 px specular rim brightest at the top left, a lift shadow and a pointer glow at 12% on desktop only. Three fallback tiers, in order: solid panel, blurred glass, SVG refraction (one feDisplacementMap, scale 30, `color-interpolation-filters="sRGB"`).
+- **Real blur stays on:** the header bar (`.site-header.lg-blur`), the bottom phone dock (`.phone-dock`, one bar for five glyph links, 58 px, under 760 px only), the primary button (`.btn--primary`) and small badge pills (`.tag`, `.example-tag`), plus the two demo glass cards on `/glass`. Primary buttons inside the header or a popover drop the blur. Everywhere else over motion uses a 78% opaque tint (`rgba(9,22,45,.78)`) with a 1 px border and an inset top highlight. Never glass on glass.
+- **Depth:** one light from the top left; every shadow uses the dark page hue `2,10,28`, never black. Five levels only, each a fixed pair of a 1–2 px contact shadow and an ambient shadow about four times wider: `--depth-rest`, `--depth-hover`, `--depth-popover`, `--depth-modal`, `--depth-toast`, with lighter surfaces `--raise-rest` to `--raise-toast`.
+- **Live background:** CSS only, three moving layers on one 36 s loop (gradient glow and two blurred shapes) plus 2% grain. It sits in the hero or page hero, pauses when off screen (IntersectionObserver) and when the tab is hidden, and holds a still frame under `prefers-reduced-motion` or `saveData`. Phones drop the mesh and glow parallax layers first.
+- **Springs and durations:** press 500/30, layout 380/30, card 380/30, sheet 380/36, gentle 200/26 as CSS variables with `linear()` curves. Small things 100–250 ms, cards 220–330 ms, sheets and routes 280–500 ms, 25% shorter on phones. Hover in and out share one transition. Numbers tick once in 300–500 ms when they change; nothing counts up on load.
+- **3D tilt:** pointer only, perspective 900 px, rotateX 4°, rotateY 6°, translateZ 12 px, 250 ms, with an opposite-moving glare and inner parts at 8–24 px depth. It returns flat on leave or finger lift; touch tilt is capped at 45%.
+- **Parallax:** home pages only, two scenes (hero with four layers, score chart with three layers), speeds 1.1–1.5, near layer moving most, CSS scroll-driven `animation-timeline: view()` inside `@supports`, with a static fallback when unsupported. Both scenes sit at translate 0 when their section is centred. No scroll handler writes styles.
+- **Glass demo:** `/glass` and `/de/glass` show the three tiers, the five depth levels, three springs with Replay and the same card with motion on and off.
+- **Screenshots in the repo:** `screenshots/glass-390-motion-on.png`, `screenshots/glass-390-motion-off.png`, `screenshots/home-390-motion-on.png`, `screenshots/home-390-motion-off.png` (390 px wide; motion off is captured with `prefers-reduced-motion: reduce`).
 
 ## Known limits and next steps
 

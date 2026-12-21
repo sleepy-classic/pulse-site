@@ -1,5 +1,5 @@
 import { CONFIG, FAQS, CHANGELOG, SITE_VERSION } from '../data.mjs';
-import { esc, att, layout, pageMeta, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, ctaSection as cta } from '../ui.mjs';
+import { esc, att, layout, pageMeta, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, ctaSection as cta, liveBg } from '../ui.mjs';
 
 /* ---------------------------------------------------------------- */
 /* COMPARE                                                           */
@@ -402,7 +402,7 @@ ${pageHero({
         <h3>${esc(v.title)}</h3>
         <ul class="log-list">${v.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
       </article>`).join('\n      ')}
-      <div class="site-log-note"><b>Site ${SITE_VERSION} · 2026-12-21.</b> Fourth release of the pulse-site: bot 2.1.0 facts and 29 live commands, new “How PULSE is different” and “Your first minute” pages in English and German (34 pages, 13 German), a trust note under every invite, four-action cards with window labels and the 7-day and 28-day average together, 34 up-to-date OG images, and all checks green. The site is listed separately from bot versions so the two logs never blur.</div>
+      <div class="site-log-note"><b>Site ${SITE_VERSION} · 2026-12-21.</b> Fifth release of the pulse-site: a look, motion and depth pass with one liquid-glass recipe, five depth levels, spring motion, a slow CSS-only live background, pointer tilt on cards and a new “Glass and depth demo” page in English and German (36 pages, 14 German). The bot stays at 2.1.0 with 29 live commands. Earlier site notes: v2.2 added “How PULSE is different” and “Your first minute” with a trust note under every invite. The site is listed separately from bot versions so the two logs never blur.</div>
     </div>
     <p class="small muted mt-16">Want the details of each command change? <a href="/commands">Search the live command explorer</a> or read the <a href="/roadmap">roadmap</a> for what is next.</p>
   </div>
@@ -568,7 +568,7 @@ ${pageHero({
         <div class="status-kv"><span>Card system</span><b data-status="cardSystem">Pulse Glass 2</b><small>Five written states · at most four actions · window in words · 7-day and 28-day average together</small></div>
         <div class="status-kv"><span>Last release</span><b data-status="lastRelease">${CONFIG.botReleaseDate} · v${CONFIG.botVersion}</b><small>New: reply guard and card budgets, five written states, five-event usage log, weekly private owner DM</small></div>
         <div class="status-kv"><span>Open slot</span><b data-status="next">One command slot open (29 of 30)</b><small>No command in build, no date promised</small></div>
-        <div class="status-kv"><span>This site</span><b data-status="siteVersion">${SITE_VERSION} · static multi-page build</b><small>34 pages in English and German · no trackers, no real user data, local WebP images</small></div>
+        <div class="status-kv"><span>This site</span><b data-status="siteVersion">${SITE_VERSION} · static multi-page build</b><small>36 pages in English and German · no trackers, no real user data, local WebP images</small></div>
       </div>
       <p class="status-updated"><b>What this page does not do:</b> it does not ping Discord or Roblox and it holds no uptime percentage. <span data-status="note">A release updates status.json; nothing here claims a live connection.</span></p>
     </div>
@@ -675,6 +675,7 @@ function notFoundPage() {
   const meta = pageMeta('404');
   const body = `
 <section class="notfound" aria-labelledby="nf-title">
+  ${liveBg()}
   <div class="dots-edge dots-edge--top" aria-hidden="true"></div>
   <div class="wrap">
     <div class="notfound__card">

@@ -1,5 +1,5 @@
 import { EXAMPLE, TIMELINE, ACHIEVEMENTS, FAQS, SITE_VERSION } from '../data.mjs';
-import { esc, att, layout, pageMeta, particles, inviteButton, inviteAskBlock, trustNote, ctaSection, chips, pixelSvg, linkArrow } from '../ui.mjs';
+import { esc, att, layout, pageMeta, inviteButton, inviteAskBlock, trustNote, ctaSection, chips, pixelSvg, linkArrow, liveBg } from '../ui.mjs';
 import { cardStack } from '../cards.mjs';
 
 /* Split-flap sample board (example data). */
@@ -102,13 +102,11 @@ export function homePage() {
   const meta = pageMeta('index');
   const body = `
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-atmos" aria-hidden="true">
-    <div class="hero-mesh"></div>
-    <div class="hero-grid-lines"></div>
-    <div class="blob blob--a"></div>
-    <div class="blob blob--b"></div>
-    <div class="blob blob--c"></div>
-    ${particles(18, 11)}
+  <div class="hero-atmos" data-px-scene aria-hidden="true">
+    <div class="px-layer px-layer--mesh" data-speed="1.1" style="--px-amp:18px"><div class="hero-mesh"></div></div>
+    <div class="px-layer px-layer--glow" data-speed="1.22" style="--px-amp:30px"><div class="hero-glow"></div></div>
+    <div class="px-layer px-layer--live" data-speed="1.36" style="--px-amp:44px">${liveBg()}</div>
+    <div class="px-layer px-layer--grid" data-speed="1.5" style="--px-amp:60px"><div class="hero-grid-lines"></div></div>
     <div class="dots-edge dots-edge--bottom"></div>
   </div>
   <div class="wrap hero-grid">
@@ -161,72 +159,78 @@ export function homePage() {
       <div class="section-head__more"><p class="lead">Pulse Glass 2 is the card system. Pulse Core is the engine. Pulse Glass cards share one container, one blue accent and one plain-English voice.</p><a class="link-arrow" href="/features">See all features <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="feature-grid reveal-group">
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●</span><span class="tag">Live now</span></div>
         <h3>Pulse Score</h3>
         <p>A 0–100 play-habit score you can check: time 50, consistency 30, variety 20. No mystery maths, no health claims.</p>
         <a class="feature-tile__link" href="/score">Try the calculator <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▦</span><span class="tag">Live now</span></div>
         <h3>Pulse Glass 2 cards</h3>
         <p>Private /pulse, /timeline, /heatmap and /records cards built on one shared glass container with a drawn glyph header.</p>
         <a class="feature-tile__link" href="/features#pulse-glass">See the card gallery <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">Live now</span></div>
         <h3>Timeline + heatmap</h3>
         <p>Seven Berlin days as honest rows, or eight weeks by weekday and hour. Gaps stay gaps, quick looks stay separate.</p>
         <a class="feature-tile__link" href="/playground#heatmap">Play with the demos <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">›</span><span class="tag">Live now</span></div>
         <h3>Ask AI</h3>
         <p>Ask about your own tracked facts in plain English. If every AI provider is busy, a plain data answer still comes back.</p>
         <a class="feature-tile__link" href="/discover#ask">Read six example answers <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑↑</span><span class="tag">Live now</span></div>
         <h3>Records, goals + streaks</h3>
         <p>Four new private cards: bests with dates, badge progress with 24 total, the time left this week and a 14-day mark row.</p>
         <a class="feature-tile__link" href="/features#records-goals">See the four new cards <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Radar picks</h3>
         <p>Trending, upcoming, rated and keyword picks, each with a reason line and a method line, so a new-game pick is never a black box.</p>
         <a class="feature-tile__link" href="/discover#radar">See radar picks <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Your PULSE profile</h3>
         <p>A hero card with banner, bio, favourite game, level bar, badges and milestones, one Edit modal and a 720 px Share image.</p>
         <a class="feature-tile__link" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●●</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Friends and compare</h3>
         <p>Approved connections, a five-part hub, two 28-day heatmaps and challenges built from real past stats.</p>
         <a class="feature-tile__link" href="/friends">See how friends work <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">Live in 2.1.0</span></div>
         <h3>History in nine views</h3>
         <p>Sessions, notes, capsules, Session DNA, eras, pairings, a mystery metric, a wheel and a calendar.</p>
         <a class="feature-tile__link" href="/history">Browse the nine views <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo">
+      <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">Live in 2.1.0</span></div>
         <h3>My data and switches</h3>
         <p>/mydata lists what is stored, gives seven privacy switches, removes your cookie and exports or deletes your data.</p>
         <a class="feature-tile__link" href="/my-data">See privacy and my data <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="feature-tile holo" id="new-here">
+      <article class="feature-tile holo lg-tilt lg-glow" id="new-here">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Live in 2.1.0</span></div>
         <h3>New here? See the difference first.</h3>
         <p>How PULSE differs from game-stat, verification and server-stat bots, and what your first minute looks like: one welcome, one button, one real card. Both pages are in English and German.</p>
         <a class="feature-tile__link" href="/different">How PULSE is different <span class="arr" aria-hidden="true">→</span></a>
         <a class="feature-tile__link" href="/first-minute">Your first minute <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow" id="glass-demo">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Site v2.3</span></div>
+        <h3>Glass and depth demo</h3>
+        <p>See the new look up close: three glass tiers, five depth levels, three springs with a Replay button, and one card with motion on and off.</p>
+        <a class="feature-tile__link" href="/glass">Open the glass demo <span class="arr" aria-hidden="true">→</span></a>
       </article>
     </div>
   </div>
@@ -255,9 +259,9 @@ export function homePage() {
         </div>
         <p class="small muted mt-8">Window: last 7 days · example week: 5h 00m across 5 active days · average per day: last 7 days 43 min · last 28 days 41 min. Example data.</p>
       </div>
-      <div class="glass panel reveal" style="display:grid;gap:16px;align-content:start">
+      <div class="panel panel--plain reveal" style="display:grid;gap:16px;align-content:start">
         <div class="tag-row" style="justify-content:space-between"><h3 style="font-size:1.3rem">Split-flap sample board</h3><span class="example-tag">Example data</span></div>
-        <p class="small muted">Rolling sample counter: <strong data-countup="300">300</strong> sample minutes this week. Tiles flip in on scroll; they are not live numbers.</p>
+        <p class="small muted">Sample counter: <strong>300</strong> sample minutes this week. Tiles flip in on scroll; they are not live numbers.</p>
         ${flapBoard('en')}
         <hr class="neon-line">
         <div class="btn-row"><a class="btn btn--ghost btn--sm" href="/playground#timeline">Open the 7-day timeline demo <span class="arr" aria-hidden="true">→</span></a></div>
@@ -289,7 +293,11 @@ export function homePage() {
           </div>
           <div class="btn-row"><a class="btn btn--primary" href="/score">Open the calculator <span class="arr" aria-hidden="true">→</span></a><span class="tag tag--ghost">Example score: 77</span></div>
         </div>
-        ${isoSvg('en')}
+        <div class="px-scene px-scene--iso" data-px-scene>
+          <span class="px-layer px-iso__grid" data-speed="1.12" style="--px-amp:14px" aria-hidden="true"></span>
+          <span class="px-layer px-iso__halo" data-speed="1.28" style="--px-amp:28px" aria-hidden="true"></span>
+          <div class="px-layer px-iso__fig" data-speed="1.5" style="--px-amp:46px">${isoSvg('en')}</div>
+        </div>
       </div>
     </div>
   </div>

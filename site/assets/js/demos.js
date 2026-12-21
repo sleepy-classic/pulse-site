@@ -60,7 +60,7 @@
       var pct = ((v - min) / (max - min)) * 100;
       input.style.setProperty('--fill', pct.toFixed(1) + '%');
     }
-    function render() {
+    function render(animate) {
       var hours = parseFloat(inTime.value), days = parseInt(inDays.value, 10), games = parseInt(inGames.value, 10);
       var minutes = hours * 60, weeklyCap = 420, dailyCap = 120;
       var capped = days <= 0 ? 0 : Math.min(minutes, days * dailyCap, weeklyCap);
@@ -77,7 +77,7 @@
       inDays.setAttribute('aria-valuetext', DE ? days + ' aktive Tage' : days + ' active days');
       inGames.setAttribute('aria-valuetext', DE ? games + ' verschiedene Spiele' : games + ' different games');
       [inTime, inDays, inGames].forEach(fill);
-      scoreNum.textContent = String(score);
+      if (animate === true && window.PULSE_TICK) window.PULSE_TICK(scoreNum, score, 380, String); else scoreNum.textContent = String(score);
       scoreBand.textContent = band;
       gaugeFill.style.strokeDasharray = C.toFixed(2);
       gaugeFill.style.strokeDashoffset = (C * (1 - score / 100)).toFixed(2);
@@ -110,10 +110,10 @@
       }
       if (announce) announce.textContent = DE ? ('Pulse Score ' + score + ' von 100. ' + band + '.') : ('Pulse Score ' + score + ' out of 100. ' + band + '.');
     }
-    [inTime, inDays, inGames].forEach(function (input) { on(input, 'input', render); });
+    [inTime, inDays, inGames].forEach(function (input) { on(input, 'input', function () { render(true); }); });
     var exampleBtn = $('#score-example');
-    on(exampleBtn, 'click', function () { inTime.value = EXAMPLE.time; inDays.value = EXAMPLE.days; inGames.value = EXAMPLE.games; render(); if (inTime.focus) inTime.focus({ preventScroll: true }); });
-    render();
+    on(exampleBtn, 'click', function () { inTime.value = EXAMPLE.time; inDays.value = EXAMPLE.days; inGames.value = EXAMPLE.games; render(true); if (inTime.focus) inTime.focus({ preventScroll: true }); });
+    render(false);
   }
 
   /* ---------------------------------------------------------------- */

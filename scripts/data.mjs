@@ -7,8 +7,8 @@ export const CONFIG = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'u
 export const SITE_URL = CONFIG.siteUrl.replace(/\/$/, '');
 export const ROOT_DIR = ROOT;
 
-export const SITE_VERSION = 'v2.2';
-export const DE_TRANSLATED_KEYS = ['index', 'features', 'commands', 'score', 'privacy', 'setup', 'faq', 'profile', 'friends', 'history', 'my-data', 'different', 'first-minute'];
+export const SITE_VERSION = 'v2.3';
+export const DE_TRANSLATED_KEYS = ['index', 'features', 'commands', 'score', 'privacy', 'setup', 'faq', 'profile', 'friends', 'history', 'my-data', 'different', 'first-minute', 'glass'];
 
 export const ACHIEVEMENTS = [
   { id: 'first_hour', name: 'First Hour', nameDe: 'Erste Stunde', desc: 'Reach 1 hour of counted play.', descDe: 'Erreiche 1 Stunde gezählte Spielzeit.', target: '1h counted', targetDe: '1h gezählt', pattern: [' 3333  ', ' 3  3  ', ' 3  3  ', ' 333333 ', ' 3  3  ', ' 3  3  ', ' 3  3  ', '        '] },
@@ -767,6 +767,7 @@ export const PAGES = [
   { slug: 'my-data', path: '/my-data', file: 'my-data.html', title: 'Privacy and My Data — PULSE /mydata, switches and export', short: 'My data', desc: 'PULSE /mydata: list stored data, seven privacy switches, encrypted cookie vault, export pulse-data.json and delete all. Friends only by default. Example data.', kicker: 'PRIVACY · MY DATA', ogSub: 'List your data. Flip switches. Export or delete it.', glyph: '✓' },
   { slug: 'different', path: '/different', file: 'different.html', title: 'How PULSE is different — PULSE vs stat, verify and revenue bots', short: 'How PULSE is different', desc: 'Stat, verification and server bots count a game for an owner. PULSE counts a member for that member. No verification, no role binds, no money figures. Example data.', kicker: 'HOW PULSE IS DIFFERENT', ogSub: 'Those count a game. PULSE counts a member.', glyph: '▲' },
   { slug: 'first-minute', path: '/first-minute', file: 'first-minute.html', title: 'Your first minute — PULSE welcome, one button, first card', short: 'Your first minute', desc: 'Your first minute with PULSE: one welcome, one button and one real card straight away. What happens if a channel blocks posting, and one link to the docs. Example data.', kicker: 'YOUR FIRST MINUTE', ogSub: 'One welcome. One button. One card.', glyph: '◊' },
+  { slug: 'glass', path: '/glass', file: 'glass.html', title: 'Glass and depth demo — PULSE site v2.3', short: 'Glass demo', desc: 'See PULSE site v2.3 up close: three glass tiers side by side, five depth levels, three springs with Replay and one card with motion on and off. Example data.', kicker: 'GLASS AND DEPTH DEMO', ogSub: 'Three glass tiers. Five depth levels. Smooth spring motion.', glyph: '◈' },
   { slug: 'roadmap', path: '/roadmap', file: 'roadmap.html', title: 'Roadmap — PULSE 2.1.0 and ideas beyond', short: 'Roadmap', desc: 'What is live in PULSE 2.1.0, one open command slot, and eight ideas beyond 2.1 that are not promises. Example data on demos.', kicker: 'ROADMAP', ogSub: 'PULSE 2.1.0 is live. One command slot stays open.', glyph: '↑' },
   { slug: '404', path: '/404', file: '404.html', title: 'Card not found — PULSE', short: '404', desc: 'This PULSE card is not in the deck. Head back to the home page or search the commands. Every demo uses example data.', kicker: '404 · CARD NOT FOUND', ogSub: 'This card is not in the deck.', glyph: '●', noindex: true },
 ];
@@ -786,6 +787,7 @@ export const DE_PAGES = [
   { slug: 'de-my-data', key: 'my-data', path: '/de/my-data', file: 'de/my-data.html', lang: 'de', title: 'Datenschutz und meine Daten — PULSE /mydata, Schalter, Export', short: 'Meine Daten', desc: 'PULSE /mydata: Daten auflisten, sieben Datenschutz-Schalter, verschlüsselter Cookie-Tresor, Export als JSON und alles löschen. Beispieldaten.', kicker: 'DATENSCHUTZ · MEINE DATEN', ogSub: 'Daten auflisten. Schalter setzen. Exportieren oder löschen.', glyph: '✓' },
   { slug: 'de-different', key: 'different', path: '/de/different', file: 'de/different.html', lang: 'de', title: 'Wie PULSE anders ist — gegen Statistik-, Prüf- und Umsatz-Bots', short: 'Wie PULSE anders ist', desc: 'Statistik-, Prüf- und Server-Bots zählen ein Spiel für einen Inhaber. PULSE zählt ein Mitglied für dieses Mitglied. Keine Geldbeträge. Beispieldaten.', kicker: 'WIE PULSE ANDERS IST', ogSub: 'Die zählen ein Spiel. PULSE zählt ein Mitglied.', glyph: '▲' },
   { slug: 'de-first-minute', key: 'first-minute', path: '/de/first-minute', file: 'de/first-minute.html', lang: 'de', title: 'Deine erste Minute — PULSE Begrüßung, ein Knopf, erste Karte', short: 'Deine erste Minute', desc: 'Deine erste Minute mit PULSE: eine Begrüßung, ein Knopf und sofort eine echte Karte. Was passiert, wenn ein Kanal das Posten blockiert. Ein Docs-Link. Beispieldaten.', kicker: 'DEINE ERSTE MINUTE', ogSub: 'Eine Begrüßung. Ein Knopf. Eine Karte.', glyph: '◊' },
+  { slug: 'de-glass', key: 'glass', path: '/de/glass', file: 'de/glass.html', lang: 'de', title: 'Glas- und Tiefen-Demo — PULSE Website v2.3', short: 'Glas-Demo', desc: 'Sieh dir PULSE Website v2.3 genau an: drei Glas-Stufen nebeneinander, fünf Tiefen-Ebenen, drei Federn mit Replay und eine Karte mit Bewegung an und aus. Beispieldaten.', kicker: 'GLAS- UND TIEFEN-DEMO', ogSub: 'Drei Glas-Stufen. Fünf Tiefen-Ebenen. Ruhige Federbewegung.', glyph: '◈' },
 ];
 
 export const NAV_LINKS = [
@@ -799,7 +801,7 @@ export const NAV_LINKS = [
 ];
 
 export const FOOTER_GROUPS = [
-  { title: 'Product', links: [['Features', '/features'], ['Commands', '/commands'], ['Your first minute', '/first-minute'], ['Profile', '/profile'], ['Friends', '/friends'], ['History', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
+  { title: 'Product', links: [['Features', '/features'], ['Commands', '/commands'], ['Your first minute', '/first-minute'], ['Glass and depth demo', '/glass'], ['Profile', '/profile'], ['Friends', '/friends'], ['History', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
   { title: 'Trust', links: [['How PULSE is different', '/different'], ['Privacy', '/privacy'], ['My data', '/my-data'], ['Read-only promise', '/privacy#promise'], ['Compare', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
   { title: 'More', links: [['Setup', '/setup'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['About', '/about'], ['GitHub', CONFIG.githubRepo]] },
 ];
