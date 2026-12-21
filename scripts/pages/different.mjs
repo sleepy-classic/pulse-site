@@ -1,4 +1,4 @@
-/* English and German pages for PULSE 2.1.0: "How PULSE is different" and "Your first minute".
+/* English and German pages for PULSE 2.4.0: "How PULSE is different" and "Your first minute".
    One builder per page, called with lang 'en' or 'de', so both languages keep the same content
    and the same section order. Every mock is fixed example data and says so on its face. */
 import { layout, pageMeta, pageHero, crumbs, ctaSection, esc, att, linkArrow, EN_CHROME, DE_CHROME } from '../ui.mjs';
@@ -209,14 +209,14 @@ ${pageHero({
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'Selbst prüfen' : 'Check it yourself'}</span><h2 id="check-h">${de ? 'Kein Vertrauen nötig. Nur Lesen.' : 'No trust needed. Just read.'}</h2></div>
       <div class="section-head__more"><p class="lead">${de
-        ? 'Jede Behauptung auf dieser Seite passt zu Bot-Version 2.3.0 oder ist als Beispiel gekennzeichnet.'
-        : 'Every claim on this page matches live bot version 2.3.0 or is marked as an example.'}</p></div>
+        ? 'Jede Behauptung auf dieser Seite passt zu Bot-Version 2.4.0 oder ist als Beispiel gekennzeichnet.'
+        : 'Every claim on this page matches live bot version 2.4.0 or is marked as an example.'}</p></div>
     </div>
     <div class="two-col">
       <div class="info-card">
         <h3>${de ? 'Die Seiten dazu' : 'The pages behind it'}</h3>
         <ul class="clean-list clean-list--arrow mt-12">
-          <li>${linkArrow(href('first-minute'), de ? 'Deine erste Minute' : 'Your first minute')} ${de ? '– Begrüßung, ein Knopf, erste Karte.' : '– welcome, one button, first card.'}</li>
+          <li>${linkArrow(href('first-minute'), de ? 'Deine erste Minute' : 'Your first minute')} ${de ? '– Begrüßung, zwei Knöpfe, erste Karte.' : '– welcome, two buttons, first card.'}</li>
           <li>${linkArrow('/compare', de ? 'Vergleich mit Passwort-Bots' : 'Compare with password bots')} ${de ? '– der Unterschied zu Bots, die ein Passwort verlangen.' : '– the difference from bots that ask for a password.'}</li>
           <li>${linkArrow(href('privacy'), de ? 'Datenschutz und Nur-Lese-Versprechen' : 'Privacy and the read-only promise')} ${de ? '– was gespeichert wird und was nie passiert.' : '– what is stored and what never happens.'}</li>
           <li>${linkArrow(href('my-data'), de ? 'Meine Daten' : 'My data')} ${de ? '– drei Teilen-Schalter, Export und Löschen.' : '– three sharing switches, export and delete.'}</li>

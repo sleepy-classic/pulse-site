@@ -90,7 +90,7 @@
 
 /* FAQ */
 .faq-list{display:grid;gap:10px;max-width:880px}
-.faq-item{border-radius:18px;border:1px solid var(--line);background:var(--glass-soft);overflow:hidden;transition:border-color .2s,background-color .2s}
+.faq-item{border-radius:18px;border:1px solid var(--line);background:var(--glass-soft);overflow:hidden;transition:none}
 .faq-item[open]{border-color:var(--line-strong);background:rgba(9,24,50,.76)}
 .faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 16px;cursor:pointer;font-weight:650;font-size:1.0625rem;line-height:1.4;color:var(--cyan-100);list-style:none}
 .faq-item summary::-webkit-details-marker{display:none}

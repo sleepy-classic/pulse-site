@@ -1,4 +1,4 @@
-/* Glass and depth demo page, English and German (site v2.3).
+/* Glass and depth demo page, English and German (site v2.6).
    One builder for both languages. It shows the three glass tiers, five depth levels,
    three spring values with a Replay button and one card with motion on and off.
    Everything is plainly labelled; every card is example data. */
@@ -54,7 +54,7 @@ ${pageHero({
   title: L('Glass you can see. Depth you can feel.', 'Glas, das du siehst. Tiefe, die du spürst.'),
   lead: L('This page shows the site look up close: three glass tiers, five depth levels, three springs with a Replay button and one card with motion on and off. Everything is labelled in plain words. Every card and number here is example data.', 'Diese Seite zeigt den Look der Website aus der Nähe: drei Glas-Stufen, fünf Tiefen-Ebenen, drei Federn mit Replay-Knopf und eine Karte mit Bewegung an und aus. Alles ist in klaren Worten beschriftet. Jede Karte und jede Zahl hier sind Beispieldaten.'),
   crumbs: crumbs([[L('Home', 'Start'), base + '/'], [L('Glass and depth demo', 'Glas- und Tiefen-Demo'), base + '/glass']]),
-  extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">${L('Site v2.3', 'Website v2.3')}</span><span class="tag tag--ghost">${L('No libraries', 'Keine Bibliotheken')}</span></div>`,
+  extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">${L('Site v2.6', 'Website v2.6')}</span><span class="tag tag--ghost">${L('No libraries', 'Keine Bibliotheken')}</span></div>`,
 })}
 <section class="section section--tight" aria-label="${L('On this page', 'Auf dieser Seite')}">
   <div class="wrap"><nav class="mini-toc" aria-label="${L('On this page', 'Auf dieser Seite')}">
@@ -153,7 +153,7 @@ ${pageHero({
         <span class="demo-card__foot">${L('Example data · rest shadow only · no tilt', 'Beispieldaten · nur Ruheschatten · keine Neigung')}</span>
       </article>
     </div>
-    <p class="small muted mt-12">${L('On a phone, tilt comes from the pointer or finger only, never from scroll, and stays small. With reduced motion or saveData, both cards hold a still, finished frame.', 'Auf dem Handy kommt die Neigung nur vom Zeiger oder Finger, nie vom Scrollen, und bleibt klein. Bei reduzierter Bewegung oder saveData halten beide Karten ein stilles, fertiges Bild.')} ${linkArrow(base + '/features', L('See the real card system', 'Das echte Kartensystem ansehen'))}</p>
+    <p class="small muted mt-12">${L('On a phone, tilt comes from the pointer or finger only, never from scroll, and stays small. With reduced motion, both cards hold a still, finished frame.', 'Auf dem Handy kommt die Neigung nur vom Zeiger oder Finger, nie vom Scrollen, und bleibt klein. Bei reduzierter Bewegung halten beide Karten ein stilles, fertiges Bild.')} ${linkArrow(base + '/features', L('See the real card system', 'Das echte Kartensystem ansehen'))}</p>
   </div>
 </section>
 

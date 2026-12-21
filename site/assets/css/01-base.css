@@ -1,4 +1,10 @@
 /* PULSE site — 01 base: fonts, tokens, reset, shared pieces, header, footer, dialog */
+/* Hero still image (<= 120 KB, preloaded, fetchpriority=high): LCP paint, never faded in. */
+.hero-lcp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+.hero{position:relative;isolation:isolate}
+/* Part B honesty line: bottom of every profile card mock and on the profile page. */
+.honesty-line{margin-top:10px;padding-top:8px;border-top:1px solid var(--line-soft);font-size:.8125rem;line-height:1.45;color:var(--muted);font-weight:500}
+.honesty-line--mini{margin-top:6px;padding-top:6px;font-size:.75rem}
 @font-face{font-family:"Familjen Grotesk";src:url("../fonts/familjen-grotesk-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Space Mono";src:url("../fonts/space-mono-400-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Space Mono";src:url("../fonts/space-mono-700-latin.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
@@ -87,9 +93,9 @@ hr{border:0;border-top:1px solid var(--line)}
 .noscript-note{padding:12px 16px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--ink-fill);color:var(--text-2);font-size:.9375rem}
 
 /* Skip link + header */
-.skip-link{position:fixed;left:12px;top:-70px;z-index:200;padding:12px 18px;border-radius:12px;background:var(--cyan-300);color:var(--ink-950);font-weight:700;transition:top .2s var(--ease)}
+.skip-link{position:fixed;left:12px;top:-70px;z-index:200;padding:12px 18px;border-radius:12px;background:var(--cyan-300);color:var(--ink-950);font-weight:700;transition:none}
 .skip-link:focus{top:12px}
-.site-header{position:sticky;top:0;z-index:80;background:rgba(5,11,24,.74);border-bottom:1px solid var(--line-soft);transition:background-color .3s var(--ease-soft),border-color .3s}
+.site-header{position:sticky;top:0;z-index:80;background:rgba(5,11,24,.74);border-bottom:1px solid var(--line-soft);transition:none}
 .site-header.is-scrolled{background:rgba(5,11,24,.9);border-bottom-color:var(--line)}
 .nav{display:flex;align-items:center;gap:12px;min-height:68px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--cyan-100);font-weight:700;font-size:1.22rem;letter-spacing:.13em;line-height:1;flex-shrink:0}
@@ -119,7 +125,7 @@ hr{border:0;border-top:1px solid var(--line)}
 .lang-switch--mobile{display:none}
 @media (min-width:1100px){
   .nav-links{display:flex;align-items:center;gap:4px;margin-left:10px}
-  .nav-links a{display:inline-flex;align-items:center;min-height:42px;padding:8px 11px;border-radius:var(--pill);color:var(--text-2);text-decoration:none;font-weight:600;font-size:.9375rem;white-space:nowrap;transition:color .2s,background-color .2s}
+  .nav-links a{display:inline-flex;align-items:center;min-height:42px;padding:8px 11px;border-radius:var(--pill);color:var(--text-2);text-decoration:none;font-weight:600;font-size:.9375rem;white-space:nowrap;transition:none}
   .nav-links a:hover{color:var(--cyan-100);background:rgba(56,189,248,.1)}
   .nav-links a[aria-current="page"]{color:var(--cyan-100);background:rgba(56,189,248,.14);box-shadow:inset 0 0 0 1px rgba(125,211,252,.22)}
   .nav-cta{display:inline-flex}
@@ -127,7 +133,7 @@ hr{border:0;border-top:1px solid var(--line)}
 }
 
 /* Buttons, chips, tags, glyphs, glass */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;max-width:100%;padding:12px 20px;border-radius:var(--pill);border:1px solid transparent;font-family:inherit;font-size:1rem;font-weight:650;line-height:1;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;flex-shrink:0;-webkit-tap-highlight-color:transparent;transition:transform .28s var(--ease),box-shadow .28s var(--ease-soft),background-color .28s var(--ease-soft),border-color .28s var(--ease-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;max-width:100%;padding:12px 20px;border-radius:var(--pill);border:1px solid transparent;font-family:inherit;font-size:1rem;font-weight:650;line-height:1;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;flex-shrink:0;-webkit-tap-highlight-color:transparent;transition:transform .28s var(--ease)}
 .btn:hover{text-decoration:none}
 .btn--primary{color:var(--ink-950);background:var(--grad-accent);box-shadow:0 12px 28px -12px rgba(56,189,248,.8),inset 0 1px 0 rgba(255,255,255,.55)}
 .btn--ghost{color:var(--cyan-100);background:rgba(12,27,53,.62);border-color:var(--line-strong);box-shadow:inset 0 1px 0 rgba(234,247,255,.08)}
@@ -174,7 +180,7 @@ hr{border:0;border-top:1px solid var(--line)}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .copy-wrap{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%;min-width:0}
 .cmd-chip{display:inline-block;max-width:100%;padding:8px 12px;border-radius:11px;background:var(--ink-fill);border:1px solid var(--line);color:var(--cyan-100);font-family:var(--font-mono);font-size:.875rem;line-height:1.45;font-variant-numeric:slashed-zero;overflow-wrap:anywhere}
-.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 12px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(12,29,56,.72);color:var(--cyan-200);font-size:.875rem;font-weight:650;line-height:1;white-space:nowrap;transition:background-color .2s,border-color .2s,transform .2s var(--ease)}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 12px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(12,29,56,.72);color:var(--cyan-200);font-size:.875rem;font-weight:650;line-height:1;white-space:nowrap;transition:transform .2s var(--ease)}
 .copy-btn:hover{background:rgba(23,56,102,.86);border-color:var(--cyan-300)}
 .copy-btn:active{transform:scale(.97)}
 .copy-btn.is-copied{background:rgba(56,189,248,.22);border-color:var(--cyan-300);color:var(--cyan-100)}

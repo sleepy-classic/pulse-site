@@ -169,14 +169,14 @@ export function gCardRadar(lang = 'en') {
     <div class="g-pick__reason">${esc(de ? p.reasonDe : p.reason)}</div>
     <div class="g-pick__match">${esc(de ? p.matchDe : p.match)}</div>
   </div>`).join('\n  ');
-  return `<article class="g-card" aria-label="${de ? 'Beispiel-Radarkarte, live in 2.1.0' : 'Example radar card, live in 2.1.0'}. ${de ? 'Beispieldaten' : 'Example data'}.">
-  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">↑</span>RADAR</span><span class="tag">${de ? 'Live in 2.1.0' : 'Live in 2.1.0'}</span></div>
+  return `<article class="g-card" aria-label="${de ? 'Beispiel-Radarkarte, live in 2.4.0' : 'Example radar card, live in 2.4.0'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">↑</span>RADAR</span><span class="tag">${de ? 'Live in 2.4.0' : 'Live in 2.4.0'}</span></div>
   <div class="g-name">${de ? 'NEU FÜR DICH' : 'NEW TO YOU'}</div>
   <div class="g-window">${de ? 'Fenster: aktuelle öffentliche Roblox-Listen · Beispieldaten' : 'Window: current public Roblox lists · example data'}</div>
   <div>${picks}</div>
   <div class="g-line g-line--soft"><span>${de ? 'Ansichten' : 'Views'}</span><b>trending · upcoming · rated · keyword</b></div>
   ${gActions(lang)}
-  <div class="g-foot"><span>${de ? 'Beispieldaten · /radar ist live in 2.1.0.' : 'Example data · /radar is live in 2.1.0.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · /radar ist live in 2.4.0.' : 'Example data · /radar is live in 2.4.0.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
 
@@ -214,7 +214,7 @@ export function cardStack(lang = 'en') {
   <div class="device-orbit" aria-hidden="true"></div>
   <div class="device" data-card-tabs>
     <div class="device-top">
-      <span class="device-top__brand"><span class="brand-mark" aria-hidden="true"></span>${de ? 'Pulse Glass 2 · Live 2.1.0' : 'Pulse Glass 2 · live 2.1.0'}</span>
+      <span class="device-top__brand"><span class="brand-mark" aria-hidden="true"></span>${de ? 'Pulse Glass 2 · Live 2.4.0' : 'Pulse Glass 2 · live 2.4.0'}</span>
     </div>
     <div class="device-tabs" role="tablist" aria-label="${de ? 'Pulse-Glass-2-Beispielkarten' : 'Pulse Glass 2 example cards'}">
       ${tabButtons}
@@ -223,28 +223,28 @@ export function cardStack(lang = 'en') {
       ${panelHtml}
     </div>
     <div class="device-foot">
-      <span>${de ? 'Feste Beispieldaten, kein echtes Konto. 29 Befehle sind in Bot 2.1.0 live.' : 'Fixed example data, not a real account. 29 commands are live in bot 2.1.0.'}</span>
+      <span>${de ? 'Feste Beispieldaten, kein echtes Konto. 30 Befehle sind in Bot 2.4.0 live.' : 'Fixed example data, not a real account. 30 commands are live in bot 2.4.0.'}</span>
       <a class="link-arrow" href="${de ? '/playground' : '/playground'}">${de ? 'Zum Playground' : 'Open the playground'} <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </div>`;
 }
 
-/* Twelve full example cards for the playground card wall: seven from 0.11.0 plus five from 2.1.0. */
+/* Twelve full example cards for the playground card wall: seven from 0.11.0 plus five from 2.4.0. */
 export function cardWall() {
   return [
-    { id: 'pulse', title: '/pulse hero', tag: 'Live now · 2.1.0', html: gCardPulse('en') },
-    { id: 'timeline', title: '/timeline week', tag: 'Live now · 2.1.0', html: gCardTimeline('en') },
+    { id: 'pulse', title: '/pulse hero', tag: 'Live now · 2.4.0', html: gCardPulse('en') },
+    { id: 'timeline', title: '/timeline week', tag: 'Live now · 2.4.0', html: gCardTimeline('en') },
     { id: 'digest', title: 'Daily digest', tag: 'Digest sample', html: gCardDigest() },
-    { id: 'records', title: '/records board', tag: 'Live now · 2.1.0', html: gCardRecords('en') },
-    { id: 'achievements', title: '/achievements', tag: 'Live now · 2.1.0', html: gCardAchievements('en') },
-    { id: 'goals', title: '/goals', tag: 'Live now · 2.1.0', html: gCardGoals('en') },
-    { id: 'streak', title: '/streak', tag: 'Live now · 2.1.0', html: gCardStreak('en') },
-    { id: 'profile', title: '/profile hero', tag: 'Live in 2.1.0', html: gCardProfileHero('en') },
-    { id: 'collection', title: '/collection', tag: 'Live in 2.1.0', html: gCardCollection('en') },
-    { id: 'friends', title: '/friends hub', tag: 'Live in 2.1.0', html: gCardFriends('en') },
-    { id: 'mydata', title: '/mydata', tag: 'Live in 2.1.0', html: gCardMyData('en') },
-    { id: 'history', title: '/history hub', tag: 'Live in 2.1.0', html: gCardHistory('en') },
+    { id: 'records', title: '/records board', tag: 'Live now · 2.4.0', html: gCardRecords('en') },
+    { id: 'achievements', title: '/achievements', tag: 'Live now · 2.4.0', html: gCardAchievements('en') },
+    { id: 'goals', title: '/goals', tag: 'Live now · 2.4.0', html: gCardGoals('en') },
+    { id: 'streak', title: '/streak', tag: 'Live now · 2.4.0', html: gCardStreak('en') },
+    { id: 'profile', title: '/profile hero', tag: 'Live in 2.4.0', html: gCardProfileHero('en') },
+    { id: 'collection', title: '/collection', tag: 'Live in 2.4.0', html: gCardCollection('en') },
+    { id: 'friends', title: '/friends hub', tag: 'Live in 2.4.0', html: gCardFriends('en') },
+    { id: 'mydata', title: '/mydata', tag: 'Live in 2.4.0', html: gCardMyData('en') },
+    { id: 'history', title: '/history hub', tag: 'Live in 2.4.0', html: gCardHistory('en') },
   ];
 }
 

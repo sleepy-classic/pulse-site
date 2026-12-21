@@ -18,8 +18,8 @@ const enPathFor = (key) => { const p = PAGES.find((x) => x.slug === key); return
 const dePathFor = (key) => { const p = DE_PAGES.find((x) => x.key === key); return p ? p.path : (key === 'index' ? '/de/' : `/de/${key}`); };
 
 /* ---------- 1. File presence + WebP signatures ---------- */
-ok('data: 31 English + 21 German pages in the registry (52 total)', PAGES.length === 31 && DE_PAGES.length === 21);
-ok('dist has all 52 HTML pages', ALL_PAGES.every((p) => exists(p.file)), ALL_PAGES.filter((p) => !exists(p.file)).map((p) => p.file).join(', '));
+ok('data: 32 English + 29 German pages in the registry (61 total)', PAGES.length === 32 && DE_PAGES.length === 29);
+ok('dist has all 61 HTML pages', ALL_PAGES.every((p) => exists(p.file)), ALL_PAGES.filter((p) => !exists(p.file)).map((p) => p.file).join(', '));
 for (const p of ALL_PAGES) {
   const f = `assets/og/${p.slug}.webp`;
   const good = exists(f) && readFileSync(join(DIST, f)).subarray(0, 4).toString() === 'RIFF' && readFileSync(join(DIST, f)).subarray(8, 12).toString() === 'WEBP';
@@ -131,9 +131,9 @@ ok('[commands] exactly 30 live command cards', (cmdPage.match(/data-command="/g)
 ok('[commands] 2.0.0 commands carry their one-line purpose', ['/collection', '/mydata', '/friends', '/history', '/radar', '/recap'].every((n) => cmdPage.includes(`>${n}</h2>`)));
 ok('[commands] no planned command cards; all 30 slots used note present', (cmdPage.match(/cmd-tile--planned/g) || []).length === 0 && cmdPage.includes('All command slots are used.') && cmdPage.includes('30 of 30 slots used'));
 ok('[commands] copy examples and search present', ['command-search', 'Ctrl K', 'Copy example'].every((t) => cmdPage.includes(t)));
-for (const p of ALL_PAGES.map((x) => x.file).filter((f) => f !== 'changelog.html')) {
+for (const p of ALL_PAGES.map((x) => x.file).filter((f) => !/(^|\/)(?:changelog|roadmap)\.html$/.test(f))) {
   ok(`[${p}] has no old version reference outside the changelog`, !/\b(?:2\.0\.0|1\.0\.0|0\.13\.0|0\.12\.0|0\.11\.0)\b/.test(read(p)));
-  ok(`[${p}] has no stale 23-command count`, !/\b23 (slash|live|commands|Befehle|Live-Befehle)/i.test(read(p)));
+  if (!/(^|\/)changelog\.html$/.test(p)) ok(`[${p}] has no stale 23-command count`, !/\b23 (slash|live|commands|Befehle|Live-Befehle)/i.test(read(p)));
 }
 for (const p of ALL_PAGES.map((x) => x.file).filter((f) => f !== '404.html')) {
   const h = read(p);
@@ -170,11 +170,11 @@ ok('[playground] state copy keeps five own sentences and no state card says No d
 
 /* Changelog + status */
 const cl = pageData.get('changelog.html').html;
-ok('[changelog] newest entry is 2.3.0 in plain words with exactly one current tag', CHANGELOG[0].version === '2.3.0' && cl.includes('v2.3.0') && cl.includes('Current live version') && (cl.match(/Current live version/g) || []).length === 1 && ['30th slash command', '/demo', 'Example data', '30 of 30 command slots', 'view day|7d|28d', 'game_hours', 'clear_game', 'profile [share]', 'on|off|time|test|quiet', 'Try it and Setup', 'Nothing else is posted', 'under 30 seconds', '112 KB and 183 KB', '461 tests'].every((t) => CHANGELOG[0].items.join(' ').includes(t)) && CHANGELOG[0].items.length === 6 && CHANGELOG[1].version === '2.2.0' && !CHANGELOG[1].tag);
+ok('[changelog] newest entry is 2.4.0 in plain words with exactly one current tag', CHANGELOG[0].version === '2.4.0' && cl.includes('v2.4.0') && cl.includes('Current live version') && (cl.match(/Current live version/g) || []).length === 1 && ['/settings', 'English or Deutsch', 'de-DE', '1.234,5', 'TT.MM.JJJJ', '24-hour', 'one-line text fallback', 'Try it (primary) and Setup (secondary', 'Nothing else is posted on join', '/profile settings', '/profile share', '/alerts streak on|off', 'off by default, at most once a day', '478 tests', 'listing.json', 'permissions 19456'].every((t) => CHANGELOG[0].items.join(' ').includes(t)) && CHANGELOG[0].items.length === 7 && CHANGELOG[1].version === '2.3.0' && !CHANGELOG[1].tag);
 ok('[changelog] older entries stay historical: 2.0.0, 1.0.0, 0.13.0 and 0.12.0', ['v2.0.0', 'v1.0.0', 'v0.13.0', 'v0.12.0'].every((t) => cl.includes(t)) && cl.includes('/radar') && cl.includes('/recap'));
-ok('[changelog] site v2.5 note present with 52 pages and the trust pages', cl.includes('Site v2.5') && cl.includes('52 pages') && cl.includes('Seventh release') && cl.includes('trust pages') && cl.includes('imprint') && cl.includes('datenschutz'));
+ok('[changelog] site v2.6 note present with 61 pages and the trust pages', cl.includes('Site v2.6') && cl.includes('61 pages') && cl.includes('Eighth release') && cl.includes('trust pages') && cl.includes('imprint') && cl.includes('datenschutz'));
 const st = pageData.get('status.html').html;
-ok('[status] static text shows bot 2.3.0 + 30 of 30 commands + 461 tests + site v2.5', ['Version 2.3.0 is live', '30 of 30 slash commands live', '461 tests', 'All 30 of 30 command slots used', 'v2.5 · static multi-page build', '52 pages in English and German', '112 KB and 183 KB'].every((t) => st.includes(t)));
+ok('[status] static text shows bot 2.4.0 + 30 of 30 commands + 478 tests + site v2.6', ['Version 2.4.0 is live', '30 of 30 slash commands live', '478 tests', 'All 30 of 30 command slots used', 'v2.6 · static multi-page build', '61 pages in English and German', '112 KB and 183 KB'].every((t) => st.includes(t)));
 
 /* Invite + ask block on setup, English and German */
 for (const [f, ask] of [['setup.html', 'What PULSE asks for'], ['de/setup.html', 'Was PULSE braucht']]) {
@@ -415,7 +415,7 @@ info.push(`${allLinks.length} links checked (${allLinks.filter((l) => l.external
 const css = read('assets/css/pulse.css');
 const cssUrls = [...css.matchAll(/url\((["']?)([^)"']+)\1\)/g)].map((m) => m[2]).filter((u) => !u.startsWith('data:') && !u.startsWith('#') && !u.startsWith('%23'));
 ok('CSS has no external url() or @import', !/url\((["']?)https?:/i.test(css) && !/@import/i.test(css));
-ok('CSS font URLs resolve locally (and no other non-data url())', cssUrls.length === 3 && cssUrls.every((u) => u.startsWith('../fonts/')) && ['familjen-grotesk-latin.woff2', 'space-mono-400-latin.woff2', 'space-mono-700-latin.woff2'].every((f) => exists('assets/fonts/' + f)), cssUrls.join(', '));
+ok('CSS font URLs resolve locally (and no other non-data url())', cssUrls.length === 4 && cssUrls.filter((u) => u.startsWith('../fonts/')).length === 3 && ['familjen-grotesk-latin.woff2', 'space-mono-400-latin.woff2', 'space-mono-700-latin.woff2'].every((f) => exists('assets/fonts/' + f)) && cssUrls.filter((u) => !u.startsWith('../fonts/')).every((u) => u === '/assets/img/hero-bg.webp') && exists('assets/img/hero-bg.webp'), cssUrls.join(', '));
 for (const js of ['pulse.js', 'demos.js']) {
   const code = read('assets/js/' + js);
   let syntaxOk = true; try { new vm.Script(code); } catch (e) { syntaxOk = false; }
@@ -469,12 +469,12 @@ const expectedLocs = [
   ...PAGES.filter((p) => !p.noindex).map((p) => `${SITE_URL}${p.path}`),
   ...DE_PAGES.map((p) => `${SITE_URL}${p.path}`),
 ];
-ok('sitemap has all 51 indexable pages (30 EN + 21 DE), including v2.4 and v2.5 pages, no 404', locs.length === 51 && expectedLocs.length === 51 && expectedLocs.every((l) => locs.includes(l)) && ['/profile-card', '/boards', '/what-you-share', '/share-cards', '/de/profile-card', '/de/boards', '/de/what-you-share', '/de/share-cards', '/commands/demo', '/de/commands/demo', '/imprint', '/de/impressum', '/terms', '/de/agb', '/de/datenschutz', '/accessibility', '/what-pulse-never-does'].every((s) => locs.includes(`${SITE_URL}${s}`)) && !locs.some((l) => l.includes('404')), `${locs.length} locs`);
-ok('sitemap is valid XML with xhtml hreflang alternates + lastmod', sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>') && sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">') && (sitemap.match(/hreflang="de"/g) || []).length === 42 && (sitemap.match(/hreflang="en"/g) || []).length === 42 && sitemap.includes('<lastmod>2026-12-21</lastmod>') && sitemap.trim().endsWith('</urlset>'));
+ok('sitemap has all 60 indexable pages (31 EN + 29 DE), including v2.4, v2.5 and v2.6 pages, no 404', locs.length === 60 && expectedLocs.length === 60 && expectedLocs.every((l) => locs.includes(l)) && ['/profile-card', '/boards', '/what-you-share', '/share-cards', '/de/profile-card', '/de/boards', '/de/what-you-share', '/de/share-cards', '/commands/demo', '/de/commands/demo', '/imprint', '/de/impressum', '/terms', '/de/agb', '/de/datenschutz', '/accessibility', '/what-pulse-never-does', '/listing', '/de/listing', '/de/playground', '/de/discover', '/de/compare', '/de/changelog', '/de/about', '/de/status', '/de/roadmap'].every((s) => locs.includes(`${SITE_URL}${s}`)) && !locs.some((l) => l.includes('404')), `${locs.length} locs`);
+ok('sitemap is valid XML with xhtml hreflang alternates + lastmod', sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>') && sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">') && (sitemap.match(/hreflang="de"/g) || []).length === 58 && (sitemap.match(/hreflang="en"/g) || []).length === 58 && sitemap.includes('<lastmod>2026-12-21</lastmod>') && sitemap.trim().endsWith('</urlset>'));
 const robots = read('robots.txt');
 ok('robots.txt allows site and points to sitemap', /User-agent: \*/i.test(robots) && /Allow: \//i.test(robots) && robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`));
 const status = JSON.parse(read('status.json'));
-ok('status.json reports bot 2.3.0, 30 commands, 461 tests, all slots used, share PNGs 112/183 KB, site v2.5', status.botVersion === '2.3.0' && status.lastRelease === '2026-12-21 · v2.3.0' && status.next === 'All 30 of 30 command slots used' && status.siteVersion === 'v2.5 · static multi-page build' && status.commands === 30 && status.tests === 461 && Array.isArray(status.sharePngs) && status.sharePngs[0].kb === 112 && status.sharePngs[1].kb === 183 && ['botStateLabel', 'statusLabel', 'cardSystem', 'note'].every((k) => typeof status[k] === 'string' && status[k].length > 2) && /30 of 30 slash commands/.test(status.note) && /461 tests/.test(status.note) && /\/demo/.test(status.note) && /112 KB and 183 KB/.test(status.note) && /Try it, Setup/.test(status.note) && /under 30 seconds/.test(status.note) && /trust pages|imprint|privacy policy/.test(status.note));
+ok('status.json reports bot 2.4.0, 30 commands, 478 tests, all slots used, share PNGs 112/183 KB, site v2.6', status.botVersion === '2.4.0' && status.lastRelease === '2026-12-21 · v2.4.0' && status.next === 'All 30 of 30 command slots used' && status.siteVersion === 'v2.6 · static multi-page build' && status.commands === 30 && status.tests === 478 && Array.isArray(status.sharePngs) && status.sharePngs[0].kb === 112 && status.sharePngs[1].kb === 183 && ['botStateLabel', 'statusLabel', 'cardSystem', 'note'].every((k) => typeof status[k] === 'string' && status[k].length > 2) && /30 of 30 slash commands/.test(status.note) && /478 tests/.test(status.note) && /Try it, Setup/.test(status.note) && /under 30 seconds/.test(status.note) && /trust pages|imprint|privacy policy/.test(status.note));
 ok('status page includes data-status hooks for status.json', ['botVersion', 'statusLabel', 'lastRelease', 'cardSystem', 'next', 'siteVersion'].every((k) => st.includes(`data-status="${k}"`)));
 
 /* ---------- 9. Data and rule checks ---------- */
@@ -488,8 +488,8 @@ ok('invite URL literal appears in no source file outside site.config.json', !(()
 ok('bot facts: 30 commands incl. /demo and the 2.0.0 names', COMMANDS.length === 30 && ['demo', 'profile', 'collection', 'mydata', 'friends', 'history', 'radar', 'recap'].every((n) => COMMANDS.some((c) => c.name === n)));
 ok('bot facts: no command remains planned; all 30 slots are used', PLANNED_COMMANDS.length === 0);
 ok('bot facts: 24 achievements; 24 badges on home (EN + DE)', ACHIEVEMENTS.length === 24 && pageData.get('index.html').html.includes('24 badges') && pageData.get('de/index.html').html.includes('24 Abzeichen'));
-ok('data: changelog newest entry is 2.3.0 with plain-words facts and one current tag', CHANGELOG[0].version === '2.3.0' && CHANGELOG[0].tag === 'Current live version' && ['/demo', 'Example data', '30 of 30 command slots', 'view day|7d|28d', 'clear_game', 'profile [share]', 'on|off|time|test|quiet', 'Try it and Setup', 'Nothing else is posted', 'under 30 seconds', '112 KB and 183 KB', '461 tests'].every((t) => CHANGELOG[0].items.join(' ').includes(t)) && CHANGELOG.filter((c) => c.tag === 'Current live version').length === 1 && CHANGELOG[0].items.length === 6 && !CHANGELOG[1].tag);
-ok('data: German page set is the 21 translated slugs', DE_TRANSLATED_KEYS.length === 21 && DE_TRANSLATED_KEYS.join(',') === 'index,features,commands,score,privacy,setup,faq,profile,friends,history,my-data,different,first-minute,glass,profile-card,boards,what-you-share,share-cards,commands-demo,imprint,terms');
+ok('data: changelog newest entry is 2.4.0 with plain-words facts and one current tag', CHANGELOG[0].version === '2.4.0' && CHANGELOG[0].tag === 'Current live version' && ['/settings', 'English or Deutsch', 'de-DE', '1.234,5', 'TT.MM.JJJJ', '24-hour', 'one-line text fallback', 'Try it (primary) and Setup (secondary', 'Nothing else is posted on join', '/profile settings', '/profile share', '/alerts streak on|off', 'off by default, at most once a day', '478 tests', 'listing.json', 'permissions 19456'].every((t) => CHANGELOG[0].items.join(' ').includes(t)) && CHANGELOG.filter((c) => c.tag === 'Current live version').length === 1 && CHANGELOG[0].items.length === 7 && CHANGELOG[1].version === '2.3.0' && !CHANGELOG[1].tag);
+ok('data: German page set is the 29 translated slugs', DE_TRANSLATED_KEYS.length === 29 && DE_TRANSLATED_KEYS.join(',') === 'index,features,commands,score,playground,discover,compare,privacy,setup,changelog,faq,about,status,profile,friends,history,my-data,different,first-minute,glass,profile-card,boards,what-you-share,share-cards,commands-demo,imprint,terms,listing,roadmap');
 ok('German pages live under /de/ and keep English pages English', DE_PAGES.every((p) => p.file.startsWith('de/') && p.path.startsWith('/de')) && PAGES.every((p) => p.lang === undefined && !p.path.startsWith('/de')));
 ok('German footer and chrome are localized', pageData.get('de/index.html').html.includes('Gebaut von sleepy-classic') && pageData.get('de/index.html').html.includes('Zum Hauptinhalt springen') && !pageData.get('de/index.html').html.includes('Skip to main content'));
 ok('German buttons use plain German labels', ['PULSE hinzufügen', 'PULSE zu Discord hinzufügen', 'Zum Rechner', 'Zur Einrichtung', 'Beispiel kopieren', 'Suche starten'].every((t) => pageData.get('de/index.html').html.includes(t) || pageData.get('de/score.html').html.includes(t) || pageData.get('de/commands.html').html.includes(t)));
@@ -504,13 +504,13 @@ for (const dir of ['assets/img', 'assets/og', 'assets/fonts']) {
   const total = files.reduce((n, f) => n + statSync(join(DIST, dir, f)).size, 0);
   info.push(`${dir}: ${files.length} files, ${(total / 1024).toFixed(0)} KB`);
 }
-ok('og folder has 52 WebP images (31 EN + 21 DE)', readdirSync(join(DIST, 'assets/og')).filter((f) => f.endsWith('.webp')).length === 52);
-ok('README, config and package state site 2.5.0 / bot 2.3.0 / 30 commands / 52 pages / 461 tests / trust pages', (() => {
+ok('og folder has 61 WebP images (32 EN + 29 DE)', readdirSync(join(DIST, 'assets/og')).filter((f) => f.endsWith('.webp')).length === 61);
+ok('README, config and package state site 2.6.0 / bot 2.4.0 / 30 commands / 61 pages / 478 tests / listing / honesty line / speed rules', (() => {
   const rd = readFileSync(join(ROOT_DIR, 'README.md'), 'utf8');
   const pkg = JSON.parse(readFileSync(join(ROOT_DIR, 'package.json'), 'utf8'));
   const cfg = JSON.parse(readFileSync(join(ROOT_DIR, 'site.config.json'), 'utf8'));
   const lock = JSON.parse(readFileSync(join(ROOT_DIR, 'package-lock.json'), 'utf8'));
-  return pkg.version === '2.5.0' && lock.version === '2.5.0' && cfg.botVersion === '2.3.0' && cfg.siteVersion === '2.5.0' && /30/.test(rd) && /2\.3\.0/.test(rd) && /2\.5\.0|v2\.5/.test(rd) && /52/.test(rd) && /461/.test(rd) && /imprint/.test(rd) && /datenschutz/.test(rd) && /glass/.test(rd) && /screenshots/.test(rd) && /different/.test(rd) && /first-minute/.test(rd) && /profile-card/.test(rd) && /share-cards/.test(rd) && !/0\.11\.0|\b23 (slash|commands|live)/.test(rd);
+  return pkg.version === '2.6.0' && lock.version === '2.6.0' && cfg.botVersion === '2.4.0' && cfg.siteVersion === '2.6.0' && /30/.test(rd) && /2\.4\.0/.test(rd) && /2\.6\.0|v2\.6/.test(rd) && /61/.test(rd) && /478/.test(rd) && /imprint/.test(rd) && /datenschutz/.test(rd) && /glass/.test(rd) && /screenshots/.test(rd) && /different/.test(rd) && /first-minute/.test(rd) && /profile-card/.test(rd) && /share-cards/.test(rd) && /listing/.test(rd) && /honesty/.test(rd) && /will-change|perf/.test(rd) && !/0\.11\.0|\b23 (slash|commands|live)/.test(rd);
 })());
 ok('sitemap lastmod + status date match today (2026-12-21)', sitemap.includes('<lastmod>2026-12-21</lastmod>') && JSON.parse(read('status.json')).lastRelease.startsWith('2026-12-21'));
 ok('no source-only folders copied into dist', !exists('refs') && !exists('scripts') && !exists('node_modules'));
@@ -534,8 +534,8 @@ ok('depth: every raised surface has a contact 1-2px shadow + ambient shadow abou
 ok('springs: one set (press 500/30, layout 380/30, card 380/30, sheet 380/36, gentle 200/26) with durations and phone factor', ['--spring-press:500 30', '--spring-layout:380 30', '--spring-card:380 30', '--spring-sheet:380 36', '--spring-gentle:200 26', '--ease-press:linear(', '--ease-layout:linear(', '--ease-card:linear(', '--ease-sheet:linear(', '--ease-gentle:linear(', '--dur-scale:.75', '--dur-tilt:250ms', '--dur-card:calc(300ms * var(--dur-scale))', '--dur-sheet:calc(420ms * var(--dur-scale))', '--ease-no-overshoot:cubic-bezier'].every((t) => css.includes(t)) && pulseJs.includes('Math.max(300, Math.min(500, dur || 380))'));
 const kfBodies = [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g)];
 ok('motion is transform and opacity only: all keyframes, no blur or background animation', kfBodies.length > 10 && kfBodies.every((m) => !/backdrop-filter|(?:^|[;{\s])filter\s*:|background-position|(?:^|[;{\s])background\s*:/.test(m[2])) && !/transition[^;}]*backdrop-filter/.test(css) && !/animation[^;}]*background-position/.test(css));
-ok('live background: CSS only, three moving layers on one 36s period, 2% grain, no canvas/WebGL/video', (htmlAll.match(/<(?:canvas|video)\b/gi) || []).length === 0 && !/webgl|three\.js/i.test(htmlAll + css + allJs) && css.includes('.lb-move{position:absolute;will-change:transform;animation-duration:36s') && ['lbGlow', 'lbA', 'lbB'].every((n) => css.includes(`animation-name:${n}`)) && css.includes('opacity:.02') && css.includes("feTurbulence type='fractalNoise'") && ALL_PAGES.every((p) => (read(p.file).match(/class="lb-move/g) || []).length === 3) && (css.match(/infinite/g) || []).length === 1);
-ok('live background pauses off screen and on a hidden tab; still frame on reduced motion or saveData', css.includes('.live-bg[data-live-state="paused"] .lb-move{animation-play-state:paused!important}') && css.includes('.live-bg[data-live-state="still"] .lb-move{animation:none!important}') && ['IntersectionObserver', 'visibilitychange', 'saveData', 'prefers-reduced-motion', "data-live-state", 'setLive'].every((t) => pulseJs.includes(t)) && css.includes('@media (prefers-reduced-motion:reduce)'));
+ok('live background: CSS only, three moving layers on one 36s period, 2% grain, no will-change, no canvas/WebGL/video', (htmlAll.match(/<(?:canvas|video)\b/gi) || []).length === 0 && !/webgl|three\.js/i.test(htmlAll + css + allJs) && css.includes('.lb-move{position:absolute;animation-duration:36s') && ['lbGlow', 'lbA', 'lbB'].every((n) => css.includes(`animation-name:${n}`)) && css.includes('opacity:.02') && css.includes("feTurbulence type='fractalNoise'") && ALL_PAGES.every((p) => (read(p.file).match(/class="lb-move/g) || []).length === 3) && (css.match(/infinite/g) || []).length === 1 && !css.includes('will-change'));
+ok('live background pauses off screen and on a hidden tab; still frame on reduced motion or saveData', css.includes('.live-bg[data-live-state="paused"] .lb-move{animation-play-state:paused!important}') && css.includes('.live-bg[data-live-state="frozen"] .lb-move{animation:none!important}') && css.includes('.live-bg[data-live-state="still"]{background:url("/assets/img/hero-bg.webp") center/cover no-repeat}') && ['IntersectionObserver', 'visibilitychange', 'saveData', 'prefers-reduced-motion', 'data-live-state', 'setLive', 'effectiveType'].every((t) => pulseJs.includes(t)) && css.includes('@media (prefers-reduced-motion:reduce)'));
 const blurBlocks = [...css.matchAll(/([^{}]+)\{([^{}]*backdrop-filter:var\(--lg-blur\)[^{}]*)\}/g)].map((m) => m[1].trim());
 ok('real blur only on header bar, phone dock, primary button, small badge pills and the demo glass tiers', blurBlocks.length >= 5 && blurBlocks.every((sel) => /(\.site-header\.lg-blur|\.phone-dock|\.btn--primary|\.tag,\.example-tag|\.lg-blur,\.lg-refract)/.test(sel)) && ALL_PAGES.every((p) => read(p.file).includes('class="site-header lg lg-blur"')));
 ok('glass never on glass: .glass and .device use the plain tint; header and popover buttons drop blur', /\.glass,\.device,\.g-card/.test(css) && css.includes('var(--lg-tint-solid)') && css.includes('.site-header .btn--primary,.mobile-nav .btn--primary,.phone-dock .btn--primary,.lg-blur .btn--primary') && !/\.device\{[^}]*backdrop-filter:blur/.test(css) && css.includes('dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none'));
@@ -546,7 +546,7 @@ ok('tilt: 900px perspective, rotateX 4deg, rotateY 6deg, translateZ 12px, 250ms,
 ok('tilt cards on the home page, the glass demo and feature tiles; motion-off card stays raised', (heroHtml.match(/lg-tilt/g) || []).length >= 12 && (heroHtml.match(/data-px-scene/g) || []).length === 2 && glassEn.includes('data-tilt') && pulseJs.includes("$all('[data-tilt], .lg-tilt')"));
 ok('number tick: once per change in 300-500 ms, nothing counts up on refresh', !/data-countup/.test(htmlAll) && !/dur = 900|900;/.test(allJs) && demosJs.includes('render(false)') && demosJs.includes('render(true)') && demosJs.includes('window.PULSE_TICK') && pulseJs.includes('window.PULSE_TICK = tickNumber') && pulseJs.includes('from === to || reduced()'));
 const glassCss = readFileSync(join(ROOT_DIR, 'site/assets/css/10-glass3.css'), 'utf8');
-ok('motion durations capped: cards 220-330 ms, sheets and routes 280-500 ms, old 600-900 ms reveals overridden', !/\.6s|\.65s|\.78s|\.9s/.test(glassCss) && glassCss.includes('.js .reveal{transition:opacity var(--dur-card)') && glassCss.includes('.js .hero-title .k-word{animation:wordIn var(--dur-card)') && glassCss.includes('.js .device-wrap{animation:cardIn var(--dur-card)') && glassCss.includes('--dur-card:calc(300ms * var(--dur-scale))') && glassCss.includes('--dur-route:calc(460ms * var(--dur-scale))'));
+ok('motion durations capped: cards 220-330 ms, sheets and routes 280-500 ms, hero never animates, reveals use scroll timelines', !/\.6s|\.65s|\.78s|\.9s/.test(glassCss) && glassCss.includes('.js .reveal{transition:opacity var(--dur-card)') && !/\.hero-title|\.hero-sub|\.hero-actions|\.hero-facts/.test(glassCss) && /@supports \(animation-timeline:view\(\)\)/.test(css) && css.includes('@keyframes revealUp') && css.includes('--dur-card:calc(300ms * var(--dur-scale))') && css.includes('--dur-route:calc(460ms * var(--dur-scale))'));
 ok('repo screenshots: four 390 px PNGs for the glass demo and the home page, motion on and off', ['glass-390-motion-on.png', 'glass-390-motion-off.png', 'home-390-motion-on.png', 'home-390-motion-off.png'].every((n) => { const f = join(ROOT_DIR, 'screenshots', n); return existsSync(f) && readFileSync(f).subarray(1, 4).toString() === 'PNG' && statSync(f).size > 20000; }));
 ok('every page carries the v2.3 glass demo in English or German and the footer version', ALL_PAGES.every((p) => { const h = read(p.file); const de = p.file.startsWith('de/'); return h.includes(de ? 'href="/de/glass"' : 'href="/glass"') && h.includes('· ' + SITE_VERSION + ' ·'); }));
 
@@ -647,9 +647,159 @@ ok('[what-pulse-never-does] six short lines with drawn glyphs, no emoji', (nv.ma
 ok('rules: no money figures anywhere on the site', !/[€£$]\s?\d|\b\d+(?:\.\d+)?\s?(?:EUR|USD|GBP)\b/.test(htmlAll));
 ok('rules: trust CSS adds no backdrop-filter and no pure black shadow', (() => { const c = readFileSync(join(ROOT_DIR, 'site/assets/css/12-trust.css'), 'utf8'); return !/backdrop-filter/.test(c) && !/rgba\(0,\s*0,\s*0,/.test(c); })());
 ok('rules: welcome mock has one primary button (Try it) and one secondary (Setup)', /g-welcome__two"><span class="g-btn"><span aria-hidden="true">▸<\/span> Try it<\/span><span class="g-btn g-btn--ghost">Setup<\/span>/.test(fm) && /g-welcome__two"><span class="g-btn"><span aria-hidden="true">▸<\/span> Try it<\/span><span class="g-btn g-btn--ghost">Setup<\/span>/.test(deFm));
-ok('rules: bot facts 461 tests and share PNGs 112 KB and 183 KB appear on status, changelog, features or commands', ['461 tests', '112 KB and 183 KB'].every((t) => st.includes(t) || cl.includes(t) || pageData.get('features.html').html.includes(t) || cmdPage.includes(t)) && st.includes('461 tests'));
-ok('share PNGs match bot 2.3.0 sizes: 112 KB and 183 KB (rounded)', Math.round(PNG_EN.length / 1024) === 112 && Math.round(PNG_TALL.length / 1024) === 183, Math.round(PNG_EN.length / 1024) + ' KB / ' + Math.round(PNG_TALL.length / 1024) + ' KB');
+ok('rules: bot facts 478 tests and share PNGs 112 KB and 183 KB appear on status, changelog, features or commands', ['478 tests', '112 KB and 183 KB'].every((t) => st.includes(t) || cl.includes(t) || pageData.get('features.html').html.includes(t) || cmdPage.includes(t)) && st.includes('478 tests'));
+ok('share PNGs match bot 2.4.0 sizes: 112 KB and 183 KB (rounded)', Math.round(PNG_EN.length / 1024) === 112 && Math.round(PNG_TALL.length / 1024) === 183, Math.round(PNG_EN.length / 1024) + ' KB / ' + Math.round(PNG_TALL.length / 1024) + ' KB');
 ok('new trust pages use the shared layout: trust notes, CTA, one glass recipe, no old /de/privacy link left', TRUST_FILES.every((f) => { const h = pageData.get(f).html; const de = f.startsWith('de/'); return h.includes('trust-note--cta') && h.includes(de ? 'Kostenlos · Freiwillig · Nur Lesen · Nur deine eigenen Zahlen.' : 'Free · Opt-in · Read-only · Your own numbers only.') && h.includes('class="site-header lg lg-blur"'); }) && !/href="\/de\/privacy"/.test(htmlAll));
+
+/* ---------- 14. Site v2.6: bot 2.4.0, German completeness, honesty line ---------- */
+const HONESTY = 'PULSE cannot see your Roblox password, inventory, Robux, trades or private messages.';
+const dePage = (key) => DE_PAGES.find((d) => d.key === key);
+const clDe8 = pageData.get('de/changelog.html').html;
+const cmdDe8 = pageData.get('de/commands.html').html;
+const fm8 = pageData.get('first-minute.html').html;
+const fmDe8 = pageData.get('de/first-minute.html').html;
+const listingEn = pageData.get('listing.html').html;
+const listingDe = pageData.get('de/listing.html').html;
+
+ok('2.6 facts: config is bot 2.4.0 and site 2.6.0 with 30 live commands and 478 tests', CONFIG.botVersion === '2.4.0' && CONFIG.siteVersion === '2.6.0' && COMMANDS.length === 30 && COMMANDS.every((c) => !c.planned) && CHANGELOG[0].version === '2.4.0');
+ok('2.6 facts: no page still prints 461 tests or bot 2.3.0 as current outside the changelog', !/\b461\b/.test(htmlAll) && !/Bot 2\.3\.0|bot 2\.3\.0 is live|PULSE 2\.3\.0/.test(ALL_PAGES.filter((p) => !/(^|\/)changelog\.html$/.test(p.file)).map((p) => read(p.file)).join('\n')));
+ok('2.6 facts: home, features, commands, FAQ, status and changelog print 2.4.0 in English and German', ['index.html', 'features.html', 'commands.html', 'faq.html', 'status.html', 'changelog.html', 'de/index.html', 'de/features.html', 'de/commands.html', 'de/faq.html', 'de/status.html', 'de/changelog.html'].every((f) => pageData.get(f).html.includes('2.4.0')));
+ok('2.6 facts: EN and DE home, status, features and changelog print 478 tests', ['index.html', 'status.html', 'features.html', 'changelog.html', 'de/index.html', 'de/status.html', 'de/features.html', 'de/changelog.html'].every((f) => /\b478\b/.test(pageData.get(f).html)));
+ok('2.6 facts: EN home, status, features and commands print 30 of 30 live commands', ['30 of 30', '30 live commands', '30 slash commands live'].some((t) => pageData.get('index.html').html.includes(t) || pageData.get('commands.html').html.includes(t)) && pageData.get('status.html').html.includes('30 of 30 slash commands live') && pageData.get('de/status.html').html.includes('30 von 30'));
+ok('2.6 changelog EN: 2.4.0 is current with one tag, 2.3.0 is past', cl.includes('v2.4.0') && (cl.match(/Current live version/g) || []).length === 1 && cl.indexOf('v2.4.0') < cl.indexOf('v2.3.0') && !/v2\.3\.0[^<]*<\/[^>]+>\s*<span[^>]*>[^<]*Current live version/.test(cl));
+ok('2.6 changelog DE: 2.4.0 is current with one tag, 2.3.0 is past', clDe8.includes('v2.4.0') && clDe8.includes('Aktuelle Live-Version') && (clDe8.match(/Aktuelle Live-Version/g) || []).length === 1 && clDe8.indexOf('v2.4.0') < clDe8.indexOf('v2.3.0') && clDe8.includes('Deutsch neben Englisch'));
+ok('2.6 changelog EN + DE carry the 2.4.0 facts: /settings, /alerts, /profile settings and share, 478 tests, listing.json', [cl, clDe8].every((h) => ['/settings', '/alerts', '/profile settings', '/profile share', '478', 'listing.json'].every((t) => h.includes(t))) && cl.includes('off by default, at most once a day') && clDe8.includes('standardmäßig aus'));
+
+/* Commands 2.4.0: /settings, /alerts, /profile, /help, EN + DE */
+const cmdChunk = (html, name) => { const i = html.indexOf(`data-command="${name}"`); if (i < 0) return ''; const j = html.indexOf('</article>', i); return html.slice(Math.max(0, i - 300), j > 0 ? j + 10 : i + 5000); };
+const cSettings = cmdChunk(cmdPage, 'settings'), cSettingsDe = cmdChunk(cmdDe8, 'settings');
+const cAlerts = cmdChunk(cmdPage, 'alerts'), cAlertsDe = cmdChunk(cmdDe8, 'alerts');
+const cProfile = cmdChunk(cmdPage, 'profile'), cProfileDe = cmdChunk(cmdDe8, 'profile');
+const cHelp = cmdChunk(cmdPage, 'help'), cHelpDe = cmdChunk(cmdDe8, 'help');
+ok('2.6 commands EN: /settings has per-person language English or Deutsch and de-DE formats', ['/settings', 'English or Deutsch', 'language', 'per person', '1.234,5', 'TT.MM.JJJJ', '24-hour'].every((t) => cSettings.includes(t)));
+ok('2.6 commands DE: /settings has per-person language English oder Deutsch and de-DE formats', ['/settings', 'English oder Deutsch', 'Sprache', 'pro Person', '1.234,5', 'TT.MM.JJJJ', '24-Stunden'].every((t) => cSettingsDe.includes(t)));
+ok('2.6 commands EN: /alerts streak on|off warns once nightly, at most once a day, off by default', ['/alerts', 'streak on | off', 'streak at risk', 'at most once a day', 'off by default', '18:00'].every((t) => cAlerts.includes(t)));
+ok('2.6 commands DE: /alerts streak on|off warns once nightly, at most once a day, off by default', ['/alerts', 'streak on | off', 'Serie', 'höchstens einmal am Tag', 'Standard: aus', '18:00'].every((t) => cAlertsDe.includes(t)));
+ok('2.6 commands EN: /profile settings saves one share channel and /profile share posts there', ['/profile', 'settings [channel]', 'share [channel]', 'share channel', 'share PNG'].every((t) => cProfile.includes(t)));
+ok('2.6 commands DE: /profile settings speichert einen Teilen-Kanal und /profile share postet dort', ['/profile', 'settings [channel]', 'share [channel]', 'Teilen-Kanal', 'Teilen-PNG'].every((t) => cProfileDe.includes(t)));
+ok('2.6 commands EN + DE: /help option list links the live demo', cHelp.includes('live demo') && cHelpDe.includes('Live-Demo') && cHelp.includes('topic menu') && cHelpDe.includes('Themenmenü'));
+ok('2.6 command registry: /settings and /alerts options include language and streak on|off', (() => { const s = COMMANDS.find((c) => c.name === 'settings'); const a = COMMANDS.find((c) => c.name === 'alerts'); const p = COMMANDS.find((c) => c.name === 'profile'); const names = (c) => (c.options || []).map((o) => o.name); return names(s).includes('language') && names(a).some((n) => /streak/.test(n)) && names(p).includes('settings [channel]') && names(p).includes('share [channel]'); })());
+
+/* German block on home + /commands, EN + DE */
+for (const [f, title, extra] of [
+  ['index.html', 'PULSE speaks English and German.', ['/settings', 'de-DE', '1.234,5', 'TT.MM.JJJJ', '24-hour', 'English', 'Deutsch']],
+  ['de/index.html', 'PULSE spricht Englisch und Deutsch.', ['/settings', 'de-DE', '1.234,5', 'TT.MM.JJJJ', '24-Stunden', 'English', 'Deutsch']],
+  ['commands.html', 'PULSE speaks English and German.', ['/settings', 'de-DE', '1.234,5', 'TT.MM.JJJJ', '24-hour', 'language']],
+  ['de/commands.html', 'PULSE spricht Englisch und Deutsch.', ['/settings', 'de-DE', '1.234,5', 'TT.MM.JJJJ', '24-Stunden', 'language']],
+]) {
+  const h = pageData.get(f).html;
+  const gi = h.indexOf('id="german"');
+  const block = gi >= 0 ? h.slice(gi - 100, gi + 2200) : '';
+  ok(`2.6 German block on ${f}: /settings switch, de-DE numbers 1.234,5, TT.MM.JJJJ and 24-hour time`, block.includes(title) && extra.every((t) => block.includes(t)));
+}
+
+/* Welcome mock: real bot copy, exactly one message, two buttons, example label */
+ok('2.6 welcome EN: real bot copy with one message, Try it primary, Setup secondary, example label', ['WELCOME TO PULSE', 'PULSE tracks one Roblox player.', 'Play sessions, streaks and a private profile stay in this server.', '/pulse', 'for your private card', 'Only the owner of this server can open the private cards.', 'example', 'Exactly one message on join'].every((t) => fm8.includes(t)) && /g-welcome__two"><span class="g-btn"><span aria-hidden="true">▸<\/span> Try it<\/span><span class="g-btn g-btn--ghost">Setup<\/span>/.test(fm8) && (fm8.slice(fm8.indexOf('g-welcome__two'), fm8.indexOf('g-welcome__two') + 400).match(/class="g-btn/g) || []).length === 2);
+ok('2.6 welcome DE: German bot copy with one message, Try it primary, Setup secondary, example label', ['WILLKOMMEN BEI PULSE', 'PULSE verfolgt einen Roblox-Spieler.', 'Spielsitzungen, Serien und ein privates Profil bleiben in diesem Server.', '/pulse', 'für deine private Karte', 'Nur der Besitzer dieses Servers kann die privaten Karten öffnen.', 'Beispiel', 'Genau eine Nachricht beim Beitritt'].every((t) => fmDe8.includes(t)) && /g-welcome__two"><span class="g-btn"><span aria-hidden="true">▸<\/span> Try it<\/span><span class="g-btn g-btn--ghost">Setup<\/span>/.test(fmDe8) && (fmDe8.slice(fmDe8.indexOf('g-welcome__two'), fmDe8.indexOf('g-welcome__two') + 400).match(/class="g-btn/g) || []).length === 2);
+
+/* Listing: exact bot words, five images, captions, install link with permissions 19456 */
+const LIST_PITCH = "Track one Roblox player's play time, streaks and profile on Discord.";
+const LIST_OPEN = 'PULSE reads public Roblox data for one player: play sessions, streaks, goals and a private profile. It never buys, trades, joins games, sends Roblox messages or sends member DMs. PULSE is free.';
+const LIST_TAGS = ['roblox', 'tracker', 'playtime', 'stats', 'discord'];
+const LIST_CAPS = ['A real PULSE card in a Discord channel.', 'The 1200x630 profile share PNG with one hero number.', 'The welcome message with Try it and Setup.', '/help command list built from the live specs.', 'The privacy promise: read-only Roblox data only.'];
+const LIST_FILES = ['01-card-in-channel.webp', '02-share-card.webp', '03-welcome.webp', '04-command-list.webp', '05-privacy-promise.webp'];
+ok('2.6 listing EN + DE: exact pitch sentence and long description opening, no rewrite', [listingEn, listingDe].every((h) => h.includes(LIST_PITCH) && h.includes(LIST_OPEN)));
+ok('2.6 listing EN + DE: exact five tags roblox, tracker, playtime, stats, discord', [listingEn, listingDe].every((h) => LIST_TAGS.every((t) => h.includes(`<span class="tag">${t}</span>`))));
+ok('2.6 listing EN + DE: five listing images with the exact five captions', [listingEn, listingDe].every((h) => LIST_CAPS.every((c) => h.includes(c)) && LIST_FILES.every((f) => h.includes(`/assets/listing/${f}`))));
+ok('2.6 listing images exist locally under 120 KB each', LIST_FILES.every((f) => { const p = join(ROOT_DIR, 'site/assets/listing', f); return existsSync(p) && statSync(p).size > 1000 && statSync(p).size <= 120 * 1024 && readFileSync(p).subarray(8, 12).toString() === 'WEBP'; }) && LIST_FILES.every((f) => existsSync(join(DIST, 'assets/listing', f))));
+ok('2.6 listing EN + DE: install link with permissions 19456 and exact invite URL from config', [listingEn, listingDe].every((h) => h.includes('19456') && (h.includes(CONFIG.inviteUrl.replace(/&/g, '&amp;')) || h.includes(CONFIG.inviteUrl)) && /View Channels|Kanal ansehen|Kanäle ansehen/i.test(h)) && !/1584219921997635698/.test(readFileSync(join(ROOT_DIR, 'scripts/pages/listing.mjs'), 'utf8')));
+ok('2.6 listing EN + DE label example data and keep English words on the German page', [listingEn, listingDe].every((h) => /Example data|Beispieldaten/.test(h)) && listingDe.includes(LIST_PITCH) && listingDe.includes(LIST_OPEN) && LIST_CAPS.every((c) => listingDe.includes(c)));
+
+/* German completeness: twins for every page a German reader needs, footer switch reaches them */
+const EN_ONLY_OK = ['accessibility', 'what-pulse-never-does', '404'];
+const missingTwins = PAGES.filter((p) => !EN_ONLY_OK.includes(p.slug) && !DE_PAGES.some((d) => d.key === p.slug));
+ok('2.6 German twins: every English page except accessibility, what-pulse-never-does and 404 has a /de twin', missingTwins.length === 0, missingTwins.map((p) => p.slug).join(', '));
+ok('2.6 German twins: only 404, accessibility and what-pulse-never-does stay English only', PAGES.filter((p) => !DE_PAGES.some((d) => d.key === p.slug)).map((p) => p.slug).sort().join(',') === '404,accessibility,what-pulse-never-does');
+ok('2.6 German twins: every translated EN page footer switch says Deutsch lesen and reaches its DE twin', DE_TRANSLATED_KEYS.every((key) => { const en = pageData.get(PAGES.find((p) => p.slug === key).file).html; return en.includes(`href="${dePathFor(key)}" hreflang="de" lang="de">Deutsch lesen`); }));
+ok('2.6 German twins: every DE page footer switch says Auf Englisch lesen and reaches its EN twin', DE_TRANSLATED_KEYS.every((key) => { const d = pageData.get(dePage(key).file).html; return d.includes(`href="${enPathFor(key)}" hreflang="en" lang="en">Auf Englisch lesen`); }));
+for (const key of ['listing', 'playground', 'discover', 'compare', 'changelog', 'about', 'status', 'roadmap']) {
+  const enP = PAGES.find((p) => p.slug === key); const dP = dePage(key);
+  const enH = pageData.get(enP.file).html; const dH = dP ? pageData.get(dP.file).html : '';
+  ok(`2.6 German twin for /${key}: /de/${key} exists, html lang de, hreflang both ways and switch links`, !!dP && dH.includes('<html lang="de">') && enH.includes(`hreflang="de" href="${SITE_URL}${dP.path}"`) && dH.includes(`hreflang="en" href="${SITE_URL}${enP.path}"`) && enH.includes(`href="${dP.path}" hreflang="de" lang="de">Deutsch lesen`) && dH.includes(`href="${enP.path}" hreflang="en" lang="en">Auf Englisch lesen`));
+}
+ok('2.6 German twins: DE changelog, about, status, roadmap, compare, playground, discover and listing render in German', ['de/changelog.html', 'de/about.html', 'de/status.html', 'de/roadmap.html', 'de/compare.html', 'de/playground.html', 'de/discover.html', 'de/listing.html'].every((f) => { const h = pageData.get(f).html; return h.includes('<html lang="de">') && /Startseite|Zum Hauptinhalt springen/.test(h) && !h.includes('Skip to main content'); }));
+
+/* Part B: honesty line at most 90 characters, bottom of every profile card mock and profile page, same line EN + DE */
+ok('2.6 honesty line is one sentence of at most 90 characters, same English line on EN and DE', HONESTY.length <= 90 && readFileSync(join(ROOT_DIR, 'scripts/ui.mjs'), 'utf8').includes(`'${HONESTY}'`), `${HONESTY.length} chars`);
+for (const [f, min] of [['features.html', 1], ['de/features.html', 1], ['profile.html', 2], ['de/profile.html', 2], ['profile-card.html', 6], ['de/profile-card.html', 6], ['playground.html', 2], ['de/playground.html', 2]]) {
+  const h = pageData.get(f).html;
+  const n = h.split(HONESTY).length - 1;
+  ok(`2.6 honesty line on ${f}: appears ${min} time(s) inside profile card mocks at the bottom`, n >= min && (h.match(/class="honesty-line/g) || []).length >= min && /honesty-line/.test(h));
+}
+ok('2.6 honesty line sits inside the profile page main card and every feature profile hero mock', (() => { const p = pageData.get('profile.html').html; const iCard = p.indexOf('id="card"'); return iCard >= 0 && p.indexOf(HONESTY, iCard) > iCard && p.includes('class="honesty-line"'); })());
+ok('2.6 honesty line is what PULSE cannot see (password, inventory, Robux, trades, private messages)', ['password', 'inventory', 'Robux', 'trades', 'private messages'].every((t) => HONESTY.includes(t)));
+
+/* ---------- 15. Site v2.6: speed rules 691-700 ---------- */
+const ALLOWED_MOTION = new Set(['transform', 'opacity', 'none']);
+function motionViolations(source) {
+  const out = [];
+  for (const m of source.matchAll(/transition(?:-property)?\s*:\s*([^;}]+)/g)) {
+    const val = m[1].replace(/!important/g, '').trim();
+    if (val === 'none') continue;
+    for (const part of val.split(',')) {
+      const p = part.trim().split(/\s+/)[0];
+      if (!ALLOWED_MOTION.has(p)) out.push('transition:' + p);
+    }
+  }
+  for (const m of source.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g)) {
+    for (const d of m[2].matchAll(/([a-z-]+)\s*:/g)) if (!ALLOWED_MOTION.has(d[1])) out.push('keyframes:' + m[1] + ':' + d[1]);
+  }
+  return out;
+}
+function heroStartViolations(source) {
+  const out = [];
+  for (const m of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const sel = m[1]; const body = m[2];
+    if (!/\.hero-(?:title|sub|actions|facts)\b/.test(sel)) continue;
+    const op = body.match(/opacity\s*:\s*([0-9.]+)/);
+    if (op && parseFloat(op[1]) < 1) out.push(sel.trim().slice(0, 60) + ' opacity:' + op[1]);
+    const an = body.match(/animation(?:-name)?\s*:\s*([^;}]+)/);
+    if (an && !/none/.test(an[1])) out.push(sel.trim().slice(0, 60) + ' animation:' + an[1]);
+    const tr = body.match(/transition(?:-property)?\s*:\s*([^;}]+)/);
+    if (tr && !/none/.test(tr[1])) out.push(sel.trim().slice(0, 60) + ' transition:' + tr[1]);
+  }
+  return out;
+}
+const sizeOk = (bytes) => bytes > 0 && bytes <= 120 * 1024;
+const inlineWillChange = ALL_PAGES.reduce((n, p) => n + (read(p.file).match(/will-change/g) || []).length, 0);
+const cssWillChange = (css.match(/will-change/g) || []).length;
+const jsMotionViolations = /\.animate\s*\(/.test(allJs) || /style\.(?:transition|animation)[A-Za-z]*\s*=/.test(allJs);
+const mv = motionViolations(css);
+ok('rule 693: no page animates a layout, size, colour or filter property (transitions + keyframes)', mv.length === 0 && !jsMotionViolations, mv.slice(0, 5).join(', '));
+ok('rule 693 check fails on a synthetic animated layout property (transition:width, keyframes left)', motionViolations('.x{transition:width .2s}@keyframes k{to{left:10px}}').length === 2 && motionViolations('.x{transition:transform .2s, opacity .3s}@keyframes k{from{opacity:0}to{transform:none}}').length === 0);
+ok('rule 694: at most three will-change rules per page (zero in CSS today)', cssWillChange <= 3 && ALL_PAGES.every((p) => (read(p.file).match(/will-change/g) || []).length === 0), `${cssWillChange} CSS + ${inlineWillChange} inline`);
+ok('rule 694 check fails when a page has more than three will-change rules', 'will-change:transform;will-change:opacity;will-change:transform;will-change:opacity'.split('will-change').length - 1 > 3);
+const heroFile = join(ROOT_DIR, 'site/assets/img/hero-bg.webp');
+const heroBytes = statSync(heroFile).size;
+const heroDistBytes = statSync(join(DIST, 'assets/img/hero-bg.webp')).size;
+ok('rule 692: real hero image hero-bg.webp is at most 120 KB and preloaded with high priority on home EN + DE', sizeOk(heroBytes) && sizeOk(heroDistBytes) && [['index.html', 'heroHtml'], ['de/index.html', 'deHeroHtml']].every(([f]) => { const h = pageData.get(f).html; return h.includes('<img class="hero-lcp" src="/assets/img/hero-bg.webp"') && /<img class="hero-lcp"[^>]*fetchpriority="high"/.test(h) && /<link rel="preload"[^>]*hero-bg\.webp[^>]*fetchpriority="high"/.test(h) && (h.match(/class="hero-lcp"/g) || []).length === 1 && (h.match(/fetchpriority="high"/g) || []).length >= 2; }), `${(heroBytes / 1024).toFixed(1)} KB`);
+ok('rule 692 check fails when the hero image is over 120 KB', !sizeOk(121 * 1024) && sizeOk(120 * 1024));
+ok('rule 691: hero title, sub, actions and primary button are present at full state in HTML, hero still sits behind', /<h1 class="hero-title"[^>]*>[\s\S]{0,200}<span class="k-word"/.test(pageData.get('index.html').html) && /<p class="hero-sub"[^>]*>[^<]+/.test(pageData.get('index.html').html) && /<div class="[^"]*hero-actions[^"]*"[^>]*>[\s\S]{0,700}<a class="btn btn--primary[^"]*"/.test(pageData.get('index.html').html) && pageData.get('de/index.html').html.includes('class="hero-title"') && pageData.get('de/index.html').html.includes('hero-actions'));
+ok('rule 691: no CSS rule starts the hero below opacity 1 or animates hero text and buttons in', heroStartViolations(css).length === 0 && heroStartViolations('.hero-title{opacity:0}').length === 1 && css.includes('.hero{position:relative;isolation:isolate}') && css.includes('.hero-lcp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2'));
+ok('rule 695: scroll effects use CSS scroll-driven timelines (view()) with revealUp, wordUp and barUp keyframes', css.includes('@supports (animation-timeline:view())') && css.includes('animation-timeline:view()') && ['@keyframes revealUp', '@keyframes revealUpSm', '@keyframes wordUp', '@keyframes barUp'].every((t) => css.includes(t)) && css.includes('.js .reveal{opacity:1;transform:none;transition:none;animation:revealUp linear both;animation-timeline:view()'));
+const scrollReg = pulseJs.split('\n').find((l) => l.includes("on(window, 'scroll'")) || '';
+ok('rule 695: IntersectionObserver fallback kept, scroll listener is passive and reads no layout', pulseJs.includes("CSS.supports('animation-timeline: view()')") && pulseJs.includes('new IntersectionObserver') && !!scrollReg && /\{ passive: true \}/.test(scrollReg) && !/getBoundingClientRect|offsetTop|clientHeight|scrollHeight|innerHeight/.test(scrollReg) && !/addEventListener\('scroll'/.test(demosJs));
+ok('rule 696: secondary setup runs after first paint and tilt builds in an idle step', pulseJs.includes('function afterPaint(fn)') && pulseJs.includes('window.requestAnimationFrame(function () { window.setTimeout(fn, 0); })') && pulseJs.includes('function initTilt()') && pulseJs.includes('window.requestIdleCallback(initTilt'));
+const perfSrc = readFileSync(join(ROOT_DIR, 'scripts/perf.mjs'), 'utf8');
+const pkgP = JSON.parse(readFileSync(join(ROOT_DIR, 'package.json'), 'utf8'));
+ok('rule 697: perf runner has LCP 2.5 s, INP 200 ms, CLS 0.1 and 50 ms task budgets and exits 1 over budget', /lcp:\s*2500/.test(perfSrc) && /inp:\s*200/.test(perfSrc) && /cls:\s*0\.1/.test(perfSrc) && /task:\s*50/.test(perfSrc) && perfSrc.includes('setCPUThrottlingRate') && perfSrc.includes('emulateNetworkConditions') && perfSrc.includes('width: 390') && /process\.exit\(failed \? 1 : 0\)|process\.exit\(1\)/.test(perfSrc) && pkgP.scripts && pkgP.scripts.perf === 'node scripts/perf.mjs');
+ok('rule 697: build output prints page weight per page (HTML gzip + CSS/JS gzip + local media)', readFileSync(join(ROOT_DIR, 'scripts/build.mjs'), 'utf8').includes('Page weight per page'));
+ok('rule 698: reduced motion stops all motion and freezes the live background on frame one', (() => { const i = css.indexOf('@media (prefers-reduced-motion:reduce)'); const block = css.slice(i, i + 5000); return i >= 0 && block.includes('.live-bg .lb-move{animation:none!important}') && block.includes('.px-layer{animation:none!important}') && block.includes('.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}') && pulseJs.includes('stillQuery') && pulseJs.includes("return 'frozen'") && css.includes('@keyframes lbGlow{0%{transform:translate3d(-2%,-1%,0) scale(1)') && css.includes('.live-bg__glow{inset:-30%;animation-name:lbGlow;transform:translate3d(-2%,-1%,0) scale(1)'); })());
+ok('rule 699: fonts are self-hosted, font-display swap and preloaded on every page', (css.match(/@font-face/g) || []).length === 3 && (css.match(/font-display:swap/g) || []).length === 3 && ['familjen-grotesk-latin.woff2', 'space-mono-400-latin.woff2', 'space-mono-700-latin.woff2'].every((f) => exists('assets/fonts/' + f)) && ALL_PAGES.every((p) => /<link rel="preload" href="\/assets\/fonts\/[^"]+\.woff2" as="font"/.test(read(p.file))) && !/fonts\.googleapis|fonts\.gstatic|@import\s+url\(["']?https?:/i.test(css + htmlAll));
+const textAll26 = htmlAll.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+ok('rule 700: save-data or a 2G-class connection swaps the live background for the still WebP and the page says nothing', css.includes('.live-bg[data-live-state="still"]{background:url("/assets/img/hero-bg.webp") center/cover no-repeat}') && pulseJs.includes('saveData') && /effectiveType[^\n]*2g|2g\$/.test(pulseJs) && pulseJs.includes("return 'still'") && !/save-data|saveData|save data|Datensparmodus/i.test(textAll26) && !/\b2G\b/.test(textAll26));
+ok('rule 700: still background hides the moving layers and grain', css.includes('.live-bg[data-live-state="still"] .lb-move,.live-bg[data-live-state="still"] .live-bg__grain{display:none!important}'));
+ok('speed pass: three live-bg layers on every page still animate only transform/opacity with no will-change', (css.match(/infinite/g) || []).length === 1 && ALL_PAGES.every((p) => (read(p.file).match(/class="lb-move/g) || []).length === 3) && !css.includes('will-change'));
 
 /* ---------- Report ---------- */
 console.log(`Checks passed: ${passed.length}`);

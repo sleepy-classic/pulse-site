@@ -1,5 +1,5 @@
 import { CONFIG, DE_PAGES, COMMANDS, PLANNED_COMMANDS, FAQ_DE, ACHIEVEMENTS, SCORE_BANDS } from '../data.mjs';
-import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, pixelSvg, liveBg, DE_CHROME } from '../ui.mjs';
+import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, pixelSvg, liveBg, DE_CHROME, heroStill, germanBlock } from '../ui.mjs';
 import { cardStack, gCardRecords, gCardAchievements, gCardGoals, gCardStreak } from '../cards.mjs';
 import { gCardTrend, gCardThreeNumbers } from '../cards3.mjs';
 import { flapBoard, isoSvg, bars7 } from './home.mjs';
@@ -26,6 +26,7 @@ function deHome() {
   const meta = metaFor('index');
   const body = `
 <section class="hero" aria-labelledby="hero-title">
+  ${heroStill()}
   <div class="hero-atmos" data-px-scene aria-hidden="true">
     <div class="px-layer px-layer--mesh" data-speed="1.1" style="--px-amp:18px"><div class="hero-mesh"></div></div>
     <div class="px-layer px-layer--glow" data-speed="1.22" style="--px-amp:30px"><div class="hero-glow"></div></div>
@@ -42,7 +43,7 @@ function deHome() {
         <span class="hero-line"><span class="k-word" style="--i:3">Lies</span> <span class="k-word grad-text" style="--i:4">Pulse</span> <span class="k-word grad-text" style="--i:5">Glass</span></span>
         <span class="hero-line"><span class="k-word grad-text" style="--i:6">Karten.</span></span>
       </h1>
-      <p class="hero-sub">PULSE ist ein privater Nur-Lese-Discord-Bot, der deinen Spielstatus, Sitzungen, Bestwerte und Ziele in eine klare Karte fasst. 2.1 bringt schnellere Karten in Discords 3-Sekunden-Fenster, fünf klare Karten-Zustände und eine private Wochennotiz für den Inhaber. Kein Passwort. Keine Spielaktionen. Keine Emoji.</p>
+      <p class="hero-sub">PULSE ist ein privater Nur-Lese-Discord-Bot, der deinen Spielstatus, Sitzungen, Bestwerte und Ziele in eine klare Karte fasst. 2.4 spricht Englisch und Deutsch, bringt eine nächtliche Warnung bei gefährdeter Serie und postet dein Profil-Teilen in den Kanal, den du wählst. Kein Passwort. Keine Spielaktionen. Keine Emoji.</p>
       <div class="hero-cta-row">
         <div class="btn-row hero-actions">
           ${inviteButton('PULSE zu Discord hinzufügen', 'btn btn--primary btn--lg')}
@@ -54,12 +55,14 @@ function deHome() {
       <div class="hero-facts">
         <span class="hero-fact">Nur-Lese-Schutz für Roblox</span>
         <span class="hero-fact">30 Befehle sind live</span>
-        <span class="hero-fact">Bot 2.3.0 ist live</span>
+        <span class="hero-fact">Bot 2.4.0 ist live · 478 Tests</span>
       </div>
     </div>
     ${cardStack('de')}
   </div>
 </section>
+
+${germanBlock('de')}
 
 <section class="section section--tight" id="promise" aria-labelledby="promise-title">
   <div class="wrap">
@@ -147,12 +150,12 @@ function deHome() {
       <article class="feature-tile holo lg-tilt lg-glow" id="new-here">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Neu hier? Sieh zuerst den Unterschied.</h3>
-        <p>Wie PULSE sich von Spielstatistik-, Verifizierungs- und Serverstatistik-Bots unterscheidet, und wie deine erste Minute aussieht: eine Begrüßung, ein Knopf, eine echte Karte. Beide Seiten gibt es auf Deutsch und Englisch.</p>
+        <p>Wie PULSE sich von Spielstatistik-, Verifizierungs- und Serverstatistik-Bots unterscheidet, und wie deine erste Minute aussieht: eine Begrüßung, zwei Knöpfe, eine echte Karte. Beide Seiten gibt es auf Deutsch und Englisch.</p>
         <a class="feature-tile__link" href="/de/different">Wie PULSE anders ist <span class="arr" aria-hidden="true">→</span></a>
         <a class="feature-tile__link" href="/de/first-minute">Deine erste Minute <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow" id="glass-demo">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Website v2.3</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Website v2.6</span></div>
         <h3>Glas- und Tiefen-Demo</h3>
         <p>Sieh dir den neuen Look aus der Nähe an: drei Glas-Stufen, fünf Tiefen-Ebenen, drei Federn mit Replay-Knopf und eine Karte mit Bewegung an und aus.</p>
         <a class="feature-tile__link" href="/de/glass">Glas-Demo öffnen <span class="arr" aria-hidden="true">→</span></a>
@@ -284,8 +287,8 @@ function deHome() {
 <section class="section" id="two-point-oh" aria-labelledby="two-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.1.0 · jetzt live</span><h2 id="two-title">Profil, Freunde und Verlauf sind live.</h2></div>
-      <div class="section-head__more"><p class="lead">Version 2.2.0 bringt /profile, /collection, /friends, /history und /mydata: 29 Slash-Befehle sind live, mit neuer Profilkarte und zwei Teilen-PNGs. Teilen ist standardmäßig privat: nichts wird geteilt, bis das Mitglied es einschaltet. Die Karten unten sind klar als Beispiele markiert.</p><a class="link-arrow" href="/de/profile">Profilseite öffnen <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.4.0 · jetzt live</span><h2 id="two-title">Profil, Freunde und Verlauf sind live.</h2></div>
+      <div class="section-head__more"><p class="lead">Version 2.4.0 stellt Deutsch neben Englisch mit einer gespeicherten Sprache pro Mitglied in /settings, bringt die nächtliche Warnung bei gefährdeter Serie in /alerts streak on|off, speichert einen Teilen-Kanal in /profile settings und postet /profile share dorthin, und behält /demo, /profile, /collection, /friends, /history und /mydata: 30 von 30 Slash-Befehlen sind live, 478 Tests, mit schnelleren Karten in Discords 3-Sekunden-Fenster, fünf geschriebenen Karten-Zuständen und einer privaten Wochennotiz für den Inhaber. Teilen ist standardmäßig privat: nichts wird geteilt, bis das Mitglied es einschaltet. Die Karten unten sind klar als Beispiele markiert.</p><a class="link-arrow" href="/de/listing">Listungsseite öffnen <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
       <article class="wrapped-card holo reveal" aria-label="Beispiel-Wrapped-Karte, live in 2.1.0, Beispieldaten">
@@ -339,7 +342,7 @@ const DE_SHOTS = [
     id: 'pulse-glass', glyph: '●', tag: 'Pulse Glass 2 · jetzt live',
     title: 'Eine Karte. Deine ganze Woche im Fokus.',
     text: 'Die /pulse-Hauptkarte basiert auf der Pulse-Core-Engine. Sie zeigt deinen Pulse Score von 100, das Bandwort, heute bisher, deine aktuelle Serie und den Zielfortschritt, wenn ein Ziel gesetzt ist. Alles sitzt in einem gemeinsamen Glass-Container mit blauem Akzent, gezeichnetem Glyph-Kopf und schlichtem „Nur Lesen.“-Fuß.',
-    points: ['29 Slash-Befehle sind in Bot 2.1.0 live.', 'Pulse-Score-Gewichte: Zeit 50, Beständigkeit 30, Vielfalt 20.', 'Private Karte. „Nur Spielgewohnheiten. Kein Gesundheitsrat.“'],
+    points: ['30 Slash-Befehle sind in Bot 2.4.0 live.', 'Pulse-Score-Gewichte: Zeit 50, Beständigkeit 30, Vielfalt 20.', 'Private Karte. „Nur Spielgewohnheiten. Kein Gesundheitsrat.“'],
     images: [['/assets/img/card-pulse.webp', 'Beispielhafte Pulse-Glass-2-Karte /pulse mit Score 77, 1h 40m heute und 12 Tagen Serie. Beispieldaten.']],
     links: [['/de/score', 'Zum Score-Rechner'], ['/#card-demo', 'Karten auf der Startseite wechseln']],
   },
@@ -381,10 +384,24 @@ function deFeatures() {
   const body = `
 ${pageHero({
     eyebrow: 'Funktionen', title: 'Jede Roblox-Statistik. Ein blaues Glas-System.',
-    lead: 'PULSE macht aus Nur-Lese-Roblox-Daten wenige Karten, die du auf dem Handy in Sekunden liest. Bot 2.3.0 bringt /demo mit Beispieldaten, neue Optionen und 30 von 30 Befehlen. Alles hier ist live in Bot 2.3.0: Profil, Freunde, neun Verlaufsansichten, /mydata und alle 30 Befehle.',
+    lead: 'PULSE macht aus Nur-Lese-Roblox-Daten wenige Karten, die du auf dem Handy in Sekunden liest. Bot 2.4.0 stellt Deutsch neben Englisch in /settings, bringt die nächtliche Warnung bei gefährdeter Serie in /alerts streak on|off, speichert einen Teilen-Kanal in /profile settings und postet /profile share dorthin, mit 30 von 30 Befehlen und 478 Tests. Alles hier ist live in Bot 2.4.0: Profil, Freunde, neun Verlaufsansichten, /mydata und alle 30 Befehle.',
     crumbs: crumbs([['Start', '/de/'], ['Funktionen', '/de/features']]),
-    extra: `<div class="page-hero__actions">${inviteButton('PULSE zu deinem Server hinzufügen', 'btn btn--primary')}${linkArrow('/de/commands', 'Alle 30 Befehle durchsuchen')}</div>${trustNote('de')}<div class="tag-row"><span class="tag">Live-Version 2.3.0</span><span class="tag tag--ghost">30 Befehle</span><span class="tag tag--ghost">461 Tests</span><span class="tag tag--ghost">Pulse Glass 2</span></div>`,
+    extra: `<div class="page-hero__actions">${inviteButton('PULSE zu deinem Server hinzufügen', 'btn btn--primary')}${linkArrow('/de/commands', 'Alle 30 Befehle durchsuchen')}</div>${trustNote('de')}<div class="tag-row"><span class="tag">Live-Version 2.4.0</span><span class="tag tag--ghost">30 Befehle</span><span class="tag tag--ghost">478 Tests</span><span class="tag tag--ghost">Pulse Glass 2</span></div>`,
   })}
+<section class="section section--tight" id="neu-24" aria-labelledby="neu-24-title">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Neu in 2.4.0</span><h2 id="neu-24-title">Deutsch neben Englisch, eine Serien-Warnung und ein Teilen-Kanal.</h2></div>
+    <div class="grid grid--3 reveal-group">
+      <article class="info-card"><h3>Englisch und Deutsch</h3><p>PULSE spricht Englisch und Deutsch. Eine gespeicherte Sprache pro Mitglied liegt in <a href="/de/commands#cmd-settings">/settings</a>. Zahlen und Datum folgen ihr: de-DE zeigt 1.234,5, TT.MM.JJJJ und 24-Stunden-Zeit.</p></article>
+      <article class="info-card"><h3>Serie in Gefahr</h3><p><a href="/de/commands#cmd-alerts">/alerts streak on|off</a> sendet eine nächtliche Warnung, wenn eine Serie auf dem Spiel steht: höchstens einmal am Tag, standardmäßig aus, mit einem Knopf „Zeige meine Serie“.</p></article>
+      <article class="info-card"><h3>Dein Teilen-Kanal</h3><p><a href="/de/commands#cmd-profile">/profile settings</a> speichert einen Kanal, und /profile share postet deine Teilen-PNG(s) dorthin. Ist der Kanal weg oder nicht beschreibbar, kommt eine private Zeile mit neuer Kanalauswahl.</p></article>
+      <article class="info-card"><h3>Lesbare Karten</h3><p>Jede Karte hat eine einzeilige Textfassung mit ihrer Hauptzahl, jedes hochgeladene Bild eine Bildbeschreibung mit seiner Hauptzahl, und Knopfbeschriftungen beginnen mit einem Verb und bleiben unter 38 Zeichen.</p></article>
+      <article class="info-card"><h3>Eine Begrüßung, zwei Knöpfe</h3><p>Beim Beitritt postet PULSE genau eine Willkommenskarte mit zwei Knöpfen: Try it (primär) und Setup (sekundär). Sonst wird nichts gepostet, und ein Neustart postet sie nie erneut.</p></article>
+      <article class="info-card"><h3>Listungsworte offen</h3><p>Pitch, Beschreibung, fünf Tags und fünf Listungsbilder des Bots stehen jetzt auf der <a href="/de/listing">Listungsseite</a> auf Deutsch und Englisch, mit Einladungslink und Rechten 19456.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="section section--tight" aria-label="Karten-Galerie">
   <div class="wrap">
     <div class="shot-list">
@@ -443,7 +460,7 @@ ${pageHero({
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●●</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/friends</h3><p>Nichts wird geteilt, bis das Mitglied es einschaltet. Freundesliste, ein Board mit einem Wert über ein Zeitfenster („verfolgte Tage, letzte 7 Tage“), jeder Rang mit eigener Änderung gegen letzte Woche, eine Vergleichszeile in Worten und ein Verlassen-Knopf ohne Begründung.</p><div class="mt-12">${linkArrow('/de/friends', 'Freunde-Seite öffnen')}</div></article>
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">≡</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/history</h3><p>Neun Ansichten: Sitzungen, Sitzungsnotizen, Zeitkapseln, Sitzungs-DNA, PULSE-Epochen, Paar-Finder, Rätselwert, Rotationsrad und Kalender.</p><div class="mt-12">${linkArrow('/de/history', 'Verlaufsseite öffnen')}</div></article>
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/mydata</h3><p>Gespeicherte Daten auflisten, Cookie entfernen, pulse-data.json exportieren oder alles löschen. Drei Teilen-Schalter liegen in /settings; eine verborgene Zahl ist nie aus einer anderen ableitbar.</p><div class="mt-12">${linkArrow('/de/my-data', 'Datenschutz und meine Daten')}</div></article>
-      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">↑</span><span class="tag">Keine neuen KI-Aufrufe</span></div><h3 class="mt-12">Weiter nur Lesen</h3><p>Kein Kaufen, Handeln, Roblox-Beitritt, keine Roblox-Nachrichten und keine Roblox-Freundschaftsanfragen. Keine Vorhersagen künftiger Spielzeit. PULSE 2.1.0 bringt keine neuen KI-Aufrufe.</p><div class="mt-12">${linkArrow('/de/datenschutz', 'Versprechen lesen')}</div></article>
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">↑</span><span class="tag">Keine neuen KI-Aufrufe</span></div><h3 class="mt-12">Weiter nur Lesen</h3><p>Kein Kaufen, Handeln, Roblox-Beitritt, keine Roblox-Nachrichten und keine Roblox-Freundschaftsanfragen. Keine Vorhersagen künftiger Spielzeit. PULSE 2.4.0 bringt keine neuen KI-Aufrufe.</p><div class="mt-12">${linkArrow('/de/datenschutz', 'Versprechen lesen')}</div></article>
     </div>
     <div class="wall-grid wall-grid--cards reveal-group mt-24" aria-label="Sechs Beispielkarten aus 2.1.0, alle Beispieldaten">
       ${gCardProfileHero('de')}
@@ -484,7 +501,7 @@ ${pageHero({
     <div class="cmd-tile-grid reveal-group">
       ${COMMANDS.map((c) => { const t = c.de || {}; return `<article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(t.line || c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--ghost">${esc(t.catLabel || c.catLabel)}</span><span class="tag${/Nur Inhaber/.test(t.access || c.access) ? ' tag--preview' : ''}">${esc(t.access || c.access)}</span></div></div></article>`; }).join('\n      ')}
     </div>
-    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">30 von 30 Plätzen belegt</span><b>Alle 30 Befehlsplätze sind live.</b><p>PULSE 2.3.0 nutzt alle 30 Slash-Befehlsplätze von Discord, darunter das neue <a href="/de/commands/demo">/demo</a> mit Beispieldaten. Die Testsuite läuft 461 Tests. <a href="/roadmap">Zur Roadmap</a>.</p></div>
+    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">30 von 30 Plätzen belegt</span><b>Alle 30 Befehlsplätze sind live.</b><p>PULSE 2.4.0 nutzt alle 30 Slash-Befehlsplätze von Discord, darunter das neue <a href="/de/commands/demo">/demo</a> mit Beispieldaten. Die Testsuite läuft 478 Tests. <a href="/roadmap">Zur Roadmap</a>.</p></div>
   </div>
 </section>
 
@@ -525,7 +542,7 @@ function deCommands() {
   const body = `
 ${pageHero({
     eyebrow: 'Befehls-Explorer', title: 'Finde den Befehl, den du brauchst.',
-    lead: `${COMMANDS.length} Live-Slash-Befehle in Bot 2.3.0, darunter das neue /demo mit Beispieldaten, /collection, /mydata, /friends und /history. /profile ist dein PULSE-Profil. Suche nach Name, Option oder Aufgabe. Filtere nach Gruppe. Kopiere jedes Beispiel mit einem Tipp.`,
+    lead: `${COMMANDS.length} Live-Slash-Befehle in Bot 2.4.0, darunter das neue /demo mit Beispieldaten, /collection, /mydata, /friends und /history. /profile ist dein PULSE-Profil. Suche nach Name, Option oder Aufgabe. Filtere nach Gruppe. Kopiere jedes Beispiel mit einem Tipp.`,
     crumbs: crumbs([['Start', '/de/'], ['Befehle', '/de/commands']]),
     extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Suche starten <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">30 von 30 Plätzen belegt</span><span class="tag tag--ghost">0 tote Einträge</span></span></div><p class="small muted" style="max-width:62ch">Echte Befehlsnamen und Optionen kommen aus den Befehlsspezifikationen des Bots. „Keine Optionen“ heißt, es gibt nichts auszufüllen. Alle Beispiele nutzen Beispielwerte.</p>`,
   })}
@@ -536,6 +553,8 @@ ${pageHero({
 <section class="section section--deep" id="planned" aria-labelledby="planned-title">
   ${plannedSection('de')}
 </section>
+
+${germanBlock('de')}
 
 <section class="section" aria-labelledby="shortcuts-title">
   <div class="wrap wrap--narrow">
@@ -740,7 +759,7 @@ ${pageHero({
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">Was gespeichert wird</span><h2 id="stored-h">Klein, lokal und aufgeschrieben.</h2></div>
-      <div class="section-head__more"><p class="lead">PULSE 2.1.0 führt eine Zustandsdatei auf dem Bot-Host und Mitglieder-Cookies in einem verschlüsselten Tresor. Ein kleines Nutzungsprotokoll hält nur fünf Ereignisarten fest; ein fehlgeschlagener Eintrag bricht nie einen Befehl. Die private Wochen-DM an den Inhaber nennt nie einen Mitgliedsnamen. /mydata listet alles, was für dich gespeichert ist, und du wählst, was Freunde sehen.</p></div>
+      <div class="section-head__more"><p class="lead">PULSE 2.4.0 führt eine Zustandsdatei auf dem Bot-Host und Mitglieder-Cookies in einem verschlüsselten Tresor. Ein kleines Nutzungsprotokoll hält nur fünf Ereignisarten fest; ein fehlgeschlagener Eintrag bricht nie einen Befehl. Die private Wochen-DM an den Inhaber nennt nie einen Mitgliedsnamen. /mydata listet alles, was für dich gespeichert ist, und du wählst, was Freunde sehen.</p></div>
     </div>
     <div class="grid grid--3 reveal-group">
       <article class="info-card holo">
@@ -785,7 +804,7 @@ ${pageHero({
       <div class="info-card">
         <span class="eyebrow">Die Cookie-Frage</span>
         <h2 id="cookie-h" class="mt-8">Warum überhaupt ein Cookie?</h2>
-        <p>Roblox zeigt „Spielt gerade“ nur mit Anmeldung. Öffentliche Roblox-Daten brauchen keine Anmeldung, die Live-Spielzeit schon. In PULSE 2.1.0 kann jedes Mitglied sein <b>eigenes</b> Konto-Cookie in einem privaten Ablauf für die eigene Spielzeit hinterlegen.</p>
+        <p>Roblox zeigt „Spielt gerade“ nur mit Anmeldung. Öffentliche Roblox-Daten brauchen keine Anmeldung, die Live-Spielzeit schon. In PULSE 2.4.0 kann jedes Mitglied sein <b>eigenes</b> Konto-Cookie in einem privaten Ablauf für die eigene Spielzeit hinterlegen.</p>
         <ul class="clean-list clean-list--arrow mt-12">
           <li>Im Ruhezustand mit AES-256-GCM in einem eigenen Tresor verschlüsselt, nie im Klartext in der Zustandsdatei.</li>
           <li>Nur beim festen Präsenz-POST an Roblox gesendet.</li>
@@ -828,7 +847,7 @@ ${pageHero({
       <div class="info-card">
         <span class="eyebrow">KI-Antworten</span>
         <h2 class="mt-8">Fakten rein. Nichts Geheimes raus.</h2>
-        <p>/ask sendet kompakte Fakten über deine verfolgten Sitzungen: Summen, aktive Tage, Spiele, Serien und Ziele. Es sendet nie das Cookie, Tokens, Dateipfade oder andere Mitglieder. PULSE 2.1.0 bringt keine neuen KI-Aufrufe.</p>
+        <p>/ask sendet kompakte Fakten über deine verfolgten Sitzungen: Summen, aktive Tage, Spiele, Serien und Ziele. Es sendet nie das Cookie, Tokens, Dateipfade oder andere Mitglieder. PULSE 2.4.0 bringt keine neuen KI-Aufrufe.</p>
         <ul class="clean-list clean-list--arrow mt-12">
           <li>Reihenfolge: NVIDIA, dann Gemini, dann ein kostenloser öffentlicher Endpunkt, dann eine einfache Datenantwort.</li>
           <li>Ein abgelehnter Anbieter wird nur für sein 10-Minuten-Fenster übersprungen.</li>
@@ -843,9 +862,9 @@ ${pageHero({
 <section class="section anchor-section" id="ai" aria-labelledby="delete-h">
   <div class="wrap wrap--narrow">
     <div class="info-card" id="delete">
-      <span class="eyebrow">Deine Kontrolle · live in 2.1.0</span>
+      <span class="eyebrow">Deine Kontrolle · live in 2.4.0</span>
       <h2 id="delete-h" class="mt-8">Auflisten, schalten, exportieren oder löschen mit /mydata.</h2>
-      <p><b>Live in 2.1.0:</b> /mydata listet, was PULSE für dich speichert, entfernt dein Cookie, exportiert <span class="mono">pulse-data.json</span> privat und löscht alle deine Daten. Das Cookie wird nie gezeigt, protokolliert oder exportiert. Die 16+-Prüfung gilt. Teilen ist standardmäßig privat: kein Mitglied erscheint in einer Liste, einem Board oder einem Vergleich, bis es zustimmt.</p>
+      <p><b>Live in 2.4.0:</b> /mydata listet, was PULSE für dich speichert, entfernt dein Cookie, exportiert <span class="mono">pulse-data.json</span> privat und löscht alle deine Daten. Das Cookie wird nie gezeigt, protokolliert oder exportiert. Die 16+-Prüfung gilt. Teilen ist standardmäßig privat: kein Mitglied erscheint in einer Liste, einem Board oder einem Vergleich, bis es zustimmt.</p>
       <p><b>Export und Löschen:</b> Der Export enthält Konto, Sitzungen, Summen, Profil, Datenschutz-Einstellungen, Notizen, Kapseln und Verbindungen. Alles löschen entfernt jeden genannten Eintrag, auch das Cookie; das kann nicht rückgängig gemacht werden.</p>
       <p><b>Diese Website:</b> keine Cookies, keine Analyse, keine Tracker, keine externen Schriften und keine Kontaktformulare. Schriften sind lokale WOFF2-Dateien. Alle Demo-Daten bleiben in deinem Browser und werden nie gesendet. Die Website zeigt nie echte Spielerdaten und nie den Live-Status oder Spielverlauf einer anderen Person.</p>
       <div class="btn-row mt-12">${linkArrow('/de/my-data', 'Datenschutz und meine Daten')}${linkArrow('/de/faq', 'Datenschutz-FAQ lesen')}${linkArrow('/compare', 'Designs vergleichen')}</div>
@@ -891,7 +910,7 @@ ${pageHero({
         <span class="tag tag--preview">Kein Kick</span>
         <span class="tag tag--ghost">Kein Message-Content-Intent</span>
       </div>
-      <p class="small muted mt-12">PULSE 2.3.0 ist live für Mitglieder des Discord-Servers des Bots und noch nicht als öffentlicher Bot gelistet. Die Einladung ist echt und bereit: Nach der Zustimmung postet PULSE eine Begrüßung mit zwei Knöpfen, Try it und Setup. Sonst wird beim Beitritt nichts gepostet. Jedes Mitglied kann sein eigenes Konto-Cookie in einem privaten Ablauf hinterlegen; alle anderen Karten und /demo gehen ohne.</p>
+      <p class="small muted mt-12">PULSE 2.4.0 ist live für Mitglieder des Discord-Servers des Bots und noch nicht als öffentlicher Bot gelistet. Die Einladung ist echt und bereit: Nach der Zustimmung postet PULSE eine Begrüßung mit zwei Knöpfen, Try it und Setup. Sonst wird beim Beitritt nichts gepostet. Jedes Mitglied kann sein eigenes Konto-Cookie in einem privaten Ablauf hinterlegen; alle anderen Karten und /demo gehen ohne.</p>
       <div class="btn-row mt-16"><a class="btn btn--ghost" href="/status">Releasestatus ansehen <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </div>
@@ -945,7 +964,7 @@ ${pageHero({
       <div class="info-card">
         <span class="eyebrow">Die ehrliche Cookie-Erklärung</span>
         <h2 id="cookie-setup-title" class="mt-8">Warum braucht die Spielzeit ein Cookie?</h2>
-        <p>Roblox zeigt „Spielt gerade“ nur mit Anmeldung. Öffentliche Daten brauchen keine Anmeldung, die Live-Spielzeit schon. In PULSE 2.3.0 kann jedes Mitglied sein eigenes Konto-Cookie in einem privaten Ablauf hinterlegen, und PULSE nutzt es nur für diesen einen festen Präsenz-Abruf.</p>
+        <p>Roblox zeigt „Spielt gerade“ nur mit Anmeldung. Öffentliche Daten brauchen keine Anmeldung, die Live-Spielzeit schon. In PULSE 2.4.0 kann jedes Mitglied sein eigenes Konto-Cookie in einem privaten Ablauf hinterlegen, und PULSE nutzt es nur für diesen einen festen Präsenz-Abruf.</p>
         <ul class="clean-list clean-list--arrow mt-12">
           <li>Im Ruhezustand mit AES-256-GCM in einem eigenen Tresor verschlüsselt. Nie im Repo.</li>
           <li>Nur beim Präsenz-POST an Roblox gesendet.</li>
@@ -967,9 +986,9 @@ ${pageHero({
 <section class="section anchor-section" id="signin" aria-labelledby="signin-title">
   <div class="wrap wrap--narrow">
     <div class="info-card">
-      <span class="eyebrow">Anmeldung · live in 2.3.0</span>
+      <span class="eyebrow">Anmeldung · live in 2.4.0</span>
       <h2 id="signin-title" class="mt-8">Konten leben in Discord. Diese Website hat keine Anmeldung.</h2>
-      <p>PULSE 2.3.0 hat seine Konten in Discord. Jedes Mitglied verknüpft sein eigenes Roblox-Konto, besteht die 16+-Prüfung und verwaltet seine Daten in Discord mit /mydata. Freunde werden in Discord freigegeben, und Wrapped-Rückblicke nutzen deine eigenen gezählten Sitzungen.</p>
+      <p>PULSE 2.4.0 hat seine Konten in Discord. Jedes Mitglied verknüpft sein eigenes Roblox-Konto, besteht die 16+-Prüfung und verwaltet seine Daten in Discord mit /mydata. Freunde werden in Discord freigegeben, und Wrapped-Rückblicke nutzen deine eigenen gezählten Sitzungen.</p>
       <p>Diese Website hat keine Anmeldung, keinen Discord-Verbinden-Knopf und keinen Roblox-Verbinden-Knopf. Sie kann dein Konto und deine Discord-Server nicht sehen.</p>
       <div class="btn-row mt-12">${linkArrow('/de/my-data', 'Datenschutz und meine Daten')}${linkArrow('/status', 'Aktuelle Version prüfen')}</div>
     </div>
@@ -1016,9 +1035,9 @@ function deFaq() {
   const body = `
 ${pageHero({
     eyebrow: 'Fragen, beantwortet', title: 'Klare Antworten, kein Kleingedrucktes.',
-    lead: `${FAQ_DE.length} kurze Antworten zu Sicherheit, Cookie, Null-Spielzeit, Speicherung, Freunde-Datenschutz, Einladungslink, Datenschutz auf dieser Website und den Neuerungen in 2.3.0. Jede Antwort passt zu den Bot-Dokumenten und Version 2.3.0.`,
+    lead: `${FAQ_DE.length} kurze Antworten zu Sicherheit, Cookie, Null-Spielzeit, Speicherung, Freunde-Datenschutz, Einladungslink, Datenschutz auf dieser Website und den Neuerungen in 2.4.0. Jede Antwort passt zu den Bot-Dokumenten und Version 2.4.0.`,
     crumbs: crumbs([['Start', '/de/'], ['FAQ', '/de/faq']]),
-    extra: `<div class="tag-row"><span class="tag">${FAQ_DE.length} Antworten</span><span class="tag tag--ghost">Aktueller Bot 2.3.0</span><span class="tag tag--ghost">Zuletzt gegen Bot-Dokumente geprüft: 2026-12-21</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">${FAQ_DE.length} Antworten</span><span class="tag tag--ghost">Aktueller Bot 2.4.0</span><span class="tag tag--ghost">Zuletzt gegen Bot-Dokumente geprüft: 2026-12-21</span></div>`,
   })}
 <section class="section section--tight" aria-label="Häufig gestellte Fragen">
   <div class="wrap">

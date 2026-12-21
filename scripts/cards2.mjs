@@ -1,9 +1,9 @@
-/* PULSE 2.2.0 drawn cards and examples (profile, friends/boards, my data, collection, history).
+/* PULSE 2.4.0 drawn cards and examples (profile, friends/boards, my data, collection, history).
    Every value is fixed example data and every card says so on its face.
-   Bot 2.2.0 truth: one profile card with headshot (420x420), full-body avatar, banner from level, streak
+   Bot 2.4.0 truth: one profile card with headshot (420x420), full-body avatar, banner from level, streak
    and best hour, badge strip (6 glyphs + "+N more"), seven numbers and a 60 character tagline. Three
    sharing switches in /settings. Share makes two PNGs only when pressed. */
-import { esc } from './ui.mjs';
+import { esc, honestyLine } from './ui.mjs';
 import { gActions } from './cards3.mjs';
 
 export const EXAMPLE_DATE = { iso: '2026-12-20', en: '20 Dec 2026', de: '20. Dez. 2026' };
@@ -145,7 +145,7 @@ export function gCardProfileHero(lang = 'en') {
   const badges = p.badgeGlyphs.map((g, i) => `<span class="g-chip"><span aria-hidden="true">${g}</span> ${esc(names[i])}</span>`).join('') + `<span class="g-chip">+${p.more} ${de ? 'mehr' : 'more'}</span>`;
   return `<article class="g-card g-profile" aria-label="${de ? 'PULSE-Profil-Beispielkarte: gezeichneter Headshot, Banner aus Level, Serie und bester Stunde, sechs Abzeichen plus +5 mehr, sieben Zahlen und Tagline bis 60 Zeichen' : 'PULSE profile example card: drawn headshot, banner from level, streak and best hour, six badges plus +5 more, seven numbers and a 60 character tagline'}. ${de ? 'Beispieldaten' : 'Example data'}.">
   <div class="g-banner" data-banner="mesh" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">■</span>PROFILE</span><span class="tag tag--ghost">Bot 2.2.0</span></div>
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">■</span>PROFILE</span><span class="tag tag--ghost">Bot 2.4.0</span></div>
   <div class="g-profile-top">
     <span class="g-avatar" aria-hidden="true">${esc(p.initials)}</span>
     <div><div class="g-name">${esc(p.name)}</div><span class="g-handle">@${esc(p.name.toLowerCase())} · ${de ? 'Headshot 420 × 420' : 'Headshot 420 × 420'}</span></div>
@@ -166,6 +166,7 @@ export function gCardProfileHero(lang = 'en') {
   <div class="g-note">${de ? 'Headshot: gezeichnetes Beispiel. Bilder kommen nur aus Roblox-Thumbnails; ein Initialen-Platzhalter erscheint, solange ein Bild lädt oder verborgen ist.' : 'Headshot: drawn example. Images come only from Roblox thumbnails; a drawn initials placeholder shows while an image is pending or hidden.'}</div>
   ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Drei Schalter in /settings · Deine Zahlen allein.' : 'Example data · Three switches in /settings · Your numbers only.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+  ${honestyLine()}
 </article>`;
 }
 

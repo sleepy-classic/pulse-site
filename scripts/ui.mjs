@@ -27,6 +27,33 @@ export function inviteButton(label, cls = 'btn btn--primary') {
   return `<a class="${cls}" href="${att(CONFIG.inviteUrl)}" target="_blank" rel="noopener">${esc(label)} ${arrow}</a>`;
 }
 
+/* Part B honesty line: same English sentence on every profile card mock and on the profile page, EN and DE. */
+export const HONESTY_LINE = 'PULSE cannot see your Roblox password, inventory, Robux, trades or private messages.';
+export function honestyLine(cls = '') {
+  return `<p class="honesty-line${cls ? ' ' + cls : ''}">${esc(HONESTY_LINE)}</p>`;
+}
+
+/* Real hero still image, at most 120 KB, used as the largest paint on the home hero. */
+export function heroStill() {
+  return `<img class="hero-lcp" src="/assets/img/hero-bg.webp" alt="Abstract navy and cyan glass backdrop with one example PULSE card. Example data." width="1200" height="750" fetchpriority="high" decoding="async">`;
+}
+
+/* Short "German" block: used on the home page and the commands page in both languages. */
+export function germanBlock(lang = 'en') {
+  const de = lang === 'de';
+  return `<section class="section section--tight anchor-section" id="german" aria-labelledby="german-title">
+  <div class="wrap">
+    <div class="info-card german-block">
+      <span class="eyebrow">${de ? 'DEUTSCH · SPRACHE' : 'GERMAN · LANGUAGE'}</span>
+      <h2 id="german-title" class="mt-8">${de ? 'PULSE spricht Englisch und Deutsch.' : 'PULSE speaks English and German.'}</h2>
+      <p class="mt-12">${de ? 'Du wechselst mit <span class="mono">/settings</span> (Option <span class="mono">language</span>). Zahlen und Datum folgen deiner Sprache: <span class="mono">de-DE</span> zeigt 1.234,5 und TT.MM.JJJJ, die Uhrzeit läuft im 24-Stunden-Format.' : 'Switch with <span class="mono">/settings</span> (option <span class="mono">language</span>). Numbers and dates follow your choice: <span class="mono">de-DE</span> shows 1.234,5 and TT.MM.JJJJ, and time uses the 24-hour clock.'}</p>
+      <div class="method-line mt-12"><b>${de ? 'Beispiel de-DE' : 'de-DE example'}</b><span>${de ? '1.234,5 · 21.12.2026 · 20:15 (24 Stunden)' : '1.234,5 · 21.12.2026 · 20:15 (24-hour)'} · <span class="mono">/settings language:de</span></span></div>
+      <div class="tag-row mt-12"><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span><span class="tag tag--ghost">English</span><span class="tag">Deutsch</span>${linkArrow(routeFor('commands', lang) + '#cmd-settings', de ? 'Befehl /settings ansehen' : 'Open the /settings command')}</div>
+    </div>
+  </div>
+</section>`;
+}
+
 /* One-line trust note that sits under every invite button. */
 export const TRUST_NOTE = { en: 'Free · Opt-in · Read-only · Your own numbers only.', de: 'Kostenlos · Freiwillig · Nur Lesen · Nur deine eigenen Zahlen.' };
 export function trustNote(lang = 'en', cls = '') {
@@ -153,7 +180,7 @@ export const DE_CHROME = {
   footerGroups: [
     { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Deine erste Minute', '/first-minute'], ['Glas- und Tiefen-Demo', '/glass'], ['Profil', '/profile'], ['Profilkarte', '/profile-card'], ['Freunde', '/friends'], ['Freunde und Boards', '/boards'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
     { title: 'Vertrauen', links: [['Wie PULSE anders ist', '/different'], ['Datenschutz', '/privacy'], ['Was du teilst', '/what-you-share'], ['Teilen-Bilder', '/share-cards'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Was PULSE nie tut', '/what-pulse-never-does'], ['Impressum', '/imprint'], ['AGB', '/terms'], ['Barrierefreiheit', '/accessibility'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
-    { title: 'Mehr', links: [['Einrichtung', '/setup'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['Über PULSE', '/about'], ['GitHub', CONFIG.githubRepo]] },
+    { title: 'Mehr', links: [['Einrichtung', '/setup'], ['Listung', '/listing'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['Über PULSE', '/about'], ['GitHub', CONFIG.githubRepo]] },
   ],
   footerNote: 'Keine Tracker. Keine externen Schriften. Beispieldaten sind gekennzeichnet.',
   footerCopy: `© 2026 PULSE · ${SITE_VERSION} · Gebaut von sleepy-classic.`,
@@ -211,6 +238,7 @@ ${hreflang}
 <meta name="twitter:image:alt" content="${att(ogAlt)}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+${key === 'index' ? '<link rel="preload" as="image" href="/assets/img/hero-bg.webp" type="image/webp" fetchpriority="high">' : ''}
 <link rel="stylesheet" href="/assets/css/pulse.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>`;
@@ -277,17 +305,18 @@ export function footer({ lang = 'en', chrome = EN_CHROME, activeKey = 'index' } 
 </footer>`;
 }
 
-export function layout(meta, { body, lang = 'en', activeKey = meta.key || meta.slug, chrome = EN_CHROME, scripts = ['pulse.js'], bodyClass = '', jsonLd = null, ogSlug = meta.slug, titleOverride, descOverride } = {}) {
+export function layout(meta, { body, lang = 'en', activeKey = meta.key || meta.slug, chrome = null, scripts = ['pulse.js'], bodyClass = '', jsonLd = null, ogSlug = meta.slug, titleOverride, descOverride } = {}) {
+  const pageChrome = chrome || (lang === 'de' ? DE_CHROME : EN_CHROME);
   const jsonLdTag = jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : '';
   return `${head(meta, { lang, ogSlug, titleOverride, descOverride })}
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 ${refractDefs()}
-<a class="skip-link" href="#main">${esc(chrome.skip)}</a>
-${header(activeKey, { lang, chrome })}
+<a class="skip-link" href="#main">${esc(pageChrome.skip)}</a>
+${header(activeKey, { lang, chrome: pageChrome })}
 <main id="main">
 ${body}
 </main>
-${footer({ lang, chrome, activeKey })}
+${footer({ lang, chrome: pageChrome, activeKey })}
 ${phoneDock(lang, activeKey)}
 ${scripts.map((s) => `<script src="/assets/js/${s}" defer></script>`).join('\n')}
 ${jsonLdTag}

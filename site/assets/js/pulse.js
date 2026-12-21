@@ -6,6 +6,11 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function on(el, ev, fn, opts) { if (el) el.addEventListener(ev, fn, opts); }
+  /* Run secondary setup after the first paint so the page shows its final state first. */
+  function afterPaint(fn) {
+    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.setTimeout(fn, 0); });
+    else window.setTimeout(fn, 0);
+  }
 
   /* Copy helper with a fallback for browsers without the async clipboard. */
   function copyText(text) {
@@ -74,30 +79,41 @@
     });
   });
 
-  /* Reveal on scroll: adds .is-in once per element. Content is visible with no JS. */
-  var revealEls = $all('.reveal, .reveal-group, .kinetic-scroll, .bars7, .tl-chart, [data-reveal]');
-  if (reduced() || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('is-in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
-  }
+  /* Reveal on scroll: CSS scroll timelines where supported, IntersectionObserver otherwise.
+     Content is visible with no JS, and the hero never waits for this code. */
+  afterPaint(function () {
+    var scrollTimelines = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
+    var revealEls = $all('.reveal, .reveal-group, .kinetic-scroll, .bars7, .tl-chart, [data-reveal]');
+    if (reduced() || scrollTimelines || !('IntersectionObserver' in window)) {
+      revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.3, rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(function (el) { io.observe(el); });
+    }
+  });
 
   /* Live background: pause when its section is off screen or the tab is hidden.
-     Hold a still frame for prefers-reduced-motion or saveData. Motion is transform and opacity only. */
+     Save-data (or a 2G connection) swaps in the still WebP image; prefers-reduced-motion freezes
+     the background on frame one. Motion is transform and opacity only. The page prints nothing about it. */
   var liveBgs = $all('.live-bg');
-  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var saveData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
   var stillQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  function liveStill() { return saveData || !!(stillQuery && stillQuery.matches); }
+  function liveStateFor(off) {
+    if (saveData) return 'still';
+    if (stillQuery && stillQuery.matches) return 'frozen';
+    return (document.hidden || off) ? 'paused' : 'running';
+  }
+  afterPaint(function () {
   if (liveBgs.length) {
     var pageVisible = !document.hidden;
     var setLive = function (el) {
       var off = el._inView === false;
-      el.setAttribute('data-live-state', liveStill() ? 'still' : ((!pageVisible || off) ? 'paused' : 'running'));
+      el.setAttribute('data-live-state', liveStateFor(off));
     };
     if ('IntersectionObserver' in window) {
       var lio = new IntersectionObserver(function (entries) {
@@ -112,7 +128,12 @@
       liveBgs.forEach(setLive);
     });
     if (stillQuery && stillQuery.addEventListener) stillQuery.addEventListener('change', function () { liveBgs.forEach(setLive); });
+    if (conn && conn.addEventListener) conn.addEventListener('change', function () {
+      saveData = !!(conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''));
+      liveBgs.forEach(setLive);
+    });
   }
+  });
 
   /* Pointer glow on glass controls: desktop pointer only, at most 12% alpha. */
   if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -132,9 +153,12 @@
     }, { passive: true });
   }
 
-  /* 3D tilt with glare: pointer only, never scroll. Returns exactly flat on leave or finger lift. */
+  /* 3D tilt with glare: pointer only, never scroll. Returns exactly flat on leave or finger lift.
+     Built in an idle step after first paint so it never blocks load. */
+  function initTilt() {
+  var sd = saveData || !!(navigator.connection && navigator.connection.saveData);
   var tiltEls = $all('[data-tilt], .lg-tilt');
-  if (tiltEls.length && !reduced() && !saveData) {
+  if (tiltEls.length && !reduced() && !sd) {
     var TILT_RX = 4, TILT_RY = 6, TILT_TOUCH = 0.45;
     tiltEls.forEach(function (card) {
       var glare = document.createElement('i');
@@ -182,6 +206,9 @@
       on(card, 'pointercancel', end);
     });
   }
+  }
+  if (window.requestIdleCallback) window.requestIdleCallback(initTilt, { timeout: 1500 });
+  else afterPaint(initTilt);
 
   /* A number that changes ticks once in 300 to 500 ms and then stops. Nothing counts up on load. */
   function tickNumber(el, to, dur, format) {

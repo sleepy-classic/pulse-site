@@ -2,6 +2,7 @@
    Dev-only OG render routes: GET /_og/<slug> renders the share card, POST /_og/save writes shots/og/<slug>.png. */
 import { createServer } from 'node:http';
 import { readFile, stat, mkdir, writeFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
 import { join, normalize, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES, DE_PAGES } from './data.mjs';
@@ -181,14 +182,19 @@ const server = createServer(async (req, res) => {
     if (!file || rel === '404' || rel === '404.html') { file = join(DIST, '404.html'); status = 404; }
     const data = await readFile(file);
     const type = MIME[extname(file).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(status, {
+    const compressible = /\.(html|css|js|mjs|json|xml|txt|svg|webmanifest)$/.test(file) || type.startsWith('text/');
+    const gzip = compressible && /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
+    const bodyOut = gzip ? gzipSync(data, { level: 6 }) : data;
+    const headers = {
       'Content-Type': type,
-      'Content-Length': data.length,
+      'Content-Length': bodyOut.length,
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
-    });
+    };
+    if (gzip) { headers['Content-Encoding'] = 'gzip'; headers['Vary'] = 'Accept-Encoding'; }
+    res.writeHead(status, headers);
     if (req.method === 'HEAD') { res.end(); return; }
-    res.end(data);
+    res.end(bodyOut);
   } catch (err) {
     res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Server error: ' + (err && err.message ? err.message : 'unknown'));

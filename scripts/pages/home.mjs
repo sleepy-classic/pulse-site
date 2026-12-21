@@ -1,5 +1,5 @@
 import { EXAMPLE, TIMELINE, ACHIEVEMENTS, FAQS, SITE_VERSION } from '../data.mjs';
-import { esc, att, layout, pageMeta, inviteButton, inviteAskBlock, trustNote, ctaSection, chips, pixelSvg, linkArrow, liveBg } from '../ui.mjs';
+import { esc, att, layout, pageMeta, inviteButton, inviteAskBlock, trustNote, ctaSection, chips, pixelSvg, linkArrow, liveBg, heroStill, germanBlock } from '../ui.mjs';
 import { cardStack } from '../cards.mjs';
 
 /* Split-flap sample board (example data). */
@@ -102,6 +102,7 @@ export function homePage() {
   const meta = pageMeta('index');
   const body = `
 <section class="hero" aria-labelledby="hero-title">
+  ${heroStill()}
   <div class="hero-atmos" data-px-scene aria-hidden="true">
     <div class="px-layer px-layer--mesh" data-speed="1.1" style="--px-amp:18px"><div class="hero-mesh"></div></div>
     <div class="px-layer px-layer--glow" data-speed="1.22" style="--px-amp:30px"><div class="hero-glow"></div></div>
@@ -117,7 +118,7 @@ export function homePage() {
         <span class="hero-line"><span class="k-word" style="--i:2">Roblox</span> <span class="k-word" style="--i:3">play.</span></span>
         <span class="hero-line"><span class="k-word" style="--i:4">Read</span> <span class="k-word grad-text" style="--i:5">Pulse</span> <span class="k-word grad-text" style="--i:6">Glass</span> <span class="k-word grad-text" style="--i:7">cards.</span></span>
       </h1>
-      <p class="hero-sub">PULSE is a private, read-only Discord bot that turns your play status, sessions, records and goals into one clean card. 2.1 adds faster cards inside Discord's 3 second window, five clear card states and a private weekly note for the owner. No password. No game actions. No emoji.</p>
+      <p class="hero-sub">PULSE is a private, read-only Discord bot that turns your play status, sessions, records and goals into one clean card. 2.4 speaks English and German, adds a nightly streak-at-risk warning and posts your profile share to the channel you pick. No password. No game actions. No emoji.</p>
       <div class="hero-cta-row">
         <div class="btn-row hero-actions">
           ${inviteButton('Add PULSE to your server', 'btn btn--primary btn--lg')}
@@ -129,12 +130,14 @@ export function homePage() {
       <div class="hero-facts">
         <span class="hero-fact">Read-only Roblox guard</span>
         <span class="hero-fact">30 slash commands live</span>
-        <span class="hero-fact">Bot 2.3.0 live</span>
+        <span class="hero-fact">Bot 2.4.0 live · 478 tests</span>
       </div>
     </div>
     ${cardStack('en')}
   </div>
 </section>
+
+${germanBlock('en')}
 
 <section class="section section--tight" id="promise" aria-labelledby="promise-title">
   <div class="wrap">
@@ -190,44 +193,44 @@ export function homePage() {
         <a class="feature-tile__link" href="/features#records-goals">See the four new cards <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑</span><span class="tag">Live in 2.1.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑</span><span class="tag">Live in 2.4.0</span></div>
         <h3>Radar picks</h3>
         <p>Trending, upcoming, rated and keyword picks, each with a reason line and a method line, so a new-game pick is never a black box.</p>
         <a class="feature-tile__link" href="/discover#radar">See radar picks <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">Updated in 2.2.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">Updated in 2.4.0</span></div>
         <h3>Your PULSE profile card</h3>
         <p>One card with your real Roblox headshot (420 × 420) and full-body avatar, a banner from level, streak and best hour, a badge strip of six glyphs plus “+N more”, seven numbers and a 60 character tagline. Share makes two PNGs only when pressed.</p>
         <a class="feature-tile__link" href="/profile-card">Open the profile card <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●●</span><span class="tag">Live in 2.1.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●●</span><span class="tag">Live in 2.4.0</span></div>
         <h3>Friends and boards</h3>
         <p>Private by default. Nothing is shared until the member turns it on: friends list, one board with one metric over one window, a compare row in words and leave with one press.</p>
         <a class="feature-tile__link" href="/boards">See friends and boards <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">Live in 2.1.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">Live in 2.4.0</span></div>
         <h3>History in nine views</h3>
         <p>Sessions, notes, capsules, Session DNA, eras, pairings, a mystery metric, a wheel and a calendar.</p>
         <a class="feature-tile__link" href="/history">Browse the nine views <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">Live in 2.1.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">Live in 2.4.0</span></div>
         <h3>My data and sharing switches</h3>
         <p>/mydata lists what is stored, removes your cookie and exports or deletes your data. Three sharing switches live in /settings, one per shared thing.</p>
         <a class="feature-tile__link" href="/what-you-share">See what you share <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow" id="new-here">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Live in 2.1.0</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Live in 2.4.0</span></div>
         <h3>New here? See the difference first.</h3>
-        <p>How PULSE differs from game-stat, verification and server-stat bots, and what your first minute looks like: one welcome, one button, one real card. Both pages are in English and German.</p>
+        <p>How PULSE differs from game-stat, verification and server-stat bots, and what your first minute looks like: one welcome, two buttons, one real card. Both pages are in English and German.</p>
         <a class="feature-tile__link" href="/different">How PULSE is different <span class="arr" aria-hidden="true">→</span></a>
         <a class="feature-tile__link" href="/first-minute">Your first minute <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow" id="glass-demo">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Site v2.3</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Site v2.6</span></div>
         <h3>Glass and depth demo</h3>
         <p>See the new look up close: three glass tiers, five depth levels, three springs with a Replay button, and one card with motion on and off.</p>
         <a class="feature-tile__link" href="/glass">Open the glass demo <span class="arr" aria-hidden="true">→</span></a>
@@ -307,7 +310,7 @@ export function homePage() {
   <div class="dots-edge dots-edge--bottom" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Achievements · live in 2.1.0</span><h2 id="ach-title">24 badges from real sessions.</h2></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Achievements · live in 2.4.0</span><h2 id="ach-title">24 badges from real sessions.</h2></div>
       <div class="section-head__more"><p class="lead">The /achievements command shows a 24-badge catalogue from stored counted sessions. Every one comes from stored counted sessions only. Eight example badges are shown here.</p><span class="example-tag">8 of 24 shown · example data</span></div>
     </div>
     <div class="pixel-strip reveal-group">
@@ -360,12 +363,12 @@ export function homePage() {
 <section class="section" id="two-point-oh" aria-labelledby="two-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.3.0 · live now</span><h2 id="two-title">Profile, friends and history are live.</h2></div>
-      <div class="section-head__more"><p class="lead">PULSE 2.3.0 adds /demo with example data and new options for /pulse, /goals, /profile and /alerts, and keeps /profile, /collection, /friends, /history and /mydata: 30 of 30 slash commands live, with faster cards inside Discord's 3 second window, five written card states, a private weekly note for the owner and a profile card with two Share PNGs at 112 KB and 183 KB. Sharing is private by default: nothing is shared until the member turns it on. The cards below are clearly marked examples.</p><a class="link-arrow" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.4.0 · live now</span><h2 id="two-title">Profile, friends and history are live.</h2></div>
+      <div class="section-head__more"><p class="lead">PULSE 2.4.0 puts German next to English with one saved language per member in /settings, adds the nightly streak-at-risk warning in /alerts streak on|off, saves one share channel in /profile settings and posts /profile share there, and keeps /demo, /profile, /collection, /friends, /history and /mydata: 30 of 30 slash commands live, 478 tests, with faster cards inside Discord's 3 second window, five written card states and a private weekly note for the owner. Sharing is private by default: nothing is shared until the member turns it on. The cards below are clearly marked examples.</p><a class="link-arrow" href="/listing">Open the listing page <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
-      <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, live in 2.1.0, example data">
-        <div class="wrapped-top"><span class="wrapped-kicker">Wrapped · sample month</span><span class="tag">Live in 2.1.0</span></div>
+      <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, live in 2.4.0, example data">
+        <div class="wrapped-top"><span class="wrapped-kicker">Wrapped · sample month</span><span class="tag">Live in 2.4.0</span></div>
         <div class="wrapped-big">22h 40m</div>
         <p class="wrapped-sub">counted in this example month. Top game: Harbor Builder, 8h 40m. Built only from example data, never predictions.</p>
         <div class="wrapped-grid">
@@ -378,10 +381,10 @@ export function homePage() {
         </div>
         <div class="wrapped-foot"><span class="example-tag">Example data</span><a class="link-arrow" href="/playground#wrapped">Open the sample wrapped <span class="arr" aria-hidden="true">→</span></a></div>
       </article>
-      <div class="profile-frame friends-frame reveal" aria-label="Friends sample cards, live in 2.1.0, example data">
+      <div class="profile-frame friends-frame reveal" aria-label="Friends sample cards, live in 2.4.0, example data">
         <span class="deco-corner deco-corner--tl" aria-hidden="true"></span><span class="deco-corner deco-corner--tr" aria-hidden="true"></span><span class="deco-corner deco-corner--bl" aria-hidden="true"></span><span class="deco-corner deco-corner--br" aria-hidden="true"></span>
         <div style="padding:8px;display:grid;gap:12px">
-          <div class="tag-row" style="justify-content:space-between"><span class="eyebrow">Friends · updated in 2.2.0</span><span class="tag">Private by default, example data</span></div>
+          <div class="tag-row" style="justify-content:space-between"><span class="eyebrow">Friends · updated in 2.4.0</span><span class="tag">Private by default, example data</span></div>
           ${[['Example friend A', 'A', 'Level 18 · Harbor Builder', '4h 20m this week'], ['Example friend B', 'B', 'Level 9 · Neon Obby Rush', '7-day streak'], ['Example friend C', 'C', 'Level 14 · Skyforge Tycoon', 'Score 71']].map(([name, ini, meta, stat]) => `<div class="friend-card"><div class="friend-card__top"><span class="avatar-disc" aria-hidden="true">${ini}</span><div><h4>${esc(name)}</h4><span class="friend-card__meta">${esc(meta)}</span></div></div><p>${esc(stat)} · shared with you in this example</p></div>`).join('')}
           <p class="small muted">Private by default, example data. Nothing is shared until the member turns it on; only opted-in friends appear, and a hidden member never appears in a board or a count. No live status on the site: PULSE never shows another person's live Roblox status or play history.</p>
         </div>

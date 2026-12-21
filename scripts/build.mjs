@@ -7,6 +7,9 @@ import { featuresPage, commandsPage, scorePage } from './pages/core.mjs';
 import { playgroundPage, discoverPage } from './pages/playground.mjs';
 import { comparePage, setupPage, changelogPage, faqPage, aboutPage, statusPage, roadmapPage, notFoundPage } from './pages/info.mjs';
 import { privacyPage, imprintPage, termsPage, accessibilityPage, neverPage, demoPage } from './pages/trust.mjs';
+import { listingPage } from './pages/listing.mjs';
+import { deChangelog, deAbout, deStatus, deRoadmap, deCompare } from './pages/de-info.mjs';
+import { dePlayground, deDiscover } from './pages/de-tools.mjs';
 import { deHome, deFeatures, deCommands, deScore, deSetup, deFaq } from './pages/de.mjs';
 import { dePrivacy, deImprint, deTerms, deDemo } from './pages/trust.mjs';
 import { historyPage } from './pages/social.mjs';
@@ -29,6 +32,7 @@ const BUILDERS = {
   different: differentPage, 'first-minute': firstMinutePage, glass: glassPage,
   'commands-demo': () => demoPage('en'), imprint: () => imprintPage('en'), terms: () => termsPage('en'),
   accessibility: accessibilityPage, 'what-pulse-never-does': neverPage,
+  listing: () => listingPage('en'),
 };
 const DE_BUILDERS = {
   index: deHome, features: deFeatures, commands: deCommands, score: deScore,
@@ -37,6 +41,8 @@ const DE_BUILDERS = {
   'profile-card': deProfileCard, boards: deBoards, 'what-you-share': deWhatYouShare, 'share-cards': deShareCards,
   different: deDifferent, 'first-minute': deFirstMinute, glass: () => glassPage('de'),
   'commands-demo': () => demoPage('de'), imprint: () => imprintPage('de'), terms: () => termsPage('de'),
+  listing: () => listingPage('de'), playground: dePlayground, discover: deDiscover,
+  compare: deCompare, changelog: deChangelog, about: deAbout, status: deStatus, roadmap: deRoadmap,
 };
 
 function copyDir(from, to) {
@@ -66,9 +72,10 @@ const fontCount = copyDir(join(SITE, 'assets/fonts'), join(DIST, 'assets/fonts')
 const imgCount = copyDir(join(SITE, 'assets/img'), join(DIST, 'assets/img'));
 const ogCount = copyDir(join(SITE, 'assets/og'), join(DIST, 'assets/og'));
 const shareCount = copyDir(join(SITE, 'assets/share'), join(DIST, 'assets/share'));
+const listingImgCount = copyDir(join(SITE, 'assets/listing'), join(DIST, 'assets/listing'));
 copyDir(join(SITE, 'assets/js'), join(DIST, 'assets/js'));
 
-/* Pages: 31 English + 21 German (52 total, 404 is noindex). */
+/* Pages: 32 English + 29 German (61 total, 404 is noindex). */
 let pageCount = 0;
 for (const page of PAGES) {
   const builder = BUILDERS[page.slug];
@@ -115,9 +122,9 @@ const status = {
   cardSystem: 'Pulse Glass 2',
   next: 'All 30 of 30 command slots used',
   commands: 30,
-  tests: 461,
+  tests: 478,
   sharePngs: [{ w: 1200, h: 630, kb: 112 }, { w: 1080, h: 1350, kb: 183 }],
-  note: `Bot ${CONFIG.botVersion} is live: 30 of 30 slash commands, 461 tests, /demo with clearly labelled example data, new options for /pulse, /goals, /profile and /alerts, one welcome message on join with two buttons (Try it, Setup), a three step setup that ends with a real card in under 30 seconds, nothing else posted on join, and two Share PNGs (1200x630, 1080x1350) at 112 KB and 183 KB with the footer "Your numbers only.". Site ${CONFIG.siteVersion}: catch-up plus imprint, privacy policy, terms, accessibility and what PULSE never does pages in English and German. A release updates status.json; nothing here claims a live connection.`,
+  note: `Bot ${CONFIG.botVersion} is live: 30 of 30 slash commands, 478 tests, German next to English with one saved language per member in /settings (de-DE numbers, TT.MM.JJJJ dates, 24-hour time), /alerts streak on|off with one nightly streak-at-risk warning off by default, /profile settings and /profile share posting to the channel you picked, exactly one welcome card on join with two buttons (Try it, Setup) and nothing else, a real card under 30 seconds, readable cards with a one-line text fallback and attachment descriptions. listing.json shares the pitch, long description, five tags, invite link with permissions 19456 and five listing images. The test suite runs 478 tests; PULSE stays read only. Site ${CONFIG.siteVersion}: 61 pages in English and German, a listing page in both languages, the honesty line on every profile card mock, and a speed pass on rules 691-700. The trust pages stay in the footer. A release updates status.json; nothing here claims a live connection.`,
   siteVersion: `${SITE_VERSION} · static multi-page build`,
   updated: today,
 };
@@ -126,5 +133,33 @@ writeFileSync(join(DIST, 'status.json'), JSON.stringify(status, null, 2) + '\n')
 /* Budget report. */
 const home = readFileSync(join(DIST, 'index.html'));
 const homeGz = gzipSync(home).length + gzipSync(Buffer.from(css)).length + gzipSync(readFileSync(join(DIST, 'assets/js/pulse.js'))).length;
-console.log(`Built ${pageCount} pages (${PAGES.length} English + ${DE_PAGES.length} German) · ${partials.length} CSS partials (${(css.length / 1024).toFixed(1)} KB raw) · ${fontCount} fonts · ${imgCount} images · ${ogCount} OG images · ${shareCount} share PNGs`);
+console.log(`Built ${pageCount} pages (${PAGES.length} English + ${DE_PAGES.length} German) · ${partials.length} CSS partials (${(css.length / 1024).toFixed(1)} KB raw) · ${fontCount} fonts · ${imgCount} images · ${ogCount} OG images · ${shareCount} share PNGs · ${listingImgCount} listing images`);
 console.log(`Home HTML+CSS+JS gzip: ${(homeGz / 1024).toFixed(1)} KB (budget 200 KB, excluding images)`);
+
+/* Page weight per page: HTML gzip + shared CSS/JS gzip + raw bytes of every local asset referenced in the HTML. */
+const kb = (n) => (n / 1024).toFixed(1);
+const weightRows = [];
+const allPages = [
+  ...PAGES.map((p) => ({ path: p.path, file: p.file, key: p.slug })),
+  ...DE_PAGES.map((p) => ({ path: p.path, file: p.file, key: p.key, de: true })),
+];
+for (const p of allPages) {
+  const htmlBuf = readFileSync(join(DIST, p.file));
+  const htmlGz = gzipSync(htmlBuf).length;
+  const refs = new Set((htmlBuf.toString('utf8').match(/\/assets\/[A-Za-z0-9_./-]+/g) || []));
+  let codeGz = 0;
+  let mediaRaw = 0;
+  for (const ref of refs) {
+    const f = join(DIST, ref);
+    if (!existsSync(f) || statSync(f).isDirectory()) continue;
+    const buf = readFileSync(f);
+    if (/\.(css|js)$/.test(ref)) codeGz += gzipSync(buf).length;
+    else mediaRaw += buf.length;
+  }
+  const total = htmlGz + codeGz + mediaRaw;
+  weightRows.push({ path: p.path, htmlGz, codeGz, mediaRaw, total });
+}
+console.log('Page weight per page (HTML gzip + CSS/JS gzip + local media referenced in the HTML, raw):');
+for (const r of weightRows) {
+  console.log(`  ${r.path.padEnd(26)} ${kb(r.total).padStart(7)} KB  (html ${kb(r.htmlGz)} gz + code ${kb(r.codeGz)} gz + media ${kb(r.mediaRaw)} raw)`);
+}

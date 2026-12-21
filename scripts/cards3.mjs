@@ -1,4 +1,4 @@
-/* PULSE 2.1.0 drawn pieces: the four card actions, the 28-day trend mock with both averages,
+/* PULSE 2.4.0 drawn pieces: the four card actions, the 28-day trend mock with both averages,
    the private weekly "Your three numbers" DM, the first-minute welcome message, first card and
    the channel-blocked notice. Every value is fixed example data and every piece says so.
    Text charts use blocks and braille only, at most 32 cells, blank gap, thin mark zero,
@@ -77,13 +77,14 @@ export function gCardThreeNumbers(lang = 'en') {
 </article>`;
 }
 
-/* One welcome message with one button. */
+/* One welcome message on join with two buttons: Try it primary, Setup secondary. Nothing else is posted. */
 export function gWelcomeMessage(lang = 'en') {
   const de = lang === 'de';
-  return `<div class="g-welcome" role="group" aria-label="${de ? 'Beispiel-Begrüßungsnachricht von PULSE mit zwei Knöpfen: Try it und Setup. Sonst wird beim Beitritt nichts gepostet. Beispieldaten' : 'Example welcome message from PULSE with two buttons: Try it and Setup. Nothing else is posted on join. Example data'}.">
-  <div class="g-welcome__head"><span class="avatar-disc" aria-hidden="true">●</span><div><b>PULSE</b> <span class="tag tag--ghost">${de ? 'Bot · Beispiel' : 'Bot · example'}</span><span class="g-handle">${de ? 'Eine Nachricht beim Beitritt · Beispieldaten' : 'One message on join · example data'}</span></div></div>
-  <p class="g-welcome__text">${de ? 'Willkommen. PULSE liest nur Roblox-Daten. <b>Try it</b> zeigt Beispieldaten, <b>Setup</b> führt in drei Schritten zu deiner ersten echten Karte.' : 'Welcome. PULSE reads Roblox data only. <b>Try it</b> shows example data, <b>Setup</b> makes your first real card in three steps.'}</p>
-  <div class="g-welcome__two"><span class="g-btn"><span aria-hidden="true">▸</span> Try it</span><span class="g-btn g-btn--ghost">Setup</span><span class="tiny-label">${de ? 'Zwei Knöpfe · sonst nichts beim Beitritt · Beispieldaten' : 'Two buttons · nothing else on join · example data'}</span></div>
+  return `<div class="g-welcome" role="group" aria-label="${de ? 'Beispiel-Willkommenskarte von PULSE: genau eine Nachricht beim Beitritt mit zwei Knöpfen, Try it (primär) und Setup (sekundär). Danach wird nichts weiter gepostet. Beispieldaten' : 'Example welcome card from PULSE: exactly one message on join with two buttons, Try it (primary) and Setup (secondary). Nothing else is posted after it. Example data'}.">
+  <div class="g-welcome__head"><span class="avatar-disc" aria-hidden="true">●</span><div><b>PULSE</b> <span class="tag tag--ghost">${de ? 'Bot · Beispiel' : 'Bot · example'}</span><span class="g-handle">${de ? 'Genau eine Nachricht beim Beitritt · Beispieldaten' : 'Exactly one message on join · example data'}</span></div></div>
+  <div class="g-name">${de ? 'WILLKOMMEN BEI PULSE' : 'WELCOME TO PULSE'}</div>
+  <p class="g-welcome__text">${de ? '<b>PULSE verfolgt einen Roblox-Spieler.</b> Spielsitzungen, Serien und ein privates Profil bleiben in diesem Server.<br>Probiere <b>/pulse</b> für deine private Karte.<br><span class="tiny-label">Nur der Besitzer dieses Servers kann die privaten Karten öffnen.</span>' : '<b>PULSE tracks one Roblox player.</b> Play sessions, streaks and a private profile stay in this server.<br>Try <b>/pulse</b> for your private card.<br><span class="tiny-label">Only the owner of this server can open the private cards.</span>'}</p>
+  <div class="g-welcome__two"><span class="g-btn"><span aria-hidden="true">▸</span> Try it</span><span class="g-btn g-btn--ghost">Setup</span><span class="tiny-label">${de ? 'Try it (primär) · Setup (sekundär) · sonst nichts beim Beitritt · Beispieldaten' : 'Try it (primary) · Setup (secondary) · nothing else on join · example data'}</span></div>
 </div>`;
 }
 

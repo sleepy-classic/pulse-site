@@ -1,4 +1,7 @@
-/* PULSE site — 06 motion, reveal states, small-screen polish, reduced motion */
+/* PULSE site — 06 motion, reveal states, small-screen polish, reduced motion
+   Rules 691-700: only transform and opacity are animated. Hero text and its button are in final state
+   in the HTML and never start transparent. Scroll reveals use CSS scroll timelines where supported;
+   pulse.js keeps an IntersectionObserver fallback and skips it when scroll timelines exist. */
 @keyframes pulseRing{0%{transform:scale(.88);opacity:.85}72%{opacity:0}100%{transform:scale(1.62);opacity:0}}
 @keyframes blobA{0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}50%{transform:translate3d(5vw,4vh,0) scale(1.08) rotate(14deg)}100%{transform:translate3d(-2vw,7vh,0) scale(.96) rotate(-10deg)}}
 @keyframes blobB{0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}50%{transform:translate3d(-6vw,6vh,0) scale(1.1) rotate(-16deg)}100%{transform:translate3d(2vw,-3vh,0) scale(.94) rotate(9deg)}}
@@ -11,18 +14,18 @@
 @keyframes flapIn{from{opacity:.15;transform:perspective(420px) rotateX(-68deg)}to{opacity:1;transform:perspective(420px) rotateX(0deg)}}
 @keyframes softPulse{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes driftCue{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,5px,0)}}
+@keyframes revealUp{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes revealUpSm{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes wordUp{from{opacity:0;transform:translate3d(0,.55em,0) rotate(1.2deg)}to{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}}
+@keyframes barUp{from{transform:scaleY(.04)}to{transform:scaleY(1)}}
 
-/* JS-gated reveal states: with no JS, everything stays visible. */
-.js .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s var(--ease-soft),transform .65s var(--ease);will-change:transform,opacity}
+/* JS-gated reveal states: with no JS, everything stays visible. The hero is never hidden:
+   the title, sub, button row and facts paint at full opacity in their final state. */
+.js .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s var(--ease-soft),transform .65s var(--ease)}
 .js .reveal.is-in{opacity:1;transform:translate3d(0,0,0)}
-.js .reveal-group{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s var(--ease-soft),transform .6s var(--ease);will-change:transform,opacity}
+.js .reveal-group{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s var(--ease-soft),transform .6s var(--ease)}
 .js .reveal-group.is-in{opacity:1;transform:translate3d(0,0,0)}
-.js .hero-title .k-word{opacity:0;transform:translate3d(0,.62em,0) rotate(1.8deg);animation:wordIn .78s var(--ease) forwards;animation-delay:calc(120ms + var(--i,0) * 62ms);will-change:transform,opacity}
-.js .hero-sub,.js .hero-actions,.js .hero-facts{animation:wordIn .7s var(--ease) both;animation-delay:.48s}
-.js .hero-actions{animation-delay:.58s}
-.js .hero-facts{animation-delay:.68s}
-.js .device-wrap{animation:cardIn .9s var(--ease) both;animation-delay:.24s}
-.js .kinetic-scroll .k-word{display:inline-block;opacity:0;transform:translate3d(0,.55em,0) rotate(1.2deg);transition:opacity .55s var(--ease-soft),transform .72s var(--ease);transition-delay:calc(var(--i,0) * 46ms);will-change:transform,opacity}
+.js .kinetic-scroll .k-word{display:inline-block;opacity:0;transform:translate3d(0,.55em,0) rotate(1.2deg);transition:opacity .55s var(--ease-soft),transform .72s var(--ease);transition-delay:calc(var(--i,0) * 46ms)}
 .js .kinetic-scroll.is-in .k-word{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}
 .js .bars7 .bar7__fill{transform:scaleY(.04);transform-origin:center bottom;transition:transform .72s var(--ease);transition-delay:calc(var(--i,0) * 52ms)}
 .js .bars7.is-in .bar7__fill,.js .is-in .bars7 .bar7__fill{transform:scaleY(1)}
@@ -31,8 +34,21 @@
 .js .tl-chart.is-in .tl-day__fill{transform:scaleY(1)}
 .js .tl-day[data-zero="true"] .tl-day__fill{transform:none}
 .vhs__osd b{display:inline-flex;align-items:center;gap:6px;animation:none}
-.device:hover .device-orbit{transform:rotate(-4deg) scale(1.02)}
 .device-orbit{transition:transform .6s var(--ease)}
+.device:hover .device-orbit{transform:rotate(-4deg) scale(1.02)}
+
+/* Scroll effects as CSS scroll timelines with a passive fallback (pulse.js IO + CSS transitions above).
+   animation-range starts outside the entry range, so content already in the viewport at load stays visible. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .js .reveal{opacity:1;transform:none;transition:none;animation:revealUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    .js .reveal-group{opacity:1;transform:none;transition:none;animation:revealUpSm linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    .js .kinetic-scroll .k-word{opacity:1;transform:none;transition:none;animation:wordUp linear both;animation-timeline:view();animation-range:entry 10% cover 42%}
+    .js .bars7 .bar7__fill{transition:none;animation:barUp linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+    .js .tl-day__fill{transition:none;animation:barUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    .js .tl-day[data-zero="true"] .tl-day__fill{animation:none}
+  }
+}
 
 /* Small-screen polish */
 @media (max-width:420px){
@@ -83,22 +99,22 @@
   .score-orbit__inner b{font-size:1.25rem}
 }
 
-/* Desktop pointer polish */
+/* Desktop pointer polish: transform only, no fade-in on load. */
 @media (hover:hover) and (min-width:1100px){
   .device-wrap{transform:perspective(1200px) rotateY(-3deg) rotateX(1.2deg);transform-style:preserve-3d;transition:transform .6s var(--ease)}
   .device-wrap:hover{transform:perspective(1200px) rotateY(0deg) rotateX(0deg)}
-  .js .device-wrap{animation:cardIn .9s var(--ease) both;animation-delay:.24s}
 }
 
-/* Reduced motion: everything static and fully visible. */
+/* Reduced motion: everything static and fully visible, background frozen on frame one. */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:.001ms!important;transition-delay:0ms!important}
   .blob,.particle,.vhs::after,.brand-mark::before,.vhs__osd b{animation:none!important}
   .particles{transform:none!important}
-  .js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}
+  .js .reveal,.js .reveal-group{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
   .js .hero-title .k-word,.js .hero-sub,.js .hero-actions,.js .hero-facts,.js .device-wrap,.js .kinetic-scroll .k-word{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
-  .js .bars7 .bar7__fill,.js .tl-day__fill,.js .tl-chart.is-in .tl-day__fill,.js .tl-day[data-zero="true"] .tl-day__fill{transform:none!important;transition:none!important}
+  .js .kinetic-scroll .k-word{display:inline-block}
+  .js .bars7 .bar7__fill,.js .tl-day__fill,.js .tl-chart.is-in .tl-day__fill,.js .tl-day[data-zero="true"] .tl-day__fill{transform:none!important;transition:none!important;animation:none!important}
   .js .flap-board .flap{animation:none!important;opacity:1!important;transform:none!important}
   .g-panel.is-active,.quiz-result{animation:none!important;opacity:1!important;transform:none!important}
   .mobile-nav{animation:none!important}
@@ -106,4 +122,6 @@
   .gauge-fill,.part__bar span{transition:none!important}
   .hm-cell:hover{transform:none}
   .vhs::after{display:none}
+  .live-bg .lb-move{animation:none!important}
+  .px-layer{animation:none!important}
 }

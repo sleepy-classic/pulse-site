@@ -32,7 +32,7 @@
 .cmd-tile-grid{display:grid;gap:12px;grid-template-columns:1fr}
 @media (min-width:620px){.cmd-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1020px){.cmd-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cmd-tile{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--glass-soft);box-shadow:inset 0 1px 0 rgba(234,247,255,.06);transition:border-color .25s,transform .3s var(--ease)}
+.cmd-tile{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--glass-soft);box-shadow:inset 0 1px 0 rgba(234,247,255,.06);transition:transform .3s var(--ease)}
 .cmd-tile:hover{border-color:rgba(125,211,252,.42)}
 @media (hover:hover){.cmd-tile:hover{transform:translateY(-2px)}}
 .cmd-tile__body{min-width:0;display:grid;gap:4px}
@@ -44,7 +44,7 @@
 
 /* Commands explorer */
 .explorer-toolbar{position:relative;z-index:2;padding:16px;border-radius:22px;border:1px solid var(--line);background:var(--glass);box-shadow:var(--shadow-2);margin-bottom:16px}
-.search-box{display:flex;align-items:center;gap:8px;padding:0 8px 0 13px;min-height:52px;border-radius:14px;border:1px solid var(--line-strong);background:rgba(4,10,22,.66);transition:border-color .2s,box-shadow .2s}
+.search-box{display:flex;align-items:center;gap:8px;padding:0 8px 0 13px;min-height:52px;border-radius:14px;border:1px solid var(--line-strong);background:rgba(4,10,22,.66);transition:none}
 .search-box:focus-within{border-color:var(--cyan-300);box-shadow:0 0 0 4px rgba(56,189,248,.2)}
 .search-box__glyph{font-family:var(--font-mono);color:var(--cyan-300);font-size:1rem;line-height:1;flex-shrink:0}
 .search-box input{flex:1 1 auto;min-width:0;width:100%;height:48px;border:0;background:transparent;color:var(--cyan-100);font-size:1rem;font-weight:550;outline:0}
@@ -55,7 +55,7 @@
 .search-clear{display:inline-grid;place-items:center;width:38px;height:38px;flex-shrink:0;border-radius:50%;border:1px solid var(--line);background:rgba(12,29,56,.6);color:var(--cyan-200);font-size:1rem;line-height:1}
 .search-clear:hover{background:rgba(56,189,248,.16)}
 .filter-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.filter-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 12px;border-radius:var(--pill);border:1px solid var(--line);background:rgba(8,22,44,.62);color:var(--text-2);font-size:.9375rem;font-weight:650;line-height:1;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.filter-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 12px;border-radius:var(--pill);border:1px solid var(--line);background:rgba(8,22,44,.62);color:var(--text-2);font-size:.9375rem;font-weight:650;line-height:1;white-space:nowrap;transition:transform .2s var(--ease)}
 .filter-chip span{font-family:var(--font-mono);font-size:.8125rem;color:var(--muted);font-weight:700}
 .filter-chip:hover{border-color:var(--cyan-300);color:var(--cyan-100)}
 .filter-chip[aria-pressed="true"]{background:var(--cyan-300);border-color:var(--cyan-300);color:var(--ink-950)}
@@ -103,7 +103,7 @@
 .gauge-wrap{position:relative;width:min(230px,72vw);margin:2px auto 6px}
 .gauge-wrap svg{width:100%;height:auto;overflow:visible}
 .gauge-track{fill:none;stroke:rgba(125,211,252,.13);stroke-width:11}
-.gauge-fill{fill:none;stroke:#38BDF8;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .4s var(--ease)}
+.gauge-fill{fill:none;stroke:#38BDF8;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:none}
 .gauge-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
 .gauge-num{font-size:clamp(3.3rem,10vw,4.3rem);font-weight:700;letter-spacing:-.055em;color:var(--cyan-100);font-variant-numeric:tabular-nums;text-shadow:0 0 28px rgba(56,189,248,.4)}
 .gauge-total{font-family:var(--font-mono);font-size:.8125rem;color:var(--muted);margin-top:4px;letter-spacing:.06em}

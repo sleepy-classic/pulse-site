@@ -8,8 +8,8 @@ const COMPARE_ROWS = [
   ['Roblox password', 'Never asked. Public Roblox reads need no sign-in; an optional account cookie covers play time.', 'You hand your Roblox password to a third party.'],
   ['Cookie', 'Optional own account cookie in a private flow. Encrypted at rest with AES-256-GCM. Never shown, logged or exported.', 'Out of your hands once pasted. You cannot see how it is stored.'],
   ['Roblox actions', 'None. One allowlist, GET-only reads plus one fixed presence POST. No buying, trading, joins, messages or friend adds.', 'Depends on the bot code. Access could reach far beyond reading.'],
-  ['Who can use it', 'PULSE 2.3.0 is live for members of the bot’s Discord server with a 16+ gate and 30 slash commands.', 'Whoever the bot owner lets in. Rules vary.'],
-  ['AI answers', '/ask is private, sends compact tracked facts only and falls back to a plain data answer. 2.3.0 adds no new AI calls.', 'Depends on the bot. Your data may train or leave to unknown services.'],
+  ['Who can use it', 'PULSE 2.4.0 is live for members of the bot’s Discord server with a 16+ gate and 30 slash commands.', 'Whoever the bot owner lets in. Rules vary.'],
+  ['AI answers', '/ask is private, sends compact tracked facts only and falls back to a plain data answer. 2.4.0 adds no new AI calls.', 'Depends on the bot. Your data may train or leave to unknown services.'],
   ['Your data', '/mydata lists what is stored, removes your cookie, exports pulse-data.json and deletes all. Three sharing switches live in /settings. Raw sessions capped at 12 months.', 'Often unclear where data lives or how to delete it.'],
   ['Friends', 'Private by default: nothing is shared until the member turns it on. Friends list, one board with one metric and one window, compare in words, leave with one press.', 'Friend lists and messages could be exposed or used for adds.'],
   ['This website', 'Shows example data only. Never another person’s live Roblox status or play history.', 'Not a website; your data goes to the bot owner.'],
@@ -22,13 +22,13 @@ ${pageHero({
     eyebrow: 'Honest comparison', title: 'Read-only by design, not by promise alone.',
     lead: 'PULSE does one job: read Roblox data and show it clearly in Discord. Here is what that means next to a generic password-based tracker. No competitor is named, and no third-party product is measured.',
     crumbs: crumbs([['Home', '/'], ['Compare', '/compare']]),
-    extra: `<div class="tag-row"><span class="tag">Column 1: live 2.3.0</span><span class="tag tag--ghost">Column 2: generic password-bot pattern</span><span class="tag tag--ghost">Example data on demos</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">Column 1: live 2.4.0</span><span class="tag tag--ghost">Column 2: generic password-bot pattern</span><span class="tag tag--ghost">Example data on demos</span></div>`,
   })}
 <section class="section section--tight" aria-label="Comparison table">
   <div class="wrap">
     <div class="compare-grid compare-grid--two">
       <article class="compare-col compare-col--pulse">
-        <div class="compare-col__head"><span class="tag">Live today · 2.3.0</span><h2>PULSE 2.3.0</h2><p>Live for the bot’s Discord server. 30 of 30 slash commands, /demo with example data, profile, friends, history and /mydata.</p></div>
+        <div class="compare-col__head"><span class="tag">Live today · 2.4.0</span><h2>PULSE 2.4.0</h2><p>Live for the bot’s Discord server. 30 of 30 slash commands, 478 tests, German next to English in /settings, /alerts streak on|off, /profile settings and /profile share, /demo with example data, profile, friends, history and /mydata.</p></div>
         ${COMPARE_ROWS.map((r) => `<div class="compare-row"><span class="compare-row__label">${esc(r[0])}</span><span class="compare-row__val">${esc(r[1])}</span></div>`).join('\n        ')}
       </article>
       <article class="compare-col compare-col--danger">
@@ -36,7 +36,7 @@ ${pageHero({
         ${COMPARE_ROWS.map((r) => `<div class="compare-row"><span class="compare-row__label">${esc(r[0])}</span><span class="compare-row__val">${esc(r[2])}</span></div>`).join('\n        ')}
       </article>
     </div>
-    <p class="compare-foot">Second column note: a password-based bot needs your Roblox credentials or session cookie, so it could do far more than read. That is a design risk, not a claim that any named bot has done harm. PULSE’s promise rests on one read-only allowlist in code, and every claim on this page is tied to live bot version 2.1.0 or a labelled example.</p>
+    <p class="compare-foot">Second column note: a password-based bot needs your Roblox credentials or session cookie, so it could do far more than read. That is a design risk, not a claim that any named bot has done harm. PULSE’s promise rests on one read-only allowlist in code, and every claim on this page is tied to live bot version 2.4.0 or a labelled example.</p>
     <div class="note-card mt-16"><b>Looking for the bot-to-bot difference?</b> The <a href="/different">How PULSE is different</a> page compares PULSE in plain words with game-stat, verification, game-revenue and server-stat bots. No logos, no bashing.</div>
   </div>
 </section>
@@ -118,7 +118,7 @@ ${pageHero({
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">What is stored</span><h2 id="stored-h">Small, local and written down.</h2></div>
-      <div class="section-head__more"><p class="lead">PULSE 2.1.0 keeps one state file on the bot host and member cookies in an encrypted vault. A small usage log records five events only; a failed log never breaks a command, and the weekly private owner note never names a member. /mydata lists everything stored for you, and you choose what friends can see.</p></div>
+      <div class="section-head__more"><p class="lead">PULSE 2.4.0 keeps one state file on the bot host and member cookies in an encrypted vault. A small usage log records five events only; a failed log never breaks a command, and the weekly private owner note never names a member. /mydata lists everything stored for you, and you choose what friends can see.</p></div>
     </div>
     <div class="grid grid--3 reveal-group">
       <article class="info-card holo">
@@ -163,7 +163,7 @@ ${pageHero({
       <div class="info-card">
         <span class="eyebrow">The cookie question</span>
         <h2 id="cookie-h" class="mt-8">Why any cookie at all?</h2>
-        <p>Roblox serves “playing now” presence only to a signed-in session. Public Roblox data needs no sign-in, but live play time does. In PULSE 2.1.0 each member can add their <b>own</b> account cookie in a private flow for their own play time.</p>
+        <p>Roblox serves “playing now” presence only to a signed-in session. Public Roblox data needs no sign-in, but live play time does. In PULSE 2.4.0 each member can add their <b>own</b> account cookie in a private flow for their own play time.</p>
         <ul class="clean-list clean-list--arrow mt-12">
           <li>Encrypted at rest with AES-256-GCM in its own vault, never clear text in the state file.</li>
           <li>Sent only on the fixed presence POST to Roblox.</li>
@@ -206,7 +206,7 @@ ${pageHero({
       <div class="info-card">
         <span class="eyebrow">AI answers</span>
         <h2 class="mt-8">Facts in. Nothing secret out.</h2>
-        <p>/ask sends compact facts about your tracked sessions: totals, active days, games, streaks and goals. It never sends the cookie, tokens, file paths or other members. PULSE 2.1.0 adds no new AI calls.</p>
+        <p>/ask sends compact facts about your tracked sessions: totals, active days, games, streaks and goals. It never sends the cookie, tokens, file paths or other members. PULSE 2.4.0 adds no new AI calls.</p>
         <ul class="clean-list clean-list--arrow mt-12">
           <li>Provider order: NVIDIA, then Gemini, then a free public endpoint, then a plain data answer.</li>
           <li>A refused provider is skipped only for its 10-minute block window.</li>
@@ -221,9 +221,9 @@ ${pageHero({
 <section class="section anchor-section" id="ai" aria-labelledby="delete-h">
   <div class="wrap wrap--narrow">
     <div class="info-card" id="delete">
-      <span class="eyebrow">Your controls · live in 2.1.0</span>
+      <span class="eyebrow">Your controls · live in 2.4.0</span>
       <h2 id="delete-h" class="mt-8">List, switch, export or delete with /mydata.</h2>
-      <p><b>Live in 2.2.0:</b> /mydata lists what PULSE stores for you, removes your cookie, exports <span class="mono">pulse-data.json</span> privately and deletes all your data. Three sharing switches live in /settings: show headshot, show streak to the server and show tagline. The cookie is never shown, logged or exported. The 16+ gate applies, and sharing is private by default.</p>
+      <p><b>Live in 2.4.0:</b> /mydata lists what PULSE stores for you, removes your cookie, exports <span class="mono">pulse-data.json</span> privately and deletes all your data. Three sharing switches live in /settings: show headshot, show streak to the server and show tagline. The cookie is never shown, logged or exported. The 16+ gate applies, and sharing is private by default.</p>
       <p><b>Export and delete:</b> the export contains your account, sessions, totals, profile, privacy settings, notes, capsules and connections. Delete all removes every listed item, including the cookie; this cannot be undone.</p>
       <p><b>This website:</b> no cookies, no analytics, no trackers, no external fonts and no contact forms. Fonts are local WOFF2 files. All demo data stays in your browser and is never sent. The site never shows real player data and never another person's live Roblox status or play history.</p>
       <div class="btn-row mt-12">${linkArrow('/my-data', 'Privacy and my data')}${linkArrow('/faq', 'Read the privacy FAQ')}${linkArrow('/compare', 'Compare the designs')}</div>
@@ -269,7 +269,7 @@ ${pageHero({
         <span class="tag tag--preview">No Kick</span>
         <span class="tag tag--ghost">No Message Content intent</span>
       </div>
-      <p class="small muted mt-12">PULSE 2.3.0 is live for members of the bot's Discord server, not listed as a public bot yet. The invite is real and ready: after you approve it, PULSE posts one welcome message with two buttons, Try it and Setup. Nothing else is posted on join. Each member can add their own account cookie in a private flow; every other card and /demo work without it.</p>
+      <p class="small muted mt-12">PULSE 2.4.0 is live for members of the bot's Discord server, not listed as a public bot yet. The invite is real and ready: after you approve it, PULSE posts one welcome message with two buttons, Try it and Setup. Nothing else is posted on join. Each member can add their own account cookie in a private flow; every other card and /demo work without it.</p>
       <div class="btn-row mt-16"><a class="btn btn--ghost" href="/status">See release status <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </div>
@@ -297,7 +297,7 @@ ${pageHero({
         <div class="setup-step__copy">
           <span class="setup-step__num">Step 02</span>
           <h2>Press Try it, or start Setup.</h2>
-          <p>Try it shows /demo: real card layouts with example data, clearly labelled, before you link anything. Setup starts three short steps, each with one primary button. The private /help hub adds Start here, Rules, Commands, Play tracking, Alerts, Privacy and What is new. Public cards work without a cookie.</p>
+          <p>Try it shows /demo: real card layouts with example data, clearly labelled, before you link anything. Setup starts three short steps, each with one primary button. The private /help hub adds Start here, Rules, Commands, Play tracking, Alerts, Privacy and What is new, and links the live demo. Pick English or Deutsch in /settings language; numbers and dates follow it. Public cards work without a cookie.</p>
           ${chips(['/demo', '/help', '/trending'])}
           <p class="small muted">All examples here use example values. /profile shows your own PULSE profile card; sharing is private by default.</p>
         </div>
@@ -323,7 +323,7 @@ ${pageHero({
       <div class="info-card">
         <span class="eyebrow">The honest cookie explainer</span>
         <h2 id="cookie-setup-title" class="mt-8">Why does play tracking need a cookie?</h2>
-        <p>Roblox only shows “playing now” presence to a signed-in session. Public data needs no sign-in, but live play time does. In PULSE 2.1.0 each member can add their own account cookie in a private flow, and PULSE uses it only for that one fixed presence read.</p>
+        <p>Roblox only shows “playing now” presence to a signed-in session. Public data needs no sign-in, but live play time does. In PULSE 2.4.0 each member can add their own account cookie in a private flow, and PULSE uses it only for that one fixed presence read.</p>
         <ul class="clean-list clean-list--arrow mt-12">
           <li>Encrypted at rest with AES-256-GCM in its own vault. Never in the repo.</li>
           <li>Sent only on the presence POST to Roblox.</li>
@@ -345,9 +345,9 @@ ${pageHero({
 <section class="section anchor-section" id="signin" aria-labelledby="signin-title">
   <div class="wrap wrap--narrow">
     <div class="info-card">
-      <span class="eyebrow">Sign-in · live in 2.3.0</span>
+      <span class="eyebrow">Sign-in · live in 2.4.0</span>
       <h2 id="signin-title" class="mt-8">Accounts live inside Discord. This site has no login.</h2>
-      <p>PULSE 2.3.0 accounts live inside Discord. Each member links their own Roblox account, passes a 16+ gate, and manages their data in Discord with /mydata. Friends are approved inside Discord, and wrapped recaps use your own counted sessions.</p>
+      <p>PULSE 2.4.0 accounts live inside Discord. Each member links their own Roblox account, passes a 16+ gate, and manages their data in Discord with /mydata. Friends are approved inside Discord, and wrapped recaps use your own counted sessions.</p>
       <p>This website has no login, no Discord connect button and no Roblox connect button. It cannot see your account or your Discord servers.</p>
       <div class="btn-row mt-12">${linkArrow('/my-data', 'Privacy and my data')}${linkArrow('/status', 'Check the current version')}</div>
     </div>
@@ -387,7 +387,7 @@ ${pageHero({
     eyebrow: 'Changelog', title: 'Real versions. Grouped by what you see.',
     lead: `${CHANGELOG.length} bot versions from the PULSE CHANGELOG, newest first. Current bot version: ${CHANGELOG[0].version}. Every entry comes from the bot's own changelog, not from a marketing wish list.`,
     crumbs: crumbs([['Home', '/'], ['Changelog', '/changelog']]),
-    extra: `<div class="tag-row"><span class="tag">Current: ${CHANGELOG[0].version}</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">30 live commands</span><span class="tag tag--ghost">461 tests</span><a class="link-arrow" href="/status">Check release status <span class="arr" aria-hidden="true">→</span></a></div><p class="small muted" style="max-width:62ch">Version dates come from the bot CHANGELOG. 2.3.0 adds the 30th command /demo, more options for /pulse, /goals, /profile and /alerts, one welcome message with two buttons (Try it, Setup), a three step setup that ends with a real card in under 30 seconds, and share PNGs at 112 KB and 183 KB.</p>`,
+    extra: `<div class="tag-row"><span class="tag">Current: ${CHANGELOG[0].version}</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">30 live commands</span><span class="tag tag--ghost">478 tests</span><a class="link-arrow" href="/status">Check release status <span class="arr" aria-hidden="true">→</span></a></div><p class="small muted" style="max-width:62ch">Version dates come from the bot CHANGELOG. 2.4.0 puts German next to English with one saved language per member in /settings, adds the nightly streak-at-risk warning in /alerts streak on|off (off by default, at most once a day), saves one share channel in /profile settings and posts /profile share there, gives every card a one-line text fallback and attachment descriptions, and ships listing.json with five listing images. The join welcome is exactly one card with two buttons: Try it (primary) and Setup (secondary).</p>`,
   })}
 <section class="section section--tight" aria-label="Bot versions">
   <div class="wrap wrap--narrow">
@@ -402,7 +402,7 @@ ${pageHero({
         <h3>${esc(v.title)}</h3>
         <ul class="log-list">${v.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
       </article>`).join('\n      ')}
-      <div class="site-log-note"><b>Site ${SITE_VERSION} · 2026-12-21.</b> Seventh release of pulse-site, for bot 2.3.0: catch-up to the live bot (30 of 30 commands, 461 tests, share PNGs 112 KB and 183 KB, /commands/demo page with example data, 2.3.0 command options, welcome and setup wording) and the trust pages in English and German: imprint and /de/impressum, a full privacy policy and /de/datenschutz, terms and /de/agb, accessibility, and what PULSE never does. 52 pages in English and German, still one glass recipe, five depth levels, one spring set and a CSS-only live background.</div>
+      <div class="site-log-note"><b>Site ${SITE_VERSION} · 2026-12-21.</b> Eighth release of pulse-site, for bot 2.4.0: German next to English and a German block on the home and command pages, /settings language, /alerts streak on|off, /profile settings and /profile share, the real one-welcome two-button copy, /listing and /de/listing in the bot's own words with five images and permissions 19456, the honesty line on every profile card mock, German twins for every page a German reader needs, and a speed pass on rules 691-700: hero text visible at full state, a 9 KB preloaded hero still, transform and opacity only, scroll timelines, 61 pages. 30 of 30 commands, 478 tests, still one glass recipe and no trackers. The trust pages (imprint, datenschutz, terms, accessibility, what PULSE never does) stay in the footer in both languages.</div>
     </div>
     <p class="small muted mt-16">Want the details of each command change? <a href="/commands">Search the live command explorer</a> or read the <a href="/roadmap">roadmap</a> for what is next.</p>
   </div>
@@ -430,9 +430,9 @@ function faqPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Questions, answered', title: 'Straight answers, no fine print.',
-    lead: `${FAQS.length} short answers about safety, the cookie, zero play time, data storage, friends privacy, the real invite link, this site's privacy and what is new in 2.3.0. Every answer matches the bot docs and version 2.3.0.`,
+    lead: `${FAQS.length} short answers about safety, the cookie, zero play time, data storage, friends privacy, the real invite link, this site's privacy and what is new in 2.4.0. Every answer matches the bot docs and version 2.4.0.`,
     crumbs: crumbs([['Home', '/'], ['FAQ', '/faq']]),
-    extra: `<div class="tag-row"><span class="tag">${FAQS.length} answers</span><span class="tag tag--ghost">Current bot 2.3.0</span><span class="tag tag--ghost">Last checked against bot docs: 2026-12-21</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">${FAQS.length} answers</span><span class="tag tag--ghost">Current bot 2.4.0</span><span class="tag tag--ghost">Last checked against bot docs: 2026-12-21</span></div>`,
   })}
 <section class="section section--tight" aria-label="Frequently asked questions">
   <div class="wrap">
@@ -474,7 +474,7 @@ ${pageHero({
         <span class="eyebrow">Why PULSE exists</span>
         <h2>Roblox stats without handing over a password.</h2>
         <p>Some Roblox trackers ask for a Roblox password or offer actions that can get an account into trouble. PULSE takes the other path. It reads, it never acts, and it shows the result as a clean card you can read on a phone in seconds.</p>
-        <p>The bot began as a private tracker for one owner. Bot version 2.3.0 is live for members of the bot's Discord server with 30 of 30 slash commands, 461 tests and Pulse Glass 2 cards: the PULSE profile card with a real Roblox headshot and two Share PNGs at 112 KB and 183 KB, /collection, approved friends, nine history views, /mydata and the new /demo with clearly labelled example data. 2.3.0 also adds new options for /pulse, /goals, /profile and /alerts, one welcome message with two buttons (Try it, Setup), and a three step setup that ends with a real card in under 30 seconds. Nothing else is posted on join.</p>
+        <p>The bot began as a private tracker for one owner. Bot version 2.4.0 is live for members of the bot's Discord server with 30 of 30 slash commands, 478 tests and Pulse Glass 2 cards: the PULSE profile card with a real Roblox headshot and two Share PNGs at 112 KB and 183 KB, /collection, approved friends, nine history views, /mydata and /demo with clearly labelled example data. 2.4.0 puts German next to English with one saved language per member in /settings (de-DE numbers, TT.MM.JJJJ dates, 24-hour time), adds the nightly streak-at-risk warning in /alerts streak on|off (off by default, at most once a day), lets /profile settings save one share channel that /profile share posts in, gives every card a one-line text fallback and attachment descriptions, and posts exactly one welcome card on join with two buttons, Try it (primary) and Setup (secondary). Nothing else is posted on join.</p>
         <p>There are no fake claims on this site: no invented user numbers, no made-up reviews, no real account data. Every demo uses fixed example data and says so.</p>
       </article>
       <div class="stack" style="gap:14px">
@@ -486,7 +486,7 @@ ${pageHero({
           <h3>What you can check</h3>
           <ul class="clean-list clean-list--arrow mt-8">
             <li><a href="/score">The Pulse Score calculator</a> uses the real function, line by line.</li>
-            <li><a href="/commands">The command explorer</a> lists all 30 live commands from bot 2.3.0.</li>
+            <li><a href="/commands">The command explorer</a> lists all 30 live commands from bot 2.4.0.</li>
             <li><a href="/changelog">The changelog</a> lists real bot versions.</li>
             <li><a href="/status">The status page</a> reads a plain status.json file.</li>
           </ul>
@@ -563,12 +563,12 @@ ${pageHero({
         <span class="status-state"><span class="status-dot" aria-hidden="true"></span><span data-status="statusLabel">Live in private mode</span></span>
       </div>
       <div class="status-grid">
-        <div class="status-kv"><span>Bot version</span><b data-status="botVersion">${CONFIG.botVersion}</b><small>Pulse Glass 2 · 30 of 30 slash commands live · 461 tests</small></div>
+        <div class="status-kv"><span>Bot version</span><b data-status="botVersion">${CONFIG.botVersion}</b><small>Pulse Glass 2 · 30 of 30 slash commands live · 478 tests</small></div>
         <div class="status-kv"><span>Bot state</span><b data-status="botStateLabel">Private release</b><small>Live for members of the bot's Discord server; not listed publicly yet</small></div>
         <div class="status-kv"><span>Card system</span><b data-status="cardSystem">Pulse Glass 2</b><small>Five written states · at most four actions · window in words · 7-day and 28-day average together</small></div>
-        <div class="status-kv"><span>Last release</span><b data-status="lastRelease">${CONFIG.botReleaseDate} · v${CONFIG.botVersion}</b><small>New: /demo with example data, new options for /pulse, /goals, /profile and /alerts, share PNGs 112 KB and 183 KB</small></div>
+        <div class="status-kv"><span>Last release</span><b data-status="lastRelease">${CONFIG.botReleaseDate} · v${CONFIG.botVersion}</b><small>New: German next to English in /settings, /alerts streak on|off, /profile settings and /profile share, one welcome card with two buttons (Try it, Setup), readable cards, listing.json, 478 tests</small></div>
         <div class="status-kv"><span>Command slots</span><b data-status="next">All 30 of 30 command slots used</b><small>No slot open, no command in build, no date promised</small></div>
-        <div class="status-kv"><span>This site</span><b data-status="siteVersion">${SITE_VERSION} · static multi-page build</b><small>52 pages in English and German · no trackers, no real user data, local WebP images</small></div>
+        <div class="status-kv"><span>This site</span><b data-status="siteVersion">${SITE_VERSION} · static multi-page build</b><small>61 pages in English and German · share PNGs 112 KB and 183 KB · no trackers, no real user data, local WebP images</small></div>
       </div>
       <p class="status-updated"><b>What this page does not do:</b> it does not ping Discord or Roblox and it holds no uptime percentage. <span data-status="note">A release updates status.json; nothing here claims a live connection.</span></p>
     </div>
@@ -604,21 +604,22 @@ function roadmapPage() {
   const meta = pageMeta('roadmap');
   const body = `
 ${pageHero({
-    eyebrow: 'Roadmap', title: 'Live in 2.3.0. All slots used. Ideas beyond.',
-    lead: 'Taken from the real bot CHANGELOG and the live 2.3.0 release. No delivery dates are promised. An item marked idea is an idea, not a commitment.',
+    eyebrow: 'Roadmap', title: 'Live in 2.4.0. All slots used. Ideas beyond.',
+    lead: 'Taken from the real bot CHANGELOG and the live 2.4.0 release. No delivery dates are promised. An item marked idea is an idea, not a commitment.',
     crumbs: crumbs([['Home', '/'], ['Roadmap', '/roadmap']]),
-    extra: `<div class="tag-row"><span class="tag">Live: 2.3.0</span><span class="tag tag--ghost">30 of 30 slots used</span><span class="tag tag--ghost">461 tests</span><span class="tag tag--ghost">Ideas: not a promise</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">Live: 2.4.0</span><span class="tag tag--ghost">30 of 30 slots used</span><span class="tag tag--ghost">478 tests</span><span class="tag tag--ghost">Ideas: not a promise</span></div>`,
   })}
 <section class="section section--tight" aria-label="Roadmap lanes">
   <div class="wrap">
     <div class="roadmap-cols">
       <article class="roadmap-col roadmap-col--live">
-        <div class="tag-row"><span class="tag">Live now · 2.3.0</span></div>
+        <div class="tag-row"><span class="tag">Live now · 2.4.0</span></div>
         <h2>Live today</h2>
         <p>Working in the bot today for members of its Discord server.</p>
         <div class="roadmap-list">
-          <div class="roadmap-item"><h3>30 of 30 slash commands</h3><p>Play, Pulse Glass 2, progress, stats, discover, Ask AI, Profile and friends, History, owner tools, help and the new /demo. All listed in the command explorer.</p></div>
-          <div class="roadmap-item"><h3>2.3.0 · /demo and tighter setup</h3><p>/demo shows example data before you link anything. New options: /pulse [view] [compact], /goals [game] [game_hours] [clear_game], /profile [share], /alerts on|off|time|test|quiet. One welcome message with two buttons (Try it, Setup), a three step setup ending in a real card in under 30 seconds, 461 tests, share PNGs at 112 KB and 183 KB.</p></div>
+          <div class="roadmap-item"><h3>30 of 30 slash commands</h3><p>Play, Pulse Glass 2, progress, stats, discover, Ask AI, Profile and friends, History, owner tools, help and /demo. All listed in the command explorer.</p></div>
+          <div class="roadmap-item"><h3>2.4.0 · German, streak warning and one share channel</h3><p>German next to English with one saved language per member in /settings (de-DE numbers, TT.MM.JJJJ dates, 24-hour time). /alerts streak on|off sends one nightly warning when a streak is at risk, at most once a day, off by default. /profile settings saves one share channel and /profile share posts there. Cards gain a one-line text fallback and attachment descriptions. On join PULSE posts exactly one welcome card with two buttons, Try it (primary) and Setup (secondary), then nothing else. listing.json shares the listing words and five images. 30 of 30 commands, 478 tests, RSS 106 MB.</p></div>
+          <div class="roadmap-item"><h3>2.3.0 · /demo and tighter setup</h3><p>/demo shows example data before you link anything. New options: /pulse [view] [compact], /goals [game] [game_hours] [clear_game], /profile [share], /alerts on|off|time|test|quiet. One welcome message with two buttons (Try it, Setup), a three step setup ending in a real card in under 30 seconds, 478 tests, share PNGs at 112 KB and 183 KB.</p></div>
           <div class="roadmap-item"><h3>2.1.0 · faster and clearer</h3><p>A reply guard inside Discord's 3 second window, hard card budgets, five written card states, a five-event usage log and the weekly private DM “Your three numbers”.</p></div>
           <div class="roadmap-item"><h3>Profile and Share image</h3><p>Updated in 2.2.0: /profile is one card with a real Roblox headshot (420 × 420) and full-body avatar, a banner from level, streak and best hour, a badge strip (six glyphs plus “+N more”), seven numbers and a 60 character tagline. Share makes two PNGs only when pressed: 1200 × 630 and 1080 × 1350.</p></div>
           <div class="roadmap-item"><h3>/collection, /friends, /history, /mydata</h3><p>Member-made game categories, a five-part friends hub with compare and challenges, nine history views, and privacy switches, export and delete.</p></div>
@@ -631,16 +632,16 @@ ${pageHero({
       <article class="roadmap-col">
         <div class="tag-row"><span class="tag tag--ghost">Used · 30 of 30 slots</span></div>
         <h2>All command slots are used</h2>
-        <p>PULSE 2.3.0 uses all 30 of Discord's 30 slash command slots, with /demo as the 30th command.</p>
+        <p>PULSE 2.4.0 uses all 30 of Discord's 30 slash command slots, with /demo as the 30th command.</p>
         <div class="roadmap-list">
           <div class="roadmap-item"><h3>30 of 30 slots used</h3><p>Every live command is listed in the explorer. No command is in build and no slot is open.</p></div>
           <div class="roadmap-item"><h3>No date promised</h3><p>A full slot list does not promise a future command. If a slot ever frees up, the changelog and status.json change first.</p></div>
         </div>
-        <p class="small muted mt-12">PULSE 2.3.0 adds no new AI calls and no predictions of future play.</p>
+        <p class="small muted mt-12">PULSE 2.4.0 adds no new AI calls and no predictions of future play.</p>
       </article>
       <article class="roadmap-col">
-        <div class="tag-row"><span class="tag tag--ghost">Beyond 2.3.0 · ideas only</span></div>
-        <h2>Ideas beyond 2.3.0</h2>
+        <div class="tag-row"><span class="tag tag--ghost">Beyond 2.4.0 · ideas only</span></div>
+        <h2>Ideas beyond 2.4.0</h2>
         <p>Seven ideas from the idea bank that are not live. None is a promise.</p>
         <div class="roadmap-list">
           ${BEYOND_IDEAS.map(([title, text]) => `<div class="roadmap-item"><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`).join('\n          ')}
@@ -653,13 +654,13 @@ ${pageHero({
 <section class="section section--deep" id="ideas" aria-labelledby="ideas-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Beyond 2.1.0 · not a promise</span><h2 id="ideas-title">Eight bot ideas on the shelf.</h2></div>
-      <div class="section-head__more"><p class="lead">Bot feature ideas beyond PULSE 2.1.0. None is scheduled, none is live, and nothing here should be read as a delivery date.</p><span class="tag tag--ghost">Idea only · no date</span></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Beyond 2.4.0 · not a promise</span><h2 id="ideas-title">Eight bot ideas on the shelf.</h2></div>
+      <div class="section-head__more"><p class="lead">Bot feature ideas beyond PULSE 2.4.0. None is scheduled, none is live, and nothing here should be read as a delivery date.</p><span class="tag tag--ghost">Idea only · no date</span></div>
     </div>
     <div class="idea-grid reveal-group">
       ${BEYOND_IDEAS.map(([title, text], i) => `<article class="idea-card"><div class="idea-card__top"><span class="idea-card__num">${String(i + 1).padStart(2, '0')}</span><span class="tag tag--ghost">Idea</span></div><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('\n      ')}
     </div>
-    <p class="idea-note">8 ideas listed. None are scheduled and none is live. Everything marked live above shipped in bot 2.1.0 or earlier. When a version ships, the changelog and status page change first.</p>
+    <p class="idea-note">8 ideas listed. None are scheduled and none is live. Everything marked live above shipped in bot 2.4.0 or earlier. When a version ships, the changelog and status page change first.</p>
   </div>
 </section>
 

@@ -1,0 +1,539 @@
+/* German twin pages for the English info pages: Vergleich, Änderungsprotokoll, Über PULSE,
+   Releasestatus and Roadmap. Same structure, classes and facts as scripts/pages/info.mjs. */
+import { CONFIG, DE_PAGES, CHANGELOG, SITE_VERSION } from '../data.mjs';
+import { esc, att, layout, pageHero, crumbs, chips, linkArrow, ctaSection, DE_CHROME, routeFor } from '../ui.mjs';
+
+const metaFor = (key) => DE_PAGES.find((p) => p.key === key);
+const D = (key) => routeFor(key, 'de');
+
+/* ---------------------------------------------------------------- */
+/* VERGLEICH                                                         */
+/* ---------------------------------------------------------------- */
+const COMPARE_ROWS_DE = [
+  ["Roblox-Passwort", "Nie gefragt. Öffentliche Roblox-Abfragen brauchen keine Anmeldung; ein optionales Konto-Cookie deckt die Spielzeit ab.", "Du gibst dein Roblox-Passwort an Dritte weiter."],
+  ["Cookie", "Optionales eigenes Konto-Cookie in einem privaten Ablauf. Im Ruhezustand mit AES-256-GCM verschlüsselt. Nie gezeigt, protokolliert oder exportiert.", "Einmal eingefügt, aus der Hand. Du siehst nicht, wie es gespeichert wird."],
+  ["Roblox-Aktionen", "Keine. Eine Allowlist, reine GET-Abfragen plus ein fester Presence-POST. Kein Kaufen, Handeln, Beitreten, Nachrichten senden oder Freundschaften hinzufügen.", "Hängt vom Bot-Code ab. Der Zugriff könnte weit über Lesen hinausgehen."],
+  ["Wer es nutzen kann", "PULSE 2.4.0 ist für Mitglieder des Discord-Servers des Bots live, mit 16+-Prüfung und 30 Befehlen.", "Wen der Bot-Besitzer hereinlässt. Regeln variieren."],
+  ["KI-Antworten", "/ask ist privat, sendet nur kompakte verfolgte Fakten und fällt auf eine einfache Datenantwort zurück. 2.4.0 bringt keine neuen KI-Aufrufe.", "Hängt vom Bot ab. Deine Daten könnten zum Training oder an unbekannte Dienste gehen."],
+  ["Deine Daten", "/mydata listet, was gespeichert ist, entfernt dein Cookie, exportiert pulse-data.json und löscht alles. Drei Teilen-Schalter liegen in /settings. Rohe Sitzungen sind auf 12 Monate begrenzt.", "Oft unklar, wo Daten liegen oder wie man sie löscht."],
+  ["Freunde", "Standardmäßig privat: Nichts wird geteilt, bis das Mitglied es einschaltet. Freundesliste, ein Board mit einem Wert und einem Zeitfenster, Vergleich in Worten, Verlassen per Druck.", "Freundeslisten und Nachrichten könnten offenliegen oder für Adds genutzt werden."],
+  ["Diese Website", "Zeigt nur Beispieldaten. Nie den Live-Roblox-Status oder Spielverlauf einer anderen Person.", "Keine Website; deine Daten gehen an den Bot-Besitzer."],
+];
+
+export function deCompare() {
+  const meta = metaFor('compare');
+  const body = `
+${pageHero({
+    eyebrow: 'Ehrlicher Vergleich', title: 'Nur lesend by design, nicht nur als Versprechen.',
+    lead: 'PULSE macht eine Sache: Roblox-Daten lesen und klar in Discord zeigen. Hier steht, was das neben einem generischen Passwort-Tracker bedeutet. Kein Wettbewerber wird genannt, kein Fremdprodukt gemessen.',
+    crumbs: crumbs([['Start', '/de/'], ['Vergleich', '/de/compare']]),
+    extra: `<div class="tag-row"><span class="tag">Spalte 1: live 2.4.0</span><span class="tag tag--ghost">Spalte 2: generisches Passwort-Bot-Muster</span><span class="tag tag--ghost">Beispieldaten in Demos</span></div>`,
+  })}
+<section class="section section--tight" aria-label="Vergleichstabelle">
+  <div class="wrap">
+    <div class="compare-grid compare-grid--two">
+      <article class="compare-col compare-col--pulse">
+        <div class="compare-col__head"><span class="tag">Heute live · 2.4.0</span><h2>PULSE 2.4.0</h2><p>Live für den Discord-Server des Bots. 30 von 30 Slash-Befehlen, 478 Tests, Deutsch neben Englisch mit einer Sprache pro Mitglied in /settings, /demo mit Beispieldaten, Profil, Freunde, Verlauf, /mydata und die Warnung bei gefährdeter Serie über /alerts streak on|off.</p></div>
+        ${COMPARE_ROWS_DE.map((r) => `<div class="compare-row"><span class="compare-row__label">${esc(r[0])}</span><span class="compare-row__val">${esc(r[1])}</span></div>`).join('\n        ')}
+      </article>
+      <article class="compare-col compare-col--danger">
+        <div class="compare-col__head"><span class="tag tag--ghost">Generisches Muster</span><h2>Ein Passwort-Tracker</h2><p>So funktioniert dieses Design im Allgemeinen. Keine Aussage über ein bestimmtes Produkt.</p></div>
+        ${COMPARE_ROWS_DE.map((r) => `<div class="compare-row"><span class="compare-row__label">${esc(r[0])}</span><span class="compare-row__val">${esc(r[2])}</span></div>`).join('\n        ')}
+      </article>
+    </div>
+    <p class="compare-foot">Hinweis zur zweiten Spalte: Ein Passwort-Bot braucht deine Roblox-Zugangsdaten oder ein Sitzungs-Cookie und könnte deshalb weit mehr als lesen. Das ist ein Designrisiko, keine Aussage, dass ein genanntes Bot-Produkt Schaden angerichtet hat. PULSEs Versprechen ruht auf einer Nur-Lese-Allowlist im Code, und jede Aussage auf dieser Seite ist an die Live-Bot-Version 2.4.0 oder ein gekennzeichnetes Beispiel gebunden.</p>
+    <div class="note-card mt-16"><b>Suchst du den Unterschied zwischen Bots?</b> Die Seite <a href="${D('different')}">Wie PULSE anders ist</a> vergleicht PULSE in klaren Worten mit Statistik-, Prüf-, Umsatz- und Server-Bots. Keine Logos, kein Schlechtmachen.</div>
+  </div>
+</section>
+
+<section class="section section--deep" aria-labelledby="guard-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Die fünf Nie-Liste</span><h2 id="guard-title">Fünf Aktionen, die PULSE nie ausführt.</h2></div>
+      <div class="section-head__more"><p class="lead">Das sind keine Einstellungen, die du ausschaltest. Sie liegen außerhalb der Allowlist, der Code hat keinen Weg zu ihnen.</p><a class="link-arrow" href="${D('privacy')}">Details zum Datenschutz lesen <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="two-col">
+      <div class="info-card">
+        <ul class="clean-list clean-list--x">
+          <li><b>Kein Kaufen.</b> Es gibt nie Robux aus und kauft keine Pässe, Items oder Währung.</li>
+          <li><b>Kein Handeln.</b> Es startet oder akzeptiert nie einen Handel.</li>
+          <li><b>Kein Spiel-Beitritt.</b> Es startet, betritt oder verlässt nie ein Roblox-Spiel.</li>
+          <li><b>Keine Roblox-Nachrichten.</b> Es sendet nie Chats, Direktnachrichten oder Einladungen.</li>
+          <li><b>Keine Freundschafts-Adds.</b> Es sendet, akzeptiert oder entfernt nie Roblox-Freunde.</li>
+        </ul>
+      </div>
+      <div class="big-callout">
+        <p>„Wenn ein Feature einen Schreibaufruf braucht, wird es nicht ausgeliefert.“</p>
+        <cite>PULSE-Designregel · Nur-Lese-Schutz</cite>
+      </div>
+    </div>
+    <div class="grid grid--3 reveal-group" style="margin-top:16px">
+      <article class="info-card"><h3>Eine Allowlist</h3><p>Jede Roblox-Anfrage durchläuft dieselbe Allowlist. URLs außerhalb der Liste erreichen fetch nie, und kein anderes Modul kann einen Schreibaufruf hinzufügen.</p></article>
+      <article class="info-card"><h3>GET-Lesen + ein öffentlicher POST</h3><p>Lesen nutzt GET. Presence braucht einen festen POST an Roblox. Das Cookie wird nur dorthin gesendet und vor jedem Log oder jeder Karte unkenntlich gemacht.</p></article>
+      <article class="info-card"><h3>Es sagen, wenn es scheitert</h3><p>Wenn Roblox ablehnt, nennen Karten den Grund und zeigen einen neuen Versuch. PULSE macht aus einer fehlgeschlagenen Abfrage nie eine erfundene Null.</p></article>
+    </div>
+  </div>
+</section>
+
+${ctaSection('de')}
+`;
+  return layout(meta, { body, lang: 'de', activeKey: 'compare', chrome: DE_CHROME });
+}
+
+/* ---------------------------------------------------------------- */
+/* ÄNDERUNGSPROTOKOLL                                                */
+/* ---------------------------------------------------------------- */
+const CHANGELOG_DE = {
+  '2.4.0': {
+    title: 'Deutsch neben Englisch, eine Streak-Warnung und ein Teilen-Kanal',
+    items: [
+      'Bot 2.4.0 stellt Deutsch neben Englisch. Eine gespeicherte Sprache pro Mitglied liegt in /settings: English oder Deutsch. Befehlsnamen bleiben englisch; Beschreibungen, Optionen und Auswahlwerte sind übersetzt, und ein fehlender deutscher Schlüssel fällt auf Englisch zurück.',
+      'Zahlen und Datum folgen der gewählten Sprache: de-DE zeigt 1.234,5, das Datum erscheint als TT.MM.JJJJ und die Uhrzeit läuft im 24-Stunden-Format. Die Bestätigungskarte kommt in der neuen Sprache. Mitglieder ändern in /settings nur die Sprache.',
+      'Karten sind für mehr Menschen lesbar: Jede Karte hat eine einzeilige Textfassung mit ihrer Hauptzahl, jedes hochgeladene Bild eine Bildbeschreibung mit seiner Hauptzahl, Einheiten werden ausgeschrieben, Knopfbeschriftungen beginnen mit einem Verb und bleiben unter 38 Zeichen, ein Primary pro Zeile, und jede Optionsbeschreibung bleibt einzeilig unter 100 Zeichen.',
+      'Die Beitritts-Begrüßung ist genau eine Nachricht mit zwei Knöpfen: Try it (primär) und Setup (sekundär, endet in drei Schritten mit einer echten Karte). Sonst wird beim Beitritt nichts gepostet, ein Neustart postet die Begrüßung nie erneut, und ein Server ohne beschreibbaren Textkanal bekommt stattdessen eine Besitzer-DM-Zeile.',
+      '/profile settings speichert einen Teilen-Kanal und /profile share postet die Teilen-PNG(s) dort mit der bestehenden Bildunterschrift und Bildbeschreibung. Ist der Kanal weg oder nicht beschreibbar, kommt eine private Auswahlzeile mit neuer Kanalauswahl. share erzeugt die zwei PNGs weiterhin nur auf Knopfdruck.',
+      '/alerts streak on|off bringt eine nächtliche Warnung bei gefährdeter Serie: standardmäßig aus, höchstens einmal am Tag, gesendet nach 18:00 Ortszeit, nur wenn mindestens 2 Stunden bis Mitternacht bleiben und heute keine gezählte Spielzeit da ist. Sie hat einen Knopf „Zeige meine Serie“. /help und die Setup-Karte verlinken die Live-Demo.',
+      'listing.json teilt die Listungsworte: Pitch, Langbeschreibung, fünf Tags, Einladungslink mit Rechten 19456 und fünf Listing-Bilder unter 600 KB mit Bildtexten. Die Testsuite läuft mit 478 Tests; PULSE bleibt nur lesend und bringt keine neue Abhängigkeit.',
+    ],
+  },
+  '2.3.0': {
+    title: 'Der 30. Befehl /demo, mehr Optionen und eine kürzere Begrüßung',
+    items: [
+      'Bot 2.3.0 bringt den 30. Slash-Befehl: /demo. Er zeigt Beispielkarten mit klarem Hinweis „Beispieldaten“, damit sich ein neues Mitglied umsehen kann, bevor es etwas verknüpft. PULSE nutzt jetzt 30 von 30 Befehlsplätzen.',
+      'Mehr Optionen für bestehende Befehle: /pulse [view day|7d|28d] [compact], /goals [weekly_hours] [daily_minutes] [game] [game_hours] [clear_game], /profile [share] und /alerts on|off|time|test|quiet.',
+      'Eine Begrüßungsnachricht beim Beitritt mit zwei Knöpfen: Try it und Setup. Sonst wird nichts gepostet, wenn PULSE einem Server beitritt.',
+      'Eine Einrichtung in drei Schritten endet mit einer echten Karte in unter 30 Sekunden. Jeder Schritt braucht die wenigsten Worte, die noch Sinn ergeben, mit einem primären Knopf.',
+      'Teilen-PNGs sind kleiner: 112 KB und 183 KB, weiter unter 900 KB mit der Fußzeile „Your numbers only.“.',
+      'PULSE bleibt nur lesend: Es kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Nachrichten und fügt keine Freunde hinzu, und es sendet keine DM, wenn die Person nicht danach fragt.',
+    ],
+  },
+  '2.2.0': {
+    title: 'Profilkarte mit Bildern, Freunde und Boards und drei Teilen-Schalter',
+    items: [
+      '/profile ist jetzt eine Karte: der echte Roblox-Headshot des Mitglieds (420x420) und der Ganzkörper-Avatar, ein Banner aus Level, Serie und bester Stunde, eine Abzeichen-Leiste mit bis zu sechs gezeichneten Symbolen plus „+N mehr“, die Zahlen (Level, PULSE Score, Spielzeit gesamt, aktuelle Serie, bester Tag, Lieblingsspiel, erster verfolgter Tag) und eine Tagline bis 60 Zeichen.',
+      'Teilen erzeugt nur auf Knopfdruck zwei PNGs: 1200x630 und 1080x1350. Beide enden mit der Fußzeile „Your numbers only.“ und bleiben unter 900 KB.',
+      '/settings hat drei Teilen-Schalter, einen pro geteilter Sache: Headshot zeigen (standardmäßig an), Serie mit dem Server teilen (aus) und Tagline zeigen (aus). Es gibt keinen Hauptschalter.',
+      'Freunde und Boards sind standardmäßig privat. Kein Mitglied erscheint in einer Liste, einem Board oder einem Vergleich, bis es zustimmt. Ein Board zeigt einen Wert über ein Zeitfenster, etwa verfolgte Tage oder die letzten 7 Tage, und jeder Rang trägt die eigene Änderung des Mitglieds zur Vorwoche. Wer nicht zugestimmt hat, erscheint nie in einem Board, auch nicht als leere Zeile oder in einer Zahl.',
+      'Vergleichszeilen stehen in Worten, etwa „1,4 Stunden mehr als letzte Woche“. Ein Board zu verlassen ist ein Druck, ohne Begründung, sofort wirksam. Eine verborgene Zahl lässt sich nie aus gezeigten Zahlen ableiten.',
+      'Bilder kommen nur aus Roblox-Thumbnails. Ein gezeichneter Initialen-Platzhalter in PULSE-Farben erscheint, solange ein Bild lädt oder verborgen ist. PULSE bleibt nur lesend und bringt keine neuen KI-Aufrufe.',
+    ],
+  },
+  '2.1.0': {
+    title: 'Schnellere Karten, fünf klare Zustände und eine Wochennotiz für den Besitzer',
+    items: [
+      'Karten antworten jetzt innerhalb von Discords 3-Sekunden-Fenster. Ein Antwort-Schutz hält jede Antwort im Zeitrahmen, und Karten folgen harten Budgets: Titel bis 60 Zeichen, drei Felder, zusammen bis 6.000 Zeichen, ein Telefon-Stapel-Test, eine einfache Ersatzzeile über jeder Karte und keine leeren Strings.',
+      'Jedes Panel zeigt einen von fünf geschriebenen Zuständen: Laden, leer beim ersten Mal, kein Treffer, fehlgeschlagen und fertig. Ein leeres Panel sagt, was als Nächstes zu tun ist, und sagt nie „Keine Daten“.',
+      'Lange Karten zeigen höchstens vier Aktionen: Aktualisieren, Diagramm, Überblick und Zeitfenster. Diagramme nennen ihr Zeitfenster in Worten, etwa „letzte 7 Tage“. Zeigt eine Karte einen Schnitt, stehen der 7-Tage- und der 28-Tage-Schnitt zusammen.',
+      'Ein kleines Nutzungslog hält nur fünf Ereignisse fest. Es ist so geschrieben, dass ein fehlgeschlagenes Log nie einen Befehl bricht.',
+      '„Deine drei Zahlen“: eine private Wochen-DM an den Besitzer, jeden Montag nach 09:00 Berliner Zeit. Sie zeigt aktive Mitglieder, Befehle, die als Teilen funktionierten, den häufigsten Fehler nach Befehlsnamen und einen Ruhezeiten-Wert. Jede Zeile sagt „noch nicht genug Daten“, wenn zu wenig da ist, und nennt nie ein Mitglied beim Namen.',
+      'PULSE bleibt nur lesend: Es kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Nachrichten und fügt keine Freunde hinzu. 29 Slash-Befehle bleiben live, und es kamen keine neuen KI-Aufrufe dazu.',
+    ],
+  },
+  '2.0.0': {
+    title: 'Profil, Freunde und Verlauf kommen',
+    items: [
+      'Version 2.0.0 bringt vier neue Slash-Befehle: /collection, /mydata, /friends und /history. Mit /radar und /recap aus 1.0.0 hat der Bot jetzt 29 Live-Slash-Befehle (29 von 30).',
+      '/profile ist jetzt dein PULSE-Profil: eine Held-Karte mit Banner, Name, Bio, angepinntem Lieblingsspiel, Level-Leiste, Top-3-Spielen, Kontolateralter, Abzeichen und Meilensteinen, ein Bearbeiten-Modal und ein Teilen-Bild (720 px, pulse-profile.png).',
+      '/collection sortiert gespielte Spiele in eigene Kategorien, und der Aktivitätskalender zeigt einen Berliner Monat pro Ansicht mit Zurück und Weiter.',
+      '/mydata listet, was PULSE für dich speichert, gibt sieben Datenschutz-Schalter, entfernt dein Cookie, exportiert pulse-data.json privat oder löscht alle deine Daten. Ein Profil ist standardmäßig nur für Freunde sichtbar.',
+      '/friends ist ein privater Hub mit Überblick, Bestenliste, Entdecken, Gruppen und Anfragen. Verbindungen brauchen Zustimmung von beiden Seiten; ein Freund sieht nur, was du erlaubst; Blockieren versteckt in beide Richtungen und sagt niemandem etwas.',
+      'Freundesvergleich zeigt zwei 28-Tage-Heatmaps, gemeinsame Spiele, Rekordduelle und gemeinsame Meilensteine. Freundesherausforderungen vergleichen echte vergangene Statistiken und laufen sauber mit eingefrorenem Ergebnis aus. Anfeuern ist ein manuelles Anfeuern pro Tag, wenn ein Freund es einschaltet.',
+      '/history bringt neun Unterbereiche: Sitzungen, Sitzungsnotizen, Zeitkapseln, Sitzungs-DNA, PULSE-Epochen, Paar-Finder, Rätselwert, Rotationsrad und Kalender. Sitzungsnotizen bleiben nur für dich sichtbar.',
+      'Außerdem neu: PULSE Wrapped mit Teilen-Bild, eine Live-Sitzungskarte, Spielseiten, An diesem Tag, Früheres Ich, Pulse Quest, Was dein Score braucht, JSON-Export und 26 Profil-Meilensteine.',
+      'PULSE bleibt nur lesend. Keine Käufe, kein Handeln, keine Roblox-Beitritte, keine Roblox-Nachrichten, keine Roblox-Freundschafts-Adds und keine Vorhersagen künftiger Aktivität. Keine neuen KI-Aufrufe in 2.0.',
+    ],
+  },
+  '1.0.0': {
+    title: 'Erste Vollversion: Radar, Alarme und Wochenrückblick',
+    items: [
+      'Bringt /radar mit Ansichten für Trends, kommende, bewertete und Stichwort-Spiele: bis zu 5 Spiele pro Seite mit Spielerzahlen, Bewertung und 10-Minuten-Cache.',
+      'Mitglieder-Alarme 2.0 (/alerts on, off, time, test) mit nur zwei Alarmarten, einer optionalen Karte pro Tag, drei pro Woche, Ruhezeiten und einem Sende-Log, damit Wiederholungen nie doppelt senden.',
+      '/recap preview zeigt den Wochenrückblick privat: ein Belegsatz, 3 bis 5 Was-hat-sich-geändert-Punkte und ein Knopf „Meine Woche öffnen“.',
+      '25 Slash-Befehle live zum Release. Jeder frühere Befehl funktioniert weiter. Keine neuen KI-Aufrufe.',
+    ],
+  },
+  '0.13.0': {
+    title: 'Alerts 2.0 und der Wochenrückblick',
+    items: [
+      'Mitglieder-Alarme über /alerts mit on, off, time und test. Nur zwei Alarmarten, mit harten Grenzen und Ruhezeiten.',
+      'Wochenrückblick-Karte mit Belegzahl, Was-hat-sich-geändert-Punkten und privater /recap-Vorschau.',
+    ],
+  },
+  '0.12.0': {
+    title: 'Radar kommt',
+    items: [
+      '/radar mit Trends, kommenden Spielen, Top-Bewertungen und Stichwortsuche, fünf Spiele pro Seite und 10-Minuten-Cache. Echte öffentliche Roblox-Daten ohne Cookie.',
+      'Eine optionale KI-Zeile dazu, was sich diese Woche geändert hat, nur aus Zahlen.',
+    ],
+  },
+  '0.11.0': {
+    title: 'Bestwerte, Abzeichen, Ziele und Serie kommen',
+    items: [
+      'Vier neue Slash-Befehle: /records, /achievements, /goals und /streak. Der Bot hatte bei diesem Release 23 Live-Slash-Befehle.',
+      '/records zeigt persönliche Bestwerte mit dem Datum, an dem sie aufgestellt wurden: längste Sitzung, bester Tag, beste Serie und Top-Spiel.',
+      '/achievements zeigt Abzeichen-Fortschritt (3 von 7 im Beispiel) und die Gesamtzahl von 24 Abzeichen im Katalog, verdient nur aus gezählten Sitzungen.',
+      '/goals zeigt Tages- und Wochenziele mit der restlichen Zeit dieser Woche (2h 10m im Beispiel) und keine Strafe für einen verpassten Tag.',
+      '/streak zeigt die aktuelle und die beste Serie mit einer 14-Tage-Markierungszeile im Beispiel. Heute zählt, solange heute noch heute ist.',
+    ],
+  },
+  '0.10.0': {
+    title: 'Pulse-Glass-2-Karten kommen',
+    items: [
+      'Neue private Pulse-Glass-2-Karten: /pulse, /timeline und /heatmap, alle auf der Pulse-Core-Engine gebaut.',
+      'Jede Karte nutzt einen gemeinsamen Container, einen blauen Akzent, einen gezeichneten Symbol-Kopf, 1–3 kurze Textzeilen und eine Fußzeile „Nur Lesen.“.',
+      '19 Slash-Befehle registriert. Die Suite läuft mit 248 Tests. Keine neuen KI-Aufrufe.',
+    ],
+  },
+  '0.9.0': {
+    title: 'Pulse-Core-Engine unter der Haube',
+    items: [
+      'Reine Engine für Zeitachse, Heatmap, Serien, Bestwerte, den Pulse Score (50/30/20), Ziele und den Abzeichen-Katalog.',
+      'Im Hintergrund ausgeliefert, ohne neue Befehle oder Kartenänderungen in dieser Version.',
+    ],
+  },
+  '0.8.2.1': {
+    title: 'KI-Anbieter-Fix beim ersten Aufruf',
+    items: [
+      'Ein Anbieter mit Schlüssel und ohne aktives Sperrfenster wird beim ersten Aufruf versucht.',
+      'Ein abgelehnter Anbieter wird nur für sein 10-Minuten-Sperrfenster übersprungen.',
+    ],
+  },
+  '0.8.2': {
+    title: 'NVIDIA Nemotron wird erster KI-Anbieter',
+    items: [
+      'Anbieterreihenfolge: NVIDIA, dann Gemini, dann der kostenlose öffentliche Endpunkt, dann die einfache Datenantwort.',
+      'Gemini-Standard wechselt zu gemini-3.5-flash-lite; /health zeigt eine KI-Zeile ohne Schlüsseltext.',
+    ],
+  },
+  '0.8.1': {
+    title: 'KI-Anbieter-Wiederherstellungsfixes',
+    items: [
+      'Der schlüsselfreie Endpunkt pausiert nach einer Freilimit-Antwort oder HTTP 429; abgelehnte Gemini-Schlüssel werden 10 Minuten übersprungen.',
+      'Wenn die KI beschäftigt ist, zeigt /ask trotzdem deine Datenzusammenfassung.',
+    ],
+  },
+  '0.8.0': {
+    title: 'KI fragen, volle Review-Karte, PULSE-Symbole',
+    items: [
+      'Neuer privater /ask-KI-Chat nur aus deinen verfolgten Fakten, mit einem Modal „Noch einmal fragen“.',
+      'Neue nur für Besitzer sichtbare /review-Karte mit jedem nichtleeren Abschnitt und einem Knopf „Die KI dazu fragen“.',
+      'PULSEs eigener kleiner Unicode-Symbolsatz ersetzt Emoji auf Karten.',
+    ],
+  },
+  '0.7.1': {
+    title: 'Presence-Wiederherstellung und der Name PULSE',
+    items: [
+      'Presence-Fehlerkarten erscheinen jetzt nur, solange Presence scheitert, und eine verpasste Prüfung zeigt eine leise Wiederholungszeile.',
+      'Der Bot-Name wechselt auf jeder Karte, Fehlerzeile und Doku von Lantern zu PULSE.',
+    ],
+  },
+  '0.7.0': {
+    title: 'Liquid-Glass-Karten und der Nur-Lese-Schutz',
+    items: [
+      'Glas-Karten-Überholung mit breiten Bannern, kräftigen Titeln, dünnen Trennern, Symbol-Akzenten, Code-Pillen und Link-Knöpfen.',
+      'Harter Nur-Lese-Roblox-Schutz: eine Allowlist, reine GET-Abfragen, ein fester Presence-POST, Cookie nie gezeigt.',
+    ],
+  },
+  '0.6.0': {
+    title: 'Monatsrückblick, CSV-Export, Rekord-Alarme',
+    items: [
+      'Monatsrückblick-Karte, CSV-Export aus /settings, Alarme für neue persönliche Bestwerte und 7/30-Tage-Serienmeilensteine.',
+      'Der Plan mit 50 neuen Features und 50 Verbesserungen ist abgeschlossen.',
+    ],
+  },
+  '0.5.0': {
+    title: 'Beobachtungsliste, Alarm-Steuerung und Wochenrückblick',
+    items: [
+      'Spiele für öffentliche Update- und Besuchsmeilensteine beobachten; Alarmarten, DM-Alarme, Pause und Testalarme umschalten.',
+      'Der Wochenrückblick erscheint am Sonntag zur Digest-Zeit, wenn Alarme an sind.',
+    ],
+  },
+  '0.4.0': {
+    title: 'News-Filter und Profil-Verlauf',
+    items: [
+      '/news bekommt Kategorie- und Stichwortfilter.',
+      '/profile ergänzt Kontolateralter, nächsten Jahrestag und gruppierte Änderungsprotokolle für Namen, Zahlen, Avatar und Gruppen.',
+    ],
+  },
+  '0.3.0': {
+    title: 'Ziele, Gewohnheiten und der Einstellungs-Hub',
+    items: [
+      'Tägliche und wöchentliche Spielziele mit Fortschrittsbalken und einem Alarm bei erreichtem Ziel.',
+      'Statistik-Ansicht für dieses Jahr, Gewohnheits-Zusammenfassungen, Spielvergleich, Trend-Verlauf und der Besitzer-Hub /settings.',
+    ],
+  },
+  '0.2.0': {
+    title: 'Das blaue Puls-Glas-Design und /help',
+    items: [
+      'Tiefes Navy, Cyan-Blau-Akzent und glasige Panels auf Karten, Menüs und Vorschauen.',
+      '/help-Hub, Level und XP, Serie, Bestwerte, Monats-Scheinwerfer und Klartext-Balken.',
+    ],
+  },
+  '0.1.2': {
+    title: 'Hosting-Checkliste',
+    items: ['Kurze Checkliste für einen kostenlosen 256-MB-Node-Host, plus Env-Namensaliase für Anwendungs- und Alarmkanal.'],
+  },
+  '0.1.1': {
+    title: 'Presence-Cookie-Unterstützung',
+    items: ['Optionales Besitzer-Cookie für die eine Presence-Abfrage, klare Cookie-Meldungen und Cookie-Bereinigung vor Logs oder Karten.'],
+  },
+  '0.1.0': {
+    title: 'Erste Version',
+    items: ['Privater Tracker für einen Roblox-Spieler: 12 Slash-Befehle, Presence-Abfragen alle 60 Sekunden, Sitzungsaufbau, JSON-Zustand, optionale Alarme und ein erstes Kartensystem.'],
+  },
+};
+
+const TAG_DE = { 'Current live version': 'Aktuelle Live-Version' };
+const KIND_DE = { Fixed: 'Behoben', Docs: 'Doku' };
+
+export function deChangelog() {
+  const meta = metaFor('changelog');
+  const body = `
+${pageHero({
+    eyebrow: 'Änderungsprotokoll', title: 'Echte Versionen. Gruppiert nach dem, was du siehst.',
+    lead: `${CHANGELOG.length} Bot-Versionen aus dem PULSE-CHANGELOG, neueste zuerst. Aktuelle Bot-Version: ${CHANGELOG[0].version}. Jeder Eintrag kommt aus dem CHANGELOG des Bots, nicht von einer Wunschliste.`,
+    crumbs: crumbs([['Start', '/de/'], ['Änderungsprotokoll', '/de/changelog']]),
+    extra: `<div class="tag-row"><span class="tag">Aktuell: ${CHANGELOG[0].version}</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">30 Live-Befehle</span><span class="tag tag--ghost">478 Tests</span>${linkArrow('/de/status', 'Releasestatus prüfen')}</div><p class="small muted" style="max-width:62ch">Die Versionsdaten kommen aus dem Bot-CHANGELOG. 2.4.0 bringt Deutsch neben Englisch, eine gespeicherte Sprache pro Mitglied in /settings, die Warnung bei gefährdeter Serie über /alerts streak on|off, /profile settings und /profile share für einen festen Teilen-Kanal, genau eine Willkommenskarte mit zwei Knöpfen (Try it, Setup), listing.json und 478 Tests bei 30 von 30 Befehlen.</p>`,
+  })}
+<section class="section section--tight" aria-label="Bot-Versionen">
+  <div class="wrap wrap--narrow">
+    <div class="log">
+      ${CHANGELOG.map((v, i) => {
+    const tr = CHANGELOG_DE[v.version] || { title: v.title, items: v.items };
+    const tag = v.tag ? (TAG_DE[v.tag] || v.tag) : '';
+    const kind = v.kind ? (KIND_DE[v.kind] || v.kind) : '';
+    return `<article class="log-entry${i === 0 ? ' log-entry--current' : ''}">
+        <div class="log-entry__head">
+          <span class="log-version">v${esc(v.version)}</span>
+          <span class="log-date">${esc(v.date)}</span>
+          ${tag ? `<span class="tag">${esc(tag)}</span>` : ''}
+          ${kind ? `<span class="tag tag--preview">${esc(kind)}</span>` : ''}
+        </div>
+        <h3>${esc(tr.title)}</h3>
+        <ul class="log-list">${tr.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
+      </article>`;
+  }).join('\n      ')}
+      <div class="site-log-note"><b>Seite ${SITE_VERSION} · 2026-12-21.</b> Achte Veröffentlichung von pulse-site, für Bot 2.4.0: Deutsch neben Englisch (/settings language), die Warnung bei gefährdeter Serie (/alerts streak on|off), /profile settings und /profile share, die Listung mit den Worten aus listing.json, die Ehrlichkeitszeile auf jeder Profilkarten-Attrappe, 478 Tests, 30 von 30 Befehlen und 61 Seiten in Englisch und Deutsch. Dazu der Geschwindigkeits-Pass nach den Regeln 691–700: sichtbarer Hero im HTML, ein echtes Hero-Bild unter 120 KB, nur Transform- und Opacity-Animationen, Scroll-Timelines mit passivem Fallback und ein ruhiger Rahmen bei reduzierter Bewegung. Weiterhin ein Glas-Rezept, fünf Tiefen-Ebenen, ein Federsatz und ein reiner CSS-Hintergrund.</div>
+    </div>
+    <p class="small muted mt-16">Willst du die Details jeder Befehlsänderung? <a href="/de/commands">Durchsuche den Live-Befehls-Explorer</a> oder lies die <a href="/de/roadmap">Roadmap</a> für das, was als Nächstes kommt.</p>
+  </div>
+</section>
+
+${ctaSection('de')}
+`;
+  return layout(meta, { body, lang: 'de', activeKey: 'changelog', chrome: DE_CHROME });
+}
+
+/* ---------------------------------------------------------------- */
+/* ÜBER PULSE                                                        */
+/* ---------------------------------------------------------------- */
+export function deAbout() {
+  const meta = metaFor('about');
+  const body = `
+${pageHero({
+    eyebrow: 'Über PULSE', title: 'Gebaut von einem Entwickler. Offen geteilt.',
+    lead: 'PULSE ist ein privater Nur-Lese-Roblox-Tracker für Discord, gebaut von sleepy-classic. Keine falsche Team-Seite, keine Stockfotos, keine erfundenen Stimmen und keine Nutzerzahlen.',
+    crumbs: crumbs([['Start', '/de/'], ['Über PULSE', '/de/about']]),
+    extra: `<div class="tag-row"><span class="tag">Bauer: sleepy-classic</span><span class="tag tag--ghost">Keine Tracker auf dieser Seite</span><span class="tag tag--ghost">Keine Emoji</span><span class="tag tag--ghost">Beispieldaten gekennzeichnet</span></div>`,
+  })}
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="two-col">
+      <article class="info-card prose">
+        <span class="eyebrow">Warum es PULSE gibt</span>
+        <h2>Roblox-Statistiken, ohne ein Passwort herzugeben.</h2>
+        <p>Manche Roblox-Tracker fragen nach einem Roblox-Passwort oder bieten Aktionen, die ein Konto in Schwierigkeiten bringen können. PULSE nimmt den anderen Weg. Es liest, es handelt nie, und es zeigt das Ergebnis als klare Karte, die du auf einem Telefon in Sekunden lesen kannst.</p>
+        <p>Der Bot begann als privater Tracker für einen Besitzer. Bot-Version 2.4.0 ist für Mitglieder des Discord-Servers des Bots live, mit 30 von 30 Slash-Befehlen, 478 Tests und Pulse-Glass-2-Karten: die PULSE-Profilkarte mit echtem Roblox-Headshot und zwei Teilen-PNGs mit 112 KB und 183 KB, /collection, freigegebene Freunde, neun Verlaufsansichten, /mydata und /demo mit klar beschrifteten Beispieldaten. 2.4.0 stellt Deutsch neben Englisch: eine gespeicherte Sprache pro Mitglied in /settings, Zahlen und Datum nach de-DE (1.234,5 und TT.MM.JJJJ, 24-Stunden-Zeit), eine einzeilige Textfassung und Bildbeschreibungen auf Karten, genau eine Willkommenskarte beim Beitritt mit zwei Knöpfen (Try it, Setup), /profile settings und /profile share für einen festen Teilen-Kanal, die nächtliche Warnung bei gefährdeter Serie über /alerts streak on|off und fünf Listing-Bilder aus listing.json. Sonst wird beim Beitritt nichts gepostet.</p>
+        <p>Auf dieser Seite stehen keine falschen Behauptungen: keine erfundenen Nutzerzahlen, keine ausgedachten Bewertungen, keine echten Kontodaten. Jede Demo nutzt feste Beispieldaten und sagt das auch.</p>
+      </article>
+      <div class="stack" style="gap:14px">
+        <div class="big-callout">
+          <p>„Wenn ein Feature einen Schreibaufruf braucht, wird es nicht ausgeliefert.“</p>
+          <cite>PULSE-Designregel</cite>
+        </div>
+        <div class="info-card">
+          <h3>Was du prüfen kannst</h3>
+          <ul class="clean-list clean-list--arrow mt-8">
+            <li><a href="/de/score">Der Pulse-Score-Rechner</a> nutzt die echte Funktion, Zeile für Zeile.</li>
+            <li><a href="/de/commands">Der Befehls-Explorer</a> listet alle 30 Live-Befehle aus Bot 2.4.0.</li>
+            <li><a href="/de/changelog">Das Änderungsprotokoll</a> listet echte Bot-Versionen.</li>
+            <li><a href="/de/status">Die Statusseite</a> liest eine einfache status.json-Datei.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep" id="site" aria-labelledby="site-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Wie diese Seite gemacht ist</span><h2 id="site-title">Vier Regeln prägten jede Seite.</h2></div>
+      <div class="section-head__more"><p class="lead">Die Seite setzt 100 Ideen aus dem PULSE-Brief, 20 visuelle Stile und 17 Handwerksregeln um. Die Stile wechseln pro Abschnitt; eine blaue Farbfamilie und eine Glasbasis halten alles zu einem Produkt.</p></div>
+    </div>
+    <div class="grid grid--4 reveal-group">
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">›</span><h3 class="mt-12">Statisch und schnell</h3><p>Ein abhängigkeitsfreies Node-Build-Skript schreibt klares HTML aus geteilten Daten. Eine CSS-Datei wird aus Teilen zusammengesetzt. JavaScript ist klein, lokal und progressiv: Jede Seite bleibt auch ohne lesbar.</p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">▦</span><h3 class="mt-12">Eine Farbfamilie</h3><p>Tiefes Navy-Glas mit einem Cyan-Blau-Akzent. Alle 20 visuellen Stile, von Partikeln und flüssigen Blobs bis zu Comic-Halftone und neobrutalistischem CTA, bleiben in denselben blauen Tokens.</p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">Standardmäßig leise</h3><p>Keine externen Schriften, kein CDN, keine Analytik, keine Cookies, keine Tracker. Familjen Grotesk und Space Mono sind lokale WOFF2-Dateien. Gezeichnete Textzeichen ersetzen überall Emoji, auch in Bildern.</p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><h3 class="mt-12">Beispieldaten, gekennzeichnet</h3><p>Kartenbilder und OG-Bilder sind lokale WebP-Dateien der eigenen HTML/CSS-Attrappen dieser Seite. Die echten Vorschauen aus dem Bot-Repo werden nirgends genutzt, weil sie ein echtes Konto enthalten.</p></article>
+    </div>
+    <div class="two-col mt-16">
+      <div class="info-card">
+        <h3>20 visuelle Stile, zusammengehalten</h3>
+        <p>Partikel, flüssige Blobs, holografische Kanten, Neon-Glühen, Drahtgitter-3D, Glas, kinetische Typografie, isometrisches Diagramm, Ton-Symbole, ASCII-Split-Flap, Farbverlaufsnetz, Comic-Streifen, Split-Flap-Board, Retro-VHS, Halftone-Kanten, Bauhaus-Stufen, Pixel-Art, Blaupause, Art déco und Neobrutalismus. Jeder Stil nutzt dieselben Tokens und dieselbe blaue Farbfamilie.</p>
+      </div>
+      <div class="info-card">
+        <h3>17 Handwerksregeln</h3>
+        <p>Meta-Tags und ein OG-Bild auf jeder Seite, kanonische Links, Sitemap und robots, ein echter 404-Status, einzeilige Knöpfe, durchgestrichene Nullen in Code, ein sichtbarer Fokusring, 4,5:1 Kontrast, kein seitliches Scrollen bei 320, 390 oder 1280, svh-volle Bildschirme, Bewegung nur per Transform mit mindestens 24 fps, statisch bei reduzierter Bewegung, blau getönte Schatten, hängende Anführungszeichen und weniger Ausrichtungslinien.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <span class="eyebrow">Kontakt</span>
+        <h2 id="contact-title" class="mt-8" style="font-size:clamp(1.5rem,3vw,2rem)">Fehler, Tippfehler oder falsche Aussage gefunden?</h2>
+        <p class="mt-8">Öffne ein Issue im öffentlichen Seiten-Repo. Die Seitendateien liegen in <span class="mono">sleepy-classic/pulse-site</span>. Das Bot-Repo bleibt vorerst privat, weil es die echte Konto-ID und Konfiguration des Besitzers enthält.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--sm" href="${att(CONFIG.issuesUrl)}" target="_blank" rel="noopener">Issue öffnen <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost btn--sm" href="${att(CONFIG.githubRepo)}" target="_blank" rel="noopener">Seiten-Repo ansehen <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="small muted mt-12">Es ist noch keine Support-E-Mail veröffentlicht. Issues sind der ehrliche, offene Kanal. Konten leben nur in Discord; diese Website hat keinen Login.</p>
+  </div>
+</section>
+
+${ctaSection('de')}
+`;
+  return layout(meta, { body, lang: 'de', activeKey: 'about', chrome: DE_CHROME });
+}
+
+/* ---------------------------------------------------------------- */
+/* STATUS                                                            */
+/* ---------------------------------------------------------------- */
+export function deStatus() {
+  const meta = metaFor('status');
+  const body = `
+${pageHero({
+    eyebrow: 'Releasestatus', title: 'Release-Fakten aus einer kleinen Datei.',
+    lead: 'Diese Seite zeigt die aktuellen Bot- und Seiten-Fakten und lädt dann /status.json, wenn JavaScript an ist. Schlägt der Abruf fehl, bleibt der Text hier stehen. Kein vorgetäuschter Live-Ping, keine erfundene Uptime-Prozentzahl.',
+    crumbs: crumbs([['Start', '/de/'], ['Status', '/de/status']]),
+    extra: `<div class="tag-row"><span class="tag">Statischer Status</span><span class="tag tag--ghost">Mit jedem Release aktualisiert</span><span class="tag tag--ghost">Keine Uptime-Aussagen</span></div>`,
+  })}
+<section class="section section--tight" aria-label="Aktueller Status">
+  <div class="wrap wrap--narrow" data-status-root>
+    <div class="status-card">
+      <div class="status-top">
+        <div><span class="eyebrow">PULSE · aktuelles Release</span><h2 style="font-size:clamp(1.8rem,4vw,2.5rem);margin-top:8px">Version ${CONFIG.botVersion} ist live.</h2></div>
+        <span class="status-state"><span class="status-dot" aria-hidden="true"></span><span data-status="statusLabel">Live im privaten Modus</span></span>
+      </div>
+      <div class="status-grid">
+        <div class="status-kv"><span>Bot-Version</span><b data-status="botVersion">${CONFIG.botVersion}</b><small>Pulse Glass 2 · 30 von 30 Slash-Befehlen live · 478 Tests</small></div>
+        <div class="status-kv"><span>Bot-Zustand</span><b data-status="botStateLabel">Privates Release</b><small>Live für Mitglieder des Discord-Servers des Bots; noch nicht öffentlich gelistet</small></div>
+        <div class="status-kv"><span>Kartensystem</span><b data-status="cardSystem">Pulse Glass 2</b><small>Fünf geschriebene Zustände · höchstens vier Aktionen · Zeitfenster in Worten · 7-Tage- und 28-Tage-Schnitt zusammen</small></div>
+        <div class="status-kv"><span>Letztes Release</span><b data-status="lastRelease">${CONFIG.botReleaseDate} · v${CONFIG.botVersion}</b><small>Neu: Deutsch neben Englisch, /settings language, /alerts streak on|off, /profile settings und /profile share, genau eine Willkommenskarte mit zwei Knöpfen, 478 Tests</small></div>
+        <div class="status-kv"><span>Befehlsplätze</span><b data-status="next">Alle 30 von 30 Befehlsplätzen belegt</b><small>Kein Platz frei, kein Befehl im Bau, kein Datum versprochen</small></div>
+        <div class="status-kv"><span>Diese Seite</span><b data-status="siteVersion">${SITE_VERSION} · statischer Mehrseiten-Build</b><small>61 Seiten in Englisch und Deutsch · Teilen-PNGs 112 KB und 183 KB · keine Tracker, keine echten Nutzerdaten, lokale WebP-Bilder</small></div>
+      </div>
+      <p class="status-updated"><b>Was diese Seite nicht tut:</b> Sie pingt weder Discord noch Roblox und hält keine Uptime-Prozentzahl. <span data-status="note">Ein Release aktualisiert status.json; nichts hier behauptet eine Live-Verbindung.</span></p>
+    </div>
+    <div class="grid grid--3 mt-16">
+      <article class="info-card"><h3>Statisch, nicht vorgetäuscht live</h3><p>Die Seite lädt /status.json ohne Cache und schreibt nur bekannte Textfelder. Fehlt die Datei oder ist sie kaputt, bleiben die oben serverseitig gerenderten Fakten genau so stehen.</p></article>
+      <article class="info-card"><h3>Mit einem Release aktualisiert</h3><p>status.json wird als Teil der Release-Schritte bearbeitet. Deshalb sagt die Seite „letztes Release“ und zeigt nie eine tickende Uhr oder ein vorgetäuschtes „Alle Systeme betriebsbereit“-Abzeichen.</p></article>
+      <article class="info-card"><h3>Keine erfundenen Zahlen</h3><p>Keine Uptime-Prozentzahl, keine Latenz in Millisekunden, keine Nutzerzahl. Was nicht gemessen ist, druckt diese Seite nicht. Echte Versionen stehen im <a href="/de/changelog">Änderungsprotokoll</a>.</p></article>
+    </div>
+    <div class="method-line"><b>Datei lesen</b><span>Jeder kann die statische Statusquelle unter <a href="/status.json">/status.json</a> prüfen oder den Pfad unten kopieren.</span></div>
+    <div class="mt-12">${chips(['/status.json'])}</div>
+  </div>
+</section>
+
+${ctaSection('de')}
+`;
+  return layout(meta, { body, lang: 'de', activeKey: 'status', chrome: DE_CHROME, scripts: ['pulse.js', 'demos.js'] });
+}
+
+/* ---------------------------------------------------------------- */
+/* ROADMAP                                                           */
+/* ---------------------------------------------------------------- */
+const BEYOND_IDEAS_DE = [
+  ['Karte „Serie in Gefahr“', 'Erscheint nur, wenn eine heute echte gezählte Sitzung die Serie retten würde. Kein schlechtes Gewissen, kein Lärm.'],
+  ['Sitzungsrückblick', 'Wenn eine Sitzung endet: Dauer, Spiel und die heutige Summe in einer Zeile.'],
+  ['Hinweis „Zurück im Spiel“', 'Eine kurze Notiz, wenn ein Spiel nach 60 oder mehr Tagen Abwesenheit zurückkommt.'],
+  ['Wochenbest-Vergleiche', '„Deine besten 3 Tage diesen Monat“ in einer Karte, aus gespeicherten gezählten Tagen.'],
+  ['Ziel pro Spiel', 'Ein Ziel wie 12 h in einem Spiel: echt, leise und löschbar.'],
+  ['Ruhemodus pro Mitglied', 'Alarme für ein Mitglied stumm schalten, außer der Karte „Serie in Gefahr“.'],
+  ['Jahrestag „Verfolgt seit“', 'Ein geburtstagsfreier Meilenstein dafür, wie lange die Verfolgung läuft.'],
+];
+
+export function deRoadmap() {
+  const meta = metaFor('roadmap');
+  const body = `
+${pageHero({
+    eyebrow: 'Roadmap', title: 'Live in 2.4.0. Alle Plätze belegt. Ideen danach.',
+    lead: 'Aus dem echten Bot-CHANGELOG und dem Live-Release 2.4.0. Keine Lieferdaten versprochen. Ein Eintrag mit Idee ist eine Idee, kein Versprechen.',
+    crumbs: crumbs([['Start', '/de/'], ['Roadmap', '/de/roadmap']]),
+    extra: `<div class="tag-row"><span class="tag">Live: 2.4.0</span><span class="tag tag--ghost">30 von 30 Plätzen belegt</span><span class="tag tag--ghost">478 Tests</span><span class="tag tag--ghost">Ideen: kein Versprechen</span></div>`,
+  })}
+<section class="section section--tight" aria-label="Roadmap-Spuren">
+  <div class="wrap">
+    <div class="roadmap-cols">
+      <article class="roadmap-col roadmap-col--live">
+        <div class="tag-row"><span class="tag">Jetzt live · 2.4.0</span></div>
+        <h2>Heute live</h2>
+        <p>Läuft heute im Bot für Mitglieder seines Discord-Servers.</p>
+        <div class="roadmap-list">
+          <div class="roadmap-item"><h3>30 von 30 Slash-Befehlen</h3><p>Spiel, Pulse Glass 2, Fortschritt, Statistiken, Entdecken, KI fragen, Profil und Freunde, Verlauf, Besitzer-Werkzeuge, Hilfe und /demo. Alle im Befehls-Explorer gelistet.</p></div>
+          <div class="roadmap-item"><h3>2.4.0 · Deutsch, Streak-Warnung und Teilen-Kanal</h3><p>Deutsch neben Englisch mit einer gespeicherten Sprache pro Mitglied in /settings (de-DE: 1.234,5, TT.MM.JJJJ, 24-Stunden-Zeit), einzeilige Textfassung und Bildbeschreibungen auf Karten, genau eine Willkommenskarte beim Beitritt mit Try it (primär) und Setup (sekundär), /profile settings und /profile share für einen festen Kanal, /alerts streak on|off als nächtliche Warnung bei gefährdeter Serie (höchstens einmal am Tag, Standard aus), listing.json mit Pitch, fünf Tags und fünf Bildern, 478 Tests.</p></div>
+          <div class="roadmap-item"><h3>2.3.0 · früher: /demo und straffere Einrichtung</h3><p>/demo zeigt Beispieldaten, bevor du etwas verknüpfst. Neue Optionen: /pulse [view] [compact], /goals [game] [game_hours] [clear_game], /profile [share], /alerts on|off|time|test|quiet. Eine Begrüßung mit zwei Knöpfen (Try it, Setup), ein Dreischritt-Setup mit echter Karte in unter 30 Sekunden, Teilen-PNGs mit 112 KB und 183 KB.</p></div>
+          <div class="roadmap-item"><h3>2.1.0 · früher: schneller und klarer</h3><p>Ein Antwort-Schutz in Discords 3-Sekunden-Fenster, harte Kartenbudgets, fünf geschriebene Kartenzustände, ein Nutzungslog mit fünf Ereignissen und die private Wochen-DM „Deine drei Zahlen“.</p></div>
+          <div class="roadmap-item"><h3>Profil und Teilen-Bild · seit 2.2.0</h3><p>Aktualisiert in 2.2.0: /profile ist eine Karte mit echtem Roblox-Headshot (420 × 420) und Ganzkörper-Avatar, einem Banner aus Level, Serie und bester Stunde, einer Abzeichen-Leiste (sechs Symbole plus „+N mehr“), sieben Zahlen und einer Tagline bis 60 Zeichen. Teilen erzeugt nur auf Knopfdruck zwei PNGs: 1200 × 630 und 1080 × 1350.</p></div>
+          <div class="roadmap-item"><h3>/collection, /friends, /history, /mydata · seit 2.0.0</h3><p>Selbst gemachte Spielkategorien, ein Freunde-Hub in fünf Teilen mit Vergleich und Herausforderungen, neun Verlaufsansichten und Datenschutz-Schalter, Export und Löschen.</p></div>
+          <div class="roadmap-item"><h3>Radar, Alarme und Wochenrückblick · seit 1.0.0</h3><p>Live: /radar mit vier Ansichten, /alerts mit zwei Alarmarten und Ruhezeiten 23:00–08:00 Berliner Zeit sowie /recap preview.</p></div>
+          <div class="roadmap-item"><h3>Pulse-Glass-2-Karten · seit 0.10.0</h3><p>/pulse, /timeline, /heatmap, /records, /goals, /streak, /profile, /friends und /history auf einem gemeinsamen Glas-Container.</p></div>
+          <div class="roadmap-item"><h3>Pulse-Core-Engine · seit 0.9.0</h3><p>Pulse Score 50/30/20, Serien, Bestwerte, Ziele, 24 Abzeichen und 26 Profil-Meilensteine, nur aus gespeicherten gezählten Sitzungen gebaut.</p></div>
+          <div class="roadmap-item"><h3>Nur-Lese-Schutz · seit 0.7.0</h3><p>Eine Allowlist, GET-Abfragen plus ein fester Presence-POST, verschlüsselter Cookie-Tresor, nie gezeigt, protokolliert oder exportiert.</p></div>
+        </div>
+      </article>
+      <article class="roadmap-col">
+        <div class="tag-row"><span class="tag tag--ghost">Belegt · 30 von 30 Plätzen</span></div>
+        <h2>Alle Befehlsplätze sind belegt</h2>
+        <p>PULSE 2.4.0 nutzt alle 30 von Discords 30 Slash-Befehlsslots; /demo ist der 30. Befehl.</p>
+        <div class="roadmap-list">
+          <div class="roadmap-item"><h3>30 von 30 Plätzen belegt</h3><p>Jeder Live-Befehl steht im Explorer. Kein Befehl ist im Bau und kein Platz ist frei.</p></div>
+          <div class="roadmap-item"><h3>Kein Datum versprochen</h3><p>Eine volle Platzliste verspricht keinen künftigen Befehl. Wird je ein Platz frei, ändern sich zuerst das Änderungsprotokoll und status.json.</p></div>
+        </div>
+        <p class="small muted mt-12">PULSE 2.4.0 bringt keine neuen KI-Aufrufe und keine Vorhersagen künftiger Spielzeit.</p>
+      </article>
+      <article class="roadmap-col">
+        <div class="tag-row"><span class="tag tag--ghost">Über 2.4.0 hinaus · nur Ideen</span></div>
+        <h2>Ideen über 2.4.0 hinaus</h2>
+        <p>Sieben Ideen aus der Ideensammlung, die nicht live sind. Keine ist ein Versprechen.</p>
+        <div class="roadmap-list">
+          ${BEYOND_IDEAS_DE.map(([title, text]) => `<div class="roadmap-item"><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`).join('\n          ')}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep" id="ideas" aria-labelledby="ideas-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Über 2.4.0 hinaus · kein Versprechen</span><h2 id="ideas-title">Sieben Bot-Ideen auf der Warteliste.</h2></div>
+      <div class="section-head__more"><p class="lead">Bot-Ideen über PULSE 2.4.0 hinaus. Keine ist geplant, keine ist live, und nichts hier ist als Lieferdatum zu lesen.</p><span class="tag tag--ghost">Nur Idee · kein Datum</span></div>
+    </div>
+    <div class="idea-grid reveal-group">
+      ${BEYOND_IDEAS_DE.map(([title, text], i) => `<article class="idea-card"><div class="idea-card__top"><span class="idea-card__num">${String(i + 1).padStart(2, '0')}</span><span class="tag tag--ghost">Idee</span></div><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('\n      ')}
+    </div>
+    <p class="idea-note">7 Ideen gelistet. Keine ist geplant und keine ist live. Alles oben als Live Markierte ist in Bot 2.4.0 oder früher erschienen. Wenn eine Version erscheint, ändern sich zuerst Änderungsprotokoll und Statusseite.</p>
+  </div>
+</section>
+
+${ctaSection('de')}
+`;
+  return layout(meta, { body, lang: 'de', activeKey: 'roadmap', chrome: DE_CHROME });
+}

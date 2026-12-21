@@ -38,7 +38,7 @@ export function demoPage(lang = 'en') {
   const meta = metaFor('commands-demo', de);
   const t = de ? {
     eyebrow: 'Demo-Befehl', title: 'Erst umsehen. /demo nutzt nur Beispieldaten.',
-    lead: '/demo ist der 30. Slash-Befehl von PULSE 2.3.0. Er zeigt echte Kartenformate mit Beispieldaten, klar als „Beispieldaten“ beschriftet, bevor du irgendetwas verknüpfst. Kein Konto, kein Cookie, nichts gespeichert.',
+    lead: '/demo ist der 30. Slash-Befehl von PULSE 2.4.0. Er zeigt echte Kartenformate mit Beispieldaten, klar als „Beispieldaten“ beschriftet, bevor du irgendetwas verknüpfst. Kein Konto, kein Cookie, nichts gespeichert.',
     crumbs: [['Start', '/de/'], ['Befehle', '/de/commands'], ['/demo', '/de/commands/demo']],
     cardTitle: 'Beispielkarte', chip: 'BEISPIELDATEN', name: 'Beispielspieler', band: 'Ruhig',
     rows: [['Heute', '1 Std. 40 Min.'], ['Serie', '12 Tage'], ['Wochenziel', '8 Std. · 2 Std. 10 Min. übrig'], ['Puls-Score', '77 von 100']],
@@ -55,7 +55,7 @@ export function demoPage(lang = 'en') {
     next: 'Alle 30 Befehle ansehen',
   } : {
     eyebrow: 'Demo command', title: 'Look around first. /demo uses example data only.',
-    lead: '/demo is the 30th slash command in PULSE 2.3.0. It shows real card layouts with example data, clearly labelled “Example data”, before you link anything. No account, no cookie, nothing saved.',
+    lead: '/demo is the 30th slash command in PULSE 2.4.0. It shows real card layouts with example data, clearly labelled “Example data”, before you link anything. No account, no cookie, nothing saved.',
     crumbs: [['Home', '/'], ['Commands', '/commands'], ['/demo', '/commands/demo']],
     cardTitle: 'Example card', chip: 'EXAMPLE DATA', name: 'ExamplePlayer', band: 'Steady',
     rows: [['Today', '1 h 40 min'], ['Streak', '12 days'], ['Weekly goal', '8 h · 2 h 10 min left'], ['Pulse Score', '77 of 100']],
@@ -75,7 +75,7 @@ export function demoPage(lang = 'en') {
 ${pageHero({
     eyebrow: t.eyebrow, title: t.title, lead: t.lead,
     crumbs: crumbs(t.crumbs),
-    extra: `<div class="tag-row"><span class="tag">${esc(t.chip)}</span><span class="tag tag--ghost">PULSE 2.3.0</span><span class="tag tag--ghost">${de ? '30 von 30 Befehlen' : '30 of 30 commands'}</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">${esc(t.chip)}</span><span class="tag tag--ghost">PULSE 2.4.0</span><span class="tag tag--ghost">${de ? '30 von 30 Befehlen' : '30 of 30 commands'}</span></div>`,
   })}
 <section class="section section--tight" aria-labelledby="demo-card-title">
   <div class="wrap">

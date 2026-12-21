@@ -78,7 +78,7 @@
   -webkit-backdrop-filter:none;
   backdrop-filter:none;
 }
-.glass,.device,.g-card,.feature-tile,.step,.pixel-badge,.promise,.friend-card,.panel,.demo-card{transition:box-shadow var(--dur-card) var(--ease-card),border-color var(--dur-card) var(--ease-gentle),transform var(--dur-card) var(--ease-card)}
+.glass,.device,.g-card,.feature-tile,.step,.pixel-badge,.promise,.friend-card,.panel,.demo-card{transition:transform var(--dur-card) var(--ease-card)}
 
 /* Cards stay raised with motion off; hover deepens to the hover pair and lifts the surface colour. */
 @media (hover:hover){
@@ -136,7 +136,7 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
   backdrop-filter:var(--lg-blur);
   border:0;border-bottom:1px solid rgba(255,255,255,.14);
   box-shadow:var(--lg-bevel),var(--depth-rest);
-  transition:background-color var(--dur-small) var(--ease-gentle),border-color var(--dur-small) var(--ease-gentle);
+  transition:none;
 }
 .site-header.lg-blur.is-scrolled{background:var(--lg-gradient),rgba(255,255,255,.07);border-bottom-color:rgba(255,255,255,.2)}
 .site-header .nav{min-height:64px}
@@ -150,7 +150,7 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
   backdrop-filter:var(--lg-blur);
   border:1px solid rgba(255,255,255,.34);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(2,10,28,.28),var(--depth-rest);
-  transition:transform var(--dur-press) var(--ease-press),box-shadow var(--dur-press) var(--ease-card),background-color var(--dur-press) var(--ease-gentle),border-color var(--dur-press) var(--ease-gentle);
+  transition:transform var(--dur-press) var(--ease-press);
 }
 @supports ((-webkit-backdrop-filter:blur(18px)) or (backdrop-filter:blur(18px))){
   .btn--primary{background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(139,219,255,.86) 0%,rgba(56,189,248,.84) 52%,rgba(14,165,233,.9) 100%)}
@@ -199,25 +199,27 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
 /* ============ 5. Live background (CSS only, three moving layers, one 36 s period) ============ */
 .page-hero,.notfound{position:relative;isolation:isolate}
 .live-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;contain:strict}
-.lb-move{position:absolute;will-change:transform;animation-duration:36s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
-.live-bg__glow{inset:-30%;animation-name:lbGlow;background:
+.lb-move{position:absolute;animation-duration:36s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+.live-bg__glow{inset:-30%;animation-name:lbGlow;transform:translate3d(-2%,-1%,0) scale(1);background:
   radial-gradient(45% 50% at 20% 25%,rgba(37,99,235,.34) 0%,transparent 64%),
   radial-gradient(40% 45% at 82% 30%,rgba(14,165,233,.3) 0%,transparent 66%),
   radial-gradient(55% 50% at 60% 95%,rgba(29,78,216,.24) 0%,transparent 70%)}
 .live-bg__shape{width:46vmax;height:44vmax;border-radius:46% 54% 58% 42%/48% 44% 56% 52%;filter:blur(56px);opacity:.55}
-.live-bg__shape--a{left:-14vmax;top:-10vmax;animation-name:lbA;background:radial-gradient(circle at 38% 36%,rgba(56,189,248,.62) 0%,rgba(37,99,235,.3) 44%,transparent 70%)}
-.live-bg__shape--b{right:-16vmax;top:6vmax;animation-name:lbB;animation-direction:alternate-reverse;background:radial-gradient(circle at 60% 40%,rgba(37,99,235,.58) 0%,rgba(14,165,233,.24) 46%,transparent 72%)}
+.live-bg__shape--a{left:-14vmax;top:-10vmax;animation-name:lbA;transform:translate3d(0,0,0) scale(1);background:radial-gradient(circle at 38% 36%,rgba(56,189,248,.62) 0%,rgba(37,99,235,.3) 44%,transparent 70%)}
+.live-bg__shape--b{right:-16vmax;top:6vmax;animation-name:lbB;animation-direction:alternate-reverse;transform:translate3d(0,0,0) scale(1.06);background:radial-gradient(circle at 60% 40%,rgba(37,99,235,.58) 0%,rgba(14,165,233,.24) 46%,transparent 72%)}
 .live-bg__grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:96px 96px;opacity:.02}
 @keyframes lbGlow{0%{transform:translate3d(-2%,-1%,0) scale(1)}100%{transform:translate3d(2%,2%,0) scale(1.08)}}
 @keyframes lbA{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(7vw,5vh,0) scale(1.1)}}
 @keyframes lbB{0%{transform:translate3d(0,0,0) scale(1.06)}100%{transform:translate3d(-6vw,7vh,0) scale(.96)}}
-/* Pause when off screen or when the tab is hidden; hold a still frame for reduced motion or saveData. */
+/* Pause when off screen or when the tab is hidden. Reduced motion freezes on frame one (base transforms above).
+   Save-data swaps the whole layer for the still WebP image; the page prints nothing about it. */
 .live-bg[data-live-state="paused"] .lb-move{animation-play-state:paused!important}
-.live-bg[data-live-state="still"] .lb-move{animation:none!important}
+.live-bg[data-live-state="frozen"] .lb-move{animation:none!important}
+.live-bg[data-live-state="still"]{background:url("/assets/img/hero-bg.webp") center/cover no-repeat}
+.live-bg[data-live-state="still"] .lb-move,.live-bg[data-live-state="still"] .live-bg__grain{display:none!important}
 .hero-glow{position:absolute;inset:0;background:radial-gradient(48% 52% at 78% 40%,rgba(56,189,248,.26) 0%,transparent 68%),radial-gradient(40% 44% at 12% 78%,rgba(37,99,235,.22) 0%,transparent 70%)}
 
 /* ============ 6. Scroll-driven parallax, home only (3-5 layers, speeds 1.1-1.5) ============ */
-.px-layer{will-change:transform}
 .hero-atmos .px-layer{position:absolute;left:0;right:0;top:-80px;height:calc(100% + 160px);pointer-events:none}
 .hero-atmos .px-layer .hero-mesh,.hero-atmos .px-layer .hero-grid-lines,.hero-atmos .px-layer .hero-glow,.hero-atmos .px-layer .live-bg{position:absolute;inset:0}
 .px-scene--iso{position:relative;display:grid;place-items:center;min-height:230px;padding:8px;isolation:isolate}
@@ -236,7 +238,7 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
 .lg-tilt{
   transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));
   transform-style:preserve-3d;
-  transition:transform var(--dur-tilt) var(--ease-card),box-shadow var(--dur-tilt) var(--ease-card),border-color var(--dur-tilt) var(--ease-gentle);
+  transition:transform var(--dur-tilt) var(--ease-card);
   overflow:visible!important;
 }
 .lg-tilt.is-tilting{--tz:12px}
@@ -249,34 +251,29 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
 .demo-card.lg-tint.lg-tilt{border-radius:22px}
 
 /* ============ 8. Motion tokens applied to existing pieces ============ */
-.btn{transition:transform var(--dur-press) var(--ease-press),box-shadow var(--dur-press) var(--ease-card),background-color var(--dur-press) var(--ease-gentle),border-color var(--dur-press) var(--ease-gentle)}
+.btn{transition:transform var(--dur-press) var(--ease-press)}
 .btn--ghost,.btn--ink,.btn--brutal{background-color:initial}
-.btn--ghost{transition:transform var(--dur-press) var(--ease-press),box-shadow var(--dur-press) var(--ease-card),border-color var(--dur-press) var(--ease-gentle)}
+.btn--ghost{transition:transform var(--dur-press) var(--ease-press)}
 @media (hover:hover){
   .btn:hover{transform:translateY(-1px)}
   .btn:active{transform:translateY(0) scale(.98)}
 }
-.tab{transition:background-color var(--dur-small) var(--ease-gentle),color var(--dur-small) var(--ease-gentle),border-color var(--dur-small) var(--ease-gentle),transform var(--dur-press) var(--ease-press)}
-.nav-links a{transition:color var(--dur-fast) var(--ease-gentle),background-color var(--dur-fast) var(--ease-gentle)}
+.tab{transition:transform var(--dur-press) var(--ease-press)}
+.nav-links a{transition:none}
 .link-arrow .arr,.feature-tile__link .arr{transition:transform var(--dur-small) var(--ease-gentle)}
 .lg-tint .btn,.lg-tint .tab{transition-duration:var(--dur-small)}
-.g-progress span,.weight-track span,.gauge-fill,.score-orbit{transition:stroke-dashoffset var(--dur-card) var(--ease-no-overshoot),width var(--dur-card) var(--ease-no-overshoot),transform var(--dur-card) var(--ease-no-overshoot)}
+.g-progress span,.weight-track span,.gauge-fill,.score-orbit{transition:none}
 
-.js .reveal{transition:opacity var(--dur-card) var(--ease-gentle),transform var(--dur-card) var(--ease-card);will-change:auto}
-.js .reveal-group{transition:opacity var(--dur-card) var(--ease-gentle),transform var(--dur-card) var(--ease-card);will-change:auto}
-.js .hero-title .k-word{animation:wordIn var(--dur-card) var(--ease-card) both;animation-delay:calc(60ms + var(--i,0) * 26ms);will-change:auto}
-.js .hero-sub,.js .hero-actions,.js .hero-facts{animation:wordIn var(--dur-card) var(--ease-card) both;animation-delay:160ms;will-change:auto}
-.js .hero-actions{animation-delay:190ms}
-.js .hero-facts{animation-delay:220ms}
-.js .device-wrap{animation:cardIn var(--dur-card) var(--ease-card) both;animation-delay:120ms}
-.js .kinetic-scroll .k-word{transition:opacity var(--dur-card) var(--ease-gentle),transform var(--dur-card) var(--ease-card);transition-delay:calc(var(--i,0) * 20ms);will-change:auto}
+.js .reveal{transition:opacity var(--dur-card) var(--ease-gentle),transform var(--dur-card) var(--ease-card);}
+.js .reveal-group{transition:opacity var(--dur-card) var(--ease-gentle),transform var(--dur-card) var(--ease-card);}
+.js .kinetic-scroll .k-word{transition:opacity var(--dur-card) var(--ease-gentle),transform var(--dur-card) var(--ease-card);transition-delay:calc(var(--i,0) * 20ms);}
 .js .bars7 .bar7__fill{transition:transform var(--dur-card) var(--ease-card);transition-delay:calc(var(--i,0) * 24ms)}
 .js .tl-day__fill{transition:transform var(--dur-card) var(--ease-card);transition-delay:calc(var(--i,0) * 18ms)}
 .js .flap-board .flap{animation:flapIn var(--dur-card) var(--ease-card) both;animation-delay:calc(60ms + var(--n,0) * 18ms)}
 .js .g-panel.is-active{animation:cardIn var(--dur-card) var(--ease-card) both}
 .mobile-nav{animation:menuIn var(--dur-sheet) var(--ease-sheet) both}
 .menu-toggle__bars::before,.menu-toggle__bars::after{transition:transform var(--dur-small) var(--ease-press)}
-.flap::after,.mobile-nav a:not(.btn),.footer-col a{transition:color var(--dur-fast) var(--ease-gentle),background-color var(--dur-fast) var(--ease-gentle)}
+.flap::after,.mobile-nav a:not(.btn),.footer-col a{transition:none}
 
 /* ============ 9. Phone dock (real blur, one bar for the whole icon row, under 90 px) ============ */
 .phone-dock{display:none}
@@ -319,7 +316,7 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
 @media (min-width:820px){.demo-springs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .demo-spring{padding:18px;border-radius:20px;min-width:0}
 .spring-stage{height:64px;display:grid;place-items:center;border-radius:14px;background:rgba(4,11,24,.55);border:1px solid rgba(125,211,252,.14);overflow:hidden}
-.spring-chip{display:inline-grid;place-items:center;min-width:96px;height:38px;padding:0 14px;border-radius:12px;background:linear-gradient(180deg,rgba(186,230,253,.92) 0%,rgba(56,189,248,.86) 100%);color:var(--ink-950);font-weight:700;font-size:.875rem;box-shadow:var(--depth-rest);will-change:transform,opacity}
+.spring-chip{display:inline-grid;place-items:center;min-width:96px;height:38px;padding:0 14px;border-radius:12px;background:linear-gradient(180deg,rgba(186,230,253,.92) 0%,rgba(56,189,248,.86) 100%);color:var(--ink-950);font-weight:700;font-size:.875rem;box-shadow:var(--depth-rest);}
 .demo-spring h3{margin:12px 0 4px;font-size:1.08rem}
 .demo-spring__value{font-size:.76rem;color:var(--cyan-300);margin-left:6px;font-weight:700}
 .demo-spring p{font-size:.9rem;line-height:1.5}
@@ -353,7 +350,7 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
   .live-bg__shape{filter:none;opacity:.4;width:82vmax;height:74vmax}
   body::before{background:radial-gradient(72% 46% at 14% 5%,rgba(37,99,235,.2) 0%,transparent 66%),linear-gradient(180deg,#050B18 0%,#061023 45%,#050B18 100%)}
   .live-bg__glow{inset:-8%;background:radial-gradient(58% 62% at 22% 24%,rgba(37,99,235,.34) 0%,transparent 66%),radial-gradient(52% 56% at 80% 32%,rgba(14,165,233,.28) 0%,transparent 68%)}
-  .px-layer{animation:none!important;will-change:auto}
+  .px-layer{animation:none!important;}
   .site-header .nav{min-height:58px}
   .mobile-nav{top:66px}
   .demo-stripes{padding:10px}
@@ -369,7 +366,7 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
   .lg-glow::after{display:none!important}
   .demo-springs.is-replaying .spring-chip{animation:none!important}
 }
-.live-bg[data-live-state="still"] .lb-move{animation:none!important}
+.live-bg[data-live-state="frozen"] .lb-move{animation:none!important}
 @media (prefers-reduced-motion:reduce){
   .site-header.lg-blur{background:var(--lg-gradient),var(--lg-tint)}
 }
