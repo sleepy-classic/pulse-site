@@ -19,6 +19,7 @@ jobs:
           cd /tmp/sync
           for p in part-00 part-01 part-02 part-03; do curl -fsSL --retry 3 -o "$p" "$base/$p"; done
           curl -fsSL --retry 3 -o SHA256SUMS "$base/SHA256SUMS"
+          sed -i 's#  dist/assets/_sync/#  #' SHA256SUMS
           sha256sum -c SHA256SUMS
           cat part-00 part-01 part-02 part-03 > source.tar.gz
           mkdir src
