@@ -149,8 +149,8 @@ export const DE_CHROME = {
   dockLabel: 'Schnellzugriff',
   footerBlurb: 'Privater Nur-Lese-Roblox-Tracker für Discord. Ein blaues Glass-System. Kein Passwort. Keine Spielaktionen. Keine Emoji.',
   footerGroups: [
-    { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Deine erste Minute', '/first-minute'], ['Glas- und Tiefen-Demo', '/glass'], ['Profil', '/profile'], ['Freunde', '/friends'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
-    { title: 'Vertrauen', links: [['Wie PULSE anders ist', '/different'], ['Datenschutz', '/privacy'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
+    { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Deine erste Minute', '/first-minute'], ['Glas- und Tiefen-Demo', '/glass'], ['Profil', '/profile'], ['Profilkarte', '/profile-card'], ['Freunde', '/friends'], ['Freunde und Boards', '/boards'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
+    { title: 'Vertrauen', links: [['Wie PULSE anders ist', '/different'], ['Datenschutz', '/privacy'], ['Was du teilst', '/what-you-share'], ['Teilen-Bilder', '/share-cards'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
     { title: 'Mehr', links: [['Einrichtung', '/setup'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['Über PULSE', '/about'], ['GitHub', CONFIG.githubRepo]] },
   ],
   footerNote: 'Keine Tracker. Keine externen Schriften. Beispieldaten sind gekennzeichnet.',

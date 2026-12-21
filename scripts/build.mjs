@@ -7,9 +7,11 @@ import { featuresPage, commandsPage, scorePage } from './pages/core.mjs';
 import { playgroundPage, discoverPage } from './pages/playground.mjs';
 import { comparePage, privacyPage, setupPage, changelogPage, faqPage, aboutPage, statusPage, roadmapPage, notFoundPage } from './pages/info.mjs';
 import { deHome, deFeatures, deCommands, deScore, dePrivacy, deSetup, deFaq } from './pages/de.mjs';
-import { profilePage, friendsPage, historyPage, myDataPage } from './pages/social.mjs';
+import { historyPage } from './pages/social.mjs';
+import { profilePage, friendsPage, myDataPage } from './pages/social2.mjs';
+import { profileCardPage, boardsPage, whatYouSharePage, shareCardsPage } from './pages/people.mjs';
 import { differentPage, firstMinutePage } from './pages/different.mjs';
-import { deProfile, deFriends, deHistory, deMyData, deDifferent, deFirstMinute } from './pages/de-social.mjs';
+import { deProfile, deFriends, deHistory, deMyData, deProfileCard, deBoards, deWhatYouShare, deShareCards, deDifferent, deFirstMinute } from './pages/de-social.mjs';
 import { glassPage } from './pages/glass.mjs';
 
 const DIST = join(ROOT_DIR, 'dist');
@@ -20,12 +22,15 @@ const BUILDERS = {
   setup: setupPage, changelog: changelogPage, faq: faqPage, about: aboutPage, status: statusPage,
   roadmap: roadmapPage, 404: notFoundPage,
   profile: profilePage, friends: friendsPage, history: historyPage, 'my-data': myDataPage,
+  'profile-card': () => profileCardPage('en'), boards: () => boardsPage('en'),
+  'what-you-share': () => whatYouSharePage('en'), 'share-cards': () => shareCardsPage('en'),
   different: differentPage, 'first-minute': firstMinutePage, glass: glassPage,
 };
 const DE_BUILDERS = {
   index: deHome, features: deFeatures, commands: deCommands, score: deScore,
   privacy: dePrivacy, setup: deSetup, faq: deFaq,
   profile: deProfile, friends: deFriends, history: deHistory, 'my-data': deMyData,
+  'profile-card': deProfileCard, boards: deBoards, 'what-you-share': deWhatYouShare, 'share-cards': deShareCards,
   different: deDifferent, 'first-minute': deFirstMinute, glass: () => glassPage('de'),
 };
 
@@ -55,9 +60,10 @@ writeFileSync(join(DIST, 'assets/css/pulse.css'), css);
 const fontCount = copyDir(join(SITE, 'assets/fonts'), join(DIST, 'assets/fonts'));
 const imgCount = copyDir(join(SITE, 'assets/img'), join(DIST, 'assets/img'));
 const ogCount = copyDir(join(SITE, 'assets/og'), join(DIST, 'assets/og'));
+const shareCount = copyDir(join(SITE, 'assets/share'), join(DIST, 'assets/share'));
 copyDir(join(SITE, 'assets/js'), join(DIST, 'assets/js'));
 
-/* Pages: 22 English + 14 German (36 total, 404 is noindex). */
+/* Pages: 26 English + 18 German (44 total, 404 is noindex). */
 let pageCount = 0;
 for (const page of PAGES) {
   const builder = BUILDERS[page.slug];
@@ -100,7 +106,7 @@ const status = {
   cardSystem: 'Pulse Glass 2',
   next: 'One command slot open (29 of 30)',
   commands: 29,
-  note: `Bot ${CONFIG.botVersion} is live: 29 slash commands, faster cards inside Discord's 3 second window, five written card states, a five-event usage log and the weekly private owner DM "Your three numbers". Site ${CONFIG.siteVersion}: liquid glass, depth shadows, spring motion, a live background and a glass demo page. A release updates status.json; nothing here claims a live connection.`,
+  note: `Bot ${CONFIG.botVersion} is live: 29 slash commands, one profile card with a real Roblox headshot (420x420), full-body avatar, banner from level, streak and best hour, six badge glyphs plus "+N more", seven numbers and a 60 character tagline, two Share PNGs only when pressed (1200x630 and 1080x1350, under 900 KB, footer "Your numbers only.") and three sharing switches in /settings. Site ${CONFIG.siteVersion}: new profile card, friends and boards, what you share and share card gallery pages in English and German. A release updates status.json; nothing here claims a live connection.`,
   siteVersion: `${SITE_VERSION} · static multi-page build`,
   updated: today,
 };
@@ -109,5 +115,5 @@ writeFileSync(join(DIST, 'status.json'), JSON.stringify(status, null, 2) + '\n')
 /* Budget report. */
 const home = readFileSync(join(DIST, 'index.html'));
 const homeGz = gzipSync(home).length + gzipSync(Buffer.from(css)).length + gzipSync(readFileSync(join(DIST, 'assets/js/pulse.js'))).length;
-console.log(`Built ${pageCount} pages (${PAGES.length} English + ${DE_PAGES.length} German) · ${partials.length} CSS partials (${(css.length / 1024).toFixed(1)} KB raw) · ${fontCount} fonts · ${imgCount} images · ${ogCount} OG images`);
+console.log(`Built ${pageCount} pages (${PAGES.length} English + ${DE_PAGES.length} German) · ${partials.length} CSS partials (${(css.length / 1024).toFixed(1)} KB raw) · ${fontCount} fonts · ${imgCount} images · ${ogCount} OG images · ${shareCount} share PNGs`);
 console.log(`Home HTML+CSS+JS gzip: ${(homeGz / 1024).toFixed(1)} KB (budget 200 KB, excluding images)`);

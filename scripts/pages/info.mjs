@@ -10,8 +10,8 @@ const COMPARE_ROWS = [
   ['Roblox actions', 'None. One allowlist, GET-only reads plus one fixed presence POST. No buying, trading, joins, messages or friend adds.', 'Depends on the bot code. Access could reach far beyond reading.'],
   ['Who can use it', 'PULSE 2.1.0 is live for members of the bot’s Discord server with a 16+ gate and 29 slash commands.', 'Whoever the bot owner lets in. Rules vary.'],
   ['AI answers', '/ask is private, sends compact tracked facts only and falls back to a plain data answer. 2.1.0 adds no new AI calls.', 'Depends on the bot. Your data may train or leave to unknown services.'],
-  ['Your data', '/mydata lists what is stored, gives seven privacy switches, exports pulse-data.json and deletes all. Raw sessions capped at 12 months.', 'Often unclear where data lives or how to delete it.'],
-  ['Friends', 'Approved connections only: compare, two 28-day heatmaps and challenges. A friend sees only what you allow; friends-only default.', 'Friend lists and messages could be exposed or used for adds.'],
+  ['Your data', '/mydata lists what is stored, removes your cookie, exports pulse-data.json and deletes all. Three sharing switches live in /settings. Raw sessions capped at 12 months.', 'Often unclear where data lives or how to delete it.'],
+  ['Friends', 'Private by default: nothing is shared until the member turns it on. Friends list, one board with one metric and one window, compare in words, leave with one press.', 'Friend lists and messages could be exposed or used for adds.'],
   ['This website', 'Shows example data only. Never another person’s live Roblox status or play history.', 'Not a website; your data goes to the bot owner.'],
 ];
 
@@ -136,8 +136,8 @@ ${pageHero({
       <article class="info-card holo">
         <span class="tag">Profile + controls</span>
         <h3 class="mt-12">Your own controls</h3>
-        <p>Profile settings, seven privacy switches, connections, session notes, time capsules, alert settings, quiet hours, goals and watchlist live in the state file. A 3-second member cooldown limits how often members can ask for cards.</p>
-        <p class="small muted">Presence polling runs every 60 seconds. There is no message-content logging or chat reading. A profile is friends-only by default.</p>
+        <p>Profile settings, three sharing switches (show headshot, show streak to the server, show tagline), connections, session notes, time capsules, alert settings, quiet hours, goals and watchlist live in the state file. A 3-second member cooldown limits how often members can ask for cards.</p>
+        <p class="small muted">Presence polling runs every 60 seconds. There is no message-content logging or chat reading. Sharing is private by default: no member appears in any list, board or compare until they opt in.</p>
       </article>
     </div>
   </div>
@@ -151,7 +151,7 @@ ${pageHero({
       <div class="grid grid--3 mt-16">
         <div><h3>Example data only</h3><p>Every card, demo, chart and screenshot on this site uses fixed example data with the example player ExamplePlayer. No real Roblox account appears anywhere on the site.</p></div>
         <div><h3>Never another person's live status</h3><p>The site never shows another person's live Roblox status or play history. Live presence stays on your own private card inside Discord, and nowhere else.</p></div>
-        <div><h3>Friends only by default</h3><p>Profile and friend cards use fixed example data. In the bot, a profile is friends-only by default; connections need approval from both sides; a friend sees only what you allow; blocking hides both ways and tells nobody.</p></div>
+        <div><h3>Private by default</h3><p>Profile and friend cards use fixed example data. In the bot, sharing is private by default: nothing is shared until the member turns it on, no member appears in any list, board or compare until they opt in, a hidden number is never inferable, and a hidden member is never counted.</p></div>
       </div>
     </div>
   </div>
@@ -223,7 +223,7 @@ ${pageHero({
     <div class="info-card" id="delete">
       <span class="eyebrow">Your controls · live in 2.1.0</span>
       <h2 id="delete-h" class="mt-8">List, switch, export or delete with /mydata.</h2>
-      <p><b>Live in 2.1.0:</b> /mydata lists what PULSE stores for you, gives seven privacy switches, removes your cookie, exports <span class="mono">pulse-data.json</span> privately and deletes all your data. The cookie is never shown, logged or exported. The 16+ gate applies, and a profile is friends-only by default.</p>
+      <p><b>Live in 2.2.0:</b> /mydata lists what PULSE stores for you, removes your cookie, exports <span class="mono">pulse-data.json</span> privately and deletes all your data. Three sharing switches live in /settings: show headshot, show streak to the server and show tagline. The cookie is never shown, logged or exported. The 16+ gate applies, and sharing is private by default.</p>
       <p><b>Export and delete:</b> the export contains your account, sessions, totals, profile, privacy settings, notes, capsules and connections. Delete all removes every listed item, including the cookie; this cannot be undone.</p>
       <p><b>This website:</b> no cookies, no analytics, no trackers, no external fonts and no contact forms. Fonts are local WOFF2 files. All demo data stays in your browser and is never sent. The site never shows real player data and never another person's live Roblox status or play history.</p>
       <div class="btn-row mt-12">${linkArrow('/my-data', 'Privacy and my data')}${linkArrow('/faq', 'Read the privacy FAQ')}${linkArrow('/compare', 'Compare the designs')}</div>
@@ -299,7 +299,7 @@ ${pageHero({
           <h2>Open /help and look around.</h2>
           <p>The private /help hub has topics for Start here, Rules, Commands, Play tracking, Alerts, Privacy, Overview and What is new. Public Roblox cards work without any cookie: try /trending, /news or /radar first. /profile opens your own PULSE profile, and /collection lists your played games. The Commands topic reads the real registered command list.</p>
           ${chips(['/help', '/trending', '/radar', '/collection'])}
-          <p class="small muted">All examples here use example values. /profile shows your own PULSE profile; it is friends-only by default.</p>
+          <p class="small muted">All examples here use example values. /profile shows your own PULSE profile card; sharing is private by default.</p>
         </div>
         <div class="setup-step__media"><img src="/assets/img/card-profile.webp" alt="Example PULSE profile hero card showing ExamplePlayer, level 18, top 3 games and badges. Example data." width="390" height="520" loading="lazy" decoding="async"><span class="tag tag--ghost">Example profile card · example data</span></div>
       </article>
@@ -367,7 +367,7 @@ ${pageHero({
       <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">↑</span><div class="cmd-tile__body"><h3>/trending</h3><p>Top 10 trending Roblox games, public data, works without a cookie.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Discover</span><span class="tag">Server card</span></div></div></article>
       <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">●</span><div class="cmd-tile__body"><h3>/pulse</h3><p>Your private Pulse Glass 2 hero card with score, band, streak and goal.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--solid">Private</span></div></div></article>
       <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">●●</span><div class="cmd-tile__body"><h3>/friends</h3><p>Private hub: Overview, Leaderboard, Discover, Groups, Requests, compare and challenges.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Profile &amp; friends</span><span class="tag tag--solid">Private</span></div></div></article>
-      <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">✓</span><div class="cmd-tile__body"><h3>/mydata</h3><p>List stored data, set seven privacy switches, remove your cookie, export JSON or delete all.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Profile &amp; friends</span><span class="tag tag--solid">Private</span></div></div></article>
+      <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">✓</span><div class="cmd-tile__body"><h3>/mydata</h3><p>List stored data, remove your cookie, export JSON or delete all.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Profile &amp; friends</span><span class="tag tag--solid">Private</span></div></div></article>
     </div>
   </div>
 </section>
@@ -402,7 +402,7 @@ ${pageHero({
         <h3>${esc(v.title)}</h3>
         <ul class="log-list">${v.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
       </article>`).join('\n      ')}
-      <div class="site-log-note"><b>Site ${SITE_VERSION} · 2026-12-21.</b> Fifth release of the pulse-site: a look, motion and depth pass with one liquid-glass recipe, five depth levels, spring motion, a slow CSS-only live background, pointer tilt on cards and a new “Glass and depth demo” page in English and German (36 pages, 14 German). The bot stays at 2.1.0 with 29 live commands. Earlier site notes: v2.2 added “How PULSE is different” and “Your first minute” with a trust note under every invite. The site is listed separately from bot versions so the two logs never blur.</div>
+      <div class="site-log-note"><b>Site ${SITE_VERSION} · 2026-12-21.</b> Sixth release of pulse-site, for bot 2.2.0: a proper profile card page (real Roblox headshot, full-body avatar, badge strip, tagline, five depth levels), friends and boards (one metric, one window, own weekly change), what you share (one table of three switches) and a share card gallery (1200 × 630 and 1080 × 1350 PNG). 44 pages in English and German, still one glass recipe, five depth levels, one spring set and a CSS-only live background.</div>
     </div>
     <p class="small muted mt-16">Want the details of each command change? <a href="/commands">Search the live command explorer</a> or read the <a href="/roadmap">roadmap</a> for what is next.</p>
   </div>
@@ -474,7 +474,7 @@ ${pageHero({
         <span class="eyebrow">Why PULSE exists</span>
         <h2>Roblox stats without handing over a password.</h2>
         <p>Some Roblox trackers ask for a Roblox password or offer actions that can get an account into trouble. PULSE takes the other path. It reads, it never acts, and it shows the result as a clean card you can read on a phone in seconds.</p>
-        <p>The bot began as a private tracker for one owner. Bot version 2.1.0 is live for members of the bot's Discord server with 29 slash commands and Pulse Glass 2 cards: the PULSE profile with a 720 px Share image, /collection, approved friends, nine history views and /mydata. 2.1.0 adds a reply guard inside Discord's 3 second window, five written card states, a five-event usage log and the weekly private owner note “Your three numbers”. One of Discord's 30 command slots stays open, with no date promised.</p>
+        <p>The bot began as a private tracker for one owner. Bot version 2.1.0 is live for members of the bot's Discord server with 29 slash commands and Pulse Glass 2 cards: the PULSE profile card with a real Roblox headshot and two Share PNGs, /collection, approved friends, nine history views and /mydata. 2.1.0 adds a reply guard inside Discord's 3 second window, five written card states, a five-event usage log and the weekly private owner note “Your three numbers”. One of Discord's 30 command slots stays open, with no date promised.</p>
         <p>There are no fake claims on this site: no invented user numbers, no made-up reviews, no real account data. Every demo uses fixed example data and says so.</p>
       </article>
       <div class="stack" style="gap:14px">
@@ -568,7 +568,7 @@ ${pageHero({
         <div class="status-kv"><span>Card system</span><b data-status="cardSystem">Pulse Glass 2</b><small>Five written states · at most four actions · window in words · 7-day and 28-day average together</small></div>
         <div class="status-kv"><span>Last release</span><b data-status="lastRelease">${CONFIG.botReleaseDate} · v${CONFIG.botVersion}</b><small>New: reply guard and card budgets, five written states, five-event usage log, weekly private owner DM</small></div>
         <div class="status-kv"><span>Open slot</span><b data-status="next">One command slot open (29 of 30)</b><small>No command in build, no date promised</small></div>
-        <div class="status-kv"><span>This site</span><b data-status="siteVersion">${SITE_VERSION} · static multi-page build</b><small>36 pages in English and German · no trackers, no real user data, local WebP images</small></div>
+        <div class="status-kv"><span>This site</span><b data-status="siteVersion">${SITE_VERSION} · static multi-page build</b><small>44 pages in English and German · no trackers, no real user data, local WebP images</small></div>
       </div>
       <p class="status-updated"><b>What this page does not do:</b> it does not ping Discord or Roblox and it holds no uptime percentage. <span data-status="note">A release updates status.json; nothing here claims a live connection.</span></p>
     </div>
@@ -620,7 +620,7 @@ ${pageHero({
         <div class="roadmap-list">
           <div class="roadmap-item"><h3>29 slash commands</h3><p>Play, Pulse Glass 2, progress, stats, discover, Ask AI, Profile and friends, History, owner tools and help. All listed in the command explorer.</p></div>
           <div class="roadmap-item"><h3>2.1.0 · faster and clearer</h3><p>A reply guard inside Discord's 3 second window, hard card budgets, five written card states, a five-event usage log and the weekly private DM “Your three numbers”.</p></div>
-          <div class="roadmap-item"><h3>Profile and Share image</h3><p>Live in 2.1.0: /profile hero card with banner, bio, favourite game, level bar, top 3 games, account age, badges and milestones, one Edit modal and a 720 px Share image.</p></div>
+          <div class="roadmap-item"><h3>Profile and Share image</h3><p>Updated in 2.2.0: /profile is one card with a real Roblox headshot (420 × 420) and full-body avatar, a banner from level, streak and best hour, a badge strip (six glyphs plus “+N more”), seven numbers and a 60 character tagline. Share makes two PNGs only when pressed: 1200 × 630 and 1080 × 1350.</p></div>
           <div class="roadmap-item"><h3>/collection, /friends, /history, /mydata</h3><p>Member-made game categories, a five-part friends hub with compare and challenges, nine history views, and privacy switches, export and delete.</p></div>
           <div class="roadmap-item"><h3>Radar, alerts and weekly recap</h3><p>Live: /radar with four views, /alerts with two alert kinds and quiet hours 23:00–08:00 Berlin, and /recap preview.</p></div>
           <div class="roadmap-item"><h3>Pulse Glass 2 cards</h3><p>/pulse, /timeline, /heatmap, /records, /goals, /streak, /profile, /friends and /history on one shared glass container.</p></div>

@@ -77,7 +77,7 @@ function profileBuilder() {
         </div>
       </div>
     </div>
-    <p class="profile-preview-note"><b>Friends only, example data.</b> This builder sample uses the art deco frame from the site's style set, not a screenshot of the bot card. The real /profile card is drawn on the <a href="/profile">Profile page</a>. Fixed example badges come from the Pulse Core catalogue. There is no live status on the site: PULSE never shows another person's live Roblox status or play history.</p>
+    <p class="profile-preview-note"><b>Example data.</b> This builder sample uses the art deco frame from the site's style set, not a screenshot of the bot card. The real /profile card is drawn on the <a href="/profile">Profile page</a>. Fixed example badges come from the Pulse Core catalogue. There is no live status on the site: PULSE never shows another person's live Roblox status or play history.</p>
   </div>
 </div>
 <script type="application/json" id="profile-data">${JSON.stringify({ achievements: ACHIEVEMENTS.map((a) => ({ id: a.id, name: a.name })) })}</script>`;

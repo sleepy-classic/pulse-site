@@ -1,12 +1,12 @@
 # PULSE website
 
-Public static website for PULSE, the read-only Roblox tracking Discord bot. It has 36 pages (22 English, 14 German), one blue glass design system and no runtime dependencies.
+Public static website for PULSE, the read-only Roblox tracking Discord bot. It has 44 pages (26 English, 18 German), one blue glass design system and no runtime dependencies.
 
 - Production: <https://pulse-li3x7n.freebuff.site>
 - Preview: <https://pulse-li3x7n-preview.freebuff.site>
 - Host: Freebuff Sites (site ID in `site-id.txt`)
 
-Current facts on the site: bot **2.1.0**, **29 live slash commands** (one command slot stays open), **24 achievements**, **26 profile milestones** (8 long-term), site version **v2.3**.
+Current facts on the site: bot **2.2.0**, **29 live slash commands** (one command slot stays open), **24 achievements**, **26 profile milestones** (8 long-term), site version **v2.3**.
 
 ## Pages
 
@@ -30,7 +30,7 @@ Current facts on the site: bot **2.1.0**, **29 live slash commands** (one comman
 | Compare | `/compare` | PULSE 2.1.0 today vs a password-based bot, plus a link to `/different` |
 | Privacy | `/privacy` | Read-only promise, stored data, the cookie vault, usage log and owner note, quiet hours, 16+ rule and the site privacy rules |
 | Setup | `/setup` | Three steps, real invite with permissions 19456 and trust note, sign-in explainer and first-session checklist |
-| Changelog | `/changelog` | Real bot versions, newest first (2.1.0 in plain words, 2.0.0, 1.0.0, 0.13.0, ...), plus the site v2.3 note |
+| Changelog | `/changelog` | Real bot versions, newest first (2.1.0 in plain words, 2.0.0, 1.0.0, 0.13.0, ...), plus the site v2.4 note |
 | FAQ | `/faq` | 24 short answers, with FAQPage structured data |
 | About | `/about` | Who builds PULSE and how this site is made |
 | Status | `/status` | Reads `/status.json` at runtime; falls back to the static text if the fetch fails |
@@ -62,7 +62,7 @@ Needs Node 20 or newer. `npm run build` and `npm run check` use Node built-ins o
 ```sh
 npm install        # only needed for images (sharp) and local QA
 npm run assets     # fetch missing WebP/font files from the live site (use after a clone without binaries)
-npm run build      # writes dist/: 36 pages, CSS, JS, fonts, WebP images, robots.txt, sitemap.xml, status.json
+npm run build      # writes dist/: 44 pages, CSS, JS, fonts, WebP images, robots.txt, sitemap.xml, status.json
 npm run dev        # http://localhost:3000, clean URLs, real 404 status
 npm run check      # static checks; run after npm run build
 npm run images     # converts PNGs in shots/cards, shots/share and shots/og to WebP with sharp
@@ -107,7 +107,7 @@ The site prints no invented user counts, uptime percentages, latency numbers or 
 
 - Local WebP card images: `site/assets/img/card-{pulse,timeline,heatmap,records,radar,profile,ask}.webp` (7 files).
 - Local 720 px profile share images: `site/assets/img/profile-share-720.webp` and `profile-share-720-de.webp`, both rendered at 720x960 and under 600 KB.
-- Local OG images: `site/assets/og/{slug}.webp` (36 files: 22 English + 14 German `de-*`, 1200x630). Every OG image carries "Example data" or "Beispieldaten" text and "PULSE GLASS 2 · LIVE 2.1.0".
+- Local OG images: `site/assets/og/{slug}.webp` (44 files: 26 English + 18 German `de-*`, 1200x630). Every OG image carries "Example data" or "Beispieldaten" text and "PULSE GLASS 2 · LIVE 2.1.0".
 - `scripts/og.mjs` holds the OG card template and the 720 px profile share template. They are rendered in a browser to `shots/og/<slug>.png` and `shots/share/*.png`, and `scripts/images.mjs` converts raw PNGs in `shots/cards/*.png`, `shots/share/*.png` and `shots/og/*.png` to WebP in `site/assets/`. `dist/` is built from `site/`.
 - `npm run assets` downloads any missing card, share, OG or font file from the production URL into `site/assets/`. Use it after a clone that does not include the binary files, then run `npm run build`. The manual workflow `.github/workflows/assets-sync.yml` runs the same script and commits the fetched binary files to `main`.
 - Fonts are local WOFF2 files in `site/assets/fonts/`: Familjen Grotesk and Space Mono (both SIL Open Font License). There are no external font or script requests.
@@ -120,7 +120,7 @@ Home HTML + CSS + JS stays under the 200 KB gzip budget. Images are excluded fro
 ## Structure
 
 ```text
-scripts/build.mjs          Build dist/ (36 pages, CSS concat, assets, robots, sitemap, status.json)
+scripts/build.mjs          Build dist/ (44 pages, CSS concat, assets, robots, sitemap, status.json)
 scripts/fetch-assets.mjs   Fetch missing WebP/font assets from the live site (npm run assets)
 scripts/data.mjs           Page registry (EN + DE), DE_TRANSLATED_KEYS, commands, FAQ, changelog, roadmap, status content
 scripts/ui.mjs             Head/meta/OG, hreflang, header with language switch, footer, invite CTA, ask block, trust note, helpers
@@ -138,7 +138,7 @@ scripts/pages/playground.mjs  Playground and discover
 scripts/pages/info.mjs     Compare, privacy, setup, changelog, FAQ, about, status, roadmap, 404
 scripts/pages/de.mjs       Seven older German pages (/de/, features, commands, score, privacy, setup, faq)
 scripts/dev.mjs            Local static server with clean URLs, real 404 and dev-only /_og, /_share, /_card and /_shot save routes
-scripts/check.mjs          Static checks (36 pages, links, anchors, meta, hreflang, OG files, invite rules, trust notes, card actions, windows, averages, emoji scan, text charts, resources, budget, glass tokens, depth levels, springs, live background, tilt, parallax, screenshots)
+scripts/check.mjs          Static checks (44 pages, links, anchors, meta, hreflang, OG files, invite rules, trust notes, card actions, windows, averages, emoji scan, text charts, resources, budget, glass tokens, depth levels, springs, live background, tilt, parallax, screenshots)
 scripts/images.mjs         PNG to WebP conversion (sharp)
 scripts/qa.mjs             Local Playwright audit (optional)
 site/assets/css/           CSS source partials (concatenated to pulse.css)
@@ -153,7 +153,7 @@ site.config.json           Site URL, GitHub links, real invite URL and permissio
 
 English (22 pages) and German (14 pages). `DE_TRANSLATED_KEYS` in `scripts/data.mjs` lists the keys that have a German page. `DE_PAGES` holds their slugs, paths, meta and OG text. German chrome (navigation, buttons, footer) lives in `DE_CHROME` in `scripts/ui.mjs`; German page copy lives in `scripts/pages/de.mjs`, `scripts/pages/de-social.mjs`, `scripts/pages/different.mjs` and `scripts/pages/glass.mjs`; German command lines, FAQ, achievements, roadmap and record labels live next to their English data. The language switch and `hreflang` tags follow `DE_TRANSLATED_KEYS`, so untranslated English pages send their switch to `/de/`.
 
-## Look and motion (site v2.3)
+## Look and motion (site v2.4)
 
 All tokens live in `site/assets/css/10-glass3.css`. One recipe, one light, one spring set.
 
@@ -173,3 +173,12 @@ All tokens live in `site/assets/css/10-glass3.css`. One recipe, one light, one s
 - **Discord invite screen**: the site links to Discord with permissions 19456; this repo cannot log into Discord to see the consent screen. Check the link in a Discord client after a release.
 - **Local Playwright**: `npm run qa` may fail on minimal Linux machines without browser libraries. Live checks are done in a cloud browser at 390 px on every page; run `npm run qa` on a machine with the needed libraries if you want the local script.
 - **Wrangler**: not installed in this project. Worker routing was verified on the live Freebuff preview and production URLs.
+
+
+## Site v2.4 (bot 2.2.0)
+
+- Four new pages in English and German: `/profile-card`, `/boards`, `/what-you-share`, `/share-cards` (German under `/de/`). 44 pages total: 26 English + 18 German.
+- Bot truth matched: `/profile` is one card (headshot 420 × 420, full-body avatar, banner from level, streak and best hour, badge strip of six glyphs plus "+N more", seven numbers, 60 character tagline). Share makes two PNGs (1200 × 630, 1080 × 1350, under 900 KB, footer "Your numbers only."). Three sharing switches in `/settings`: show headshot (on), show streak to the server (off), show tagline (off).
+- Real example PNGs in `site/assets/share/`, labelled example, real pixel sizes written on the pages.
+- 390 px screenshots of the four new pages (motion on and off) in `screenshots/`: `profile-card-390-motion-on.png`, `profile-card-390-motion-off.png`, `boards-390-motion-on.png`, `boards-390-motion-off.png`, `what-you-share-390-motion-on.png`, `what-you-share-390-motion-off.png`, `share-cards-390-motion-on.png`, `share-cards-390-motion-off.png`.
+- New CSS partial `site/assets/css/11-people.css`: tinted card recipe only, no new backdrop blur.

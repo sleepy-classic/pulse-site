@@ -123,7 +123,7 @@ function deHome() {
       <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Dein PULSE-Profil</h3>
-        <p>Eine Heldenkarte mit Banner, Bio, Lieblingsspiel, Levelbalken, Abzeichen und Meilensteinen, ein Bearbeiten-Formular und ein 720-px-Teilenbild.</p>
+        <p>Eine Karte mit deinem echten Roblox-Headshot (420 × 420) und Ganzkörper-Avatar, ein Banner aus Level, Serie und bester Stunde, eine Abzeichen-Leiste mit sechs Symbolen plus „+N mehr“, sieben Zahlen und eine Tagline bis 60 Zeichen. Teilen erzeugt zwei PNGs nur auf Knopfdruck.</p>
         <a class="feature-tile__link" href="/de/profile">Profilseite öffnen <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
@@ -141,7 +141,7 @@ function deHome() {
       <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Meine Daten und Schalter</h3>
-        <p>/mydata listet, was gespeichert ist, gibt sieben Datenschutz-Schalter, entfernt dein Cookie und exportiert oder löscht deine Daten.</p>
+        <p>/mydata listet, was gespeichert ist, entfernt dein Cookie und exportiert oder löscht deine Daten. Drei Teilen-Schalter liegen in /settings.</p>
         <a class="feature-tile__link" href="/de/my-data">Datenschutz und meine Daten <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow" id="new-here">
@@ -231,8 +231,8 @@ function deHome() {
   <div class="dots-edge dots-edge--bottom" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Errungenschaften · live in 2.1.0</span><h2 id="ach-title">24 Abzeichen. 26 Profil-Meilensteine.</h2></div>
-      <div class="section-head__more"><p class="lead">Der Befehl /achievements zeigt einen Katalog von 24 Abzeichen, und /profile ergänzt 26 Profil-Meilensteine, davon 8 langfristige. Alle kommen nur aus gespeicherten gezählten Sitzungen. Hier siehst du acht Beispiel-Abzeichen.</p><span class="example-tag">8 von 24 · Beispieldaten</span></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Errungenschaften · live in 2.1.0</span><h2 id="ach-title">24 Abzeichen aus echten Sitzungen.</h2></div>
+      <div class="section-head__more"><p class="lead">Der Befehl /achievements zeigt einen Katalog von 24 Abzeichen aus gespeicherten gezählten Sitzungen. Alle kommen nur aus gespeicherten gezählten Sitzungen. Hier siehst du acht Beispiel-Abzeichen.</p><span class="example-tag">8 von 24 · Beispieldaten</span></div>
     </div>
     <div class="pixel-strip reveal-group">
       ${ACHIEVEMENTS.slice(0, 8).map((a) => `<article class="pixel-badge"><span class="pixel-art" aria-hidden="true">${pixelSvg(a.pattern)}</span><div><h3>${esc(a.nameDe || a.name)}</h3><p>${esc(a.descDe || a.desc)}</p><span class="pixel-badge__meta">${esc(a.targetDe || a.target)}</span></div></article>`).join('\n      ')}
@@ -285,7 +285,7 @@ function deHome() {
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.1.0 · jetzt live</span><h2 id="two-title">Profil, Freunde und Verlauf sind live.</h2></div>
-      <div class="section-head__more"><p class="lead">Version 2.1.0 bringt /profile, /collection, /friends, /history und /mydata: 29 Slash-Befehle sind live. Verbindungen brauchen die Zustimmung beider Seiten; ein Freund sieht nur, was du erlaubst; ein Profil ist standardmäßig nur für Freunde sichtbar. Die Karten unten sind klar als Beispiele markiert.</p><a class="link-arrow" href="/de/profile">Profilseite öffnen <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="section-head__more"><p class="lead">Version 2.2.0 bringt /profile, /collection, /friends, /history und /mydata: 29 Slash-Befehle sind live, mit neuer Profilkarte und zwei Teilen-PNGs. Teilen ist standardmäßig privat: nichts wird geteilt, bis das Mitglied es einschaltet. Die Karten unten sind klar als Beispiele markiert.</p><a class="link-arrow" href="/de/profile">Profilseite öffnen <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
       <article class="wrapped-card holo reveal" aria-label="Beispiel-Wrapped-Karte, live in 2.1.0, Beispieldaten">
@@ -307,7 +307,7 @@ function deHome() {
         <div style="padding:8px;display:grid;gap:12px">
           <div class="tag-row" style="justify-content:space-between"><span class="eyebrow">Freunde · live in 2.1.0</span><span class="tag">Nur für Freunde, Beispieldaten</span></div>
           ${[['Beispiel-Freund A', 'A', 'Level 18 · Harbor Builder', '4h 20m diese Woche'], ['Beispiel-Freund B', 'B', 'Level 9 · Neon Obby Rush', '7 Tage Serie'], ['Beispiel-Freund C', 'C', 'Level 14 · Skyforge Tycoon', 'Score 71']].map(([name, ini, meta, stat]) => `<div class="friend-card"><div class="friend-card__top"><span class="avatar-disc" aria-hidden="true">${ini}</span><div><h4>${esc(name)}</h4><span class="friend-card__meta">${esc(meta)}</span></div></div><p>${esc(stat)} · in diesem Beispiel mit dir geteilt</p></div>`).join('')}
-          <p class="small muted">Nur für Freunde, Beispieldaten. Verbindungen brauchen die Zustimmung beider Seiten; ein Freund sieht nur, was du erlaubst; Blockieren versteckt in beide Richtungen und sagt niemandem etwas. Kein Live-Status auf der Website: PULSE zeigt nie den Live-Status oder Spielverlauf einer anderen Person.</p>
+          <p class="small muted">Beispieldaten. Teilen ist standardmäßig privat: nichts wird geteilt, bis das Mitglied es einschaltet; nur zugestimmte Freunde erscheinen. Kein Live-Status auf der Website: PULSE zeigt nie den Live-Status oder Spielverlauf einer anderen Person.</p>
         </div>
       </div>
     </div>
@@ -363,7 +363,7 @@ const DE_SHOTS = [
     id: 'ask-profile', glyph: '›', tag: 'KI fragen + Profil · live in 2.1.0',
     title: 'Frag deine eigenen Fakten. Sieh dein PULSE-Profil.',
     text: '/ask ist ein privater KI-Chat, der nur aus deinen verfolgten Fakten antwortet. Er versucht NVIDIA, dann Gemini, dann einen kostenlosen öffentlichen Endpunkt und fällt auf eine einfache Datenantwort zurück. /profile ist jetzt dein PULSE-Profil: eine Heldenkarte mit Banner, Bio, Lieblingsspiel, Levelbalken, Abzeichen und Meilensteinen, ein Bearbeiten-Formular und ein 720-px-Teilenbild. /collection sortiert deine gespielten Spiele in selbst gemachte Kategorien.',
-    points: ['KI-Anfragen enthalten nie das Cookie, Tokens, Dateipfade oder andere Mitglieder.', 'Gleiche Fragen werden 10 Minuten zwischengespeichert.', 'Profile sind standardmäßig nur für Freunde sichtbar; das Teilen-Bild enthält kein Cookie und keine E-Mail.'],
+    points: ['KI-Anfragen enthalten nie das Cookie, Tokens, Dateipfade oder andere Mitglieder.', 'Gleiche Fragen werden 10 Minuten zwischengespeichert.', 'Teilen ist standardmäßig privat; drei Schalter liegen in /settings, und die Teilen-Bilder enthalten kein Cookie und keine E-Mail.'],
     images: [['/assets/img/card-ask.webp', 'Beispielkarte /ask mit Beispielfrage und klarer Beispielantwort. Beispieldaten.'], ['/assets/img/card-profile.webp', 'Beispielhafte PULSE-Profil-Heldenkarte mit ExamplePlayer, Level 18, Top 3 Spielen und Abzeichen. Beispieldaten.']],
     links: [['/discover#ask', 'Sechs Beispielantworten lesen'], ['/de/profile', 'Profilseite öffnen']],
   },
@@ -438,11 +438,11 @@ ${pageHero({
       <div class="section-head__more"><p class="lead">Vier neue Slash-Befehle und ein volles Profil: 29 von 30 Befehlsplätzen sind jetzt live. Jede Karte unten ist gezeichnetes HTML mit festen Beispieldaten, direkt auf der Karte markiert.</p><span class="example-tag">Beispieldaten</span></div>
     </div>
     <div class="grid grid--3 reveal-group">
-      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">■</span><span class="tag">Jetzt live</span></div><h3 class="mt-12">/profile</h3><p>Deine Heldenkarte: Banner, Name, Bio, angeheftetes Lieblingsspiel, Levelbalken, Top 3 Spiele, Kontoalter, Abzeichen und Meilensteine. Ein Bearbeiten-Formular und ein 720-px-Teilenbild.</p><div class="mt-12">${linkArrow('/de/profile', 'Profilseite öffnen')}</div></article>
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">■</span><span class="tag">Jetzt live</span></div><h3 class="mt-12">/profile</h3><p>Eine Karte mit deinem echten Roblox-Headshot (420 × 420) und Ganzkörper-Avatar, ein Banner aus Level, Serie und bester Stunde, eine Abzeichen-Leiste (sechs Symbole plus „+N mehr“), sieben Zahlen und eine Tagline bis 60 Zeichen. Teilen erzeugt zwei PNGs nur auf Knopfdruck.</p><div class="mt-12">${linkArrow('/de/profile', 'Profilseite öffnen')}</div></article>
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">▤</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/collection</h3><p>Alle gespielten Spiele an einem Ort, sortiert in Kategorien, die du selbst machst. Kategorien hinzufügen, umbenennen, verschieben und entfernen; der leere Zustand sagt, wie du startest.</p><div class="mt-12">${deChips(['/collection'])}</div></article>
-      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●●</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/friends</h3><p>Überblick, Rangliste, Entdecken, Gruppen, Anfragen, eine Vergleichskarte mit zwei 28-Tage-Heatmaps und Herausforderungen. Verbindungen brauchen die Zustimmung beider Seiten.</p><div class="mt-12">${linkArrow('/de/friends', 'Freunde-Seite öffnen')}</div></article>
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●●</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/friends</h3><p>Nichts wird geteilt, bis das Mitglied es einschaltet. Freundesliste, ein Board mit einem Wert über ein Zeitfenster („verfolgte Tage, letzte 7 Tage“), jeder Rang mit eigener Änderung gegen letzte Woche, eine Vergleichszeile in Worten und ein Verlassen-Knopf ohne Begründung.</p><div class="mt-12">${linkArrow('/de/friends', 'Freunde-Seite öffnen')}</div></article>
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">≡</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/history</h3><p>Neun Ansichten: Sitzungen, Sitzungsnotizen, Zeitkapseln, Sitzungs-DNA, PULSE-Epochen, Paar-Finder, Rätselwert, Rotationsrad und Kalender.</p><div class="mt-12">${linkArrow('/de/history', 'Verlaufsseite öffnen')}</div></article>
-      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/mydata</h3><p>Liste, was PULSE speichert, setze sieben Datenschutz-Schalter, entferne dein Cookie, exportiere pulse-data.json oder lösche alles. Standardmäßig nur für Freunde.</p><div class="mt-12">${linkArrow('/de/my-data', 'Datenschutz und meine Daten')}</div></article>
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/mydata</h3><p>Gespeicherte Daten auflisten, Cookie entfernen, pulse-data.json exportieren oder alles löschen. Drei Teilen-Schalter liegen in /settings; eine verborgene Zahl ist nie aus einer anderen ableitbar.</p><div class="mt-12">${linkArrow('/de/my-data', 'Datenschutz und meine Daten')}</div></article>
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">↑</span><span class="tag">Keine neuen KI-Aufrufe</span></div><h3 class="mt-12">Weiter nur Lesen</h3><p>Kein Kaufen, Handeln, Roblox-Beitritt, keine Roblox-Nachrichten und keine Roblox-Freundschaftsanfragen. Keine Vorhersagen künftiger Spielzeit. PULSE 2.1.0 bringt keine neuen KI-Aufrufe.</p><div class="mt-12">${linkArrow('/de/privacy', 'Versprechen lesen')}</div></article>
     </div>
     <div class="wall-grid wall-grid--cards reveal-group mt-24" aria-label="Sechs Beispielkarten aus 2.1.0, alle Beispieldaten">
@@ -758,8 +758,8 @@ ${pageHero({
       <article class="info-card holo">
         <span class="tag">Profil + Kontrollen</span>
         <h3 class="mt-12">Deine eigenen Kontrollen</h3>
-        <p>Profileinstellungen, sieben Datenschutz-Schalter, Verbindungen, Sitzungsnotizen, Zeitkapseln, Alarmeinstellungen, Ruhezeiten, Ziele und Beobachtungsliste liegen in der Zustandsdatei. Eine Abklingzeit von 3 Sekunden für Mitglieder begrenzt, wie oft Karten angefragt werden.</p>
-        <p class="small muted">Die Präsenzabfrage läuft alle 60 Sekunden. Es gibt kein Loggen von Nachrichteninhalten und kein Mitlesen von Chats. Ein Profil ist standardmäßig nur für Freunde sichtbar.</p>
+        <p>Profilkarte, drei Teilen-Schalter (Headshot zeigen, Serie an den Server zeigen, Tagline zeigen), Verbindungen, Sitzungsnotizen, Zeitkapseln, Alarmeinstellungen, Ruhezeiten, Ziele und Beobachtungsliste liegen in der Zustandsdatei. Eine Abklingzeit von 3 Sekunden für Mitglieder begrenzt, wie oft Karten angefragt werden.</p>
+        <p class="small muted">Die Präsenzabfrage läuft alle 60 Sekunden. Es gibt kein Loggen von Nachrichteninhalten und kein Mitlesen von Chats. Teilen ist standardmäßig privat: nichts wird geteilt, bis das Mitglied es einschaltet.</p>
       </article>
     </div>
   </div>
@@ -773,7 +773,7 @@ ${pageHero({
       <div class="grid grid--3 mt-16">
         <div><h3>Nur Beispieldaten</h3><p>Jede Karte, jede Demo, jedes Diagramm und jeder Screenshot auf dieser Website nutzt feste Beispieldaten mit dem Beispielspieler ExamplePlayer. Kein echtes Roblox-Konto erscheint irgendwo auf der Website.</p></div>
         <div><h3>Nie der Live-Status einer anderen Person</h3><p>Die Website zeigt nie den Live-Status oder Spielverlauf einer anderen Person. Live-Präsenz bleibt auf deiner eigenen privaten Karte in Discord und nirgends sonst.</p></div>
-        <div><h3>Standardmäßig nur für Freunde</h3><p>Profil- und Freundeskarten nutzen feste Beispieldaten. Im Bot ist ein Profil standardmäßig nur für Freunde sichtbar; Verbindungen brauchen die Zustimmung beider Seiten; ein Freund sieht nur, was du erlaubst; Blockieren versteckt in beide Richtungen und sagt niemandem etwas.</p></div>
+        <div><h3>Standardmäßig privat</h3><p>Profil- und Freundeskarten nutzen feste Beispieldaten. Im Bot ist Teilen standardmäßig privat: kein Mitglied erscheint in einer Liste, einem Board oder einem Vergleich, bis es zustimmt; ein verborgener Wert ist nie ableitbar, und ein verborgenes Mitglied wird nie gezählt.</p></div>
       </div>
     </div>
   </div>
@@ -845,7 +845,7 @@ ${pageHero({
     <div class="info-card" id="delete">
       <span class="eyebrow">Deine Kontrolle · live in 2.1.0</span>
       <h2 id="delete-h" class="mt-8">Auflisten, schalten, exportieren oder löschen mit /mydata.</h2>
-      <p><b>Live in 2.1.0:</b> /mydata listet, was PULSE für dich speichert, gibt sieben Datenschutz-Schalter, entfernt dein Cookie, exportiert <span class="mono">pulse-data.json</span> privat und löscht alle deine Daten. Das Cookie wird nie gezeigt, protokolliert oder exportiert. Die 16+-Prüfung gilt, und ein Profil ist standardmäßig nur für Freunde sichtbar.</p>
+      <p><b>Live in 2.1.0:</b> /mydata listet, was PULSE für dich speichert, entfernt dein Cookie, exportiert <span class="mono">pulse-data.json</span> privat und löscht alle deine Daten. Das Cookie wird nie gezeigt, protokolliert oder exportiert. Die 16+-Prüfung gilt. Teilen ist standardmäßig privat: kein Mitglied erscheint in einer Liste, einem Board oder einem Vergleich, bis es zustimmt.</p>
       <p><b>Export und Löschen:</b> Der Export enthält Konto, Sitzungen, Summen, Profil, Datenschutz-Einstellungen, Notizen, Kapseln und Verbindungen. Alles löschen entfernt jeden genannten Eintrag, auch das Cookie; das kann nicht rückgängig gemacht werden.</p>
       <p><b>Diese Website:</b> keine Cookies, keine Analyse, keine Tracker, keine externen Schriften und keine Kontaktformulare. Schriften sind lokale WOFF2-Dateien. Alle Demo-Daten bleiben in deinem Browser und werden nie gesendet. Die Website zeigt nie echte Spielerdaten und nie den Live-Status oder Spielverlauf einer anderen Person.</p>
       <div class="btn-row mt-12">${linkArrow('/de/my-data', 'Datenschutz und meine Daten')}${linkArrow('/de/faq', 'Datenschutz-FAQ lesen')}${linkArrow('/compare', 'Designs vergleichen')}</div>
@@ -921,7 +921,7 @@ ${pageHero({
           <h2>Öffne /help und sieh dich um.</h2>
           <p>Der private /help-Hub hat Themen für Start, Regeln, Befehle, Spielzeit, Alarme, Datenschutz, Überblick und Neuigkeiten. Öffentliche Roblox-Karten gehen ohne Cookie: Probiere zuerst /trending, /news oder /radar. /profile öffnet dein eigenes PULSE-Profil, und /collection listet deine gespielten Spiele. Das Thema Befehle liest die echte registrierte Befehlsliste.</p>
           ${deChips(['/help', '/trending', '/radar', '/collection'])}
-          <p class="small muted">Alle Beispiele hier nutzen Beispielwerte. /profile zeigt dein eigenes PULSE-Profil; es ist standardmäßig nur für Freunde sichtbar.</p>
+          <p class="small muted">Alle Beispiele hier nutzen Beispielwerte. /profile zeigt deine eigene PULSE-Profilkarte; Teilen ist standardmäßig privat.</p>
         </div>
         <div class="setup-step__media"><img src="/assets/img/card-profile.webp" alt="Beispielhafte PULSE-Profil-Heldenkarte mit ExamplePlayer, Level 18, Top 3 Spielen und Abzeichen. Beispieldaten." width="390" height="520" loading="lazy" decoding="async"><span class="tag tag--ghost">Beispiel-Profilkarte · Beispieldaten</span></div>
       </article>
@@ -989,7 +989,7 @@ ${pageHero({
       <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">↑</span><div class="cmd-tile__body"><h3>/trending</h3><p>Top 10 trendende Roblox-Spiele, öffentliche Daten, geht ohne Cookie.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Entdecken</span><span class="tag">Server-Karte</span></div></div></article>
       <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">●</span><div class="cmd-tile__body"><h3>/pulse</h3><p>Deine private Pulse-Glass-2-Hauptkarte mit Score, Band, Serie und Ziel.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--solid">Privat</span></div></div></article>
       <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">●●</span><div class="cmd-tile__body"><h3>/friends</h3><p>Privater Hub: Überblick, Rangliste, Entdecken, Gruppen, Anfragen, Vergleich und Herausforderungen.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Profil &amp; Freunde</span><span class="tag tag--solid">Privat</span></div></div></article>
-      <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">✓</span><div class="cmd-tile__body"><h3>/mydata</h3><p>Gespeicherte Daten auflisten, sieben Datenschutz-Schalter, Cookie entfernen, JSON exportieren oder alles löschen.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Profil &amp; Freunde</span><span class="tag tag--solid">Privat</span></div></div></article>
+      <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">✓</span><div class="cmd-tile__body"><h3>/mydata</h3><p>Gespeicherte Daten auflisten, Cookie entfernen, JSON exportieren oder alles löschen; drei Teilen-Schalter liegen in /settings.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Profil &amp; Freunde</span><span class="tag tag--solid">Privat</span></div></div></article>
     </div>
   </div>
 </section>

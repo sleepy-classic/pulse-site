@@ -163,11 +163,11 @@ ${pageHero({
       <div class="split-demo__side">
         <ul class="clean-list clean-list--arrow">
           ${de ? `
-          <li><b>Deine eigenen Zahlen.</b> ${COMMANDS.length} Live-Befehle lesen nur dein verfolgtes Konto. Ein Profil ist standardmäßig nur für Freunde sichtbar.</li>
+          <li><b>Deine eigenen Zahlen.</b> ${COMMANDS.length} Live-Befehle lesen nur dein verfolgtes Konto. Teilen ist standardmäßig privat: nichts wird geteilt, bis das Mitglied es einschaltet.</li>
           <li><b>Zeitfenster in Worten.</b> Jede Trend- oder Diagrammkarte sagt „letzte 7 Tage“, „letzte 28 Tage“ oder „letzte 8 Wochen“.</li>
           <li><b>Durchschnitte zusammen.</b> Wo ein Durchschnitt erscheint, stehen der 7-Tage- und der 28-Tage-Durchschnitt beieinander: 43 min und 41 min pro Tag im Beispiel.</li>
           <li><b>Höchstens vier Aktionen.</b> Lange Karten zeigen höchstens vier Aktionen: Aktualisieren, Diagramm, Überblick, Fenster.</li>` : `
-          <li><b>Your own numbers.</b> ${COMMANDS.length} live commands read only your tracked account. A profile is friends-only by default.</li>
+          <li><b>Your own numbers.</b> ${COMMANDS.length} live commands read only your tracked account. Sharing is private by default: nothing is shared until the member turns it on.</li>
           <li><b>Windows in words.</b> Every trend or chart card says “last 7 days”, “last 28 days” or “last 8 weeks”.</li>
           <li><b>Averages together.</b> Where an average appears, the 7-day and 28-day average sit side by side: 43 min and 41 min per day in the example.</li>
           <li><b>At most four actions.</b> Long cards show at most four actions: Refresh, Chart, Overview, Window.</li>`}
@@ -218,7 +218,7 @@ ${pageHero({
           <li>${linkArrow(href('first-minute'), de ? 'Deine erste Minute' : 'Your first minute')} ${de ? '– Begrüßung, ein Knopf, erste Karte.' : '– welcome, one button, first card.'}</li>
           <li>${linkArrow('/compare', de ? 'Vergleich mit Passwort-Bots' : 'Compare with password bots')} ${de ? '– der Unterschied zu Bots, die ein Passwort verlangen.' : '– the difference from bots that ask for a password.'}</li>
           <li>${linkArrow(href('privacy'), de ? 'Datenschutz und Nur-Lese-Versprechen' : 'Privacy and the read-only promise')} ${de ? '– was gespeichert wird und was nie passiert.' : '– what is stored and what never happens.'}</li>
-          <li>${linkArrow(href('my-data'), de ? 'Meine Daten' : 'My data')} ${de ? '– sieben Schalter, Export und Löschen.' : '– seven switches, export and delete.'}</li>
+          <li>${linkArrow(href('my-data'), de ? 'Meine Daten' : 'My data')} ${de ? '– drei Teilen-Schalter, Export und Löschen.' : '– three sharing switches, export and delete.'}</li>
         </ul>
       </div>
       <div class="info-card">

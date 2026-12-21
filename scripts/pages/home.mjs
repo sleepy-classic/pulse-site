@@ -196,16 +196,16 @@ export function homePage() {
         <a class="feature-tile__link" href="/discover#radar">See radar picks <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">Live in 2.1.0</span></div>
-        <h3>Your PULSE profile</h3>
-        <p>A hero card with banner, bio, favourite game, level bar, badges and milestones, one Edit modal and a 720 px Share image.</p>
-        <a class="feature-tile__link" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">Updated in 2.2.0</span></div>
+        <h3>Your PULSE profile card</h3>
+        <p>One card with your real Roblox headshot (420 × 420) and full-body avatar, a banner from level, streak and best hour, a badge strip of six glyphs plus “+N more”, seven numbers and a 60 character tagline. Share makes two PNGs only when pressed.</p>
+        <a class="feature-tile__link" href="/profile-card">Open the profile card <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●●</span><span class="tag">Live in 2.1.0</span></div>
-        <h3>Friends and compare</h3>
-        <p>Approved connections, a five-part hub, two 28-day heatmaps and challenges built from real past stats.</p>
-        <a class="feature-tile__link" href="/friends">See how friends work <span class="arr" aria-hidden="true">→</span></a>
+        <h3>Friends and boards</h3>
+        <p>Private by default. Nothing is shared until the member turns it on: friends list, one board with one metric over one window, a compare row in words and leave with one press.</p>
+        <a class="feature-tile__link" href="/boards">See friends and boards <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">≡</span><span class="tag">Live in 2.1.0</span></div>
@@ -215,9 +215,9 @@ export function homePage() {
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">Live in 2.1.0</span></div>
-        <h3>My data and switches</h3>
-        <p>/mydata lists what is stored, gives seven privacy switches, removes your cookie and exports or deletes your data.</p>
-        <a class="feature-tile__link" href="/my-data">See privacy and my data <span class="arr" aria-hidden="true">→</span></a>
+        <h3>My data and sharing switches</h3>
+        <p>/mydata lists what is stored, removes your cookie and exports or deletes your data. Three sharing switches live in /settings, one per shared thing.</p>
+        <a class="feature-tile__link" href="/what-you-share">See what you share <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow" id="new-here">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Live in 2.1.0</span></div>
@@ -307,8 +307,8 @@ export function homePage() {
   <div class="dots-edge dots-edge--bottom" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Achievements · live in 2.1.0</span><h2 id="ach-title">24 badges. 26 profile milestones.</h2></div>
-      <div class="section-head__more"><p class="lead">The /achievements command shows a 24-badge catalogue, and /profile adds 26 profile milestones, 8 of them long-term. Every one comes from stored counted sessions only. Eight example badges are shown here.</p><span class="example-tag">8 of 24 shown · example data</span></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Achievements · live in 2.1.0</span><h2 id="ach-title">24 badges from real sessions.</h2></div>
+      <div class="section-head__more"><p class="lead">The /achievements command shows a 24-badge catalogue from stored counted sessions. Every one comes from stored counted sessions only. Eight example badges are shown here.</p><span class="example-tag">8 of 24 shown · example data</span></div>
     </div>
     <div class="pixel-strip reveal-group">
       ${ACHIEVEMENTS.slice(0, 8).map((a) => `<article class="pixel-badge"><span class="pixel-art" aria-hidden="true">${pixelSvg(a.pattern)}</span><div><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p><span class="pixel-badge__meta">${esc(a.target)}</span></div></article>`).join('\n      ')}
@@ -361,7 +361,7 @@ export function homePage() {
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.1.0 · live now</span><h2 id="two-title">Profile, friends and history are live.</h2></div>
-      <div class="section-head__more"><p class="lead">PULSE 2.1.0 keeps /profile, /collection, /friends, /history and /mydata: 29 slash commands live, now with faster cards inside Discord's 3 second window, five written card states and a private weekly note for the owner. Connections need approval from both sides; a friend sees only what you allow; a profile is friends-only by default. The cards below are clearly marked examples.</p><a class="link-arrow" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="section-head__more"><p class="lead">PULSE 2.2.0 keeps /profile, /collection, /friends, /history and /mydata: 29 slash commands live, with faster cards inside Discord's 3 second window, five written card states, a private weekly note for the owner and a new profile card with two Share PNGs. Sharing is private by default: nothing is shared until the member turns it on. The cards below are clearly marked examples.</p><a class="link-arrow" href="/profile">Open the profile page <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
       <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, live in 2.1.0, example data">
@@ -381,9 +381,9 @@ export function homePage() {
       <div class="profile-frame friends-frame reveal" aria-label="Friends sample cards, live in 2.1.0, example data">
         <span class="deco-corner deco-corner--tl" aria-hidden="true"></span><span class="deco-corner deco-corner--tr" aria-hidden="true"></span><span class="deco-corner deco-corner--bl" aria-hidden="true"></span><span class="deco-corner deco-corner--br" aria-hidden="true"></span>
         <div style="padding:8px;display:grid;gap:12px">
-          <div class="tag-row" style="justify-content:space-between"><span class="eyebrow">Friends · live in 2.1.0</span><span class="tag">Friends only, example data</span></div>
+          <div class="tag-row" style="justify-content:space-between"><span class="eyebrow">Friends · updated in 2.2.0</span><span class="tag">Private by default, example data</span></div>
           ${[['Example friend A', 'A', 'Level 18 · Harbor Builder', '4h 20m this week'], ['Example friend B', 'B', 'Level 9 · Neon Obby Rush', '7-day streak'], ['Example friend C', 'C', 'Level 14 · Skyforge Tycoon', 'Score 71']].map(([name, ini, meta, stat]) => `<div class="friend-card"><div class="friend-card__top"><span class="avatar-disc" aria-hidden="true">${ini}</span><div><h4>${esc(name)}</h4><span class="friend-card__meta">${esc(meta)}</span></div></div><p>${esc(stat)} · shared with you in this example</p></div>`).join('')}
-          <p class="small muted">Friends only, example data. Connections need approval from both sides; a friend sees only what you allow; blocking hides both ways and tells nobody. No live status on the site: PULSE never shows another person's live Roblox status or play history.</p>
+          <p class="small muted">Private by default, example data. Nothing is shared until the member turns it on; only opted-in friends appear, and a hidden member never appears in a board or a count. No live status on the site: PULSE never shows another person's live Roblox status or play history.</p>
         </div>
       </div>
     </div>

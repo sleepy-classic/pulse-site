@@ -1,8 +1,9 @@
-/* PULSE 2.1.0 drawn cards and examples (profile, friends, history, my data, collection).
+/* PULSE 2.2.0 drawn cards and examples (profile, friends/boards, my data, collection, history).
    Every value is fixed example data and every card says so on its face.
-   Text charts use blocks and braille only, at most 32 cells wide, a blank for a gap,
-   a thin mark for zero, a scale line under every heatmap and a time range under every chart. */
-import { esc, att } from './ui.mjs';
+   Bot 2.2.0 truth: one profile card with headshot (420x420), full-body avatar, banner from level, streak
+   and best hour, badge strip (6 glyphs + "+N more"), seven numbers and a 60 character tagline. Three
+   sharing switches in /settings. Share makes two PNGs only when pressed. */
+import { esc } from './ui.mjs';
 import { gActions } from './cards3.mjs';
 
 export const EXAMPLE_DATE = { iso: '2026-12-20', en: '20 Dec 2026', de: '20. Dez. 2026' };
@@ -22,38 +23,28 @@ const HEAT_B = [0, 1, 2, 1, 0, -1, 0, 2, 3, 4, 3, 1, 0, 1, 2, 3, 4, 2, 1, 0, -1,
 const heatText = (arr) => arr.map((v) => (v < 0 ? ' ' : v === 0 ? '·' : v === 1 ? '░' : v === 2 ? '▒' : v === 3 ? '▓' : '█')).join('');
 export const HEAT_28 = { a: heatText(HEAT_A), b: heatText(HEAT_B) };
 
-const SCALE_EN = 'Scale: · zero  ░ light  ▒ steady  ▓ high  █ peak  (blank = gap)';
-const SCALE_DE = 'Skala: · null  ░ leicht  ▒ mittel  ▓ hoch  █ Spitze  (leer = Lücke)';
-const RANGE_EN = `Last 28 days · ${tt('2026-11-23', '23 Nov 2026')} – ${tt('2026-12-20', '20 Dec 2026')}`;
-const RANGE_DE = `Letzte 28 Tage · ${tt('2026-11-23', '23. Nov. 2026')} – ${tt('2026-12-20', '20. Dez. 2026')}`;
-
 /* ------------------------------------------------------------------ */
 /* Shared example data (all example data)                              */
 /* ------------------------------------------------------------------ */
 export const PROFILE_HERO = {
   name: 'ExamplePlayer',
-  bio: 'Evening builder. Mostly tycoons, sometimes a quick obby.',
-  bioLen: 55,
+  initials: 'EP',
+  tagline: 'Evening builder. Tycoons first, then one quick obby.',
+  taglineLen: 52,
+  taglineMax: 60,
   favourite: 'Harbor Builder',
   level: 18,
-  levelPct: 68,
-  xp: '2,040 / 3,000 XP',
-  top3: [
-    { name: 'Harbor Builder', minutes: 560, share: 58 },
-    { name: 'Skyforge Tycoon', minutes: 305, share: 32 },
-    { name: 'Neon Obby Rush', minutes: 155, share: 16 },
-  ],
-  accountAge: { en: '2 y 4 m', de: '2 J. 4 M.' },
-  accountSince: '2024-08-12',
-  accountSinceLabel: { en: '12 Aug 2024', de: '12. Aug. 2024' },
+  score: 77,
+  hours: '42 h 15 m',
+  streak: 12,
+  bestDay: { en: 'Sat 20 Dec · 3 h 10 m', de: 'Sa 20. Dez. · 3 h 10 m' },
+  firstDay: { iso: '2026-11-01', en: '1 Nov 2026', de: '1. Nov. 2026' },
+  bestHour: '20:00',
+  badges: ['First Hour', 'Seven-Day Streak', 'Long Session', 'Ten Hours', 'Game Explorer', 'Early Bird'],
+  badgesDe: ['Erste Stunde', 'Sieben-Tage-Serie', 'Lange Sitzung', 'Zehn Stunden', 'Spiele-Entdecker', 'Früher Vogel'],
+  badgeGlyphs: ['✓', '▦', '▲', '●', '◊', '■'],
+  more: 5,
   sessions: 86,
-  longestMin: 108,
-  topDay: { en: 'Saturday', de: 'Samstag' },
-  topHour: '20:00',
-  badges: ['First Hour', 'Seven-Day Streak', 'Longest Session', 'Ten Hours'],
-  badgesDe: ['Erste Stunde', 'Sieben-Tage-Serie', 'Lange Sitzung', 'Zehn Stunden'],
-  milestones: { en: '9 of 26 reached', de: '9 von 26 erreicht' },
-  milestoneChips: { en: ['First week', '50 sessions', '10 h counted'], de: ['Erste Woche', '50 Sitzungen', '10 h gezählt'] },
 };
 
 export const COLLECTION = [
@@ -66,44 +57,17 @@ export const MYDATA_ROWS = [
   { label: { en: 'Linked Roblox account', de: 'Verknüpftes Roblox-Konto' }, value: { en: 'ExamplePlayer · linked', de: 'ExamplePlayer · verknüpft' } },
   { label: { en: 'Cookie', de: 'Cookie' }, value: { en: 'Encrypted vault · AES-256-GCM', de: 'Verschlüsselter Tresor · AES-256-GCM' } },
   { label: { en: 'Play sessions', de: 'Spielsitzungen' }, value: { en: '86 counted', de: '86 gezählt' } },
-  { label: { en: 'Profile settings', de: 'Profil-Einstellungen' }, value: { en: 'Bio · favourite · banner · theme', de: 'Bio · Lieblingsspiel · Banner · Thema' } },
+  { label: { en: 'Profile settings', de: 'Profil-Einstellungen' }, value: { en: 'Tagline · three sharing switches', de: 'Tagline · drei Teilen-Schalter' } },
   { label: { en: 'Connections', de: 'Verbindungen' }, value: { en: '3 approved friends', de: '3 freigegebene Freunde' } },
   { label: { en: 'Notes and capsules', de: 'Notizen und Kapseln' }, value: { en: '4 notes · 1 capsule', de: '4 Notizen · 1 Kapsel' } },
 ];
 
-/* Seven privacy switches. Example states only; the profile default is friends only. */
+/* Three sharing switches in /settings. Example states only; private by default. */
 export const PRIVACY_SWITCHES = [
-  { name: { en: 'Profile visibility', de: 'Profilsichtbarkeit' }, state: { en: 'Friends only', de: 'Nur Freunde' }, desc: { en: 'Who can open your profile card. Friends only by default.', de: 'Wer deine Profilkarte öffnen darf. Standardmäßig nur Freunde.' } },
-  { name: { en: 'Show stats', de: 'Statistiken zeigen' }, state: { en: 'On', de: 'An' }, desc: { en: 'Time, score, level, records and top games.', de: 'Zeit, Score, Level, Bestwerte und Top-Spiele.' } },
-  { name: { en: 'Show play history', de: 'Spielverlauf zeigen' }, state: { en: 'On', de: 'An' }, desc: { en: 'Sessions, heatmaps and history cards.', de: 'Sitzungen, Heatmaps und Verlaufskarten.' } },
-  { name: { en: 'Show activity status', de: 'Aktivitätsstatus zeigen' }, state: { en: 'Off', de: 'Aus' }, desc: { en: 'A simple active or quiet line. Never a live Roblox status.', de: 'Eine einfache Zeile aktiv oder ruhig. Nie ein Live-Roblox-Status.' } },
-  { name: { en: 'Friend requests', de: 'Freundesanfragen' }, state: { en: 'On', de: 'An' }, desc: { en: 'Whether others can send you a PULSE connection request.', de: 'Ob andere dir eine PULSE-Verbindungsanfrage senden dürfen.' } },
-  { name: { en: 'Profile visits', de: 'Profilbesuche' }, state: { en: 'On', de: 'An' }, desc: { en: 'The visits counter on a friend profile.', de: 'Der Besuchszähler auf einem Freundesprofil.' } },
-  { name: { en: 'Cheers', de: 'Aufmunterungen' }, state: { en: 'Off', de: 'Aus' }, desc: { en: 'One manual cheer a day from a friend. Off by default.', de: 'Eine manuelle Aufmunterung pro Tag von einem Freund. Standardmäßig aus.' } },
+  { name: { en: 'Show headshot', de: 'Headshot zeigen' }, state: { en: 'On', de: 'An' }, desc: { en: 'Your Roblox headshot (420 × 420) and full-body avatar. When off or pending, a drawn initials placeholder shows.', de: 'Dein Roblox-Headshot (420 × 420) und Ganzkörper-Avatar. Bei aus oder lädt ein gezeichneter Initialen-Platzhalter.' } },
+  { name: { en: 'Show streak to the server', de: 'Serie an den Server zeigen' }, state: { en: 'Off', de: 'Aus' }, desc: { en: 'Your current streak. When off, no streak number leaves your own card.', de: 'Deine aktuelle Serie. Ist er aus, verlässt keine Serienzahl deine eigene Karte.' } },
+  { name: { en: 'Show tagline', de: 'Tagline zeigen' }, state: { en: 'Off', de: 'Aus' }, desc: { en: 'Your tagline of up to 60 characters.', de: 'Deine Tagline bis 60 Zeichen.' } },
 ];
-
-export const FRIEND_SUBS = {
-  overview: {
-    en: { rows: [['Friends', '3 approved'], ['Active this week', '2 friends'], ['Favourites', '1 pinned'], ['Highlights', 'Friend A hit 12 h 20 m']] },
-    de: { rows: [['Freunde', '3 freigegeben'], ['Diese Woche aktiv', '2 Freunde'], ['Favoriten', '1 angeheftet'], ['Highlights', 'Freund A schaffte 12 h 20 m']] },
-  },
-  leaderboard: {
-    en: { rows: [['1 · Example friend A', '12 h 20 m'], ['2 · ExamplePlayer', '5 h 00 m'], ['3 · Example friend B', '4 h 10 m']] },
-    de: { rows: [['1 · Beispiel-Freund A', '12 h 20 m'], ['2 · ExamplePlayer', '5 h 00 m'], ['3 · Beispiel-Freund B', '4 h 10 m']] },
-  },
-  discover: {
-    en: { rows: [['Shared games', 'Harbor Builder, Skyforge Tycoon'], ['Only you played', 'Neon Obby Rush'], ['Only they played', 'Tidepool Tactics'], ['Mutual friends', '1']] },
-    de: { rows: [['Gemeinsame Spiele', 'Harbor Builder, Skyforge Tycoon'], ['Nur du spieltest', 'Neon Obby Rush'], ['Nur sie spielten', 'Tidepool Tactics'], ['Gemeinsame Freunde', '1']] },
-  },
-  groups: {
-    en: { rows: [['Tycoon crew', '3 members · 14 h 20 m'], ['Weekend duo', '2 members · 9 h 10 m']] },
-    de: { rows: [['Tycoon crew', '3 Mitglieder · 14 h 20 m'], ['Wochenend-Duo', '2 Mitglieder · 9 h 10 m']] },
-  },
-  requests: {
-    en: { rows: [['Incoming', 'Example friend C · 1 request'], ['Outgoing', 'Example friend D · sent 2 days ago'], ['Accepted', 'Example friend A · 4 Dec 2026']] },
-    de: { rows: [['Eingehend', 'Beispiel-Freund C · 1 Anfrage'], ['Ausgehend', 'Beispiel-Freund D · vor 2 Tagen gesendet'], ['Angenommen', 'Beispiel-Freund A · 4. Dez. 2026']] },
-  },
-};
 
 export const HISTORY_ITEMS = [
   {
@@ -165,7 +129,6 @@ export const HISTORY_ITEMS = [
 const CAL_JUL = [1, 2, 3, 4, 3, 2, 1, 0, -1, 2, 3, 4, 2, 1, 0, 1, 2, 3, 4, 3, 2, 1, 0, 1, 2, 3, 2, 4, 3, 2, 1];
 const calGlyph = (v) => (v < 0 ? ' ' : v === 0 ? '·' : v === 1 ? '░' : v === 2 ? '▒' : v === 3 ? '▓' : '█');
 function calRows() {
-  const cells = calGlyph(-1).repeat(0); // no-op, keeps shape clear
   const days = [calGlyph(-1), ...CAL_JUL.map(calGlyph)]; // Dec 1 2026 is a Tuesday: one blank before it
   const rows = [];
   for (let i = 0; i < days.length; i += 7) rows.push(days.slice(i, i + 7).join('').padEnd(7, ' '));
@@ -178,72 +141,49 @@ function calRows() {
 export function gCardProfileHero(lang = 'en') {
   const de = lang === 'de';
   const p = PROFILE_HERO;
-  const top = p.top3.map((g, i) => `<div class="g-toprow">
-    <span class="g-toprow__rank" aria-hidden="true">0${i + 1}</span>
-    <span class="g-toprow__name">${esc(g.name)}</span>
-    <span class="g-toprow__bar" aria-hidden="true"><span style="width:${g.share}%"></span></span>
-    <b>${dur(g.minutes)}</b>
-  </div>`).join('\n    ');
-  const badges = (de ? p.badgesDe : p.badges).map((b) => `<span class="g-chip">✓ ${esc(b)}</span>`).join('');
-  const milestones = (de ? p.milestoneChips.de : p.milestoneChips.en).map((m) => `<span class="g-chip">${esc(m)}</span>`).join('');
-  return `<article class="g-card g-profile" aria-label="${de ? 'PULSE-Profil-Beispielkarte: Banner, Name, Bio, Lieblingsspiel, Levelbalken, Top 3 Spiele, Kontoalter, Abzeichen und Meilensteine' : 'PULSE profile example card: banner, name, bio, pinned favourite game, level bar, top 3 games, account age, badges and milestones'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  const names = de ? p.badgesDe : p.badges;
+  const badges = p.badgeGlyphs.map((g, i) => `<span class="g-chip"><span aria-hidden="true">${g}</span> ${esc(names[i])}</span>`).join('') + `<span class="g-chip">+${p.more} ${de ? 'mehr' : 'more'}</span>`;
+  return `<article class="g-card g-profile" aria-label="${de ? 'PULSE-Profil-Beispielkarte: gezeichneter Headshot, Banner aus Level, Serie und bester Stunde, sechs Abzeichen plus +5 mehr, sieben Zahlen und Tagline bis 60 Zeichen' : 'PULSE profile example card: drawn headshot, banner from level, streak and best hour, six badges plus +5 more, seven numbers and a 60 character tagline'}. ${de ? 'Beispieldaten' : 'Example data'}.">
   <div class="g-banner" data-banner="mesh" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">■</span>PROFILE</span><span class="tag tag--ghost">${de ? 'Nur Freunde' : 'Friends only'}</span></div>
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">■</span>PROFILE</span><span class="tag tag--ghost">Bot 2.2.0</span></div>
   <div class="g-profile-top">
-    <span class="g-avatar" aria-hidden="true">E</span>
-    <div><div class="g-name">${esc(p.name)}</div><span class="g-handle">@${esc(p.name.toLowerCase())} · ${de ? 'verknüpft' : 'linked'}</span></div>
+    <span class="g-avatar" aria-hidden="true">${esc(p.initials)}</span>
+    <div><div class="g-name">${esc(p.name)}</div><span class="g-handle">@${esc(p.name.toLowerCase())} · ${de ? 'Headshot 420 × 420' : 'Headshot 420 × 420'}</span></div>
   </div>
-  <p class="g-bio">${esc(p.bio)}</p>
-  <div class="g-pin"><span aria-hidden="true">▸</span>${de ? 'Angeheftetes Lieblingsspiel' : 'Pinned favourite game'}: <b>${esc(p.favourite)}</b></div>
-  <div class="g-level">
-    <div class="g-line"><span>${de ? 'Level' : 'Level'} ${p.level} · ${esc(p.xp)}</span><b>${p.levelPct}%</b></div>
-    <div class="g-progress" aria-hidden="true"><span style="--p:${p.levelPct}%"></span></div>
-  </div>
-  <div class="g-subhead">${de ? 'Top 3 Spiele' : 'Top 3 games'}</div>
-  <div class="g-top3">${top}</div>
+  <p class="g-bio">“${esc(p.tagline)}” <small>${p.taglineLen} / ${p.taglineMax}</small></p>
+  <div class="g-pin"><span aria-hidden="true">▸</span>${de ? 'Banner' : 'Banner'}: ${de ? 'Level' : 'Level'} ${p.level} · ${p.streak} ${de ? 'Tage Serie' : 'day streak'} · ${de ? 'beste Stunde' : 'best hour'} ${tt('20:00', p.bestHour)}</div>
   <div class="g-facts">
-    <div><span>${de ? 'Kontoalter' : 'Account age'}</span><b>${esc(de ? p.accountAge.de : p.accountAge.en)}</b><small>${de ? 'seit' : 'since'} ${tt(p.accountSince, de ? p.accountSinceLabel.de : p.accountSinceLabel.en)}</small></div>
-    <div><span>${de ? 'Sitzungen' : 'Sessions'}</span><b>${p.sessions}</b><small>${de ? 'gezählt' : 'counted'}</small></div>
-    <div><span>${de ? 'Längste Sitzung' : 'Longest session'}</span><b>${dur(p.longestMin)}</b><small>Harbor Builder</small></div>
-    <div><span>${de ? 'Top-Tag' : 'Top day'}</span><b>${esc(de ? p.topDay.de : p.topDay.en)}</b><small>${de ? 'Top-Stunde' : 'Top hour'} ${tt('20:00', p.topHour)}</small></div>
+    <div><span>${de ? 'Level' : 'Level'}</span><b>${p.level}</b></div>
+    <div><span>${de ? 'PULSE Score' : 'PULSE score'}</span><b>${p.score}</b></div>
+    <div><span>${de ? 'Spielzeit gesamt' : 'All-time hours'}</span><b>${esc(p.hours)}</b></div>
+    <div><span>${de ? 'Aktuelle Serie' : 'Current streak'}</span><b>${p.streak} ${de ? 'Tage' : 'days'}</b></div>
+    <div><span>${de ? 'Bester Tag' : 'Best day'}</span><b>${esc(de ? p.bestDay.de : p.bestDay.en)}</b></div>
+    <div><span>${de ? 'Lieblingsspiel' : 'Favourite game'}</span><b>${esc(p.favourite)}</b></div>
+    <div><span>${de ? 'Erster verfolgter Tag' : 'First tracked day'}</span><b>${tt(p.firstDay.iso, de ? p.firstDay.de : p.firstDay.en)}</b></div>
   </div>
-  <div class="g-subhead">${de ? 'Abzeichen' : 'Badges'}</div>
+  <div class="g-subhead">${de ? 'Abzeichen' : 'Badges'} · ${de ? '6 gezeigt' : '6 shown'} · +${p.more} ${de ? 'mehr' : 'more'}</div>
   <div class="g-chips">${badges}</div>
-  <div class="g-subhead">${de ? 'Meilensteine' : 'Milestones'} · ${esc(de ? p.milestones.de : p.milestones.en)}</div>
-  <div class="g-chips">${milestones}</div>
+  <div class="g-note">${de ? 'Headshot: gezeichnetes Beispiel. Bilder kommen nur aus Roblox-Thumbnails; ein Initialen-Platzhalter erscheint, solange ein Bild lädt oder verborgen ist.' : 'Headshot: drawn example. Images come only from Roblox thumbnails; a drawn initials placeholder shows while an image is pending or hidden.'}</div>
   ${gActions(lang)}
-  <div class="g-foot"><span>${de ? 'Beispieldaten · Nur Freunde · Kein Live-Status.' : 'Example data · Friends only · No live status.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Drei Schalter in /settings · Deine Zahlen allein.' : 'Example data · Three switches in /settings · Your numbers only.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
 
-export function gCardEditModal(lang = 'en') {
-  const de = lang === 'de';
-  return `<div class="g-modal" role="group" aria-label="${de ? 'Beispiel für das Bearbeiten-Formular mit vier Feldern' : 'Example Edit profile modal with four fields'}. ${de ? 'Beispieldaten' : 'Example data'}.">
-  <div class="g-modal__head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">›</span>${de ? 'PROFIL BEARBEITEN' : 'EDIT PROFILE'}</span><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
-  <div class="g-modal__field"><span>${de ? 'Bio · höchstens 150 Zeichen' : 'Bio · 150 characters max'}</span><b>${esc(PROFILE_HERO.bio)}</b><small>${PROFILE_HERO.bioLen} / 150</small></div>
-  <div class="g-modal__field"><span>${de ? 'Lieblingsspiel · nur aus gespielten Spielen' : 'Favourite game · from games you played'}</span><b>${de ? 'Harbor Builder' : 'Harbor Builder'} · ▾</b></div>
-  <div class="g-modal__field"><span>${de ? 'Banner · feste Auswahl' : 'Banner · fixed set'}</span><div class="g-swatches" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div><small>${de ? 'Mitternachtsnetz · Bauplanraster · Dekofächer' : 'Midnight mesh · Blueprint grid · Deco fan'}</small></div>
-  <div class="g-modal__field"><span>${de ? 'Thema und Anzeige · feste Auswahl' : 'Theme and showcase · fixed set'}</span><b>${de ? 'Pulsblau · Top 3 Spiele' : 'Pulse blue · Top 3 games'} · ▾</b></div>
-  <p class="g-modal__note">${de ? 'Ein Formular ändert alles. Speichern aktualisiert Karte und Teilen-Bild.' : 'One modal changes it all. Save updates the card and the Share image.'}</p>
-  <div class="g-foot"><span>${de ? 'Beispieldaten · Ein Bearbeiten-Formular' : 'Example data · One Edit modal'}</span><b>${de ? 'Privat.' : 'Private.'}</b></div>
-</div>`;
-}
-
-/* Profile facts beside the card: share image facts and edit modal facts (for pages). */
+/* Two PNGs only when pressed; facts beside the cards. */
 export const SHARE_FACTS = {
   en: [
-    ['Banner and name', 'The same banner and name as your card.'],
-    ['Level', 'Your level and level bar from real milestones and achievements.'],
-    ['Top 3 games', 'Your three most-played games by counted time.'],
-    ['Best streak and score', 'Your best streak and Pulse Score from stored sessions.'],
-    ['One footer line', 'One line that says PULSE. Nothing else.'],
+    ['Two sizes', '1200 × 630 px and 1080 × 1350 px.'],
+    ['Only when pressed', 'Share draws the two PNGs when you press it and never before.'],
+    ['Under 900 KB each', 'Both files stay under 900 KB.'],
+    ['One footer', 'Both end with the footer “Your numbers only.”.'],
+    ['Only your card', 'Your headshot or initials placeholder, name, banner, badge strip, numbers and tagline.'],
   ],
   de: [
-    ['Banner und Name', 'Dasselbe Banner und derselbe Name wie auf deiner Karte.'],
-    ['Level', 'Dein Level und Levelbalken aus echten Meilensteinen und Abzeichen.'],
-    ['Top 3 Spiele', 'Deine drei meistgespielten Spiele nach gezählter Zeit.'],
-    ['Beste Serie und Score', 'Deine beste Serie und dein Pulse Score aus gespeicherten Sitzungen.'],
-    ['Eine Fußzeile', 'Eine Zeile mit PULSE. Sonst nichts.'],
+    ['Zwei Größen', '1200 × 630 px und 1080 × 1350 px.'],
+    ['Nur auf Knopfdruck', 'Teilen zeichnet die zwei PNGs nur beim Drücken, nie vorher.'],
+    ['Je unter 900 KB', 'Beide Dateien bleiben unter 900 KB.'],
+    ['Eine Fußzeile', 'Beide enden mit der Fußzeile „Your numbers only.“.'],
+    ['Nur deine Karte', 'Dein Headshot oder Initialen-Platzhalter, Name, Banner, Abzeichen-Leiste, Zahlen und Tagline.'],
   ],
 };
 
@@ -252,7 +192,7 @@ export const SHARE_FACTS = {
 /* ------------------------------------------------------------------ */
 export function gCardCollection(lang = 'en') {
   const de = lang === 'de';
-  const cats = COLLECTION.map((c, i) => `<div class="g-board__row">
+  const cats = COLLECTION.map((c) => `<div class="g-board__row">
     <div class="g-board__top"><span class="g-board__label">${esc(de ? c.name.de : c.name.en)}</span><b>${c.games.length} ${de ? (c.games.length === 1 ? 'Spiel' : 'Spiele') : (c.games.length === 1 ? 'game' : 'games')}</b></div>
     <small class="g-board__date">${c.games.map(esc).join(' · ')}</small>
   </div>`).join('\n  ');
@@ -288,41 +228,39 @@ export function gCardSwitches(lang = 'en') {
   const de = lang === 'de';
   const rows = PRIVACY_SWITCHES.map((s, i) => {
     const on = /^(On|An)$/.test(s.state.en);
-    const friends = /Friends only/.test(s.state.en);
     return `<div class="g-switch">
-    <div class="g-switch__top"><span class="g-switch__name"><i aria-hidden="true">${String(i + 1).padStart(2, '0')}</i>${esc(de ? s.name.de : s.name.en)}</span><span class="g-switch__state${on ? ' is-on' : ''}${friends ? ' is-friends' : ''}">${esc(de ? s.state.de : s.state.en)}</span></div>
+    <div class="g-switch__top"><span class="g-switch__name"><i aria-hidden="true">${String(i + 1).padStart(2, '0')}</i>${esc(de ? s.name.de : s.name.en)}</span><span class="g-switch__state${on ? ' is-on' : ''}">${esc(de ? s.state.de : s.state.en)}</span></div>
     <small>${esc(de ? s.desc.de : s.desc.en)}</small>
   </div>`;
   }).join('\n  ');
-  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /mydata: sieben Datenschutz-Schalter mit Beispielzuständen' : 'Pulse Glass 2 example card for /mydata: seven privacy switches with example states'}. ${de ? 'Beispieldaten' : 'Example data'}.">
-  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">◊</span>${de ? 'SIEBEN SCHALTER' : 'SEVEN SWITCHES'}</span><span class="tag tag--ghost">${de ? 'Beispielzustände' : 'Example states'}</span></div>
-  <div class="g-name">${de ? 'DU ENTSCHEIDEST' : 'YOU CHOOSE'}</div>
+  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /settings: drei Teilen-Schalter mit Beispielzuständen' : 'Pulse Glass 2 example card for /settings: three sharing switches with example states'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">◊</span>${de ? 'DREI SCHALTER' : 'THREE SWITCHES'}</span><span class="tag tag--ghost">${de ? 'Beispielzustände' : 'Example states'}</span></div>
+  <div class="g-name">${de ? 'WAS DU TEILST' : 'WHAT YOU SHARE'}</div>
   <div class="g-switches">${rows}</div>
   ${gActions(lang)}
-  <div class="g-foot"><span>${de ? 'Beispieldaten · Du wählst jeden Schalter.' : 'Example data · You choose each switch.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Ein Schalter pro Sache · Kein Hauptschalter.' : 'Example data · One switch per thing · No master switch.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
 
 /* ------------------------------------------------------------------ */
-/* FRIENDS                                                             */
+/* FRIENDS AND BOARDS                                                  */
 /* ------------------------------------------------------------------ */
-const FRIEND_HUB_ROWS = {
-  en: [['Overview', '3 friends · 1 request'], ['Leaderboard', '6 sort keys · shared data only'], ['Discover', '2 shared games · 1 mutual friend'], ['Groups', '2 groups · Tycoon crew, Weekend duo'], ['Requests', '1 incoming · 1 outgoing']],
-  de: [['Überblick', '3 Freunde · 1 Anfrage'], ['Rangliste', '6 Sortierungen · nur geteilte Daten'], ['Entdecken', '2 gemeinsame Spiele · 1 gemeinsamer Freund'], ['Gruppen', '2 Gruppen · Tycoon crew, Wochenend-Duo'], ['Anfragen', '1 eingehend · 1 ausgehend']],
-};
-
 export function gCardFriends(lang = 'en') {
   const de = lang === 'de';
-  const rows = FRIEND_HUB_ROWS[lang === 'de' ? 'de' : 'en'].map(([k, v], i) => `<div class="g-board__row">
-    <div class="g-board__top"><span class="g-board__label"><i class="g-rank" aria-hidden="true">${i + 1}</i>${esc(k)}</span><b>${esc(v)}</b></div>
+  const rows = de
+    ? [['Beispiel-Freund A', 'Headshot sichtbar · Serie geteilt · Tagline sichtbar', 'Zugestimmt'], ['ExamplePlayer (du)', 'Headshot sichtbar · Serie geteilt · Tagline aus', 'Zugestimmt'], ['Beispiel-Freund B', 'Headshot verborgen · Initialen-Platzhalter · Serie geteilt', 'Zugestimmt']]
+    : [['Example friend A', 'Headshot shown · streak shared · tagline shown', 'Opted in'], ['ExamplePlayer (you)', 'Headshot shown · streak shared · tagline off', 'Opted in'], ['Example friend B', 'Headshot hidden · initials placeholder · streak shared', 'Opted in']];
+  const body = rows.map(([name, line, tag]) => `<div class="g-board__row">
+    <div class="g-board__top"><span class="g-board__label">${esc(name)}</span><b>${esc(tag)}</b></div>
+    <small class="g-board__date">${esc(line)}</small>
   </div>`).join('\n  ');
-  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte für /friends: fünf Bereiche Überblick, Rangliste, Entdecken, Gruppen und Anfragen' : 'Pulse Glass 2 example card for /friends: five sections Overview, Leaderboard, Discover, Groups and Requests'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte Freunde: Liste mit drei zugestimmten Beispielmitgliedern' : 'Pulse Glass 2 example card Friends: list with three opted-in example members'}. ${de ? 'Beispieldaten' : 'Example data'}.">
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">●●</span>FRIENDS</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
-  <div class="g-name">${de ? 'DEIN FREUNDE-HUB' : 'YOUR FRIENDS HUB'}</div>
-  <div class="g-board">${rows}</div>
-  <div class="g-note">${de ? 'Eine Verbindung braucht die Zustimmung beider Seiten. Ein Freund sieht nur, was du erlaubst.' : 'A connection needs approval from both sides. A friend sees only what you allow.'}</div>
+  <div class="g-name">${de ? 'NUR ZUGESTIMMTE FREUNDE' : 'OPTED-IN FRIENDS ONLY'}</div>
+  <div class="g-board">${body}</div>
+  <div class="g-note">${de ? 'Nichts wird geteilt, bis das Mitglied es einschaltet. Ein verborgenes Mitglied erscheint nie in einer Liste, einem Board oder einer Zahl.' : 'Nothing is shared until the member turns it on. A hidden member never appears in a list, a board or a count.'}</div>
   ${gActions(lang)}
-  <div class="g-foot"><span>${de ? 'Beispieldaten · Nur geteilte Daten zählen.' : 'Example data · Only shared stats count.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Nur zugestimmte Freunde erscheinen.' : 'Example data · Only opted-in friends appear.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
 
@@ -337,47 +275,25 @@ export function heatRows(lang = 'en') {
   </div>`;
 }
 
+/* One board: one metric, one window; every rank carries its own change against last week.
+   Compare is a row written in words; leaving is one press, no reason asked. */
 export function gCardCompare(lang = 'en') {
   const de = lang === 'de';
-  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte Freundesvergleich: zwei Profile, zwei 28-Tage-Heatmaps, gemeinsame Spiele, Bestwert-Duelle und Meilensteine' : 'Pulse Glass 2 example card Friend Compare: two profiles, two 28-day heatmaps, shared games, record battles and shared milestones'}. ${de ? 'Beispieldaten' : 'Example data'}.">
-  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">●●</span>COMPARE</span><span class="tag tag--ghost">${de ? 'Nur Freunde' : 'Friends only'}</span></div>
-  <div class="g-name">${de ? 'FREUNDESVERGLEICH' : 'FRIEND COMPARE'}</div>
-  <div class="g-versus">
-    <div><span>ExamplePlayer</span><b>${de ? 'Level 18' : 'Level 18'} · ${de ? 'Score 77' : 'Score 77'}</b><small>${de ? '5 h 00 m diese Woche' : '5 h 00 m this week'}</small></div>
-    <div><span>${de ? 'Beispiel-Freund A' : 'Example friend A'}</span><b>${de ? 'Level 18' : 'Level 18'} · ${de ? 'Score 74' : 'Score 74'}</b><small>${de ? '6 h 10 m diese Woche' : '6 h 10 m this week'}</small></div>
-  </div>
-  <div class="g-heat-title">${de ? '28-Tage-Heatmaps · dieselbe Skala' : '28-day heatmaps · same scale'}</div>
-  <div class="g-heats">${heatRows(lang)}</div>
-  <div class="g-scale">${esc(de ? SCALE_DE : SCALE_EN)}</div>
-  <div class="g-range">${de ? RANGE_DE : RANGE_EN} · ${de ? 'Beispieldaten' : 'example data'}</div>
-  <div class="g-subhead">${de ? 'Gemeinsam' : 'Shared'}</div>
-  <div class="g-board">
-    <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${de ? 'Gemeinsame Spiele' : 'Shared games'}</span><b>Harbor Builder · Skyforge Tycoon</b></div></div>
-    <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${de ? 'Längste Sitzung' : 'Longest session'}</span><b>${dur(108)} · ${dur(80)}</b></div></div>
-    <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${de ? 'Bester Tag' : 'Best day'}</span><b>${dur(190)} · ${dur(160)}</b></div></div>
-    <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${de ? 'Gemeinsame Meilensteine' : 'Shared milestones'}</span><b>${de ? 'Sieben-Tage-Serie' : 'Seven-Day Streak'}</b></div></div>
-    <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${de ? 'Profilbesuche' : 'Profile visits'}</span><b>4 · ${de ? 'Schalter an' : 'switch on'}</b></div></div>
-  </div>
-  ${gActions(lang)}
-  <div class="g-foot"><span>${de ? 'Beispieldaten · Nur was jeder teilt · Kein Live-Status.' : 'Example data · Only what each allows · No live status.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
-</article>`;
-}
-
-export function gCardChallenge(lang = 'en') {
-  const de = lang === 'de';
-  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte Freundes-Herausforderung: mehr Sitzungen über 7 Tage' : 'Pulse Glass 2 example card Friend Challenge: more sessions over 7 days'}. ${de ? 'Beispieldaten' : 'Example data'}.">
-  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">▲</span>CHALLENGE</span><span class="tag tag--ghost">${de ? 'Beispiel' : 'Example'}</span></div>
-  <div class="g-name">${de ? 'MEHR SITZUNGEN' : 'MORE SESSIONS'}</div>
+  const rows = de
+    ? [['1 · Beispiel-Freund A', '7 Tage', '+2 Tage gegen letzte Woche'], ['2 · ExamplePlayer (du)', '5 Tage', '+1 Tag gegen letzte Woche'], ['3 · Beispiel-Freund B', '4 Tage', '−1 Tag gegen letzte Woche']]
+    : [['1 · Example friend A', '7 days', '+2 days vs last week'], ['2 · ExamplePlayer (you)', '5 days', '+1 day vs last week'], ['3 · Example friend B', '4 days', '−1 day vs last week']];
+  const body = rows.map(([name, val, ch]) => `<div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${esc(name)}</span><b>${esc(val)}</b></div><small class="g-board__date">${esc(ch)}</small></div>`).join('\n    ');
+  return `<article class="g-card" aria-label="${de ? 'Pulse-Glass-2-Beispielkarte Board und Vergleich: verfolgte Tage, letzte 7 Tage, drei Ränge mit eigener Änderung gegen letzte Woche, Vergleichszeile in Worten' : 'Pulse Glass 2 example card Board and compare: days tracked, last 7 days, three ranks with own change against last week, a compare row in words'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">▦</span>${de ? 'BOARD' : 'BOARD'}</span><span class="tag tag--ghost">${de ? 'Ein Wert · ein Fenster' : 'One metric · one window'}</span></div>
+  <div class="g-name">${de ? 'VERFOLGTE TAGE · LETZTE 7 TAGE' : 'DAYS TRACKED · LAST 7 DAYS'}</div>
   <div class="g-range">${de ? 'Fenster: letzte 7 Tage' : 'Window: last 7 days'} · ${tt('2026-12-14', de ? '14. Dez 2026' : '14 Dec 2026')} – ${tt('2026-12-20', de ? '20. Dez 2026' : '20 Dec 2026')}</div>
   <div class="g-board">
-    <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">ExamplePlayer</span><b>14 ${de ? 'Sitzungen' : 'sessions'}</b></div></div>
-    <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${de ? 'Beispiel-Freund A' : 'Example friend A'}</span><b>11 ${de ? 'Sitzungen' : 'sessions'}</b></div></div>
-    <div class="g-board__row"><div class="g-board__top"><span class="g-board__label">${de ? 'Stand' : 'Standing'}</span><b>${de ? '+3 · 4 Tage übrig' : '+3 · 4 days left'}</b></div></div>
+    ${body}
   </div>
-  <div class="g-note">${de ? 'Startet aus echten früheren Werten, läuft 7 Tage, endet sauber mit eingefrorenem Ergebnis. Keine Vorhersage, keine automatische Nachricht.' : 'Starts from real past stats, runs for 7 days and expires cleanly with a frozen result. No prediction and no automatic message.'}</div>
-  <div class="g-chips"><span class="g-chip">${de ? 'Sitzungen' : 'Sessions'}</span><span class="g-chip">${de ? 'Längste Sitzung' : 'Longest session'}</span><span class="g-chip">${de ? 'Mehr Spiele' : 'More games'}</span><span class="g-chip">${de ? 'Höherer Score' : 'Higher score'}</span><span class="g-chip">${de ? 'Mehr Abzeichen' : 'More achievements'}</span></div>
+  <div class="g-note"><b>${de ? '5 h 00 m diese Woche · 1,4 Stunden mehr als letzte Woche.' : '5 h 00 m this week · 1.4 hours more than last week.'}</b> ${de ? 'Vergleich in Worten. Verlassen: ein Druck, keine Begründung, sofort wirksam.' : 'A compare row in words. Leave: one press, no reason asked, effective at once.'}</div>
+  <div class="g-note">${de ? 'Nur zugestimmte Mitglieder. Ein Mitglied ohne Zustimmung steht nicht im Board, nicht einmal als leere Zeile oder in einer Zahl.' : 'Only opted-in members. A member who did not opt in is not in the board, not even as an empty row or a count.'}</div>
   ${gActions(lang)}
-  <div class="g-foot"><span>${de ? 'Beispieldaten · Nur echte frühere Werte.' : 'Example data · Real past stats only.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Jeder Rang trägt seine eigene Änderung.' : 'Example data · Every rank carries its own change.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
 
@@ -408,17 +324,17 @@ export function historyExample(item, lang = 'en') {
     <div class="g-heat__label">${de ? 'Dezember 2026 · Beispielmonat' : 'December 2026 · example month'}</div>
     <pre class="g-cal" aria-label="${de ? 'Beispiel-Kalender Dezember 2026 mit Blöcken für gezählte Spielzeit; Beispieldaten' : 'Example calendar for December 2026 with blocks for counted play; example data'}">Mo Tu We Th Fr Sa Su
 ${calRows()}</pre>
-    <div class="g-scale">${esc(de ? SCALE_DE : SCALE_EN)}</div>
+    <div class="g-scale">${esc(de ? 'Skala: · null  ░ leicht  ▒ mittel  ▓ hoch  █ Spitze  (leer = Lücke)' : 'Scale: · zero  ░ light  ▒ steady  ▓ high  █ peak  (blank = gap)')}</div>
     <div class="g-range">${de ? 'Ein Monat ·' : 'One month ·'} ${tt('2026-12-01', de ? '1. Dez 2026' : '1 Dec 2026')} – ${tt('2026-12-31', de ? '31. Dez 2026' : '31 Dec 2026')} · ${de ? 'Beispieldaten' : 'example data'}</div>
   </div>`;
 }
 
-/* Text example for a Time Capsule compare and export JSON (used on the my-data page). */
+/* Export JSON example (used on the my-data page). */
 export const EXPORT_JSON = `{
   "example": true,
   "export": "pulse-data.json",
   "account": { "name": "ExamplePlayer" },
   "sessions": [ { "game": "Harbor Builder", "minutes": 108 } ],
-  "privacy": { "profile": "friends", "activity": false },
+  "sharing": { "showHeadshot": true, "showStreak": false, "showTagline": false },
   "cookie": "never included"
 }`;
