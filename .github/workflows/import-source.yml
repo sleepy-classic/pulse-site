@@ -19,5 +19,5 @@ jobs:
           git config user.name "sleepy-classic"
           git config user.email "brojruh@gmail.com"
           git add -A -- . ':(exclude).github/workflows'
-          git diff --cached --quiet || git commit -m "Ship PULSE 2.1.0 site v2.22.0 with different and first minute pages"
+          git diff --cached --quiet || git commit -m "Ship PULSE 2.1.0 site v2.2.0 with different and first minute pages"
           git push origin HEAD:main
