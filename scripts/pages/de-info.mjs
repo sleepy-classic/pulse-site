@@ -313,7 +313,7 @@ ${pageHero({
         <ul class="log-list">${tr.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
       </article>`;
   }).join('\n      ')}
-      <div class="site-log-note"><b>Seite ${SITE_VERSION} · 2026-12-21.</b> Achte Veröffentlichung von pulse-site, für Bot 2.4.0: Deutsch neben Englisch (/settings language), die Warnung bei gefährdeter Serie (/alerts streak on|off), /profile settings und /profile share, die Listung mit den Worten aus listing.json, die Ehrlichkeitszeile auf jeder Profilkarten-Attrappe, 478 Tests, 30 von 30 Befehlen und 61 Seiten in Englisch und Deutsch. Dazu der Geschwindigkeits-Pass nach den Regeln 691–700: sichtbarer Hero im HTML, ein echtes Hero-Bild unter 120 KB, nur Transform- und Opacity-Animationen, Scroll-Timelines mit passivem Fallback und ein ruhiger Rahmen bei reduzierter Bewegung. Weiterhin ein Glas-Rezept, fünf Tiefen-Ebenen, ein Federsatz und ein reiner CSS-Hintergrund.</div>
+      <div class="site-log-note"><b>Seite ${SITE_VERSION} · 2026-12-21.</b> Neunte Veröffentlichung von pulse-site, für Bot 2.4.0: die Welt des lebendigen Herzschlags. Website 3.1.0 ersetzt den blauen Glas-Look durch warmen Obsidian und ein realistisches Glasherz, gebaut als Fragment-Shader über einem Höhenfeld aus einer 27 KB großen gebackenen Lichtschicht: ein Vollbild-Canvas und eine Uhr mit 900 ms Ruhe, die in ruhigen Abschnitten und leeren Zuständen auf 1400 ms fällt. Ein Takt-Schalter im Hero und Footer wird gemerkt und friert kinetische Schrift ein. Eine variable Display-Schrift, kinetische Überschriften, gefederte Kartenneigung, Seitenübergänge, Tiefenparallaxe und Zahlen, die beim Eintreten hochzählen. Alle Fakten, 61 Seiten, beide Sprachen, die Vertrauensseiten (Impressum, Datenschutz, AGB, Barrierefreiheit, Was PULSE nie tut) und die Ehrlichkeitszeile bleiben; 30 von 30 Befehlen, 478 Tests, keine Tracker.</div>
     </div>
     <p class="small muted mt-16">Willst du die Details jeder Befehlsänderung? <a href="/de/commands">Durchsuche den Live-Befehls-Explorer</a> oder lies die <a href="/de/roadmap">Roadmap</a> für das, was als Nächstes kommt.</p>
   </div>
@@ -369,22 +369,22 @@ ${pageHero({
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">Wie diese Seite gemacht ist</span><h2 id="site-title">Vier Regeln prägten jede Seite.</h2></div>
-      <div class="section-head__more"><p class="lead">Die Seite setzt 100 Ideen aus dem PULSE-Brief, 20 visuelle Stile und 17 Handwerksregeln um. Die Stile wechseln pro Abschnitt; eine blaue Farbfamilie und eine Glasbasis halten alles zu einem Produkt.</p></div>
+      <div class="section-head__more"><p class="lead">Die Seite folgt den PULSE-Handwerksregeln: ein lebendiger Herzschlag-Rhythmus, ein als Shader gebautes Glasherz, eine warme Farbfamilie und eine Rauchglas-Basis halten alles zu einem Produkt.</p></div>
     </div>
     <div class="grid grid--4 reveal-group">
       <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">›</span><h3 class="mt-12">Statisch und schnell</h3><p>Ein abhängigkeitsfreies Node-Build-Skript schreibt klares HTML aus geteilten Daten. Eine CSS-Datei wird aus Teilen zusammengesetzt. JavaScript ist klein, lokal und progressiv: Jede Seite bleibt auch ohne lesbar.</p></article>
-      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">▦</span><h3 class="mt-12">Eine Farbfamilie</h3><p>Tiefes Navy-Glas mit einem Cyan-Blau-Akzent. Alle 20 visuellen Stile, von Partikeln und flüssigen Blobs bis zu Comic-Halftone und neobrutalistischem CTA, bleiben in denselben blauen Tokens.</p></article>
-      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">Standardmäßig leise</h3><p>Keine externen Schriften, kein CDN, keine Analytik, keine Cookies, keine Tracker. Familjen Grotesk und Space Mono sind lokale WOFF2-Dateien. Gezeichnete Textzeichen ersetzen überall Emoji, auch in Bildern.</p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">▦</span><h3 class="mt-12">Eine Farbfamilie</h3><p>Warmer Obsidian und ein signalroter Akzent. Jede Fläche, vom Glasherz und Live-Canvas bis zu Karten, Tabellen und Footer, bleibt in denselben warmen Tokens.</p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">Standardmäßig leise</h3><p>Keine externen Schriften, kein CDN, keine Analytik, keine Cookies, keine Tracker. Familjen Grotesk und Anybody sind lokale WOFF2-Dateien. Gezeichnete Textzeichen ersetzen überall Emoji, auch in Bildern.</p></article>
       <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><h3 class="mt-12">Beispieldaten, gekennzeichnet</h3><p>Kartenbilder und OG-Bilder sind lokale WebP-Dateien der eigenen HTML/CSS-Attrappen dieser Seite. Die echten Vorschauen aus dem Bot-Repo werden nirgends genutzt, weil sie ein echtes Konto enthalten.</p></article>
     </div>
     <div class="two-col mt-16">
       <div class="info-card">
-        <h3>20 visuelle Stile, zusammengehalten</h3>
-        <p>Partikel, flüssige Blobs, holografische Kanten, Neon-Glühen, Drahtgitter-3D, Glas, kinetische Typografie, isometrisches Diagramm, Ton-Symbole, ASCII-Split-Flap, Farbverlaufsnetz, Comic-Streifen, Split-Flap-Board, Retro-VHS, Halftone-Kanten, Bauhaus-Stufen, Pixel-Art, Blaupause, Art déco und Neobrutalismus. Jeder Stil nutzt dieselben Tokens und dieselbe blaue Farbfamilie.</p>
+        <h3>Eine Welt, zusammengehalten</h3>
+        <p>Ein lebendiges Glasherz in einem Fragment-Shader, eine Takt-Uhr mit 900 ms Ruhe, die in ruhigen Abschnitten auf 1400 ms fällt, kinetische Überschriftwörter, gefederte Kartenneigung, scrollgesteuerte Parallaxe und ein einziges Vollbild-Canvas. Jede Seite und jede Sprache nutzt dieselben warmen Tokens, dieselben zwei lokalen Schriften und denselben Rhythmus.</p>
       </div>
       <div class="info-card">
         <h3>17 Handwerksregeln</h3>
-        <p>Meta-Tags und ein OG-Bild auf jeder Seite, kanonische Links, Sitemap und robots, ein echter 404-Status, einzeilige Knöpfe, durchgestrichene Nullen in Code, ein sichtbarer Fokusring, 4,5:1 Kontrast, kein seitliches Scrollen bei 320, 390 oder 1280, svh-volle Bildschirme, Bewegung nur per Transform mit mindestens 24 fps, statisch bei reduzierter Bewegung, blau getönte Schatten, hängende Anführungszeichen und weniger Ausrichtungslinien.</p>
+        <p>Meta-Tags und ein OG-Bild auf jeder Seite, kanonische Links, Sitemap und robots, ein echter 404-Status, einzeilige Knöpfe, durchgestrichene Nullen in Code, ein sichtbarer Fokusring, 4,5:1 Kontrast, kein seitliches Scrollen bei 320, 390 oder 1280, svh-volle Bildschirme, Bewegung nur per Transform, ein Stillbild bei reduzierter Bewegung, warm getönte Schatten, hängende Anführungszeichen und weniger Ausrichtungslinien.</p>
       </div>
     </div>
   </div>

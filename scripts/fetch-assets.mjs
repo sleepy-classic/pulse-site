@@ -4,9 +4,11 @@ import { join, dirname } from 'node:path';
 import { ROOT_DIR, SITE_URL, PAGES, DE_PAGES } from './data.mjs';
 
 const CARDS = ['card-pulse', 'card-timeline', 'card-heatmap', 'card-records', 'card-radar', 'card-profile', 'card-ask', 'profile-share-720', 'profile-share-720-de'];
-const FONTS = ['familjen-grotesk-latin.woff2', 'space-mono-400-latin.woff2', 'space-mono-700-latin.woff2'];
+const FONTS = ['familjen-grotesk-latin.woff2', 'anybody-variable-latin.woff2'];
+const STILLS = ['hero-bg.webp', 'bg-still.webp'];
 const REQUIRED = [
   ...CARDS.map((n) => `assets/img/${n}.webp`),
+  ...STILLS.map((n) => `assets/img/${n}`),
   ...PAGES.map((p) => `assets/og/${p.slug}.webp`),
   ...DE_PAGES.map((p) => `assets/og/${p.slug}.webp`),
   ...FONTS.map((n) => `assets/fonts/${n}`),

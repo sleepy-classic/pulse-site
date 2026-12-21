@@ -1,0 +1,640 @@
+{
+  "widths": {
+    "320": {
+      "pages": 61,
+      "overflow": [],
+      "tiny": 420,
+      "headerBad": [],
+      "h1Small": [],
+      "errors": []
+    },
+    "390": {
+      "pages": 61,
+      "overflow": [],
+      "tiny": 420,
+      "headerBad": [],
+      "h1Small": [
+        {
+          "route": "/features",
+          "fs": 35.2
+        },
+        {
+          "route": "/commands",
+          "fs": 35.2
+        },
+        {
+          "route": "/score",
+          "fs": 35.2
+        },
+        {
+          "route": "/playground",
+          "fs": 35.2
+        },
+        {
+          "route": "/discover",
+          "fs": 35.2
+        },
+        {
+          "route": "/compare",
+          "fs": 35.2
+        },
+        {
+          "route": "/privacy",
+          "fs": 35.2
+        },
+        {
+          "route": "/setup",
+          "fs": 35.2
+        },
+        {
+          "route": "/changelog",
+          "fs": 35.2
+        },
+        {
+          "route": "/faq",
+          "fs": 35.2
+        },
+        {
+          "route": "/about",
+          "fs": 35.2
+        },
+        {
+          "route": "/status",
+          "fs": 35.2
+        },
+        {
+          "route": "/profile",
+          "fs": 35.2
+        },
+        {
+          "route": "/friends",
+          "fs": 35.2
+        },
+        {
+          "route": "/history",
+          "fs": 35.2
+        },
+        {
+          "route": "/my-data",
+          "fs": 35.2
+        },
+        {
+          "route": "/different",
+          "fs": 35.2
+        },
+        {
+          "route": "/first-minute",
+          "fs": 35.2
+        },
+        {
+          "route": "/glass",
+          "fs": 35.2
+        },
+        {
+          "route": "/profile-card",
+          "fs": 35.2
+        },
+        {
+          "route": "/boards",
+          "fs": 35.2
+        },
+        {
+          "route": "/what-you-share",
+          "fs": 35.2
+        },
+        {
+          "route": "/share-cards",
+          "fs": 35.2
+        },
+        {
+          "route": "/commands/demo",
+          "fs": 35.2
+        },
+        {
+          "route": "/imprint",
+          "fs": 35.2
+        },
+        {
+          "route": "/terms",
+          "fs": 35.2
+        },
+        {
+          "route": "/listing",
+          "fs": 35.2
+        },
+        {
+          "route": "/accessibility",
+          "fs": 35.2
+        },
+        {
+          "route": "/what-pulse-never-does",
+          "fs": 35.2
+        },
+        {
+          "route": "/roadmap",
+          "fs": 35.2
+        },
+        {
+          "route": "/404",
+          "fs": 28.8
+        },
+        {
+          "route": "/de/features",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/commands",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/score",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/datenschutz",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/setup",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/faq",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/profile",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/friends",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/history",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/my-data",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/different",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/first-minute",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/profile-card",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/boards",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/what-you-share",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/commands/demo",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/impressum",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/agb",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/share-cards",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/glass",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/playground",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/discover",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/compare",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/changelog",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/about",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/status",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/listing",
+          "fs": 35.2
+        },
+        {
+          "route": "/de/roadmap",
+          "fs": 35.2
+        }
+      ],
+      "errors": []
+    }
+  },
+  "problems": [],
+  "states": {
+    "beatSwitch": {
+      "before": {
+        "beat": "on",
+        "pressed": "true",
+        "label": "Beat on",
+        "kAnim": "heroWord"
+      },
+      "after": {
+        "beat": "off",
+        "pressed": "false",
+        "label": "Beat off",
+        "stored": "off",
+        "kAnim": "none",
+        "footerLabel": "Beat off",
+        "sceneRunning": false
+      },
+      "reloaded": {
+        "beat": "off",
+        "pressed": "false",
+        "label": "Beat off",
+        "stored": "off"
+      },
+      "toggledBack": {
+        "beat": "on",
+        "stored": "on",
+        "label": "Beat on"
+      },
+      "errs": []
+    },
+    "emptyQuiet": {
+      "quiet": {
+        "quiet": "1",
+        "emptyHidden": false,
+        "status": "0 commands shown for \"zzzz-no-command-zzzz\".",
+        "count": "0 of 30 live commands"
+      },
+      "normal": {
+        "quiet": "",
+        "emptyHidden": true
+      }
+    },
+    "reduced": {
+      "bg": "still",
+      "hasLive": false,
+      "canvasDisplay": "none",
+      "posterOpacity": "1",
+      "beat": "off",
+      "label": "Beat off",
+      "pressed": "false",
+      "kAnim": "none",
+      "scrollBehavior": "auto",
+      "errs": []
+    },
+    "saveData": {
+      "bg": "still",
+      "hasLive": false,
+      "canvasDisplay": "none",
+      "posterOpacity": "1",
+      "errs": [],
+      "saysSaveData": false
+    }
+  },
+  "keyPages": {
+    "homeEn390": {
+      "btn": {
+        "top": 497,
+        "bottom": 549,
+        "left": 17,
+        "right": 373,
+        "w": 356,
+        "h": 52
+      },
+      "heart": {
+        "top": 67,
+        "h": 245,
+        "ratio": 0.29
+      },
+      "caption": "Example rhythm · resting session · 900 ms per beat",
+      "proof": "Free · 30 of 30 slash commands · 478 tests",
+      "h1Fs": "36px",
+      "h1Lines": 3,
+      "h1W": 298,
+      "h1SW": 298,
+      "heroBottom": 690,
+      "imgLoaded": true,
+      "fonts": {
+        "anybody": true,
+        "familjen": true
+      },
+      "lang": "en"
+    },
+    "homeDe390": {
+      "btn": {
+        "top": 497,
+        "bottom": 549,
+        "left": 17,
+        "right": 373,
+        "w": 356,
+        "h": 52
+      },
+      "heart": {
+        "top": 67,
+        "h": 245,
+        "ratio": 0.29
+      },
+      "caption": "Beispiel-Rhythmus · ruhige Sitzung · 900 ms pro Schlag",
+      "proof": "Kostenlos · 30 von 30 Befehlen · 478 Tests",
+      "h1Fs": "36px",
+      "h1Lines": 3,
+      "h1W": 255,
+      "h1SW": 255,
+      "heroBottom": 690,
+      "imgLoaded": true,
+      "fonts": {
+        "anybody": true,
+        "familjen": true
+      },
+      "lang": "de"
+    },
+    "homeDe320": {
+      "fs": "36px",
+      "w": 255,
+      "sw": 255,
+      "cw": 255,
+      "h": 100,
+      "lines": 3,
+      "btn": {
+        "top": 479,
+        "bottom": 531,
+        "left": 16,
+        "right": 304
+      },
+      "overflow": 0,
+      "words": 5
+    },
+    "headingOverflowDe320": []
+  },
+  "tiny_390": [
+    {
+      "route": "/playground",
+      "count": 208,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Monday 00:00: 5 minutes over 8 weeks. Ex",
+          "w": 35,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Tuesday 00:00: 6 minutes over 8 weeks. E",
+          "w": 35,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Wednesday 00:00: 0 minutes over 8 weeks.",
+          "w": 35,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Thursday 00:00: 7 minutes over 8 weeks. ",
+          "w": 35,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "route": "/compare",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "How PULSE is different",
+          "w": 324,
+          "h": 23
+        }
+      ]
+    },
+    {
+      "route": "/status",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "/status.json",
+          "w": 75,
+          "h": 18
+        }
+      ]
+    },
+    {
+      "route": "/de/playground",
+      "count": 208,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Montag 00:00: 5 Minuten über 8 Wochen. B",
+          "w": 35,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Dienstag 00:00: 6 Minuten über 8 Wochen.",
+          "w": 35,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Mittwoch 00:00: 0 Minuten über 8 Wochen.",
+          "w": 35,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Donnerstag 00:00: 7 Minuten über 8 Woche",
+          "w": 35,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "route": "/de/compare",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "Wie PULSE anders ist",
+          "w": 324,
+          "h": 23
+        }
+      ]
+    },
+    {
+      "route": "/de/status",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "/status.json",
+          "w": 75,
+          "h": 18
+        }
+      ]
+    }
+  ],
+  "tiny_320": [
+    {
+      "route": "/playground",
+      "count": 208,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Monday 00:00: 5 minutes over 8 weeks. Ex",
+          "w": 26,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Tuesday 00:00: 6 minutes over 8 weeks. E",
+          "w": 26,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Wednesday 00:00: 0 minutes over 8 weeks.",
+          "w": 26,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Thursday 00:00: 7 minutes over 8 weeks. ",
+          "w": 26,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "route": "/compare",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "How PULSE is different",
+          "w": 256,
+          "h": 23
+        }
+      ]
+    },
+    {
+      "route": "/status",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "/status.json",
+          "w": 75,
+          "h": 18
+        }
+      ]
+    },
+    {
+      "route": "/de/playground",
+      "count": 208,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Montag 00:00: 5 Minuten über 8 Wochen. B",
+          "w": 26,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Dienstag 00:00: 6 Minuten über 8 Wochen.",
+          "w": 26,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Mittwoch 00:00: 0 Minuten über 8 Wochen.",
+          "w": 26,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "hm-cell",
+          "text": "Donnerstag 00:00: 7 Minuten über 8 Woche",
+          "w": 26,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "route": "/de/compare",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "Wie PULSE anders ist",
+          "w": 256,
+          "h": 23
+        }
+      ]
+    },
+    {
+      "route": "/de/status",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "A",
+          "cls": "",
+          "text": "/status.json",
+          "w": 75,
+          "h": 18
+        }
+      ]
+    }
+  ]
+}

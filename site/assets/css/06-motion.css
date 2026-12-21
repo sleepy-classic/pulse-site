@@ -79,7 +79,7 @@
   .profile-card__body{padding:0 12px 14px}
   .profile-stage__label{gap:6px}
   .btn--lg{min-height:50px;padding:13px 18px;font-size:1rem}
-  .neo-cta{box-shadow:7px 7px 0 var(--ink-800),10px 10px 0 rgba(56,189,248,.35)}
+  .neo-cta{box-shadow:7px 7px 0 var(--ink-800),10px 10px 0 rgba(243,89,61,.35)}
   .search-box{padding-left:10px}
   .filter-chip{font-size:.875rem;padding:8px 10px}
   .band-row{grid-template-columns:56px minmax(0,1fr);gap:4px 10px}

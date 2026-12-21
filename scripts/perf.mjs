@@ -1,8 +1,9 @@
 /* PULSE site perf budget runner (rules 691-700, budget rule 697).
    Runs a local server on 127.0.0.1 (scripts/dev.mjs, with gzip like production), opens every indexable page
    in a throttled mid-range phone profile (390x844, 4x CPU throttle, 1.6 Mbps down / 750 kbps up / 150 ms RTT)
-   and measures LCP, INP, CLS and the longest JavaScript task. Fails (exit 1) when a page is over budget:
-   LCP <= 2500 ms, INP <= 200 ms, CLS <= 0.1, no task over 50 ms. Reports the 75th percentile per page. */
+   and measures LCP, INP, CLS, the longest JavaScript task and the worst animation frame (rAF delta).
+   Fails (exit 1) when a page is over budget: LCP <= 2500 ms, INP <= 200 ms, CLS <= 0.1, no JS task
+   over 50 ms and no frame over 50 ms. Prints the worst frame for every page and the global worst frame. */
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 import { PAGES, DE_PAGES } from './data.mjs';
@@ -10,7 +11,7 @@ import { PAGES, DE_PAGES } from './data.mjs';
 const PORT = Number(process.env.PERF_PORT || 4173);
 const BASE = `http://127.0.0.1:${PORT}`;
 const RUNS = Number(process.env.PERF_RUNS || 3);
-const BUDGET = { lcp: 2500, inp: 200, cls: 0.1, task: 50 };
+const BUDGET = { lcp: 2500, inp: 200, cls: 0.1, task: 50, frame: 50 };
 const ONLY = (process.env.PERF_ONLY || '').split(',').map((s) => s.trim()).filter(Boolean);
 
 const routes = [
@@ -54,8 +55,32 @@ try {
     userAgent: 'Mozilla/5.0 (Linux; Android 13; PULSE-Phone) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36',
   });
   await context.addInitScript(() => {
-    window.__perf = { lcp: 0, cls: 0, longtasks: [], jsLongtasks: [], events: [] };
+    window.__perf = { lcp: 0, cls: 0, longtasks: [], jsLongtasks: [], events: [], frames: [], worstFrame: 0, frameStart: 0, frameStop: 0 };
     const push = (arr, v) => arr.push(v);
+    /* Worst frame: rAF deltas in a steady window after load plus the light interaction. */
+    window.addEventListener('load', () => {
+      let last = 0;
+      /* Steady-state frame window: starts 300 ms after load (initial parse, font swap and first paint
+         are measured by LCP/tasks) and stops when the light interaction begins. The click's own
+         latency is measured by INP. */
+      const begin = performance.now() + 300;
+      window.__perf.frameStart = begin;
+      const tick = (ts) => {
+        if (window.__perf.frameStart) {
+          if (last && ts >= begin) {
+            const dt = ts - last;
+            if (dt > 0 && dt < 1000) {
+              window.__perf.frames.push(dt);
+              window.__perf.worstFrame = Math.max(window.__perf.worstFrame, dt);
+            }
+          }
+          last = ts;
+          if (window.__perf.frameStop || ts > begin + 2400) window.__perf.frameStart = 0;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
     try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) window.__perf.lcp = Math.max(window.__perf.lcp, e.startTime);
@@ -84,7 +109,7 @@ try {
 
   const results = [];
   console.log(`Perf budget on throttled mid-range phone (390px, 4x CPU, 1.6 Mbps, 150 ms RTT), ${RUNS} runs per page, 75th percentile`);
-  console.log(`Budget: LCP <= ${BUDGET.lcp} ms · INP <= ${BUDGET.inp} ms · CLS <= ${BUDGET.cls} · no JS task > ${BUDGET.task} ms`);
+  console.log(`Budget: LCP <= ${BUDGET.lcp} ms · INP <= ${BUDGET.inp} ms · CLS <= ${BUDGET.cls} · no JS task > ${BUDGET.task} ms · no frame > ${BUDGET.frame} ms`);
   for (const route of targets) {
     const samples = [];
     for (let run = 0; run < RUNS; run++) {
@@ -101,6 +126,7 @@ try {
       const url = BASE + route;
       await page.goto(url, { waitUntil: 'load', timeout: 30000 });
       await page.waitForTimeout(900);
+      await page.evaluate(() => { window.__perf.frameStop = performance.now(); });
       /* A light interaction for INP: open a filter chip, tab or FAQ line, or the menu button. */
       const target = await page.evaluateHandle(() => {
         const cands = ['.filter-chip', '[role="tab"]', '.faq-item summary', '.tab', '.menu-toggle'];
@@ -130,6 +156,7 @@ try {
           inp: Math.round(ev.length ? Math.max(...ev.slice(-6)) : 0),
           task: Math.round(lts.length ? Math.max(...lts) : 0),
           jsTask: Math.round(jlts.length ? Math.max(...jlts) : 0),
+          frame: Number((p.worstFrame || 0).toFixed(1)),
         };
       });
       samples.push(m);
@@ -142,18 +169,23 @@ try {
       cls: p75(samples.map((s) => s.cls)),
       task: p75(samples.map((s) => s.task)),
       jsTask: p75(samples.map((s) => s.jsTask)),
+      frame: p75(samples.map((s) => s.frame)),
+      frameMax: Math.max(...samples.map((s) => s.frame)),
     };
     row.over = [];
     if (row.lcp > BUDGET.lcp) row.over.push(`LCP ${row.lcp} > ${BUDGET.lcp}`);
     if (row.inp > BUDGET.inp) row.over.push(`INP ${row.inp} > ${BUDGET.inp}`);
     if (row.cls > BUDGET.cls) row.over.push(`CLS ${row.cls} > ${BUDGET.cls}`);
     if (row.jsTask > BUDGET.task) row.over.push(`JS task ${row.jsTask} > ${BUDGET.task}`);
+    if (row.frame > BUDGET.frame) row.over.push(`frame ${row.frame} > ${BUDGET.frame}`);
     if (row.over.length) failed++;
     results.push(row);
-    console.log(`  ${route.padEnd(26)} LCP ${String(row.lcp).padStart(5)} ms · INP ${String(row.inp).padStart(4)} ms · CLS ${String(row.cls).padEnd(6)} · JS task ${String(row.jsTask).padStart(3)} ms (any task ${String(row.task).padStart(3)} ms) ${row.over.length ? 'OVER: ' + row.over.join('; ') : 'ok'}`);
+    console.log(`  ${route.padEnd(26)} LCP ${String(row.lcp).padStart(5)} ms · INP ${String(row.inp).padStart(4)} ms · CLS ${String(row.cls).padEnd(6)} · JS task ${String(row.jsTask).padStart(3)} ms · worst frame ${String(row.frameMax).padStart(5)} ms (p75 ${String(row.frame).padStart(4)} ms; any task ${String(row.task).padStart(3)} ms) ${row.over.length ? 'OVER: ' + row.over.join('; ') : 'ok'}`);
   }
   const worst = (k) => results.reduce((a, r) => (r[k] > a[k] ? r : a), results[0] || { [k]: 0, route: '-' });
+  const worstFrameRow = results.reduce((a, r) => (r.frameMax > a.frameMax ? r : a), results[0] || { frameMax: 0, route: '-', frame: 0 });
   console.log(`Worst: LCP ${worst('lcp').lcp} ms (${worst('lcp').route}) · INP ${worst('inp').inp} ms (${worst('inp').route}) · CLS ${worst('cls').cls} (${worst('cls').route}) · JS task ${worst('jsTask').jsTask} ms (${worst('jsTask').route}; any main-thread task max ${worst('task').task} ms)`);
+  console.log(`Worst frame: ${worstFrameRow.frameMax.toFixed(1)} ms on ${worstFrameRow.route} (p75 ${worstFrameRow.frame.toFixed(1)} ms; budget ${BUDGET.frame} ms)`);
   console.log(failed ? `PERF BUDGET FAILED on ${failed} page(s).` : `Perf budget met on ${results.length} pages.`);
 } catch (err) {
   failed++;

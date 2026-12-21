@@ -6,7 +6,7 @@ Public static website for PULSE, the read-only Roblox tracking Discord bot. It h
 - Preview: <https://pulse-li3x7n-preview.freebuff.site>
 - Host: Freebuff Sites (site ID in `site-id.txt`)
 
-Current facts on the site: bot **2.4.0**, **30 of 30 slash commands**, **478 tests**, share PNGs **112 KB** and **183 KB**, **24 achievements**, **26 profile milestones**, site version **v2.6** (`2.6.0`).
+Current facts on the site: bot **2.4.0**, **30 of 30 slash commands**, **478 tests**, share PNGs **112 KB** and **183 KB**, **24 achievements**, **26 profile milestones**, site version **v3.1** (`3.1.0`, living heartbeat world).
 
 ## Pages
 
@@ -40,10 +40,10 @@ Current facts on the site: bot **2.4.0**, **30 of 30 slash commands**, **478 tes
 | Accessibility | `/accessibility` | Aiming for WCAG 2.1 AA / EN 301 549 v3.2.1: what was tested and what was not, no conformance claim |
 | What PULSE never does | `/what-pulse-never-does` | Six short lines with drawn glyphs, no emoji |
 | Setup | `/setup` | Welcome with two buttons, three steps ending in a real card under 30 seconds, real invite 19456, cookie explainer |
-| Changelog | `/changelog` | Real bot versions, newest first (2.4.0 current, 2.3.0, 2.2.0, 2.1.0, 2.0.0, ...), plus the site v2.6 note |
+| Changelog | `/changelog` | Real bot versions, newest first (2.4.0 current, 2.3.0, 2.2.0, 2.1.0, 2.0.0, ...), plus the site v3.1 note |
 | FAQ | `/faq` | 24 short answers, with FAQPage structured data |
 | About | `/about` | Who builds PULSE and how this site is made |
-| Status | `/status` | Reads `/status.json`; falls back to static text: 2.4.0, 30 of 30 commands, 478 tests, 112/183 KB, v2.6, 61 pages |
+| Status | `/status` | Reads `/status.json`; falls back to static text: 2.4.0, 30 of 30 commands, 478 tests, 112/183 KB, v3.1, 61 pages |
 | Roadmap | `/roadmap` | Live in 2.4.0, all 30 slots used, seven ideas beyond 2.4.0 (ideas only) |
 | 404 | `/404` | Styled not-found page; unknown paths return this page with HTTP 404 |
 
@@ -144,7 +144,7 @@ The site prints no invented user counts, uptime percentages, latency numbers or 
 - Example share PNGs: `site/assets/share/share-1200x630.png` (112 KB) and `share-1080x1350.png` (183 KB). Both carry the footer "Your numbers only." and an EXAMPLE DATA chip.
 - OG images: `site/assets/og/{slug}.webp` (61 files: 32 English + 29 German, 1200x630). Every OG image labels example data.
 - Fonts: local WOFF2 files in `site/assets/fonts/` (Familjen Grotesk, Space Mono). No external font or script requests; no trackers.
-- Screenshots: `screenshots/` holds 390 px PNGs for the home, glass, profile, friends and sharing pages, motion on and off.
+- Screenshots: `screenshots/` holds 390 px PNGs for the home, glass, profile, friends and sharing pages, motion on and off. The v3.1 heartbeat audit set lives in `screenshots/v31/`: all 61 pages at 390 and 320, key desktop views, beat-off / reduced-motion / save-data / empty states, live shader proofs and `audit.json`.
 
 ## Home page weight
 

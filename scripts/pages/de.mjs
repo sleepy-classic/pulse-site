@@ -1,5 +1,5 @@
 import { CONFIG, DE_PAGES, COMMANDS, PLANNED_COMMANDS, FAQ_DE, ACHIEVEMENTS, SCORE_BANDS } from '../data.mjs';
-import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, pixelSvg, liveBg, DE_CHROME, heroStill, germanBlock } from '../ui.mjs';
+import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, pixelSvg, DE_CHROME, heroStill, germanBlock, beatToggle } from '../ui.mjs';
 import { cardStack, gCardRecords, gCardAchievements, gCardGoals, gCardStreak } from '../cards.mjs';
 import { gCardTrend, gCardThreeNumbers } from '../cards3.mjs';
 import { flapBoard, isoSvg, bars7 } from './home.mjs';
@@ -26,43 +26,59 @@ function deHome() {
   const meta = metaFor('index');
   const body = `
 <section class="hero" aria-labelledby="hero-title">
-  ${heroStill()}
-  <div class="hero-atmos" data-px-scene aria-hidden="true">
-    <div class="px-layer px-layer--mesh" data-speed="1.1" style="--px-amp:18px"><div class="hero-mesh"></div></div>
-    <div class="px-layer px-layer--glow" data-speed="1.22" style="--px-amp:30px"><div class="hero-glow"></div></div>
-    <div class="px-layer px-layer--live" data-speed="1.36" style="--px-amp:44px">${liveBg()}</div>
-    <div class="px-layer px-layer--grid" data-speed="1.5" style="--px-amp:60px"><div class="hero-grid-lines"></div></div>
-    <div class="dots-edge dots-edge--bottom"></div>
-  </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Privater Roblox-Tracker für Discord</span>
       <h1 class="hero-title" id="hero-title">
-        <span class="hero-line"><span class="k-word" style="--i:0">Verfolge</span> <span class="k-word" style="--i:1">dein</span></span>
-        <span class="hero-line"><span class="k-word" style="--i:2">Roblox-Spiel.</span></span>
-        <span class="hero-line"><span class="k-word" style="--i:3">Lies</span> <span class="k-word grad-text" style="--i:4">Pulse</span> <span class="k-word grad-text" style="--i:5">Glass</span></span>
-        <span class="hero-line"><span class="k-word grad-text" style="--i:6">Karten.</span></span>
+        <span class="hero-line"><span class="k-word" style="--i:0">Dein</span> <span class="k-word" style="--i:1">Spiel,</span></span>
+        <span class="hero-line"><span class="k-word" style="--i:2">ein</span> <span class="k-word" style="--i:3">lebendiger</span></span>
+        <span class="hero-line"><span class="k-word k-word--accent" style="--i:4">Puls.</span></span>
       </h1>
-      <p class="hero-sub">PULSE ist ein privater Nur-Lese-Discord-Bot, der deinen Spielstatus, Sitzungen, Bestwerte und Ziele in eine klare Karte fasst. 2.4 spricht Englisch und Deutsch, bringt eine nächtliche Warnung bei gefährdeter Serie und postet dein Profil-Teilen in den Kanal, den du wählst. Kein Passwort. Keine Spielaktionen. Keine Emoji.</p>
+      <p class="hero-sub">PULSE macht aus den öffentlichen Spielsitzungen eines Roblox-Spielers eine private Discord-Karte.</p>
       <div class="hero-cta-row">
         <div class="btn-row hero-actions">
           ${inviteButton('PULSE zu Discord hinzufügen', 'btn btn--primary btn--lg')}
-          <a class="btn btn--ghost btn--lg" href="#card-demo">Live-Karten ansehen <span class="arr" aria-hidden="true">↓</span></a>
         </div>
-        ${trustNote('de')}
-        ${inviteAskBlock('de')}
+        <p class="hero-proof trust-note trust-note--hero"><span class="hero-proof__line">Kostenlos · 30 von 30 Befehlen · 478 Tests</span><span class="sr-only">Kostenlos · Freiwillig · Nur Lesen · Nur deine eigenen Zahlen.</span></p>
       </div>
-      <div class="hero-facts">
-        <span class="hero-fact">Nur-Lese-Schutz für Roblox</span>
-        <span class="hero-fact">30 Befehle sind live</span>
-        <span class="hero-fact">Bot 2.4.0 ist live · 478 Tests</span>
+      <div class="beat-row beat-row--hero">
+        <span class="beat-pulse" aria-hidden="true"></span>
+        <p class="beat-caption">Beispiel-Rhythmus · ruhige Sitzung · 900 ms pro Schlag</p>
+        ${beatToggle('de')}
       </div>
     </div>
-    ${cardStack('de')}
+    <figure class="hero-heart" data-heart-anchor>
+      ${heroStill()}
+    </figure>
   </div>
 </section>
 
+<section class="section section--tight beat-section" id="heartbeat" aria-labelledby="beat-title">
+  <div class="wrap beat-explain">
+    <div class="stack">
+      <h2 id="beat-title">Ein Tracker misst Zeit. Also schlägt die Seite.</h2>
+      <p class="lead">Ein ruhiger Rhythmus steuert Glühen, EKG-Linie und Glasherz: 900 ms pro Schlag, etwa 66 pro Minute. In ruhigen Abschnitten wird daraus 1400 ms. Nie Eile, nie Alarm.</p>
+    </div>
+    <dl class="beat-register">
+      <div><dt>Ruhepuls</dt><dd>900 ms</dd><span>etwa 66 Schläge pro Minute</span></div>
+      <div><dt>Ruhig</dt><dd>1400 ms</dd><span>langsamer in ruhigen Abschnitten und leeren Zuständen</span></div>
+      <div><dt>Ein Takt</dt><dd>1 Rhythmus</dd><span>Glühen, Linie und Glas laufen zusammen</span></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--tight" id="demo" aria-labelledby="demo-title">
+  <div class="wrap section-head section-head--split">
+    <div class="stack"><h2 id="demo-title">Fünf private Karten, ein Puls.</h2></div>
+    <div class="section-head__more"><p class="lead">Wechsle die Tabs und sieh dir eine Beispielkarte nach der anderen an. Feste Beispieldaten, kein echtes Konto.</p></div>
+  </div>
+  <div class="wrap hero-demo">${cardStack('de')}</div>
+</section>
+
 ${germanBlock('de')}
+
+<section class="section section--tight invite-strip-section" aria-label="Was PULSE braucht">
+  <div class="wrap invite-strip">${inviteAskBlock('de')}${trustNote('de')}</div>
+</section>
 
 <section class="section section--tight" id="promise" aria-labelledby="promise-title">
   <div class="wrap">
@@ -82,7 +98,7 @@ ${germanBlock('de')}
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px">
         <span class="eyebrow">Was du bekommst</span>
-        <h2 id="features-title">Ein blaues Glas-System für jede Statistik.</h2>
+        <h2 id="features-title">Ein lebendiges System für jede Statistik.</h2>
       </div>
       <div class="section-head__more"><p class="lead">Pulse Glass 2 ist das Kartensystem, Pulse Core die Engine. Pulse-Glass-Karten teilen einen Container, einen blauen Akzent und eine klare Sprache.</p><a class="link-arrow" href="/de/features">Alle Funktionen ansehen <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
@@ -155,7 +171,7 @@ ${germanBlock('de')}
         <a class="feature-tile__link" href="/de/first-minute">Deine erste Minute <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow" id="glass-demo">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Website v2.6</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Website v3.1</span></div>
         <h3>Glas- und Tiefen-Demo</h3>
         <p>Sieh dir den neuen Look aus der Nähe an: drei Glas-Stufen, fünf Tiefen-Ebenen, drei Federn mit Replay-Knopf und eine Karte mit Bewegung an und aus.</p>
         <a class="feature-tile__link" href="/de/glass">Glas-Demo öffnen <span class="arr" aria-hidden="true">→</span></a>
@@ -383,7 +399,7 @@ function deFeatures() {
   const meta = metaFor('features');
   const body = `
 ${pageHero({
-    eyebrow: 'Funktionen', title: 'Jede Roblox-Statistik. Ein blaues Glas-System.',
+    eyebrow: 'Funktionen', title: 'Jede Roblox-Statistik. Ein lebendiges Puls-System.',
     lead: 'PULSE macht aus Nur-Lese-Roblox-Daten wenige Karten, die du auf dem Handy in Sekunden liest. Bot 2.4.0 stellt Deutsch neben Englisch in /settings, bringt die nächtliche Warnung bei gefährdeter Serie in /alerts streak on|off, speichert einen Teilen-Kanal in /profile settings und postet /profile share dorthin, mit 30 von 30 Befehlen und 478 Tests. Alles hier ist live in Bot 2.4.0: Profil, Freunde, neun Verlaufsansichten, /mydata und alle 30 Befehle.',
     crumbs: crumbs([['Start', '/de/'], ['Funktionen', '/de/features']]),
     extra: `<div class="page-hero__actions">${inviteButton('PULSE zu deinem Server hinzufügen', 'btn btn--primary')}${linkArrow('/de/commands', 'Alle 30 Befehle durchsuchen')}</div>${trustNote('de')}<div class="tag-row"><span class="tag">Live-Version 2.4.0</span><span class="tag tag--ghost">30 Befehle</span><span class="tag tag--ghost">478 Tests</span><span class="tag tag--ghost">Pulse Glass 2</span></div>`,
@@ -514,7 +530,7 @@ ${pageHero({
     <div class="grid grid--3 reveal-group">
       <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><h3 class="mt-12">Der Schutz</h3><p>Jede Roblox-Anfrage läuft durch eine Erlaubnisliste im Code. Nur GET-Leseaufrufe und ein fester Präsenz-POST, den Roblox verlangt. URLs außerhalb der Liste erreichen fetch nie, und das Cookie wird nie gedruckt.</p><p><a href="/de/datenschutz">Zur Datenschutzseite</a></p></article>
       <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">≡</span><h3 class="mt-12">Die Engine</h3><p>Pulse Core ist rein und testbar: Zeitachsen, Heatmaps, Serien, Bestwerte, Ziele, der Katalog mit 24 Abzeichen, 26 Profil-Meilensteine und der Pulse Score. Sie nutzt nur gespeicherte gezählte Läufe und erfindet keine fehlende Minute.</p><p><a href="/de/score">Zum Score-Rechner</a></p></article>
-      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">Die Stimme</h3><p>Ein blauer Akzent. Gezeichnete Textzeichen. Keine Emoji, keine Ausrufezeichen, keine geratenen Zahlen. Fehler beginnen mit „Roblox hat nicht geantwortet“ und nennen den Grund in einer Zeile.</p><p><a href="/changelog">Zum echten Changelog</a></p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">Die Stimme</h3><p>Ein signalroter Akzent. Gezeichnete Textzeichen. Keine Emoji, keine Ausrufezeichen, keine geratenen Zahlen. Fehler beginnen mit „Roblox hat nicht geantwortet“ und nennen den Grund in einer Zeile.</p><p><a href="/changelog">Zum echten Changelog</a></p></article>
     </div>
     <div class="ascii-panel reveal" aria-label="ASCII-Zeichnung des PULSE-Logos in einem Terminal-Panel">
       <div class="ascii-panel__bar"><span class="ascii-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>pulse --read-only</span><span class="tag tag--ghost">ASCII-Kunst</span></div>
@@ -625,7 +641,7 @@ ${pageHero({
         <div class="tag-row" style="justify-content:space-between;margin-bottom:6px"><h2 id="live-result-title">Live-Ergebnis</h2><span class="tag">Echte Formel</span></div>
         <div class="gauge-wrap" aria-hidden="true">
           <svg viewBox="0 0 120 120" focusable="false">
-            <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="55%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs>
+            <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFD0C4"/><stop offset="55%" stop-color="#FF5A47"/><stop offset="100%" stop-color="#B32620"/></linearGradient></defs>
             <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
             <circle class="gauge-fill" id="score-gauge-fill" cx="60" cy="60" r="52" stroke="url(#gaugeGrad)" stroke-dasharray="326.73" stroke-dashoffset="75.15"></circle>
           </svg>

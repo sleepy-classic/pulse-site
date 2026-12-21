@@ -23,7 +23,7 @@ function wrappedSample() {
 
 function profileBuilder() {
   const gameOptions = (selected) => EXAMPLE.gamesList.map((g) => `<option value="${att(g)}"${g === selected ? ' selected' : ''}>${esc(g)}</option>`).join('');
-  const bannerOpts = [['mesh', '#38BDF8'], ['grid', '#7DD3FC'], ['deco', '#BAE6FD']];
+  const bannerOpts = [['mesh', '#FF5A47'], ['grid', '#FF8A78'], ['deco', '#FFD0C4']];
   const defaultBadges = new Set(PROFILE_DEFAULT.badges);
   return `<div class="profile-builder">
   <form class="builder-form" id="pb-form" novalidate aria-describedby="pb-form-note">

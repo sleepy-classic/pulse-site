@@ -6,8 +6,7 @@
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const FONTS = `@font-face{font-family:"Familjen Grotesk";src:url("/assets/fonts/familjen-grotesk-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:block}
-@font-face{font-family:"Space Mono";src:url("/assets/fonts/space-mono-400-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
-@font-face{font-family:"Space Mono";src:url("/assets/fonts/space-mono-700-latin.woff2") format("woff2");font-weight:700;font-style:normal;font-display:block}`;
+@font-face{font-family:"Anybody";src:url("/assets/fonts/anybody-variable-latin.woff2") format("woff2");font-weight:100 900;font-stretch:50% 150%;font-style:normal;font-display:block}`;
 
 export const OG_DATA_DATE = { iso: '2026-12-20', en: '20 Dec 2026', de: '20. Dez. 2026' };
 
@@ -21,7 +20,7 @@ export function ogHtml(meta) {
     ? 'Privater Nur-Lese-Discord-Bot. Alle Zahlen auf dieser Seite sind Beispieldaten.'
     : 'Private, read-only Discord bot. Every number on this site is example data.';
   const plateA = de ? 'NUR BEISPIELDATEN' : 'EXAMPLE DATA ONLY';
-  const plateB = 'PULSE GLASS 2 · LIVE 2.4.0';
+  const plateB = 'LIVING HEARTBEAT · 900 MS';
   const footLeft = de ? '<b>Beispieldaten</b> in jedem Demo' : '<b>Example data</b> on every demo';
   const dateLine = `${de ? 'DATENSTAND' : 'DATA DATE'} · ${de ? '20. DEZ. 2026' : '20 DEC 2026'}`;
   const size = title.length > 56 ? 48 : title.length > 42 ? 54 : 60;
@@ -34,42 +33,42 @@ export function ogHtml(meta) {
 ${FONTS}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{position:relative;font-family:"Familjen Grotesk","DejaVu Sans",sans-serif;background:#050B18;color:#EDF6FF}
+body{position:relative;font-family:"Familjen Grotesk","DejaVu Sans",sans-serif;background:#080605;color:#f4eadf}
 .bg{position:absolute;inset:0;background:
-radial-gradient(760px 460px at 90% 82%,rgba(34,211,238,.30),transparent 70%),
-radial-gradient(700px 560px at 6% 10%,rgba(37,99,235,.40),transparent 70%),
-radial-gradient(560px 380px at 52% 112%,rgba(14,116,144,.26),transparent 70%),
-linear-gradient(160deg,#071224 0%,#050B18 55%,#04101f 100%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(125,211,252,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.06) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(circle at 56% 44%,#000 28%,rgba(0,0,0,.4) 72%,transparent 100%);mask-image:radial-gradient(circle at 56% 44%,#000 28%,rgba(0,0,0,.4) 72%,transparent 100%)}
+radial-gradient(700px 500px at 88% 76%,rgba(255,77,61,.32),transparent 70%),
+radial-gradient(760px 540px at 8% 6%,rgba(120,42,30,.46),transparent 72%),
+radial-gradient(520px 380px at 50% 115%,rgba(255,77,61,.16),transparent 70%),
+linear-gradient(160deg,#130d0b 0%,#080605 55%,#0d0706 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(244,234,223,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(244,234,223,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(circle at 56% 44%,#000 28%,rgba(0,0,0,.4) 72%,transparent 100%);mask-image:radial-gradient(circle at 56% 44%,#000 28%,rgba(0,0,0,.4) 72%,transparent 100%)}
 .inner{position:absolute;inset:0;padding:60px 64px 60px;display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;align-items:center;flex:none}
-.brand{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:700;letter-spacing:.2em;color:#F4F9FF;line-height:1}
-.mark{width:36px;height:36px;border-radius:50%;position:relative;background:radial-gradient(circle at 38% 30%,#EAF7FF 0 10%,#7DD3FC 24%,#38BDF8 50%,#1D4ED8 80%,#0B2B6B 100%);box-shadow:0 0 26px rgba(56,189,248,.7);flex:none}
-.mark::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#041020}
-.pill{font-family:"Space Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.15em;color:#A5E3FF;border:1px solid rgba(125,211,252,.42);background:rgba(5,11,24,.5);padding:9px 18px;border-radius:999px;white-space:nowrap}
-.main{flex:1;position:relative;margin-top:34px;padding-right:300px;min-height:0}
-.kicker{font-family:"Space Mono",monospace;font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#67D8FF;margin-bottom:16px;display:flex;align-items:center;gap:12px;white-space:nowrap;overflow:hidden}
-.kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:#67D8FF;box-shadow:0 0 14px #38BDF8;flex:none}
-h1{font-size:${size}px;line-height:1.06;letter-spacing:-.025em;font-weight:700;color:#F4F9FF;max-width:800px}
-.sub{margin-top:18px;font-size:22px;line-height:1.32;font-weight:600;color:#BBD4F0;max-width:740px}
-.sub b{color:#EAF7FF;font-weight:700}
-.right{position:absolute;right:0;top:0;width:246px;display:flex;flex-direction:column;align-items:center}
-.tile{width:128px;height:128px;border-radius:36px;display:grid;place-items:center;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.92),rgba(125,211,252,.7) 26%,#38BDF8 56%,#2563EB 90%);box-shadow:0 0 64px rgba(56,189,248,.55),inset 0 -12px 26px rgba(8,30,80,.45),inset 0 8px 18px rgba(255,255,255,.38)}
-.tile span{font-size:56px;line-height:1;font-weight:700;color:#04122b;text-shadow:0 0 18px rgba(234,247,255,.65)}
-.plate{margin-top:20px;width:100%;padding:12px 8px 13px;border-radius:22px;border:1px solid rgba(125,211,252,.38);background:rgba(5,11,24,.58);text-align:center}
-.plate b{display:block;font-family:"Space Mono",monospace;font-weight:700;font-size:14px;letter-spacing:.14em;color:#A5E3FF}
-.plate span{display:block;margin-top:6px;font-family:"Space Mono",monospace;font-weight:700;font-size:12px;letter-spacing:.07em;color:#67D8FF;white-space:nowrap}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(125,211,252,.22);padding-top:15px;font-size:19px;font-weight:500;color:#C7DBF5;flex:none}
-.foot b{color:#F4F9FF;font-weight:700}
-.foot .date{font-family:"Space Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.13em;color:#9CC4EA;white-space:nowrap}
-.foot .url{font-family:"Space Mono",monospace;font-size:15px;font-weight:700;letter-spacing:.05em;color:#67D8FF;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:14px;font-family:"Anybody",sans-serif;font-stretch:94%;font-size:26px;font-weight:700;letter-spacing:.16em;color:#f4eadf;line-height:1}
+.mark{width:38px;height:38px;border:1px solid rgba(244,234,223,.34);border-radius:2px;background:rgba(16,11,9,.72);display:grid;place-items:center;flex:none}
+.mark svg{display:block}
+.pill{font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;color:#f4eadf;border:1px solid rgba(244,234,223,.3);background:rgba(8,6,5,.55);padding:9px 16px;border-radius:2px;white-space:nowrap}
+.main{flex:1;position:relative;margin-top:30px;padding-right:330px;min-height:0}
+.kicker{font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:15px;letter-spacing:.13em;text-transform:uppercase;color:#ff6a5b;margin-bottom:16px;display:flex;align-items:center;gap:12px;white-space:nowrap;overflow:hidden}
+.kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff4d3d;box-shadow:0 0 16px rgba(255,77,61,.9);flex:none}
+h1{font-family:"Anybody",sans-serif;font-stretch:94%;font-size:${size}px;line-height:1.06;letter-spacing:-.02em;font-weight:700;color:#f4eadf;max-width:790px}
+.sub{margin-top:18px;font-size:22px;line-height:1.32;font-weight:500;color:#cbb9aa;max-width:730px}
+.sub b{color:#f4eadf;font-weight:700}
+.right{position:absolute;right:0;top:0;width:300px;display:flex;flex-direction:column;align-items:center}
+.heart{width:300px;height:196px;border-radius:3px;overflow:hidden;border:1px solid rgba(244,234,223,.18);background:#0c0807;box-shadow:0 0 58px rgba(255,77,61,.32)}
+.heart img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.plate{margin-top:16px;width:100%;padding:11px 8px 12px;border-radius:2px;border:1px solid rgba(244,234,223,.22);background:rgba(8,6,5,.62);text-align:center}
+.plate b{display:block;font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;color:#f4eadf}
+.plate span{display:block;margin-top:5px;font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:12px;letter-spacing:.09em;color:#ff6a5b;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(244,234,223,.16);padding-top:15px;font-size:19px;font-weight:500;color:#cbb9aa;flex:none}
+.foot b{color:#f4eadf;font-weight:700}
+.foot .date{font-family:"Familjen Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;color:#a8968a;white-space:nowrap}
+.foot .url{font-family:"Familjen Grotesk",sans-serif;font-size:15px;font-weight:700;letter-spacing:.04em;color:#ff6a5b;white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="bg"></div><div class="grid"></div>
 <div class="inner">
   <div class="top">
-    <div class="brand"><span class="mark"></span><span>PULSE</span></div>
+    <div class="brand"><span class="mark"><svg viewBox="0 0 38 38" width="38" height="38" aria-hidden="true"><path d="M1 21h9l4-9 5 16 4-7h14" fill="none" stroke="#ff4d3d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>PULSE</span></div>
     <div class="pill">${esc(pill)}</div>
   </div>
   <div class="main">
@@ -77,7 +76,7 @@ h1{font-size:${size}px;line-height:1.06;letter-spacing:-.025em;font-weight:700;c
     <h1>${esc(title)}</h1>
     <p class="sub">${esc(sub)}</p>
     <div class="right">
-      <div class="tile"><span aria-hidden="true">${esc(glyph)}</span></div>
+      <div class="heart"><img src="/assets/img/hero-bg.webp" alt=""></div>
       <div class="plate"><b>${esc(plateA)}</b><span>${esc(plateB)}</span></div>
     </div>
   </div>

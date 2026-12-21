@@ -1,5 +1,5 @@
 import { EXAMPLE, TIMELINE, ACHIEVEMENTS, FAQS, SITE_VERSION } from '../data.mjs';
-import { esc, att, layout, pageMeta, inviteButton, inviteAskBlock, trustNote, ctaSection, chips, pixelSvg, linkArrow, liveBg, heroStill, germanBlock } from '../ui.mjs';
+import { esc, att, layout, pageMeta, inviteButton, inviteAskBlock, trustNote, ctaSection, chips, pixelSvg, linkArrow, heroStill, germanBlock, beatToggle } from '../ui.mjs';
 import { cardStack } from '../cards.mjs';
 
 /* Split-flap sample board (example data). */
@@ -33,8 +33,8 @@ export function isoSvg(lang = 'en') {
   let grid = '';
   for (let i = 0; i < 7; i++) {
     const gx = 46 + i * 50;
-    grid += `<line x1="${gx}" y1="228" x2="${gx + 66}" y2="192" stroke="rgba(125,211,252,.18)" stroke-width="1"/>`;
-    grid += `<line x1="${gx - 26}" y1="196" x2="${gx + 40}" y2="232" stroke="rgba(125,211,252,.13)" stroke-width="1"/>`;
+    grid += `<line x1="${gx}" y1="228" x2="${gx + 66}" y2="192" stroke="rgba(255,138,120,.18)" stroke-width="1"/>`;
+    grid += `<line x1="${gx - 26}" y1="196" x2="${gx + 40}" y2="232" stroke="rgba(255,138,120,.13)" stroke-width="1"/>`;
   }
   let bars = '';
   minutes.forEach((m, i) => {
@@ -46,17 +46,17 @@ export function isoSvg(lang = 'en') {
     const left = [P(0, 0), P(dV.x, dV.y), P(dV.x + up.x, dV.y + up.y), P(up.x, up.y)].join(' ');
     const right = [P(0, 0), P(dU.x, dU.y), P(dU.x + up.x, dU.y + up.y), P(up.x, up.y)].join(' ');
     const top = [P(up.x, up.y), P(dU.x + up.x, dU.y + up.y), P(dU.x + dV.x + up.x, dU.y + dV.y + up.y), P(dV.x + up.x, dV.y + up.y)].join(' ');
-    bars += `<g><polygon points="${left}" fill="${m === 0 ? '#0B2B6B' : '#1D4ED8'}"/><polygon points="${right}" fill="${m === 0 ? '#0A2444' : '#0EA5E9'}"/><polygon points="${top}" fill="${m === 0 ? '#0E4A7A' : '#7DD3FC'}" stroke="rgba(234,247,255,.55)" stroke-width="1"/><text x="${px}" y="246" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="#BAE6FD">${labels[i]}</text></g>`;
+    bars += `<g><polygon points="${left}" fill="${m === 0 ? '#3A1E18' : '#C22A22'}"/><polygon points="${right}" fill="${m === 0 ? '#1D100D' : '#FF4D3D'}"/><polygon points="${top}" fill="${m === 0 ? '#4A221B' : '#FF8A78'}" stroke="rgba(234,247,255,.55)" stroke-width="1"/><text x="${px}" y="246" text-anchor="middle" font-family="Familjen Grotesk, monospace" font-size="11" font-weight="700" fill="#FFD0C4">${labels[i]}</text></g>`;
   });
   const aria = de
     ? 'Isometrisches Beispiel-Balkendiagramm für die letzten 7 Tage: Montag 48 Minuten, Dienstag 36, Mittwoch 0, Donnerstag 62, Freitag 54, Samstag 100, Sonntag 0. Beispieldaten.'
     : 'Isometric example bar chart for the last 7 days: Monday 48 minutes, Tuesday 36, Wednesday 0, Thursday 62, Friday 54, Saturday 100, Sunday 0. Example data.';
   return `<figure class="iso-stage" aria-label="${aria}">
     <svg viewBox="0 0 420 266" role="img" aria-hidden="true" focusable="false">
-      <defs><radialGradient id="isoGlow" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="rgba(56,189,248,.32)"/><stop offset="100%" stop-color="rgba(56,189,248,0)"/></radialGradient></defs>
+      <defs><radialGradient id="isoGlow" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="rgba(255,138,120,.32)"/><stop offset="100%" stop-color="rgba(255,138,120,0)"/></radialGradient></defs>
       <ellipse cx="210" cy="160" rx="180" ry="102" fill="url(#isoGlow)"/>
       ${grid}${bars}
-      <text x="404" y="252" text-anchor="end" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="#9DBAD6">${de ? 'BEISPIELDATEN' : 'EXAMPLE DATA'}</text>
+      <text x="404" y="252" text-anchor="end" font-family="Familjen Grotesk, monospace" font-size="11" font-weight="700" fill="#C9B2A3">${de ? 'BEISPIELDATEN' : 'EXAMPLE DATA'}</text>
     </svg>
     <figcaption class="tag tag--ghost">${de ? 'Fenster: letzte 7 Tage · Mittwoch und Sonntag sind Lücken · Beispieldaten' : 'Window: last 7 days · Wednesday and Sunday are gaps · example data'}</figcaption>
   </figure>`;
@@ -69,15 +69,15 @@ function wireDivider() {
     const x = 24 + i * 122, y = 74 + (i % 2 ? -18 : 14);
     const s = 34;
     const top = `${x},${y - s} ${x + s},${y} ${x},${y + s} ${x - s},${y}`;
-    cubes += `<g fill="none" stroke="rgba(125,211,252,${i % 3 === 1 ? '.62' : '.34'})" stroke-width="1.2">
+    cubes += `<g fill="none" stroke="rgba(255,138,120,${i % 3 === 1 ? '.62' : '.34'})" stroke-width="1.2">
       <polygon points="${top}"/>
       <polyline points="${x - s},${y} ${x - s},${y + s * 1.15} ${x},${y + s * 2.15} ${x + s},${y + s * 1.15} ${x + s},${y}"/>
       <line x1="${x}" y1="${y + s}" x2="${x}" y2="${y + s * 2.15}"/>
-      <polyline points="${x - s},${y + s * 1.15} ${x},${y + s * 0.2} ${x + s},${y + s * 1.15}" stroke="rgba(56,189,248,.48)"/>
+      <polyline points="${x - s},${y + s * 1.15} ${x},${y + s * 0.2} ${x + s},${y + s * 1.15}" stroke="rgba(255,138,120,.48)"/>
     </g>`;
   }
   return `<div class="wire-divider" aria-hidden="true"><svg viewBox="0 0 1140 180" preserveAspectRatio="xMidYMid slice" focusable="false">
-    <defs><linearGradient id="wireFade" x1="0" x2="1"><stop offset="0" stop-color="rgba(56,189,248,0)"/><stop offset=".2" stop-color="rgba(125,211,252,.8)"/><stop offset=".8" stop-color="rgba(125,211,252,.8)"/><stop offset="1" stop-color="rgba(56,189,248,0)"/></linearGradient></defs>
+    <defs><linearGradient id="wireFade" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,138,120,0)"/><stop offset=".2" stop-color="rgba(255,138,120,.8)"/><stop offset=".8" stop-color="rgba(255,138,120,.8)"/><stop offset="1" stop-color="rgba(255,138,120,0)"/></linearGradient></defs>
     <line x1="0" y1="116" x2="1140" y2="116" stroke="url(#wireFade)" stroke-width="1.2"/>
     ${cubes}
   </svg></div>`;
@@ -102,42 +102,59 @@ export function homePage() {
   const meta = pageMeta('index');
   const body = `
 <section class="hero" aria-labelledby="hero-title">
-  ${heroStill()}
-  <div class="hero-atmos" data-px-scene aria-hidden="true">
-    <div class="px-layer px-layer--mesh" data-speed="1.1" style="--px-amp:18px"><div class="hero-mesh"></div></div>
-    <div class="px-layer px-layer--glow" data-speed="1.22" style="--px-amp:30px"><div class="hero-glow"></div></div>
-    <div class="px-layer px-layer--live" data-speed="1.36" style="--px-amp:44px">${liveBg()}</div>
-    <div class="px-layer px-layer--grid" data-speed="1.5" style="--px-amp:60px"><div class="hero-grid-lines"></div></div>
-    <div class="dots-edge dots-edge--bottom"></div>
-  </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Private Roblox tracking for Discord</span>
       <h1 class="hero-title" id="hero-title">
-        <span class="hero-line"><span class="k-word" style="--i:0">Track</span> <span class="k-word" style="--i:1">your</span></span>
-        <span class="hero-line"><span class="k-word" style="--i:2">Roblox</span> <span class="k-word" style="--i:3">play.</span></span>
-        <span class="hero-line"><span class="k-word" style="--i:4">Read</span> <span class="k-word grad-text" style="--i:5">Pulse</span> <span class="k-word grad-text" style="--i:6">Glass</span> <span class="k-word grad-text" style="--i:7">cards.</span></span>
+        <span class="hero-line"><span class="k-word" style="--i:0">Your</span> <span class="k-word" style="--i:1">Roblox</span> <span class="k-word" style="--i:2">play</span></span>
+        <span class="hero-line"><span class="k-word" style="--i:3">time,</span> <span class="k-word" style="--i:4">with</span> <span class="k-word" style="--i:5">a</span></span>
+        <span class="hero-line"><span class="k-word k-word--accent" style="--i:6">living</span> <span class="k-word k-word--accent" style="--i:7">pulse.</span></span>
       </h1>
-      <p class="hero-sub">PULSE is a private, read-only Discord bot that turns your play status, sessions, records and goals into one clean card. 2.4 speaks English and German, adds a nightly streak-at-risk warning and posts your profile share to the channel you pick. No password. No game actions. No emoji.</p>
+      <p class="hero-sub">PULSE tracks one Roblox player's play time, streaks and profile as a private Discord card.</p>
       <div class="hero-cta-row">
         <div class="btn-row hero-actions">
-          ${inviteButton('Add PULSE to your server', 'btn btn--primary btn--lg')}
-          <a class="btn btn--ghost btn--lg" href="#card-demo">Try the live card demo <span class="arr" aria-hidden="true">↓</span></a>
+          ${inviteButton('Add PULSE to Discord', 'btn btn--primary btn--lg')}
         </div>
-        ${trustNote('en')}
-        ${inviteAskBlock('en')}
+        <p class="hero-proof trust-note trust-note--hero"><span class="hero-proof__line">Free · 30 of 30 slash commands · 478 tests</span><span class="sr-only">Free · Opt-in · Read-only · Your own numbers only.</span></p>
       </div>
-      <div class="hero-facts">
-        <span class="hero-fact">Read-only Roblox guard</span>
-        <span class="hero-fact">30 slash commands live</span>
-        <span class="hero-fact">Bot 2.4.0 live · 478 tests</span>
+      <div class="beat-row beat-row--hero">
+        <span class="beat-pulse" aria-hidden="true"></span>
+        <p class="beat-caption">Example rhythm · resting session · 900 ms per beat</p>
+        ${beatToggle('en')}
       </div>
     </div>
-    ${cardStack('en')}
+    <figure class="hero-heart" data-heart-anchor>
+      ${heroStill()}
+    </figure>
   </div>
 </section>
 
+<section class="section section--tight beat-section" id="heartbeat" aria-labelledby="beat-title">
+  <div class="wrap beat-explain">
+    <div class="stack">
+      <h2 id="beat-title">A tracker keeps time. So the page beats.</h2>
+      <p class="lead">One resting rhythm runs the glow, the ECG trace and the glass heart: 900 ms per beat, about 66 a minute. It slows to 1400 ms in quiet sections and never rushes into alarm.</p>
+    </div>
+    <dl class="beat-register">
+      <div><dt>Resting</dt><dd>900 ms</dd><span>about 66 beats a minute</span></div>
+      <div><dt>Quiet</dt><dd>1400 ms</dd><span>slower in quiet sections and empty states</span></div>
+      <div><dt>One clock</dt><dd>1 rhythm</dd><span>glow, trace and glass move together</span></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--tight" id="demo" aria-labelledby="demo-title">
+  <div class="wrap section-head section-head--split">
+    <div class="stack"><h2 id="demo-title">Five private cards, one pulse.</h2></div>
+    <div class="section-head__more"><p class="lead">Switch the tabs and watch one example card at a time. Fixed example data, not a real account.</p></div>
+  </div>
+  <div class="wrap hero-demo">${cardStack('en')}</div>
+</section>
+
 ${germanBlock('en')}
+
+<section class="section section--tight invite-strip-section" aria-label="What PULSE asks for">
+  <div class="wrap invite-strip">${inviteAskBlock('en')}${trustNote('en')}</div>
+</section>
 
 <section class="section section--tight" id="promise" aria-labelledby="promise-title">
   <div class="wrap">
@@ -157,9 +174,9 @@ ${germanBlock('en')}
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px">
         <span class="eyebrow">What you get</span>
-        <h2 id="features-title" class="kinetic-scroll"><span class="k-word" style="--i:0">One</span> <span class="k-word" style="--i:1">blue</span> <span class="k-word" style="--i:2">glass</span> <span class="k-word" style="--i:3">system</span> <span class="k-word" style="--i:4">for</span> <span class="k-word" style="--i:5">every</span> <span class="k-word" style="--i:6">stat.</span></h2>
+        <h2 id="features-title" class="kinetic-scroll"><span class="k-word" style="--i:0">One</span> <span class="k-word" style="--i:1">living</span> <span class="k-word" style="--i:2">system</span> <span class="k-word" style="--i:3">for</span> <span class="k-word" style="--i:4">every</span> <span class="k-word" style="--i:5">stat.</span></h2>
       </div>
-      <div class="section-head__more"><p class="lead">Pulse Glass 2 is the card system. Pulse Core is the engine. Pulse Glass cards share one container, one blue accent and one plain-English voice.</p><a class="link-arrow" href="/features">See all features <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="section-head__more"><p class="lead">Pulse Glass 2 is the card system. Pulse Core is the engine. Every card shares one dark glass container, one signal red accent and one plain-English voice.</p><a class="link-arrow" href="/features">See all features <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="feature-grid reveal-group">
       <article class="feature-tile holo lg-tilt lg-glow">
@@ -230,7 +247,7 @@ ${germanBlock('en')}
         <a class="feature-tile__link" href="/first-minute">Your first minute <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow" id="glass-demo">
-        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Site v2.6</span></div>
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Site v3.1</span></div>
         <h3>Glass and depth demo</h3>
         <p>See the new look up close: three glass tiers, five depth levels, three springs with a Replay button, and one card with motion on and off.</p>
         <a class="feature-tile__link" href="/glass">Open the glass demo <span class="arr" aria-hidden="true">→</span></a>

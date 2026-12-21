@@ -1,16 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <radialGradient id="g" cx="35%" cy="28%" r="80%">
-      <stop offset="0" stop-color="#EAF7FF"/>
-      <stop offset=".34" stop-color="#7DD3FC"/>
-      <stop offset=".66" stop-color="#38BDF8"/>
-      <stop offset="1" stop-color="#1D4ED8"/>
+      <stop offset="0" stop-color="#FFD0C4"/>
+      <stop offset=".34" stop-color="#FF8A78"/>
+      <stop offset=".66" stop-color="#FF4D3D"/>
+      <stop offset="1" stop-color="#8F1C18"/>
     </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="#050B18"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" fill="none" stroke="#38BDF8" stroke-opacity=".4" stroke-width="1.5"/>
+  <rect width="64" height="64" rx="15" fill="#080605"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" fill="none" stroke="#FF4D3D" stroke-opacity=".45" stroke-width="1.5"/>
   <circle cx="32" cy="32" r="19" fill="url(#g)"/>
-  <circle cx="32" cy="32" r="7" fill="#050B18"/>
-  <circle cx="32" cy="32" r="9.5" fill="none" stroke="#EAF7FF" stroke-opacity=".65" stroke-width="2"/>
-  <circle cx="32" cy="32" r="26" fill="none" stroke="#7DD3FC" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M13 33h10l4-11 7 22 5-15 4 4h8" fill="none" stroke="#F4EADF" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#FF8A78" stroke-opacity=".4" stroke-width="1.5"/>
 </svg>

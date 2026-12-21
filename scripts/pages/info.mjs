@@ -402,7 +402,7 @@ ${pageHero({
         <h3>${esc(v.title)}</h3>
         <ul class="log-list">${v.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
       </article>`).join('\n      ')}
-      <div class="site-log-note"><b>Site ${SITE_VERSION} · 2026-12-21.</b> Eighth release of pulse-site, for bot 2.4.0: German next to English and a German block on the home and command pages, /settings language, /alerts streak on|off, /profile settings and /profile share, the real one-welcome two-button copy, /listing and /de/listing in the bot's own words with five images and permissions 19456, the honesty line on every profile card mock, German twins for every page a German reader needs, and a speed pass on rules 691-700: hero text visible at full state, a 9 KB preloaded hero still, transform and opacity only, scroll timelines, 61 pages. 30 of 30 commands, 478 tests, still one glass recipe and no trackers. The trust pages (imprint, datenschutz, terms, accessibility, what PULSE never does) stay in the footer in both languages.</div>
+      <div class="site-log-note"><b>Site ${SITE_VERSION} · 2026-12-21.</b> Ninth release of pulse-site, for bot 2.4.0: the living heartbeat world. Site 3.1.0 replaces the blue glass look with warm obsidian and a realistic glass heart, built as a fragment shader over a height field from one 27 KB baked light layer: one full-screen canvas and one clock at 900 ms resting that slows to 1400 ms in quiet sections and empty states. A beat switch in the hero and footer is remembered and freezes kinetic type. One variable display face, kinetic headlines, spring card tilt, view transitions, depth parallax and numbers that count up when they enter. Every fact, all 61 pages, both languages, the trust pages (imprint, datenschutz, terms, accessibility, what PULSE never does) and the honesty line stay; 30 of 30 commands, 478 tests, no trackers.</div>
     </div>
     <p class="small muted mt-16">Want the details of each command change? <a href="/commands">Search the live command explorer</a> or read the <a href="/roadmap">roadmap</a> for what is next.</p>
   </div>
@@ -500,22 +500,22 @@ ${pageHero({
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">How this site is made</span><h2 id="site-title">Four rules shaped every page.</h2></div>
-      <div class="section-head__more"><p class="lead">The site applies 100 ideas from the PULSE brief, 20 visual styles and 17 craft rules. The styles change per section; one blue hue family and one glass base keep it one product.</p></div>
+      <div class="section-head__more"><p class="lead">The site follows the PULSE craft rules: one living heartbeat rhythm, one glass heart built as a shader, one warm hue family and one smoked glass base keep it one product.</p></div>
     </div>
     <div class="grid grid--4 reveal-group">
       <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">›</span><h3 class="mt-12">Static and fast</h3><p>A zero-dependency Node build script writes plain HTML from shared data. One CSS file is concatenated from partials. JavaScript is small, local and progressive: every page still reads without it.</p></article>
-      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">▦</span><h3 class="mt-12">One hue family</h3><p>Deep navy glass with one cyan-blue accent. All 20 visual styles, from particles and liquid blobs to comic halftone and neo-brutalist CTA, stay inside the same blue tokens.</p></article>
-      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">Quiet by default</h3><p>No external fonts, no CDN, no analytics, no cookies, no trackers. Familjen Grotesk and Space Mono are local WOFF2 files. Drawn text symbols replace emoji everywhere, including images.</p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">▦</span><h3 class="mt-12">One hue family</h3><p>Warm obsidian and one signal red accent. Every surface, from the glass heart and live canvas to cards, tables and the footer, stays inside the same warm tokens.</p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">Quiet by default</h3><p>No external fonts, no CDN, no analytics, no cookies, no trackers. Familjen Grotesk and Anybody are local WOFF2 files. Drawn text symbols replace emoji everywhere, including images.</p></article>
       <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><h3 class="mt-12">Example data, labelled</h3><p>Card screenshots and OG images are local WebP files of the site's own HTML/CSS mocks. The bot repo's real previews are not used anywhere because they contain a real account.</p></article>
     </div>
     <div class="two-col mt-16">
       <div class="info-card">
-        <h3>20 visual styles, tied together</h3>
-        <p>Particles, liquid blobs, holographic edges, neon glow, wireframe 3D, glass, kinetic type, isometric chart, clay glyphs, ASCII split-flap, gradient mesh, comic strip, split-flap board, retro VHS, halftone edges, Bauhaus steps, pixel art, blueprint, art deco and neo-brutalism. Every style uses the same tokens and the same blue hue family.</p>
+        <h3>One world, tied together</h3>
+        <p>A live glass heart in a fragment shader, one beat clock at 900 ms resting that slows to 1400 ms in quiet sections, kinetic headline words, spring card tilt, scroll-driven parallax and a single full-screen canvas. Every page and every language uses the same warm tokens, the same two local fonts and the same rhythm.</p>
       </div>
       <div class="info-card">
         <h3>17 craft rules</h3>
-        <p>Meta tags and an OG image on every page, canonical links, sitemap and robots, a real 404 status, single-line buttons, slashed zeros in code, a visible focus ring, 4.5:1 contrast, no sideways scroll at 320, 390 or 1280, svh full screens, transform-only motion at 24 fps or more, static under reduced motion, blue-tinted shadows, hanging quote marks and fewer alignment lines.</p>
+        <p>Meta tags and an OG image on every page, canonical links, sitemap and robots, a real 404 status, single-line buttons, slashed zeros in code, a visible focus ring, 4.5:1 contrast, no sideways scroll at 320, 390 or 1280, svh full screens, transform-only motion, a still frame under reduced motion, warm-tinted shadows, hanging quote marks and fewer alignment lines.</p>
       </div>
     </div>
   </div>

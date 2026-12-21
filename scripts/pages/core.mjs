@@ -72,7 +72,7 @@ function featuresPage() {
   const meta = pageMeta('features');
   const body = `
 ${pageHero({
-    eyebrow: 'Features', title: 'Every Roblox stat. One blue glass system.',
+    eyebrow: 'Features', title: 'Every Roblox stat. One living pulse system.',
     lead: 'PULSE turns read-only Roblox data into a small set of cards you can read on a phone in seconds. Bot 2.4.0 puts German next to English in /settings, adds the nightly streak-at-risk warning in /alerts streak on|off, saves one share channel in /profile settings and posts /profile share there, with 30 of 30 commands and 478 tests. Everything here is live in bot 2.4.0: profile, friends, nine history views, /mydata and all 30 commands.',
     crumbs: crumbs([['Home', '/'], ['Features', '/features']]),
     extra: `<div class="page-hero__actions">${inviteButton('Add PULSE to your server', 'btn btn--primary')}${linkArrow('/commands', 'Search all 30 commands')}</div>${trustNote('en')}<div class="tag-row"><span class="tag">Live version 2.4.0</span><span class="tag tag--ghost">30 commands</span><span class="tag tag--ghost">478 tests</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Five card states</span></div>`,
@@ -203,7 +203,7 @@ ${pageHero({
     <div class="grid grid--3 reveal-group">
       <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><h3 class="mt-12">The guard</h3><p>Every Roblox request passes one allowlist in code. GET-only reads, plus one fixed presence POST that Roblox requires. Off-list URLs never reach fetch, and the cookie is never printed.</p><p><a href="/privacy">Read the privacy page</a></p></article>
       <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">≡</span><h3 class="mt-12">The engine</h3><p>Pulse Core is pure and testable: timelines, heatmaps, streaks, records, goals, the 24-badge catalogue, 26 profile milestones and the Pulse Score. It uses stored counted plays only and never invents a missing minute.</p><p><a href="/score">Open the score calculator</a></p></article>
-      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">The voice</h3><p>One blue accent. Drawn text symbols. No emoji, no exclamation marks, no guessed numbers. Failures start with “Roblox did not answer” and give the reason in one line.</p><p><a href="/changelog">Read the real changelog</a></p></article>
+      <article class="info-card holo"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●</span><h3 class="mt-12">The voice</h3><p>One signal red accent. Drawn text symbols. No emoji, no exclamation marks, no guessed numbers. Failures start with “Roblox did not answer” and give the reason in one line.</p><p><a href="/changelog">Read the real changelog</a></p></article>
     </div>
     <div class="ascii-panel reveal" aria-label="ASCII art PULSE logo in a terminal-style panel">
       <div class="ascii-panel__bar"><span class="ascii-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>pulse --read-only</span><span class="tag tag--ghost">ASCII art</span></div>
@@ -383,7 +383,7 @@ ${pageHero({
         <div class="tag-row" style="justify-content:space-between;margin-bottom:6px"><h2 id="live-result-title">Live result</h2><span class="tag">Real formula</span></div>
         <div class="gauge-wrap" aria-hidden="true">
           <svg viewBox="0 0 120 120" focusable="false">
-            <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="55%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs>
+            <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFD0C4"/><stop offset="55%" stop-color="#FF5A47"/><stop offset="100%" stop-color="#B32620"/></linearGradient></defs>
             <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
             <circle class="gauge-fill" id="score-gauge-fill" cx="60" cy="60" r="52" stroke="url(#gaugeGrad)" stroke-dasharray="326.73" stroke-dashoffset="75.15"></circle>
           </svg>

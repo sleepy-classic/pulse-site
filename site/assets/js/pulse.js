@@ -96,44 +96,65 @@
     }
   });
 
-  /* Live background: pause when its section is off screen or the tab is hidden.
-     Save-data (or a 2G connection) swaps in the still WebP image; prefers-reduced-motion freezes
-     the background on frame one. Motion is transform and opacity only. The page prints nothing about it. */
-  var liveBgs = $all('.live-bg');
+  /* One clock and one live scene. Save-data (or a 2G connection) swaps the background for the still
+     WebP image; prefers-reduced-motion freezes it on the still frame. The page prints nothing about it. */
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var saveData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
   var stillQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  function liveStateFor(off) {
+  function liveStateFor() {
     if (saveData) return 'still';
-    if (stillQuery && stillQuery.matches) return 'frozen';
-    return (document.hidden || off) ? 'paused' : 'running';
+    if (stillQuery && stillQuery.matches) return 'still';
+    return 'running';
   }
-  afterPaint(function () {
-  if (liveBgs.length) {
-    var pageVisible = !document.hidden;
-    var setLive = function (el) {
-      var off = el._inView === false;
-      el.setAttribute('data-live-state', liveStateFor(off));
-    };
-    if ('IntersectionObserver' in window) {
-      var lio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) { entry.target._inView = entry.isIntersecting; setLive(entry.target); });
-      }, { rootMargin: '40px 0px' });
-      liveBgs.forEach(function (el) { lio.observe(el); setLive(el); });
-    } else {
-      liveBgs.forEach(function (el) { el._inView = true; setLive(el); });
-    }
-    on(document, 'visibilitychange', function () {
-      pageVisible = !document.hidden;
-      liveBgs.forEach(setLive);
-    });
-    if (stillQuery && stillQuery.addEventListener) stillQuery.addEventListener('change', function () { liveBgs.forEach(setLive); });
-    if (conn && conn.addEventListener) conn.addEventListener('change', function () {
-      saveData = !!(conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''));
-      liveBgs.forEach(setLive);
+  var BEAT_KEY = 'pulse-beat';
+  var savedBeat = null;
+  try { savedBeat = window.localStorage.getItem(BEAT_KEY); } catch (e) { savedBeat = null; }
+  var beatOn = savedBeat === 'off' ? false : savedBeat === 'on' ? true : liveStateFor() !== 'still';
+  var rootEl = document.documentElement;
+  function paintBeat() {
+    rootEl.dataset.beat = beatOn ? 'on' : 'off';
+    var de = document.body && document.body.getAttribute('data-lang') === 'de';
+    $all('[data-beat-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', beatOn ? 'true' : 'false');
+      btn.setAttribute('aria-label', beatOn ? (de ? 'Herzschlag ausschalten' : 'Turn the heartbeat off') : (de ? 'Herzschlag einschalten' : 'Turn the heartbeat on'));
+      var lab = $('.beat-toggle__label', btn);
+      if (lab) lab.textContent = beatOn ? (de ? 'Takt an' : 'Beat on') : (de ? 'Takt aus' : 'Beat off');
     });
   }
+  function setBeat(on, persist) {
+    beatOn = !!on;
+    if (persist) { try { window.localStorage.setItem(BEAT_KEY, beatOn ? 'on' : 'off'); } catch (e) {} }
+    paintBeat();
+    try { window.dispatchEvent(new CustomEvent('pulsebeat', { detail: { on: beatOn } })); } catch (e) {}
+  }
+  paintBeat();
+  $all('[data-beat-toggle]').forEach(function (btn) {
+    on(btn, 'click', function () { setBeat(!beatOn, true); });
   });
+  if (saveData || (stillQuery && stillQuery.matches)) rootEl.dataset.bg = 'still';
+  if (conn && conn.addEventListener) conn.addEventListener('change', function () {
+    saveData = !!(conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''));
+    if (saveData) { rootEl.dataset.bg = 'still'; rootEl.classList.remove('has-live'); var cv = $('.pulse-field'); if (cv) cv.style.display = 'none'; }
+  });
+  if (stillQuery && stillQuery.addEventListener) stillQuery.addEventListener('change', function () {
+    if (stillQuery.matches) { rootEl.dataset.bg = 'still'; if ((savedBeat || '') !== 'on') { beatOn = false; paintBeat(); } }
+  });
+  /* Empty states ask for the quiet rhythm: the shared clock slows to 1400 ms there. */
+  var cmdEmpty = $('#command-empty');
+  if (cmdEmpty) {
+    var syncQuiet = function () { rootEl.dataset.quiet = cmdEmpty.hidden ? '' : '1'; };
+    if (window.MutationObserver) new MutationObserver(syncQuiet).observe(cmdEmpty, { attributes: true, attributeFilter: ['hidden'] });
+    syncQuiet();
+  } else { rootEl.dataset.quiet = ''; }
+  /* The scene loads in its own chunk after first paint. It samples the same preloaded hero WebP. */
+  if (!(saveData || (stillQuery && stillQuery.matches))) {
+    afterPaint(function () {
+      var sc = document.createElement('script');
+      sc.src = '/assets/js/scene.js'; sc.defer = true; sc.async = true;
+      sc.onerror = function () { rootEl.dataset.bg = 'still'; };
+      document.body.appendChild(sc);
+    });
+  }
 
   /* Pointer glow on glass controls: desktop pointer only, at most 12% alpha. */
   if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -158,13 +179,10 @@
   function initTilt() {
   var sd = saveData || !!(navigator.connection && navigator.connection.saveData);
   var tiltEls = $all('[data-tilt], .lg-tilt');
-  if (tiltEls.length && !reduced() && !sd) {
+  if (tiltEls.length && !reduced() && !sd && (window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)').matches : false)) {
     var TILT_RX = 4, TILT_RY = 6, TILT_TOUCH = 0.45;
     tiltEls.forEach(function (card) {
-      var glare = document.createElement('i');
-      glare.className = 'tilt-glare';
-      glare.setAttribute('aria-hidden', 'true');
-      card.appendChild(glare);
+      card.classList.add('hs-tilt');
       var active = false, raf = 0, lastX = 0, lastY = 0, touch = false;
       function apply() {
         raf = 0;
@@ -232,6 +250,44 @@
     el._tickRaf = window.requestAnimationFrame(step);
   }
   window.PULSE_TICK = tickNumber;
+
+  /* Numbers count up once, when they enter the viewport. Final text is restored exactly. */
+  function initCountUp() {
+    if (reduced() || saveData || !('IntersectionObserver' in window)) return;
+    var els = $all('[data-countup], .beat-register dd, .g-big').filter(function (el) {
+      return !el.children.length && /\d/.test(el.textContent || '') && (el.textContent || '').length <= 18;
+    });
+    els.forEach(function (el) {
+      var full = el.textContent;
+      var m = full.match(/^(\D*?)(\d[\d,.]*)(.*)$/);
+      if (!m) return;
+      var prefix = m[1], raw = m[2], suffix = m[3];
+      var target = parseFloat(raw.replace(/,/g, ''));
+      if (!isFinite(target) || target <= 0) return;
+      var decimals = (raw.split('.')[1] || '').length;
+      var grouped = raw.indexOf(',') !== -1;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(el);
+          var start = null, dur = 520;
+          var step = function (ts) {
+            if (start === null) start = ts;
+            var p = Math.min(1, (ts - start) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            var val = target * eased;
+            var text = decimals ? val.toFixed(decimals) : String(Math.round(val));
+            if (grouped) text = Number(text).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+            el.textContent = prefix + text + suffix;
+            if (p < 1) window.requestAnimationFrame(step); else el.textContent = full;
+          };
+          window.requestAnimationFrame(step);
+        });
+      }, { threshold: 0.4 });
+      io.observe(el);
+    });
+  }
+  afterPaint(function () { if (window.requestIdleCallback) window.requestIdleCallback(initCountUp, { timeout: 1400 }); else initCountUp(); });
 
   /* Spring replay on the glass demo: press Replay to run press, card and sheet springs again. */
   $all('[data-spring-replay]').forEach(function (btn) {
