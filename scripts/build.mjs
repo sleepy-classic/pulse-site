@@ -1,7 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, copyFileSync, rmSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { ROOT_DIR, SITE_URL, CONFIG, PAGES, DE_PAGES, SITE_VERSION, DE_TRANSLATED_KEYS } from './data.mjs';
+import { ROOT_DIR, SITE_URL, CONFIG, PAGES, DE_PAGES, SITE_VERSION, DE_TRANSLATED_KEYS, BOT_FACTS } from './data.mjs';
 import { homePage } from './pages/home.mjs';
 import { featuresPage, commandsPage, scorePage } from './pages/core.mjs';
 import { playgroundPage, discoverPage } from './pages/playground.mjs';
@@ -18,6 +18,7 @@ import { profileCardPage, boardsPage, whatYouSharePage, shareCardsPage } from '.
 import { differentPage, firstMinutePage } from './pages/different.mjs';
 import { deProfile, deFriends, deHistory, deMyData, deProfileCard, deBoards, deWhatYouShare, deShareCards, deDifferent, deFirstMinute } from './pages/de-social.mjs';
 import { glassPage } from './pages/glass.mjs';
+import { hubPage, portalPage, friendsWorldPage, questsPage, passportPage, searchPage, creatorPage } from './pages/world.mjs';
 
 const DIST = join(ROOT_DIR, 'dist');
 const SITE = join(ROOT_DIR, 'site');
@@ -26,23 +27,27 @@ const BUILDERS = {
   playground: playgroundPage, discover: discoverPage, compare: comparePage, privacy: privacyPage,
   setup: setupPage, changelog: changelogPage, faq: faqPage, about: aboutPage, status: statusPage,
   roadmap: roadmapPage, 404: notFoundPage,
-  profile: profilePage, friends: friendsPage, history: historyPage, 'my-data': myDataPage,
+  profile: profilePage, friends: () => friendsWorldPage('en'), history: historyPage, 'my-data': myDataPage,
   'profile-card': () => profileCardPage('en'), boards: () => boardsPage('en'),
   'what-you-share': () => whatYouSharePage('en'), 'share-cards': () => shareCardsPage('en'),
   different: differentPage, 'first-minute': firstMinutePage, glass: glassPage,
   'commands-demo': () => demoPage('en'), imprint: () => imprintPage('en'), terms: () => termsPage('en'),
   accessibility: accessibilityPage, 'what-pulse-never-does': neverPage,
   listing: () => listingPage('en'),
+  hub: () => hubPage('en'), portal: () => portalPage('en'), quests: () => questsPage('en'),
+  passport: () => passportPage('en'), search: () => searchPage('en'), creator: () => creatorPage('en'),
 };
 const DE_BUILDERS = {
   index: deHome, features: deFeatures, commands: deCommands, score: deScore,
   privacy: dePrivacy, setup: deSetup, faq: deFaq,
-  profile: deProfile, friends: deFriends, history: deHistory, 'my-data': deMyData,
+  profile: deProfile, friends: () => friendsWorldPage('de'), history: deHistory, 'my-data': deMyData,
   'profile-card': deProfileCard, boards: deBoards, 'what-you-share': deWhatYouShare, 'share-cards': deShareCards,
   different: deDifferent, 'first-minute': deFirstMinute, glass: () => glassPage('de'),
   'commands-demo': () => demoPage('de'), imprint: () => imprintPage('de'), terms: () => termsPage('de'),
   listing: () => listingPage('de'), playground: dePlayground, discover: deDiscover,
   compare: deCompare, changelog: deChangelog, about: deAbout, status: deStatus, roadmap: deRoadmap,
+  hub: () => hubPage('de'), portal: () => portalPage('de'), quests: () => questsPage('de'),
+  passport: () => passportPage('de'), search: () => searchPage('de'), creator: () => creatorPage('de'),
 };
 
 function copyDir(from, to) {
@@ -120,11 +125,11 @@ const status = {
   statusLabel: 'Live in private mode',
   lastRelease: `${CONFIG.botReleaseDate} · v${CONFIG.botVersion}`,
   cardSystem: 'Pulse Glass 2',
-  next: 'All 30 of 30 command slots used',
-  commands: 30,
-  tests: 478,
+  next: `${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used`,
+  commands: BOT_FACTS.commands,
+  tests: BOT_FACTS.tests,
   sharePngs: [{ w: 1200, h: 630, kb: 112 }, { w: 1080, h: 1350, kb: 183 }],
-  note: `Bot ${CONFIG.botVersion} is live: 30 of 30 slash commands, 478 tests, German next to English with one saved language per member in /settings (de-DE numbers, TT.MM.JJJJ dates, 24-hour time), /alerts streak on|off with one nightly streak-at-risk warning off by default, /profile settings and /profile share posting to the channel you picked, exactly one welcome card on join with two buttons (Try it, Setup) and nothing else, a real card under 30 seconds, readable cards with a one-line text fallback and attachment descriptions. listing.json shares the pitch, long description, five tags, invite link with permissions 19456 and five listing images. The test suite runs 478 tests; PULSE stays read only. Site ${CONFIG.siteVersion}: the living heartbeat world, 61 pages in English and German, a realistic glass heart shader, one live canvas and one beat clock (900 ms resting, 1400 ms quiet), a remembered beat switch, the honesty line and the trust pages in the footer. A release updates status.json; nothing here claims a live connection.`,
+  note: `Bot ${CONFIG.botVersion} is live: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used (under Discord's 100), ${BOT_FACTS.tests} tests, German next to English with one saved language per member in /settings (de-DE numbers, TT.MM.JJJJ dates, 24-hour time), /alerts streak on|off, /alerts week on|off and /alerts records on|off, /profile settings and /profile share, exactly one welcome card on join with two buttons (Try it, Setup) and nothing else, a real card under 30 seconds, readable cards with a one-line text fallback and attachment descriptions. New in ${CONFIG.botVersion}: streak freezes earned by playing, first-time cards, the Monday week card, /foryou and the pattern card. listing.json shares the pitch, long description, five tags, invite link with permissions 19456 and five listing images. The test suite runs ${BOT_FACTS.tests} tests; PULSE stays read only. Site ${CONFIG.siteVersion}: the heartbeat world stays, plus seven new PULSE world pages (Hub, Portal, Friends, Quests, Passport, Search, Creator) in English and German, the Hub call to action on the home hero, new command cards and the same seven pages in nav and footer in both languages. ${PAGES.length + DE_PAGES.length} pages in English and German, the honesty line and the trust pages in the footer. A release updates status.json; nothing here claims a live connection.`,
   siteVersion: `${SITE_VERSION} · static multi-page build`,
   updated: today,
 };

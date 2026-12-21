@@ -1,4 +1,4 @@
-import { EXAMPLE, TIMELINE, ACHIEVEMENTS, FAQS, SITE_VERSION } from '../data.mjs';
+import { EXAMPLE, TIMELINE, ACHIEVEMENTS, FAQS, SITE_VERSION, CONFIG, COMMANDS, BOT_FACTS } from '../data.mjs';
 import { esc, att, layout, pageMeta, inviteButton, inviteAskBlock, trustNote, ctaSection, chips, pixelSvg, linkArrow, heroStill, germanBlock, beatToggle } from '../ui.mjs';
 import { cardStack } from '../cards.mjs';
 
@@ -113,8 +113,9 @@ export function homePage() {
       <div class="hero-cta-row">
         <div class="btn-row hero-actions">
           ${inviteButton('Add PULSE to Discord', 'btn btn--primary btn--lg')}
+          <a class="btn btn--primary btn--lg" href="/hub">Open the PULSE HUB <span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-proof trust-note trust-note--hero"><span class="hero-proof__line">Free · 30 of 30 slash commands · 478 tests</span><span class="sr-only">Free · Opt-in · Read-only · Your own numbers only.</span></p>
+        <p class="hero-proof trust-note trust-note--hero"><span class="hero-proof__line">Free · ${BOT_FACTS.commands} live commands · ${BOT_FACTS.tests} tests</span><span class="sr-only">Free · Opt-in · Read-only · Your own numbers only.</span></p>
       </div>
       <div class="beat-row beat-row--hero">
         <span class="beat-pulse" aria-hidden="true"></span>
@@ -148,6 +149,64 @@ export function homePage() {
     <div class="section-head__more"><p class="lead">Switch the tabs and watch one example card at a time. Fixed example data, not a real account.</p></div>
   </div>
   <div class="wrap hero-demo">${cardStack('en')}</div>
+</section>
+
+<section class="section section--tight" id="new-world" aria-labelledby="new-world-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">New in PULSE ${CONFIG.botVersion}</span><h2 id="new-world-title">The PULSE world, in seven pages.</h2></div>
+      <div class="section-head__more"><p class="lead">Hub, Portal, Friends, Quests, Passport, Search and Creator. Each page exists in English and German, with fixed example data labelled on every mock.</p><span class="example-tag">Example data</span></div>
+    </div>
+    <div class="feature-grid reveal-group">
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▦</span><span class="tag">New page</span></div>
+        <h3>PULSE HUB</h3>
+        <p>One phone screen before you play: greeting, local time, game tiles with Jump in, followed friends and five quick buttons.</p>
+        <a class="feature-tile__link" href="/hub">Open the Hub <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◎</span><span class="tag">New page</span></div>
+        <h3>Portal</h3>
+        <p>How Jump in works: a Roblox start link opens the app on a phone and the game page on desktop. No auto-join, no private servers.</p>
+        <a class="feature-tile__link" href="/portal">See how Jump in works <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●●</span><span class="tag">New page</span></div>
+        <h3>Friends and party</h3>
+        <p>Friend codes, ready-up, one jump-in for the party, game night polls, play nights, join me invites and duo quests. Play time stays yours.</p>
+        <a class="feature-tile__link" href="/friends">Open friends and party <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">New page</span></div>
+        <h3>Quests</h3>
+        <p>Daily and weekly quests, at most three a week, duo quests, badges and streak freezes earned by playing. Pause with /pause streak.</p>
+        <a class="feature-tile__link" href="/quests">See the quests <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">New page</span></div>
+        <h3>Passport</h3>
+        <p>Your own profile card with avatar, badges, milestones, games played and one share image. It never shows password or Robux.</p>
+        <a class="feature-tile__link" href="/passport">Open your passport <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">›</span><span class="tag">New page</span></div>
+        <h3>Search</h3>
+        <p>Public profile info only: avatar, name, joined date and badges. Online status is for your own account only.</p>
+        <a class="feature-tile__link" href="/search">See player search <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">New page</span></div>
+        <h3>Creator</h3>
+        <p>The creator deck for your own game: public numbers and a Jump in preview. Public numbers only, never revenue.</p>
+        <a class="feature-tile__link" href="/creator">Open the creator deck <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    ${COMMANDS.filter((c) => c.isNew).length ? `<div class="section-head mt-24"><div class="stack" style="gap:8px"><span class="eyebrow">New commands</span><h2>New in ${esc(CONFIG.botVersion)}.</h2></div></div>
+    <div class="cmd-tile-grid reveal-group">
+      ${COMMANDS.filter((c) => c.isNew).map((c) => `<article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--ghost">${esc(c.catLabel)}</span><span class="tag">${esc(c.access)}</span></div></div></article>`).join('\n      ')}
+    </div>` : ''}
+    <div class="btn-row mt-16"><a class="btn btn--primary" href="/commands">See all ${COMMANDS.length} commands <span class="arr" aria-hidden="true">→</span></a><span class="tag tag--ghost">${BOT_FACTS.commands} live · ${BOT_FACTS.tests} tests · bot ${CONFIG.botVersion}</span></div>
+  </div>
 </section>
 
 ${germanBlock('en')}
@@ -380,8 +439,8 @@ ${germanBlock('en')}
 <section class="section" id="two-point-oh" aria-labelledby="two-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.4.0 · live now</span><h2 id="two-title">Profile, friends and history are live.</h2></div>
-      <div class="section-head__more"><p class="lead">PULSE 2.4.0 puts German next to English with one saved language per member in /settings, adds the nightly streak-at-risk warning in /alerts streak on|off, saves one share channel in /profile settings and posts /profile share there, and keeps /demo, /profile, /collection, /friends, /history and /mydata: 30 of 30 slash commands live, 478 tests, with faster cards inside Discord's 3 second window, five written card states and a private weekly note for the owner. Sharing is private by default: nothing is shared until the member turns it on. The cards below are clearly marked examples.</p><a class="link-arrow" href="/listing">Open the listing page <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="stack" style="gap:10px">      <span class="eyebrow">PULSE ${CONFIG.botVersion} · live now</span><h2 id="two-title">Profile, friends and history are live.</h2></div>
+      <div class="section-head__more"><p class="lead">PULSE ${CONFIG.botVersion} keeps German next to English with one saved language per member in /settings, the nightly streak-at-risk warning in /alerts streak on|off, one share channel in /profile settings and /profile share, and /demo, /profile, /collection, /friends, /history and /mydata: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.tests} tests, faster cards inside Discord's 3 second window, five written card states and a private weekly note for the owner. Sharing is private by default: nothing is shared until the member turns it on. The cards below are clearly marked examples.</p><a class="link-arrow" href="/listing">Open the listing page <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
       <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, live in 2.4.0, example data">

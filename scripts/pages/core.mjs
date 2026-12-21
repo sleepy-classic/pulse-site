@@ -1,4 +1,4 @@
-import { COMMANDS, COMMAND_CATS, SCORE_BANDS } from '../data.mjs';
+import { COMMANDS, COMMAND_CATS, SCORE_BANDS, CONFIG, BOT_FACTS } from '../data.mjs';
 import { esc, att, layout, pageMeta, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, germanBlock, honestyLine } from '../ui.mjs';
 import { gCardRecords, gCardAchievements, gCardGoals, gCardStreak, gCardRadar } from '../cards.mjs';
 import { gCardProfileHero, gCardCollection, gCardFriends, gCardMyData, gCardHistory, gCardSwitches } from '../cards2.mjs';
@@ -19,7 +19,7 @@ const SHOTS = [
     id: 'pulse-glass', glyph: '●', tag: 'Pulse Glass 2 · live now',
     title: 'One card. Your whole week in focus.',
     text: 'The /pulse hero card is built on the Pulse Core engine. It shows your Pulse Score out of 100, the band word, today so far, your current streak and goal progress when a goal is set. Everything sits in one shared glass container with a blue accent, a drawn glyph header and a plain “Read only.” footer.',
-    points: ['30 slash commands live in bot 2.4.0.', 'Pulse Score weights: time 50, consistency 30, variety 20.', 'Private card. “Play habits only. Not health advice.”'],
+    points: [`${BOT_FACTS.commands} live commands in bot ${CONFIG.botVersion}, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used.`, 'Pulse Score weights: time 50, consistency 30, variety 20.', 'Private card. “Play habits only. Not health advice.”'],
     images: [['/assets/img/card-pulse.webp', 'Example Pulse Glass 2 /pulse card showing score 77, 1h 40m today and a 12-day streak. Example data.']],
     links: [['/score', 'Try the score calculator'], ['/#card-demo', 'Switch cards on the home page']],
   },
@@ -73,13 +73,13 @@ function featuresPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Features', title: 'Every Roblox stat. One living pulse system.',
-    lead: 'PULSE turns read-only Roblox data into a small set of cards you can read on a phone in seconds. Bot 2.4.0 puts German next to English in /settings, adds the nightly streak-at-risk warning in /alerts streak on|off, saves one share channel in /profile settings and posts /profile share there, with 30 of 30 commands and 478 tests. Everything here is live in bot 2.4.0: profile, friends, nine history views, /mydata and all 30 commands.',
+    lead: `PULSE turns read-only Roblox data into a small set of cards you can read on a phone in seconds. Bot ${CONFIG.botVersion} adds streak freezes, first-time cards, the Monday week card, /foryou and the pattern card, on top of German next to English in /settings, /alerts and one share channel in /profile settings, with ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used and ${BOT_FACTS.tests} tests. Everything here is live in bot ${CONFIG.botVersion}: profile, friends, nine history views, /mydata, the new PULSE world pages and all ${BOT_FACTS.commands} commands.`,
     crumbs: crumbs([['Home', '/'], ['Features', '/features']]),
-    extra: `<div class="page-hero__actions">${inviteButton('Add PULSE to your server', 'btn btn--primary')}${linkArrow('/commands', 'Search all 30 commands')}</div>${trustNote('en')}<div class="tag-row"><span class="tag">Live version 2.4.0</span><span class="tag tag--ghost">30 commands</span><span class="tag tag--ghost">478 tests</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Five card states</span></div>`,
+    extra: `<div class="page-hero__actions">${inviteButton('Add PULSE to your server', 'btn btn--primary')}${linkArrow('/commands', `Search all ${BOT_FACTS.commands} commands`)}</div>${trustNote('en')}<div class="tag-row"><span class="tag">Live version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} commands</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Five card states</span></div>`,
   })}
 <section class="section section--tight" id="new-24" aria-labelledby="new-24-title">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">New in 2.4.0</span><h2 id="new-24-title">German next to English, a streak warning and one share channel.</h2></div>
+    <div class="section-head"><span class="eyebrow">Live since 2.4.0</span><h2 id="new-24-title">German next to English, a streak warning and one share channel.</h2></div>
     <div class="grid grid--3 reveal-group">
       <article class="info-card"><h3>English and German</h3><p>PULSE speaks English and German. One saved language per member lives in <a href="/commands#cmd-settings">/settings</a>. Numbers and dates follow it: de-DE shows 1.234,5, TT.MM.JJJJ and 24-hour time.</p></article>
       <article class="info-card"><h3>Streak at risk</h3><p><a href="/commands#cmd-alerts">/alerts streak on|off</a> sends one nightly warning when a streak is at risk: at most once a day, off by default, with one “Show my streak” button.</p></article>
@@ -141,7 +141,7 @@ ${pageHero({
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">Live in 2.1.0</span><h2 id="new20-title">Profile, friends, history and my data.</h2></div>
-      <div class="section-head__more"><p class="lead">Four new slash commands and a full profile: 30 of 30 command slots are now live. Every card below is drawn HTML with fixed example data, labelled on its face.</p><span class="example-tag">Example data</span></div>
+      <div class="section-head__more"><p class="lead">Four new slash commands and a full profile. Every card below is drawn HTML with fixed example data, labelled on its face.</p><span class="example-tag">Example data</span></div>
     </div>
     <div class="grid grid--3 reveal-group">
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">■</span><span class="tag">Live now</span></div><h3 class="mt-12">/profile</h3><p>One card with your real Roblox headshot (420 × 420) and full-body avatar, a banner from level, streak and best hour, a badge strip (six glyphs plus “+N more”), seven numbers and a 60 character tagline. Share makes two PNGs only when pressed.</p><div class="mt-12">${linkArrow('/profile', 'Open the profile page')}</div></article>
@@ -190,7 +190,7 @@ ${pageHero({
     <div class="cmd-tile-grid reveal-group">
       ${COMMANDS.map((c) => `<article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--ghost">${esc(c.catLabel)}</span><span class="tag${c.access === 'Owner only' ? ' tag--preview' : ''}">${esc(c.access)}</span></div></div></article>`).join('\n      ')}
     </div>
-    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">30 of 30 slots used</span><b>All 30 command slots are live.</b><p>PULSE 2.4.0 uses all 30 Discord slash command slots, including the new <a href="/commands/demo">/demo</a> with example data. The test suite runs 478 tests. <a href="/roadmap">See the roadmap</a>.</p></div>
+    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</span><b>${BOT_FACTS.commands} commands are live.</b><p>PULSE ${CONFIG.botVersion} uses ${BOT_FACTS.slotsUsed} of its ${BOT_FACTS.slotsMax} command slots, still under Discord's 100, including <a href="/commands/demo">/demo</a> with example data and /foryou, new in ${CONFIG.botVersion}. The test suite runs ${BOT_FACTS.tests} tests. <a href="/roadmap">See the roadmap</a>.</p></div>
   </div>
 </section>
 
@@ -208,7 +208,7 @@ ${pageHero({
     <div class="ascii-panel reveal" aria-label="ASCII art PULSE logo in a terminal-style panel">
       <div class="ascii-panel__bar"><span class="ascii-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>pulse --read-only</span><span class="tag tag--ghost">ASCII art</span></div>
       <pre aria-hidden="true">${ASCII_LOGO}</pre>
-      <p class="ascii-panel__line">30 live commands · 0 write calls · 1 allowlist · example data only</p>
+      <p class="ascii-panel__line">${BOT_FACTS.commands} live commands · 0 write calls · 1 allowlist · example data only</p>
     </div>
   </div>
 </section>
@@ -269,7 +269,7 @@ export function commandExplorer(lang = 'en') {
     </div>
     <div class="results-meta">
       <span><b id="command-count">${COMMANDS.length} ${de ? 'Live-Befehle' : 'live commands'}</b></span>
-      <span>${de ? 'Zeigt nur Befehle aus Bot 2.4.0. Drücke <span class="mono">Strg K</span> oder <span class="mono">/</span> zum Suchen.' : 'Showing only commands live in bot 2.4.0. Press <span class="mono">Ctrl K</span> or <span class="mono">/</span> to search.'}</span>
+      <span>${de ? `Zeigt nur Befehle aus Bot ${CONFIG.botVersion}. Drücke <span class="mono">Strg K</span> oder <span class="mono">/</span> zum Suchen.` : `Showing only commands live in bot ${CONFIG.botVersion}. Press <span class="mono">Ctrl K</span> or <span class="mono">/</span> to search.`}</span>
     </div>
     <p class="sr-only" id="command-status" role="status" aria-live="polite"></p>
     <div class="cmd-list" id="cmd-list" data-total-label="${de ? '{total} Live-Befehle' : '{total} live commands'}" data-some-label="${de ? '{shown} von {total} Live-Befehlen' : '{shown} of {total} live commands'}" data-one-label="${de ? '1 Befehl angezeigt' : '1 command shown'}" data-many-label="${de ? '{shown} Befehle angezeigt' : '{shown} commands shown'}" data-for-label="${de ? ' für „{q}“' : ' for &quot;{q}&quot;'}">
@@ -278,7 +278,7 @@ export function commandExplorer(lang = 'en') {
     <div class="no-results" id="command-empty" hidden>
       <span class="glyph" aria-hidden="true">›</span>
       <h3>${de ? 'Kein Live-Befehl passt dazu.' : 'No live command matches that.'}</h3>
-      <p>${de ? 'Versuche ein kürzeres Wort wie „goal“, „heat“ oder „ask“, oder leere die Filter. Alle 30 Live-Befehle aus Bot 2.4.0 sind durchsuchbar.' : 'Try a shorter word like “goal”, “heat” or “ask”, or clear the filters. All 30 live commands from bot 2.4.0 are searchable.'}</p>
+      <p>${de ? `Versuche ein kürzeres Wort wie „goal“, „heat“ oder „ask“, oder leere die Filter. Alle ${BOT_FACTS.commands} Live-Befehle aus Bot ${CONFIG.botVersion} sind durchsuchbar.` : `Try a shorter word like “goal”, “heat” or “ask”, or clear the filters. All ${BOT_FACTS.commands} live commands from bot ${CONFIG.botVersion} are searchable.`}</p>
       <button type="button" class="btn btn--primary btn--sm" id="command-empty-reset">${de ? 'Suche und Filter leeren' : 'Clear search and filters'}</button>
     </div>
   </div>`;
@@ -288,10 +288,10 @@ export function plannedSection(lang = 'en') {
   const de = lang === 'de';
   return `<div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? '30 von 30 Plätzen belegt' : '30 of 30 slots used'}</span><h2 id="planned-title">${de ? 'Alle Befehlsplätze sind belegt.' : 'All command slots are used.'}</h2></div>
-      <div class="section-head__more"><p class="lead">${de ? 'PULSE 2.4.0 nutzt alle 30 Slash-Befehlsplätze von Discord. /demo ist der 30. Befehl; jeder Befehl im Explorer oben ist live.' : 'PULSE 2.4.0 uses all 30 of Discord’s slash command slots. /demo is the 30th command; every command in the explorer above is live.'}</p>${linkArrow('/roadmap', de ? 'Zur Roadmap' : 'Read the full roadmap')}</div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? `${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen belegt` : `${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used`}</span><h2 id="planned-title">${de ? 'Das Live-Befehlsset.' : 'The live command set.'}</h2></div>
+      <div class="section-head__more"><p class="lead">${de ? `PULSE ${CONFIG.botVersion} nutzt ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} eigenen Befehlsplätzen, weiter unter Discords 100. Jeder Befehl im Explorer oben ist live.` : `PULSE ${CONFIG.botVersion} uses ${BOT_FACTS.slotsUsed} of its ${BOT_FACTS.slotsMax} command slots, still under Discord's 100. Every command in the explorer above is live.`}</p>${linkArrow('/roadmap', de ? 'Zur Roadmap' : 'Read the full roadmap')}</div>
     </div>
-    <div class="note-card" style="max-width:820px"><span class="example-tag">${de ? '30 live · 0 offen' : '30 live · 0 open'}</span>${de ? '<b>Alle 30 Befehle stehen im Explorer oben.</b><p>Jeder davon ist in Bot 2.4.0 live, auch das neue /demo mit Beispieldaten. /collection, /mydata, /friends und /history gehören ebenfalls zum Live-Set.</p>' : '<b>All 30 commands sit in the explorer above.</b><p>Every one of them is live in bot 2.4.0, including the new <a href="/commands/demo">/demo</a> with example data. /collection, /mydata, /friends and /history are part of the live set too.</p>'}</div>
+    <div class="note-card" style="max-width:820px"><span class="example-tag">${de ? `${COMMANDS.length} live · ${BOT_FACTS.tests} Tests` : `${COMMANDS.length} live · ${BOT_FACTS.tests} tests`}</span>${de ? `<b>Alle ${COMMANDS.length} Befehle stehen im Explorer oben.</b><p>Jeder davon ist in Bot ${CONFIG.botVersion} live, auch /demo mit Beispieldaten und /foryou, neu in ${CONFIG.botVersion}. ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen sind belegt; ${BOT_FACTS.slotsMax - BOT_FACTS.slotsUsed} sind offen.</p>` : `<b>All ${COMMANDS.length} commands sit in the explorer above.</b><p>Every one of them is live in bot ${CONFIG.botVersion}, including <a href="/commands/demo">/demo</a> with example data and /foryou, new in ${CONFIG.botVersion}. ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots are used; ${BOT_FACTS.slotsMax - BOT_FACTS.slotsUsed} are open.</p>`}</div>
   </div>`;
 }
 
@@ -300,9 +300,9 @@ function commandsPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Command explorer', title: 'Find the command you need.',
-    lead: `${COMMANDS.length} live slash commands in bot 2.4.0, including German next to English in /settings, the streak-at-risk warning in /alerts streak on|off, /profile settings and /profile share, /demo with example data, /collection, /mydata, /friends, /history and the full /profile card. Search by name, option or job. Filter by group. Copy any example in one tap.`,
+    lead: `${COMMANDS.length} live slash commands in bot ${CONFIG.botVersion}, including German next to English in /settings, the streak-at-risk warning in /alerts streak on|off, /profile settings and /profile share, /demo with example data, /foryou (new in ${CONFIG.botVersion}) and the full /profile card. Search by name, option or job. Filter by group. Copy any example in one tap.`,
     crumbs: crumbs([['Home', '/'], ['Commands', '/commands']]),
-    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">30 of 30 slots used</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values.</p>`,
+    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values.</p>`,
   })}
 <section class="section section--tight" id="explorer" aria-label="Command search">
   ${commandExplorer('en')}

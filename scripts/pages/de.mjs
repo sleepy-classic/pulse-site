@@ -1,4 +1,4 @@
-import { CONFIG, DE_PAGES, COMMANDS, PLANNED_COMMANDS, FAQ_DE, ACHIEVEMENTS, SCORE_BANDS } from '../data.mjs';
+import { CONFIG, DE_PAGES, COMMANDS, PLANNED_COMMANDS, FAQ_DE, ACHIEVEMENTS, SCORE_BANDS, BOT_FACTS } from '../data.mjs';
 import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, pixelSvg, DE_CHROME, heroStill, germanBlock, beatToggle } from '../ui.mjs';
 import { cardStack, gCardRecords, gCardAchievements, gCardGoals, gCardStreak } from '../cards.mjs';
 import { gCardTrend, gCardThreeNumbers } from '../cards3.mjs';
@@ -37,8 +37,9 @@ function deHome() {
       <div class="hero-cta-row">
         <div class="btn-row hero-actions">
           ${inviteButton('PULSE zu Discord hinzufügen', 'btn btn--primary btn--lg')}
+          <a class="btn btn--primary btn--lg" href="/de/hub">PULSE HUB öffnen <span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-proof trust-note trust-note--hero"><span class="hero-proof__line">Kostenlos · 30 von 30 Befehlen · 478 Tests</span><span class="sr-only">Kostenlos · Freiwillig · Nur Lesen · Nur deine eigenen Zahlen.</span></p>
+        <p class="hero-proof trust-note trust-note--hero"><span class="hero-proof__line">Kostenlos · ${BOT_FACTS.commands} Live-Befehle · ${BOT_FACTS.tests} Tests</span><span class="sr-only">Kostenlos · Freiwillig · Nur Lesen · Nur deine eigenen Zahlen.</span></p>
       </div>
       <div class="beat-row beat-row--hero">
         <span class="beat-pulse" aria-hidden="true"></span>
@@ -72,6 +73,64 @@ function deHome() {
     <div class="section-head__more"><p class="lead">Wechsle die Tabs und sieh dir eine Beispielkarte nach der anderen an. Feste Beispieldaten, kein echtes Konto.</p></div>
   </div>
   <div class="wrap hero-demo">${cardStack('de')}</div>
+</section>
+
+<section class="section section--tight" id="new-world" aria-labelledby="new-world-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Neu in PULSE ${CONFIG.botVersion}</span><h2 id="new-world-title">Die PULSE-Welt in sieben Seiten.</h2></div>
+      <div class="section-head__more"><p class="lead">Hub, Portal, Freunde, Quests, Passport, Suche und Creator. Jede Seite gibt es auf Englisch und Deutsch, mit festen Beispieldaten auf jedem Modell.</p><span class="example-tag">Beispieldaten</span></div>
+    </div>
+    <div class="feature-grid reveal-group">
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▦</span><span class="tag">Neue Seite</span></div>
+        <h3>PULSE HUB</h3>
+        <p>Ein Handy-Bildschirm vor dem Spielen: Begrüßung, Ortszeit, Spiele-Kacheln mit Jump in, gefolgte Freunde und fünf schnelle Knöpfe.</p>
+        <a class="feature-tile__link" href="/de/hub">Hub öffnen <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◎</span><span class="tag">Neue Seite</span></div>
+        <h3>Portal</h3>
+        <p>So funktioniert Jump in: Ein Roblox-Startlink öffnet auf dem Handy die App und am Desktop die Spielseite. Kein Auto-Beitritt, keine privaten Server.</p>
+        <a class="feature-tile__link" href="/de/portal">Jump in ansehen <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">●●</span><span class="tag">Neue Seite</span></div>
+        <h3>Freunde und Party</h3>
+        <p>Freundescodes, Bereit, ein Jump in für die Party, Spieleabend-Umfragen, Spielabende, Join me und Duo-Quests. Spielzeit bleibt deine Sache.</p>
+        <a class="feature-tile__link" href="/de/friends">Freunde und Party öffnen <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">✓</span><span class="tag">Neue Seite</span></div>
+        <h3>Quests</h3>
+        <p>Tages- und Wochenquests, höchstens drei pro Woche, Duo-Quests, Abzeichen und Serien-Frierer durch Spielen. Pause mit /pause streak.</p>
+        <a class="feature-tile__link" href="/de/quests">Quests ansehen <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">■</span><span class="tag">Neue Seite</span></div>
+        <h3>Passport</h3>
+        <p>Deine eigene Profilkarte mit Avatar, Abzeichen, Meilensteinen, gespielten Spielen und einem Teilen-Bild. Passwort und Robux zeigt sie nie.</p>
+        <a class="feature-tile__link" href="/de/passport">Passport öffnen <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">›</span><span class="tag">Neue Seite</span></div>
+        <h3>Suche</h3>
+        <p>Nur öffentliche Profilangaben: Avatar, Name, Beitrittsdatum und Abzeichen. Online-Status nur für dein eigenes Konto.</p>
+        <a class="feature-tile__link" href="/de/search">Spielersuche ansehen <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Neue Seite</span></div>
+        <h3>Creator</h3>
+        <p>Das Creator-Deck für dein Spiel: öffentliche Zahlen und Jump-in-Vorschau. Nur öffentliche Zahlen, nie Umsatz.</p>
+        <a class="feature-tile__link" href="/de/creator">Creator-Deck öffnen <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    ${COMMANDS.filter((c) => c.isNew).length ? `<div class="section-head mt-24"><div class="stack" style="gap:8px"><span class="eyebrow">Neue Befehle</span><h2>Neu in ${esc(CONFIG.botVersion)}.</h2></div></div>
+    <div class="cmd-tile-grid reveal-group">
+      ${COMMANDS.filter((c) => c.isNew).map((c) => { const t = c.de || {}; return `<article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(t.line || c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--ghost">${esc(t.catLabel || c.catLabel)}</span><span class="tag">${esc(t.access || c.access)}</span></div></div></article>`; }).join('\n      ')}
+    </div>` : ''}
+    <div class="btn-row mt-16"><a class="btn btn--primary" href="/de/commands">Alle ${COMMANDS.length} Befehle ansehen <span class="arr" aria-hidden="true">→</span></a><span class="tag tag--ghost">${BOT_FACTS.commands} live · ${BOT_FACTS.tests} Tests · Bot ${CONFIG.botVersion}</span></div>
+  </div>
 </section>
 
 ${germanBlock('de')}
@@ -291,7 +350,7 @@ ${germanBlock('de')}
         <div class="comic-head"><h3>Deine ersten 20 Sekunden mit PULSE</h3><span class="tag tag--ghost">4 Panels · Beispielgeschichte</span></div>
         <div class="comic-grid">
           <article class="comic-panel"><span class="comic-panel__num">Panel 01 · 0–5 Sek</span><h4>PULSE hinzufügen</h4><p>Einladen mit drei kleinen Rechten. Kein Administrator. Kein Message-Content-Intent.</p><div class="comic-art"><span class="comic-bubble">„Kein Passwort.“</span></div></article>
-          <article class="comic-panel"><span class="comic-panel__num">Panel 02 · 5–10 Sek</span><h4>/help starten</h4><p>Öffne das Themenmenü und sieh die echten 30 Befehle. Starte mit /demo oder /today.</p><div class="comic-art"><span class="comic-glyph" aria-hidden="true">›</span></div></article>
+          <article class="comic-panel"><span class="comic-panel__num">Panel 02 · 5–10 Sek</span><h4>/help starten</h4><p>Öffne das Themenmenü und sieh die echten ${BOT_FACTS.slotsUsed} Befehle. Starte mit /demo oder /today.</p><div class="comic-art"><span class="comic-glyph" aria-hidden="true">›</span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 03 · 10–15 Sek</span><h4>Sitzung beenden</h4><p>Zeit zählt erst ab 2 Minuten. Ein offener Lauf zeigt „Noch nicht gezählt“.</p><div class="comic-art" aria-hidden="true"><span class="comic-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:92%"></i><i style="height:70%"></i></span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 04 · 15–20 Sek</span><h4>Erste Karte lesen</h4><p>Heute, Serie, Top-Spiel. Dann setze ein Ziel in /settings und lass PULSE schauen.</p><div class="comic-art"><span class="comic-bubble">„Das sind 1h 40m.“</span></div></article>
         </div>
@@ -303,8 +362,8 @@ ${germanBlock('de')}
 <section class="section" id="two-point-oh" aria-labelledby="two-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE 2.4.0 · jetzt live</span><h2 id="two-title">Profil, Freunde und Verlauf sind live.</h2></div>
-      <div class="section-head__more"><p class="lead">Version 2.4.0 stellt Deutsch neben Englisch mit einer gespeicherten Sprache pro Mitglied in /settings, bringt die nächtliche Warnung bei gefährdeter Serie in /alerts streak on|off, speichert einen Teilen-Kanal in /profile settings und postet /profile share dorthin, und behält /demo, /profile, /collection, /friends, /history und /mydata: 30 von 30 Slash-Befehlen sind live, 478 Tests, mit schnelleren Karten in Discords 3-Sekunden-Fenster, fünf geschriebenen Karten-Zuständen und einer privaten Wochennotiz für den Inhaber. Teilen ist standardmäßig privat: nichts wird geteilt, bis das Mitglied es einschaltet. Die Karten unten sind klar als Beispiele markiert.</p><a class="link-arrow" href="/de/listing">Listungsseite öffnen <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE ${BOT_FACTS.version} · jetzt live</span><h2 id="two-title">Profil, Freunde und Verlauf sind live.</h2></div>
+      <div class="section-head__more"><p class="lead">Version ${BOT_FACTS.version} stellt Deutsch neben Englisch mit einer gespeicherten Sprache pro Mitglied in /settings, bringt die nächtliche Warnung bei gefährdeter Serie in /alerts streak on|off, speichert einen Teilen-Kanal in /profile settings und postet /profile share dorthin, behält /demo, /profile, /collection, /friends, /history und /mydata, bringt /foryou und die sieben Seiten der PULSE-Welt: ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Slash-Befehlen sind live, ${BOT_FACTS.tests} Tests, mit schnelleren Karten in Discords 3-Sekunden-Fenster, fünf geschriebenen Karten-Zuständen und einer privaten Wochennotiz für den Inhaber. Teilen ist standardmäßig privat: nichts wird geteilt, bis das Mitglied es einschaltet. Die Karten unten sind klar als Beispiele markiert.</p><a class="link-arrow" href="/de/listing">Listungsseite öffnen <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
       <article class="wrapped-card holo reveal" aria-label="Beispiel-Wrapped-Karte, live in 2.1.0, Beispieldaten">
@@ -358,7 +417,7 @@ const DE_SHOTS = [
     id: 'pulse-glass', glyph: '●', tag: 'Pulse Glass 2 · jetzt live',
     title: 'Eine Karte. Deine ganze Woche im Fokus.',
     text: 'Die /pulse-Hauptkarte basiert auf der Pulse-Core-Engine. Sie zeigt deinen Pulse Score von 100, das Bandwort, heute bisher, deine aktuelle Serie und den Zielfortschritt, wenn ein Ziel gesetzt ist. Alles sitzt in einem gemeinsamen Glass-Container mit blauem Akzent, gezeichnetem Glyph-Kopf und schlichtem „Nur Lesen.“-Fuß.',
-    points: ['30 Slash-Befehle sind in Bot 2.4.0 live.', 'Pulse-Score-Gewichte: Zeit 50, Beständigkeit 30, Vielfalt 20.', 'Private Karte. „Nur Spielgewohnheiten. Kein Gesundheitsrat.“'],
+    points: [`${BOT_FACTS.slotsUsed} Slash-Befehle sind in Bot ${BOT_FACTS.version} live.`, 'Pulse-Score-Gewichte: Zeit 50, Beständigkeit 30, Vielfalt 20.', 'Private Karte. „Nur Spielgewohnheiten. Kein Gesundheitsrat.“'],
     images: [['/assets/img/card-pulse.webp', 'Beispielhafte Pulse-Glass-2-Karte /pulse mit Score 77, 1h 40m heute und 12 Tagen Serie. Beispieldaten.']],
     links: [['/de/score', 'Zum Score-Rechner'], ['/#card-demo', 'Karten auf der Startseite wechseln']],
   },
@@ -400,13 +459,13 @@ function deFeatures() {
   const body = `
 ${pageHero({
     eyebrow: 'Funktionen', title: 'Jede Roblox-Statistik. Ein lebendiges Puls-System.',
-    lead: 'PULSE macht aus Nur-Lese-Roblox-Daten wenige Karten, die du auf dem Handy in Sekunden liest. Bot 2.4.0 stellt Deutsch neben Englisch in /settings, bringt die nächtliche Warnung bei gefährdeter Serie in /alerts streak on|off, speichert einen Teilen-Kanal in /profile settings und postet /profile share dorthin, mit 30 von 30 Befehlen und 478 Tests. Alles hier ist live in Bot 2.4.0: Profil, Freunde, neun Verlaufsansichten, /mydata und alle 30 Befehle.',
+    lead: `PULSE macht aus Nur-Lese-Roblox-Daten wenige Karten, die du auf dem Handy in Sekunden liest. Bot ${CONFIG.botVersion} bringt Serien-Frierer, Erstmals-Karten, die Montags-Wochenkarte, /foryou und die Musterkarte, dazu Deutsch neben Englisch in /settings, /alerts und einen Teilen-Kanal in /profile settings, mit ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Befehlsplätzen und ${BOT_FACTS.tests} Tests. Alles hier ist live in Bot ${CONFIG.botVersion}: Profil, Freunde, neun Verlaufsansichten, /mydata, die neue PULSE-Welt und alle ${BOT_FACTS.commands} Befehle.`,
     crumbs: crumbs([['Start', '/de/'], ['Funktionen', '/de/features']]),
-    extra: `<div class="page-hero__actions">${inviteButton('PULSE zu deinem Server hinzufügen', 'btn btn--primary')}${linkArrow('/de/commands', 'Alle 30 Befehle durchsuchen')}</div>${trustNote('de')}<div class="tag-row"><span class="tag">Live-Version 2.4.0</span><span class="tag tag--ghost">30 Befehle</span><span class="tag tag--ghost">478 Tests</span><span class="tag tag--ghost">Pulse Glass 2</span></div>`,
+    extra: `<div class="page-hero__actions">${inviteButton('PULSE zu deinem Server hinzufügen', 'btn btn--primary')}${linkArrow('/de/commands', `Alle ${BOT_FACTS.commands} Befehle durchsuchen`)}</div>${trustNote('de')}<div class="tag-row"><span class="tag">Live-Version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} Befehle</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen</span><span class="tag tag--ghost">${BOT_FACTS.tests} Tests</span><span class="tag tag--ghost">Pulse Glass 2</span></div>`,
   })}
 <section class="section section--tight" id="neu-24" aria-labelledby="neu-24-title">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Neu in 2.4.0</span><h2 id="neu-24-title">Deutsch neben Englisch, eine Serien-Warnung und ein Teilen-Kanal.</h2></div>
+    <div class="section-head"><span class="eyebrow">Live seit 2.4.0</span><h2 id="neu-24-title">Deutsch neben Englisch, eine Serien-Warnung und ein Teilen-Kanal.</h2></div>
     <div class="grid grid--3 reveal-group">
       <article class="info-card"><h3>Englisch und Deutsch</h3><p>PULSE spricht Englisch und Deutsch. Eine gespeicherte Sprache pro Mitglied liegt in <a href="/de/commands#cmd-settings">/settings</a>. Zahlen und Datum folgen ihr: de-DE zeigt 1.234,5, TT.MM.JJJJ und 24-Stunden-Zeit.</p></article>
       <article class="info-card"><h3>Serie in Gefahr</h3><p><a href="/de/commands#cmd-alerts">/alerts streak on|off</a> sendet eine nächtliche Warnung, wenn eine Serie auf dem Spiel steht: höchstens einmal am Tag, standardmäßig aus, mit einem Knopf „Zeige meine Serie“.</p></article>
@@ -468,7 +527,7 @@ ${pageHero({
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">Live in 2.1.0</span><h2 id="new20-title">Profil, Freunde, Verlauf und meine Daten.</h2></div>
-      <div class="section-head__more"><p class="lead">Vier neue Slash-Befehle und ein volles Profil: 30 von 30 Befehlsplätzen sind jetzt live. Jede Karte unten ist gezeichnetes HTML mit festen Beispieldaten, direkt auf der Karte markiert.</p><span class="example-tag">Beispieldaten</span></div>
+      <div class="section-head__more"><p class="lead">Vier neue Slash-Befehle und ein volles Profil. Jede Karte unten ist gezeichnetes HTML mit festen Beispieldaten, direkt auf der Karte markiert.</p><span class="example-tag">Beispieldaten</span></div>
     </div>
     <div class="grid grid--3 reveal-group">
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">■</span><span class="tag">Jetzt live</span></div><h3 class="mt-12">/profile</h3><p>Eine Karte mit deinem echten Roblox-Headshot (420 × 420) und Ganzkörper-Avatar, ein Banner aus Level, Serie und bester Stunde, eine Abzeichen-Leiste (sechs Symbole plus „+N mehr“), sieben Zahlen und eine Tagline bis 60 Zeichen. Teilen erzeugt zwei PNGs nur auf Knopfdruck.</p><div class="mt-12">${linkArrow('/de/profile', 'Profilseite öffnen')}</div></article>
@@ -517,7 +576,7 @@ ${pageHero({
     <div class="cmd-tile-grid reveal-group">
       ${COMMANDS.map((c) => { const t = c.de || {}; return `<article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(t.line || c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--ghost">${esc(t.catLabel || c.catLabel)}</span><span class="tag${/Nur Inhaber/.test(t.access || c.access) ? ' tag--preview' : ''}">${esc(t.access || c.access)}</span></div></div></article>`; }).join('\n      ')}
     </div>
-    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">30 von 30 Plätzen belegt</span><b>Alle 30 Befehlsplätze sind live.</b><p>PULSE 2.4.0 nutzt alle 30 Slash-Befehlsplätze von Discord, darunter das neue <a href="/de/commands/demo">/demo</a> mit Beispieldaten. Die Testsuite läuft 478 Tests. <a href="/roadmap">Zur Roadmap</a>.</p></div>
+    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen belegt</span><b>${BOT_FACTS.commands} Befehle sind live.</b><p>PULSE ${CONFIG.botVersion} nutzt ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} eigenen Befehlsplätzen, weiter unter Discords 100, darunter <a href="/de/commands/demo">/demo</a> mit Beispieldaten und /foryou, neu in Bot ${CONFIG.botVersion}. Die Testsuite läuft ${BOT_FACTS.tests} Tests. <a href="/roadmap">Zur Roadmap</a>.</p></div>
   </div>
 </section>
 
@@ -540,7 +599,7 @@ ${pageHero({
 | |_) | | | | |   \___ \  _|
 |  __/| |_| | |___ ___) | |___
 |_|    \___/|_____|____/|_____|</pre>
-      <p class="ascii-panel__line">30 Live-Befehle · 0 Schreibaufrufe · 1 Erlaubnisliste · nur Beispieldaten</p>
+      <p class="ascii-panel__line">${BOT_FACTS.commands} Live-Befehle · 0 Schreibaufrufe · 1 Erlaubnisliste · nur Beispieldaten</p>
     </div>
   </div>
 </section>
@@ -558,9 +617,9 @@ function deCommands() {
   const body = `
 ${pageHero({
     eyebrow: 'Befehls-Explorer', title: 'Finde den Befehl, den du brauchst.',
-    lead: `${COMMANDS.length} Live-Slash-Befehle in Bot 2.4.0, darunter das neue /demo mit Beispieldaten, /collection, /mydata, /friends und /history. /profile ist dein PULSE-Profil. Suche nach Name, Option oder Aufgabe. Filtere nach Gruppe. Kopiere jedes Beispiel mit einem Tipp.`,
+    lead: `${COMMANDS.length} Live-Slash-Befehle in Bot ${CONFIG.botVersion}, darunter Deutsch neben Englisch in /settings, die Warnung bei gefährdeter Serie in /alerts streak on|off, /profile settings und /profile share, /demo mit Beispieldaten, /foryou (neu in Bot ${CONFIG.botVersion}) und das volle /profile. Suche nach Name, Option oder Aufgabe. Filtere nach Gruppe. Kopiere jedes Beispiel mit einem Tipp.`,
     crumbs: crumbs([['Start', '/de/'], ['Befehle', '/de/commands']]),
-    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Suche starten <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">30 von 30 Plätzen belegt</span><span class="tag tag--ghost">0 tote Einträge</span></span></div><p class="small muted" style="max-width:62ch">Echte Befehlsnamen und Optionen kommen aus den Befehlsspezifikationen des Bots. „Keine Optionen“ heißt, es gibt nichts auszufüllen. Alle Beispiele nutzen Beispielwerte.</p>`,
+    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Suche starten <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen belegt</span><span class="tag tag--ghost">${BOT_FACTS.tests} Tests</span><span class="tag tag--ghost">0 tote Einträge</span></span></div><p class="small muted" style="max-width:62ch">Echte Befehlsnamen und Optionen kommen aus den Befehlsspezifikationen des Bots. „Keine Optionen“ heißt, es gibt nichts auszufüllen. Alle Beispiele nutzen Beispielwerte.</p>`,
   })}
 <section class="section section--tight" id="explorer" aria-label="Befehlssuche">
   ${commandExplorer('de')}
@@ -1016,7 +1075,7 @@ ${pageHero({
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">Tag eins</span><h2 id="first-cmds-title">Fünf Befehle für den Start.</h2></div>
-      <div class="section-head__more"><p class="lead">Kopiere einen und füge ihn in Discord ein. Alle Beispiele nutzen Beispielwerte oder keine Optionen.</p>${linkArrow('/de/commands', 'Alle 30 Befehle durchsuchen')}</div>
+      <div class="section-head__more"><p class="lead">Kopiere einen und füge ihn in Discord ein. Alle Beispiele nutzen Beispielwerte oder keine Optionen.</p>${linkArrow('/de/commands', 'Alle ${BOT_FACTS.slotsUsed} Befehle durchsuchen')}</div>
     </div>
     <div class="cmd-tile-grid reveal-group">
       <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">›</span><div class="cmd-tile__body"><h3>/help</h3><p>Der private Hilfe-Hub. Starte mit dem Thema Start und öffne dann Befehle. PULSE kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Nachrichten und fügt keine Freunde hinzu.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Hilfe</span><span class="tag tag--solid">Privat</span></div></div></article>
@@ -1053,7 +1112,7 @@ ${pageHero({
     eyebrow: 'Fragen, beantwortet', title: 'Klare Antworten, kein Kleingedrucktes.',
     lead: `${FAQ_DE.length} kurze Antworten zu Sicherheit, Cookie, Null-Spielzeit, Speicherung, Freunde-Datenschutz, Einladungslink, Datenschutz auf dieser Website und den Neuerungen in 2.4.0. Jede Antwort passt zu den Bot-Dokumenten und Version 2.4.0.`,
     crumbs: crumbs([['Start', '/de/'], ['FAQ', '/de/faq']]),
-    extra: `<div class="tag-row"><span class="tag">${FAQ_DE.length} Antworten</span><span class="tag tag--ghost">Aktueller Bot 2.4.0</span><span class="tag tag--ghost">Zuletzt gegen Bot-Dokumente geprüft: 2026-12-21</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">${FAQ_DE.length} Antworten</span><span class="tag tag--ghost">Aktueller Bot ${CONFIG.botVersion}</span><span class="tag tag--ghost">Zuletzt gegen Bot-Dokumente geprüft: 2026-12-21</span></div>`,
   })}
 <section class="section section--tight" aria-label="Häufig gestellte Fragen">
   <div class="wrap">

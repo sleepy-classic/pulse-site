@@ -1,4 +1,4 @@
-import { EXAMPLE, TIMELINE, HEATMAP, EIGHT_WEEKS, PROFILE_DEFAULT, PROFILE_BANNERS, ACHIEVEMENTS, QUIZ, WRAPPED, GLOSSARY, ASK_QA, RADAR_PICKS } from '../data.mjs';
+import { EXAMPLE, TIMELINE, HEATMAP, EIGHT_WEEKS, PROFILE_DEFAULT, PROFILE_BANNERS, ACHIEVEMENTS, QUIZ, WRAPPED, GLOSSARY, ASK_QA, RADAR_PICKS, BOT_FACTS } from '../data.mjs';
 import { esc, att, layout, pageMeta, pageHero, crumbs, linkArrow, chip, chips, ctaSection, honestyLine } from '../ui.mjs';
 import { timelineDemo, heatmapDemo, gCardRadar, cardWall, stateCards } from '../cards.mjs';
 
@@ -207,7 +207,7 @@ ${pageHero({
     <dl class="glossary">
       ${GLOSSARY.map((g) => `<div><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('\n      ')}
     </dl>
-    <p class="small muted mt-16">Want the numbers under the glass? <a href="/score">Open the Pulse Score calculator</a> or <a href="/commands">search all 30 live commands</a>.</p>
+    <p class="small muted mt-16">Want the numbers under the glass? <a href="/score">Open the Pulse Score calculator</a> or <a href="/commands">search all ${BOT_FACTS.slotsUsed} live commands</a>.</p>
   </div>
 </section>
 

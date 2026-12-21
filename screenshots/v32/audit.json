@@ -1,0 +1,1362 @@
+{
+ "at": "2026-12-21T15:21:38.399Z",
+ "base": "http://127.0.0.1:4181",
+ "widths": [
+  390,
+  320
+ ],
+ "routes": 72,
+ "worldRoutes": 14,
+ "overflow": [
+  {
+   "route": "/",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/features",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/commands",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/score",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/playground",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/discover",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/compare",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/privacy",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/setup",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/changelog",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/faq",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/about",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/status",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/profile",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/hub",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/portal",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/friends",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/quests",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/passport",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/search",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/creator",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/history",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/my-data",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/different",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/first-minute",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/glass",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/profile-card",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/boards",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/what-you-share",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/share-cards",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/commands/demo",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/imprint",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/terms",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/listing",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/accessibility",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/what-pulse-never-does",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/roadmap",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/features",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/commands",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/score",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/datenschutz",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/setup",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/faq",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/profile",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/hub",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/portal",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/friends",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/quests",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/passport",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/search",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/creator",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/history",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/my-data",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/different",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/first-minute",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/profile-card",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/boards",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/what-you-share",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/commands/demo",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/impressum",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/agb",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/share-cards",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/glass",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/playground",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/discover",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/compare",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/changelog",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/about",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/status",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/listing",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/roadmap",
+   "width": 390,
+   "scrollWidth": 390,
+   "vw": 390,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/features",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/commands",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/score",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/playground",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/discover",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/compare",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/privacy",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/setup",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/changelog",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/faq",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/about",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/status",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/profile",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/hub",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/portal",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/friends",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/quests",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/passport",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/search",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/creator",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/history",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/my-data",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/different",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/first-minute",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/glass",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/profile-card",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/boards",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/what-you-share",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/share-cards",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/commands/demo",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/imprint",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/terms",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/listing",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/accessibility",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/what-pulse-never-does",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/roadmap",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/features",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/commands",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/score",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/datenschutz",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/setup",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/faq",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/profile",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/hub",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/portal",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/friends",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/quests",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/passport",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/search",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/creator",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/history",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/my-data",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/different",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/first-minute",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/profile-card",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/boards",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/what-you-share",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/commands/demo",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/impressum",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/agb",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/share-cards",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/glass",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/playground",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/discover",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/compare",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/changelog",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/about",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/status",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/listing",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  },
+  {
+   "route": "/de/roadmap",
+   "width": 320,
+   "scrollWidth": 320,
+   "vw": 320,
+   "overflow": false,
+   "bad": []
+  }
+ ],
+ "firstScreen": [
+  {
+   "route": "/hub",
+   "heroWords": 38
+  },
+  {
+   "route": "/de/hub",
+   "heroWords": 33
+  },
+  {
+   "route": "/portal",
+   "heroWords": 47
+  },
+  {
+   "route": "/de/portal",
+   "heroWords": 42
+  },
+  {
+   "route": "/friends",
+   "heroWords": 32
+  },
+  {
+   "route": "/de/friends",
+   "heroWords": 29
+  },
+  {
+   "route": "/quests",
+   "heroWords": 34
+  },
+  {
+   "route": "/de/quests",
+   "heroWords": 32
+  },
+  {
+   "route": "/passport",
+   "heroWords": 41
+  },
+  {
+   "route": "/de/passport",
+   "heroWords": 36
+  },
+  {
+   "route": "/search",
+   "heroWords": 36
+  },
+  {
+   "route": "/de/search",
+   "heroWords": 29
+  },
+  {
+   "route": "/creator",
+   "heroWords": 37
+  },
+  {
+   "route": "/de/creator",
+   "heroWords": 34
+  }
+ ],
+ "taps": [],
+ "worldLabels": [
+  {
+   "route": "/hub",
+   "exampleTags": 2,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/de/hub",
+   "exampleTags": 2,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/portal",
+   "exampleTags": 5,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/de/portal",
+   "exampleTags": 5,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/friends",
+   "exampleTags": 4,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/de/friends",
+   "exampleTags": 4,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/quests",
+   "exampleTags": 4,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/de/quests",
+   "exampleTags": 4,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/passport",
+   "exampleTags": 3,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/de/passport",
+   "exampleTags": 3,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/search",
+   "exampleTags": 5,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/de/search",
+   "exampleTags": 5,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/creator",
+   "exampleTags": 3,
+   "exampleText": true,
+   "trustLine": true
+  },
+  {
+   "route": "/de/creator",
+   "exampleTags": 3,
+   "exampleText": true,
+   "trustLine": true
+  }
+ ],
+ "screenshots": [
+  "screenshots/v32/hub-390.png",
+  "screenshots/v32/hub-full-390.png",
+  "screenshots/v32/de-hub-390.png",
+  "screenshots/v32/de-hub-full-390.png",
+  "screenshots/v32/portal-390.png",
+  "screenshots/v32/de-portal-390.png",
+  "screenshots/v32/friends-390.png",
+  "screenshots/v32/de-friends-390.png",
+  "screenshots/v32/quests-390.png",
+  "screenshots/v32/de-quests-390.png",
+  "screenshots/v32/passport-390.png",
+  "screenshots/v32/de-passport-390.png",
+  "screenshots/v32/search-390.png",
+  "screenshots/v32/de-search-390.png",
+  "screenshots/v32/creator-390.png",
+  "screenshots/v32/de-creator-390.png",
+  "screenshots/v32/home-390.png",
+  "screenshots/v32/de-home-390.png",
+  "screenshots/v32/commands-390.png",
+  "screenshots/v32/de-commands-390.png",
+  "screenshots/v32/hub-320.png",
+  "screenshots/v32/de-hub-320.png",
+  "screenshots/v32/portal-320.png",
+  "screenshots/v32/de-portal-320.png",
+  "screenshots/v32/friends-320.png",
+  "screenshots/v32/de-friends-320.png",
+  "screenshots/v32/quests-320.png",
+  "screenshots/v32/de-quests-320.png",
+  "screenshots/v32/passport-320.png",
+  "screenshots/v32/de-passport-320.png",
+  "screenshots/v32/search-320.png",
+  "screenshots/v32/de-search-320.png",
+  "screenshots/v32/creator-320.png",
+  "screenshots/v32/de-creator-320.png"
+ ],
+ "failures": 0,
+ "hubPhone": {
+  "/hub": {
+   "w": 356,
+   "h": 619,
+   "right": 373,
+   "left": 17,
+   "fits": true
+  },
+  "/de/hub": {
+   "w": 356,
+   "h": 619,
+   "right": 373,
+   "left": 17,
+   "fits": true
+  }
+ }
+}

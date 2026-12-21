@@ -3,7 +3,7 @@
    classes and JSON payloads so assets/js/demos.js keeps working. Every number, name, avatar and card
    is made-up example data and is labelled "Beispieldaten" on the page.
    The live profile preview mock carries the honesty line at its bottom (same English line as EN). */
-import { EXAMPLE, TIMELINE, HEATMAP, EIGHT_WEEKS, PROFILE_DEFAULT, ACHIEVEMENTS, QUIZ, WRAPPED, RADAR_PICKS } from '../data.mjs';
+import { EXAMPLE, TIMELINE, HEATMAP, EIGHT_WEEKS, PROFILE_DEFAULT, ACHIEVEMENTS, QUIZ, WRAPPED, RADAR_PICKS, BOT_FACTS } from '../data.mjs';
 import { DE_PAGES } from '../data.mjs';
 import { esc, att, layout, pageHero, crumbs, linkArrow, chip, chips, ctaSection, DE_CHROME } from '../ui.mjs';
 import {
@@ -494,7 +494,7 @@ ${pageHero({
     <dl class="glossary">
       ${GLOSSARY_DE.map(([term, def]) => `<div><dt>${esc(term)}</dt><dd>${esc(def)}</dd></div>`).join('\n      ')}
     </dl>
-    <p class="small muted mt-16">Willst du die Zahlen unter dem Glas? <a href="/de/score">Öffne den Pulse-Score-Rechner</a> oder <a href="/de/commands">durchsuche alle 30 Live-Befehle</a>.</p>
+    <p class="small muted mt-16">Willst du die Zahlen unter dem Glas? <a href="/de/score">Öffne den Pulse-Score-Rechner</a> oder <a href="/de/commands">durchsuche alle ${BOT_FACTS.slotsUsed} Live-Befehle</a>.</p>
   </div>
 </section>
 

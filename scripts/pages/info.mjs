@@ -1,4 +1,7 @@
-import { CONFIG, FAQS, CHANGELOG, SITE_VERSION } from '../data.mjs';
+import { CONFIG, FAQS, CHANGELOG, SITE_VERSION, BOT_FACTS, PAGES, DE_PAGES } from '../data.mjs';
+const ALL_PAGE_COUNT = PAGES.length + DE_PAGES.length;
+const SLOTS_OPEN = BOT_FACTS.slotsMax - BOT_FACTS.slotsUsed;
+const SLOT_TEXT_EN = `${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used`;
 import { esc, att, layout, pageMeta, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, ctaSection as cta, liveBg } from '../ui.mjs';
 
 /* ---------------------------------------------------------------- */
@@ -8,8 +11,8 @@ const COMPARE_ROWS = [
   ['Roblox password', 'Never asked. Public Roblox reads need no sign-in; an optional account cookie covers play time.', 'You hand your Roblox password to a third party.'],
   ['Cookie', 'Optional own account cookie in a private flow. Encrypted at rest with AES-256-GCM. Never shown, logged or exported.', 'Out of your hands once pasted. You cannot see how it is stored.'],
   ['Roblox actions', 'None. One allowlist, GET-only reads plus one fixed presence POST. No buying, trading, joins, messages or friend adds.', 'Depends on the bot code. Access could reach far beyond reading.'],
-  ['Who can use it', 'PULSE 2.4.0 is live for members of the bot’s Discord server with a 16+ gate and 30 slash commands.', 'Whoever the bot owner lets in. Rules vary.'],
-  ['AI answers', '/ask is private, sends compact tracked facts only and falls back to a plain data answer. 2.4.0 adds no new AI calls.', 'Depends on the bot. Your data may train or leave to unknown services.'],
+  ['Who can use it', `PULSE ${CONFIG.botVersion} is live for members of the bot’s Discord server with a 16+ gate, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used and ${BOT_FACTS.tests} tests.`, 'Whoever the bot owner lets in. Rules vary.'],
+  ['AI answers', `/ask is private, sends compact tracked facts only and falls back to a plain data answer. ${CONFIG.botVersion} adds no new AI calls.`, 'Depends on the bot. Your data may train or leave to unknown services.'],
   ['Your data', '/mydata lists what is stored, removes your cookie, exports pulse-data.json and deletes all. Three sharing switches live in /settings. Raw sessions capped at 12 months.', 'Often unclear where data lives or how to delete it.'],
   ['Friends', 'Private by default: nothing is shared until the member turns it on. Friends list, one board with one metric and one window, compare in words, leave with one press.', 'Friend lists and messages could be exposed or used for adds.'],
   ['This website', 'Shows example data only. Never another person’s live Roblox status or play history.', 'Not a website; your data goes to the bot owner.'],
@@ -28,7 +31,7 @@ ${pageHero({
   <div class="wrap">
     <div class="compare-grid compare-grid--two">
       <article class="compare-col compare-col--pulse">
-        <div class="compare-col__head"><span class="tag">Live today · 2.4.0</span><h2>PULSE 2.4.0</h2><p>Live for the bot’s Discord server. 30 of 30 slash commands, 478 tests, German next to English in /settings, /alerts streak on|off, /profile settings and /profile share, /demo with example data, profile, friends, history and /mydata.</p></div>
+        <div class="compare-col__head"><span class="tag">Live today · ${BOT_FACTS.version}</span><h2>PULSE ${BOT_FACTS.version}</h2><p>Live for the bot’s Discord server. ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slash commands (${BOT_FACTS.commands} live), ${BOT_FACTS.tests} tests, the PULSE world pages, /foryou, /demo with example data, German next to English in /settings, /alerts streak on|off, /profile settings and /profile share, profile, friends, history and /mydata.</p></div>
         ${COMPARE_ROWS.map((r) => `<div class="compare-row"><span class="compare-row__label">${esc(r[0])}</span><span class="compare-row__val">${esc(r[1])}</span></div>`).join('\n        ')}
       </article>
       <article class="compare-col compare-col--danger">
@@ -387,7 +390,7 @@ ${pageHero({
     eyebrow: 'Changelog', title: 'Real versions. Grouped by what you see.',
     lead: `${CHANGELOG.length} bot versions from the PULSE CHANGELOG, newest first. Current bot version: ${CHANGELOG[0].version}. Every entry comes from the bot's own changelog, not from a marketing wish list.`,
     crumbs: crumbs([['Home', '/'], ['Changelog', '/changelog']]),
-    extra: `<div class="tag-row"><span class="tag">Current: ${CHANGELOG[0].version}</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">30 live commands</span><span class="tag tag--ghost">478 tests</span><a class="link-arrow" href="/status">Check release status <span class="arr" aria-hidden="true">→</span></a></div><p class="small muted" style="max-width:62ch">Version dates come from the bot CHANGELOG. 2.4.0 puts German next to English with one saved language per member in /settings, adds the nightly streak-at-risk warning in /alerts streak on|off (off by default, at most once a day), saves one share channel in /profile settings and posts /profile share there, gives every card a one-line text fallback and attachment descriptions, and ships listing.json with five listing images. The join welcome is exactly one card with two buttons: Try it (primary) and Setup (secondary).</p>`,
+    extra: `<div class="tag-row"><span class="tag">Current: ${CHANGELOG[0].version}</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">${BOT_FACTS.commands} live commands</span><span class="tag tag--ghost">${SLOT_TEXT_EN}</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests</span><a class="link-arrow" href="/status">Check release status <span class="arr" aria-hidden="true">→</span></a></div><p class="small muted" style="max-width:62ch">Version dates come from the bot CHANGELOG. Current bot ${CHANGELOG[0].version} adds streak freezes, first-time cards, the Monday week card, /foryou and patterns, with ${BOT_FACTS.commands} live commands and ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used. 2.4.0 put German next to English in /settings, added /alerts streak on|off, /profile settings and /profile share, readable cards, listing.json and the two-button welcome card (Try it, Setup).</p>`,
   })}
 <section class="section section--tight" aria-label="Bot versions">
   <div class="wrap wrap--narrow">
@@ -402,7 +405,8 @@ ${pageHero({
         <h3>${esc(v.title)}</h3>
         <ul class="log-list">${v.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
       </article>`).join('\n      ')}
-      <div class="site-log-note"><b>Site ${SITE_VERSION} · 2026-12-21.</b> Ninth release of pulse-site, for bot 2.4.0: the living heartbeat world. Site 3.1.0 replaces the blue glass look with warm obsidian and a realistic glass heart, built as a fragment shader over a height field from one 27 KB baked light layer: one full-screen canvas and one clock at 900 ms resting that slows to 1400 ms in quiet sections and empty states. A beat switch in the hero and footer is remembered and freezes kinetic type. One variable display face, kinetic headlines, spring card tilt, view transitions, depth parallax and numbers that count up when they enter. Every fact, all 61 pages, both languages, the trust pages (imprint, datenschutz, terms, accessibility, what PULSE never does) and the honesty line stay; 30 of 30 commands, 478 tests, no trackers.</div>
+      <div class="site-log-note"><b>Site ${SITE_VERSION} · 2026-12-21.</b> Tenth release of pulse-site, for bot ${CONFIG.botVersion}: the PULSE world gets its pages. Site 3.2.0 keeps the 3.1.0 heartbeat world exactly (warm obsidian, bone text, crimson light, glass heart, beat clock, tiers, speed numbers) and adds seven pages in English and German: Hub, Portal, Friends, Quests, Passport, Search and Creator. The HUB is a phone-width HTML/CSS card with example data; Jump in opens a Roblox start link and never joins a game; friends never see your play time; quests have no leaderboards, no buying and no nagging; /pause streak stops the counter with nothing lost. The home hero adds the Hub next to Add to server in the same bold style, new command cards are added, and nav and footer list the seven pages in the same order in both languages. Every fact, all ${ALL_PAGE_COUNT} pages, both languages, the trust pages (imprint, datenschutz, terms, accessibility, what PULSE never does) and the honesty line stay; ${BOT_FACTS.commands} live commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used, ${BOT_FACTS.tests} tests, no trackers. Every mock uses fixed example data and says so.</div>
+      <div class="site-log-note"><b>Earlier: Site v3.1 · 2026-12-21.</b> Ninth release of pulse-site, for bot 2.4.0: the living heartbeat world. Site 3.1.0 replaced the blue glass look with warm obsidian and a realistic glass heart: one full-screen canvas and one clock at 900 ms resting that slows to 1400 ms in quiet sections and empty states, a remembered beat switch, kinetic headlines, spring card tilt, view transitions, depth parallax and numbers that count up when they enter. All facts, the trust pages and the honesty line stayed.</div>
     </div>
     <p class="small muted mt-16">Want the details of each command change? <a href="/commands">Search the live command explorer</a> or read the <a href="/roadmap">roadmap</a> for what is next.</p>
   </div>
@@ -430,9 +434,9 @@ function faqPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Questions, answered', title: 'Straight answers, no fine print.',
-    lead: `${FAQS.length} short answers about safety, the cookie, zero play time, data storage, friends privacy, the real invite link, this site's privacy and what is new in 2.4.0. Every answer matches the bot docs and version 2.4.0.`,
+    lead: `${FAQS.length} short answers about safety, the cookie, zero play time, data storage, friends privacy, the real invite link, this site's privacy and what is new in PULSE ${CONFIG.botVersion}. Every answer matches the bot docs and version ${CONFIG.botVersion}.`,
     crumbs: crumbs([['Home', '/'], ['FAQ', '/faq']]),
-    extra: `<div class="tag-row"><span class="tag">${FAQS.length} answers</span><span class="tag tag--ghost">Current bot 2.4.0</span><span class="tag tag--ghost">Last checked against bot docs: 2026-12-21</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">${FAQS.length} answers</span><span class="tag tag--ghost">Current bot ${CONFIG.botVersion}</span><span class="tag tag--ghost">Last checked against bot docs: 2026-12-21</span></div>`,
   })}
 <section class="section section--tight" aria-label="Frequently asked questions">
   <div class="wrap">
@@ -474,7 +478,7 @@ ${pageHero({
         <span class="eyebrow">Why PULSE exists</span>
         <h2>Roblox stats without handing over a password.</h2>
         <p>Some Roblox trackers ask for a Roblox password or offer actions that can get an account into trouble. PULSE takes the other path. It reads, it never acts, and it shows the result as a clean card you can read on a phone in seconds.</p>
-        <p>The bot began as a private tracker for one owner. Bot version 2.4.0 is live for members of the bot's Discord server with 30 of 30 slash commands, 478 tests and Pulse Glass 2 cards: the PULSE profile card with a real Roblox headshot and two Share PNGs at 112 KB and 183 KB, /collection, approved friends, nine history views, /mydata and /demo with clearly labelled example data. 2.4.0 puts German next to English with one saved language per member in /settings (de-DE numbers, TT.MM.JJJJ dates, 24-hour time), adds the nightly streak-at-risk warning in /alerts streak on|off (off by default, at most once a day), lets /profile settings save one share channel that /profile share posts in, gives every card a one-line text fallback and attachment descriptions, and posts exactly one welcome card on join with two buttons, Try it (primary) and Setup (secondary). Nothing else is posted on join.</p>
+        <p>The bot began as a private tracker for one owner. Bot version ${CONFIG.botVersion} is live for members of the bot's Discord server with ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slash command slots used (${BOT_FACTS.commands} commands), ${BOT_FACTS.tests} tests and Pulse Glass 2 cards: the PULSE profile card with a real Roblox headshot and two Share PNGs at 112 KB and 183 KB, /collection, approved friends, nine history views, /mydata and /demo with clearly labelled example data. ${CONFIG.botVersion} adds streak freezes, first-time cards, the Monday week card, /foryou and the pattern card. 2.4.0 put German next to English with one saved language per member in /settings, added /alerts streak on|off, /profile settings and /profile share, readable cards with one-line text fallbacks and the one welcome card on join with two buttons, Try it and Setup. Nothing else is posted on join.</p>
         <p>There are no fake claims on this site: no invented user numbers, no made-up reviews, no real account data. Every demo uses fixed example data and says so.</p>
       </article>
       <div class="stack" style="gap:14px">
@@ -486,7 +490,7 @@ ${pageHero({
           <h3>What you can check</h3>
           <ul class="clean-list clean-list--arrow mt-8">
             <li><a href="/score">The Pulse Score calculator</a> uses the real function, line by line.</li>
-            <li><a href="/commands">The command explorer</a> lists all 30 live commands from bot 2.4.0.</li>
+            <li><a href="/commands">The command explorer</a> lists all ${BOT_FACTS.commands} live commands from bot ${CONFIG.botVersion}.</li>
             <li><a href="/changelog">The changelog</a> lists real bot versions.</li>
             <li><a href="/status">The status page</a> reads a plain status.json file.</li>
           </ul>
@@ -563,12 +567,12 @@ ${pageHero({
         <span class="status-state"><span class="status-dot" aria-hidden="true"></span><span data-status="statusLabel">Live in private mode</span></span>
       </div>
       <div class="status-grid">
-        <div class="status-kv"><span>Bot version</span><b data-status="botVersion">${CONFIG.botVersion}</b><small>Pulse Glass 2 · 30 of 30 slash commands live · 478 tests</small></div>
+        <div class="status-kv"><span>Bot version</span><b data-status="botVersion">${CONFIG.botVersion}</b><small>Pulse Glass 2 · ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slash command slots used · ${BOT_FACTS.commands} commands · ${BOT_FACTS.tests} tests</small></div>
         <div class="status-kv"><span>Bot state</span><b data-status="botStateLabel">Private release</b><small>Live for members of the bot's Discord server; not listed publicly yet</small></div>
         <div class="status-kv"><span>Card system</span><b data-status="cardSystem">Pulse Glass 2</b><small>Five written states · at most four actions · window in words · 7-day and 28-day average together</small></div>
-        <div class="status-kv"><span>Last release</span><b data-status="lastRelease">${CONFIG.botReleaseDate} · v${CONFIG.botVersion}</b><small>New: German next to English in /settings, /alerts streak on|off, /profile settings and /profile share, one welcome card with two buttons (Try it, Setup), readable cards, listing.json, 478 tests</small></div>
-        <div class="status-kv"><span>Command slots</span><b data-status="next">All 30 of 30 command slots used</b><small>No slot open, no command in build, no date promised</small></div>
-        <div class="status-kv"><span>This site</span><b data-status="siteVersion">${SITE_VERSION} · static multi-page build</b><small>61 pages in English and German · share PNGs 112 KB and 183 KB · no trackers, no real user data, local WebP images</small></div>
+        <div class="status-kv"><span>Last release</span><b data-status="lastRelease">${CONFIG.botReleaseDate} · v${CONFIG.botVersion}</b><small>New: streak freezes, first-time cards, Monday week card, /foryou and patterns · ${BOT_FACTS.tests} tests</small></div>
+        <div class="status-kv"><span>Command slots</span><b data-status="next">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used</b><small>${SLOTS_OPEN} slots open · under Discord's 100 · no date promised</small></div>
+        <div class="status-kv"><span>This site</span><b data-status="siteVersion">${SITE_VERSION} · static multi-page build</b><small>${ALL_PAGE_COUNT} pages in English and German · share PNGs 112 KB and 183 KB · no trackers, no real user data, local WebP images</small></div>
       </div>
       <p class="status-updated"><b>What this page does not do:</b> it does not ping Discord or Roblox and it holds no uptime percentage. <span data-status="note">A release updates status.json; nothing here claims a live connection.</span></p>
     </div>
@@ -604,22 +608,23 @@ function roadmapPage() {
   const meta = pageMeta('roadmap');
   const body = `
 ${pageHero({
-    eyebrow: 'Roadmap', title: 'Live in 2.4.0. All slots used. Ideas beyond.',
-    lead: 'Taken from the real bot CHANGELOG and the live 2.4.0 release. No delivery dates are promised. An item marked idea is an idea, not a commitment.',
+    eyebrow: 'Roadmap', title: `Live in ${CONFIG.botVersion}. ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used. Ideas beyond.`,
+    lead: `Taken from the real bot CHANGELOG and the live ${CONFIG.botVersion} release. No delivery dates are promised. An item marked idea is an idea, not a commitment.`,
     crumbs: crumbs([['Home', '/'], ['Roadmap', '/roadmap']]),
-    extra: `<div class="tag-row"><span class="tag">Live: 2.4.0</span><span class="tag tag--ghost">30 of 30 slots used</span><span class="tag tag--ghost">478 tests</span><span class="tag tag--ghost">Ideas: not a promise</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">Live: ${CONFIG.botVersion}</span><span class="tag tag--ghost">${SLOT_TEXT_EN}</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests</span><span class="tag tag--ghost">Ideas: not a promise</span></div>`,
   })}
 <section class="section section--tight" aria-label="Roadmap lanes">
   <div class="wrap">
     <div class="roadmap-cols">
       <article class="roadmap-col roadmap-col--live">
-        <div class="tag-row"><span class="tag">Live now · 2.4.0</span></div>
+        <div class="tag-row"><span class="tag">Live now · ${CONFIG.botVersion}</span></div>
         <h2>Live today</h2>
         <p>Working in the bot today for members of its Discord server.</p>
         <div class="roadmap-list">
-          <div class="roadmap-item"><h3>30 of 30 slash commands</h3><p>Play, Pulse Glass 2, progress, stats, discover, Ask AI, Profile and friends, History, owner tools, help and /demo. All listed in the command explorer.</p></div>
-          <div class="roadmap-item"><h3>2.4.0 · German, streak warning and one share channel</h3><p>German next to English with one saved language per member in /settings (de-DE numbers, TT.MM.JJJJ dates, 24-hour time). /alerts streak on|off sends one nightly warning when a streak is at risk, at most once a day, off by default. /profile settings saves one share channel and /profile share posts there. Cards gain a one-line text fallback and attachment descriptions. On join PULSE posts exactly one welcome card with two buttons, Try it (primary) and Setup (secondary), then nothing else. listing.json shares the listing words and five images. 30 of 30 commands, 478 tests, RSS 106 MB.</p></div>
-          <div class="roadmap-item"><h3>2.3.0 · /demo and tighter setup</h3><p>/demo shows example data before you link anything. New options: /pulse [view] [compact], /goals [game] [game_hours] [clear_game], /profile [share], /alerts on|off|time|test|quiet. One welcome message with two buttons (Try it, Setup), a three step setup ending in a real card in under 30 seconds, 478 tests, share PNGs at 112 KB and 183 KB.</p></div>
+          <div class="roadmap-item"><h3>${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slash command slots used</h3><p>${BOT_FACTS.commands} live commands: play, Pulse Glass 2, progress, stats, discover, /foryou, profile and friends, history, owner tools, help and /demo. All listed in the command explorer; ${SLOTS_OPEN} slots stay open under Discord's 100.</p></div>
+          <div class="roadmap-item"><h3>2.5.0 · streak freezes, first-time cards, Monday week card, /foryou and patterns</h3><p>Every 7th played day in a running streak earns one freeze, banked up to 2. First-time cards mark a game at 10 counted minutes and /alerts records on|off sends one private DM card per game. /alerts week on|off sends one private Monday card from 08:00 local. /foryou picks three games from trending sorts in your top played genres this month, from your own playtime only, with sponsored rows marked. /stats adds a pattern card. ${BOT_FACTS.tests} tests.</p></div>
+          <div class="roadmap-item"><h3>2.4.0 · German, streak warning and one share channel</h3><p>German next to English with one saved language per member in /settings (de-DE numbers, TT.MM.JJJJ dates, 24-hour time). /alerts streak on|off sends one nightly warning when a streak is at risk, at most once a day, off by default. /profile settings saves one share channel and /profile share posts there. Cards gain a one-line text fallback and attachment descriptions. On join PULSE posts exactly one welcome card with two buttons, Try it (primary) and Setup (secondary), then nothing else. listing.json shares the listing words and five images. 478 tests at that release.</p></div>
+          <div class="roadmap-item"><h3>2.3.0 · /demo and tighter setup</h3><p>/demo shows example data before you link anything. New options: /pulse [view] [compact], /goals [game] [game_hours] [clear_game], /profile [share], /alerts on|off|time|test|quiet. One welcome message with two buttons (Try it, Setup), a three step setup ending in a real card in under 30 seconds, share PNGs at 112 KB and 183 KB.</p></div>
           <div class="roadmap-item"><h3>2.1.0 · faster and clearer</h3><p>A reply guard inside Discord's 3 second window, hard card budgets, five written card states, a five-event usage log and the weekly private DM “Your three numbers”.</p></div>
           <div class="roadmap-item"><h3>Profile and Share image</h3><p>Updated in 2.2.0: /profile is one card with a real Roblox headshot (420 × 420) and full-body avatar, a banner from level, streak and best hour, a badge strip (six glyphs plus “+N more”), seven numbers and a 60 character tagline. Share makes two PNGs only when pressed: 1200 × 630 and 1080 × 1350.</p></div>
           <div class="roadmap-item"><h3>/collection, /friends, /history, /mydata</h3><p>Member-made game categories, a five-part friends hub with compare and challenges, nine history views, and privacy switches, export and delete.</p></div>
@@ -630,18 +635,18 @@ ${pageHero({
         </div>
       </article>
       <article class="roadmap-col">
-        <div class="tag-row"><span class="tag tag--ghost">Used · 30 of 30 slots</span></div>
-        <h2>All command slots are used</h2>
-        <p>PULSE 2.4.0 uses all 30 of Discord's 30 slash command slots, with /demo as the 30th command.</p>
+        <div class="tag-row"><span class="tag tag--ghost">Used · ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots</span></div>
+        <h2>${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</h2>
+        <p>PULSE ${CONFIG.botVersion} uses ${BOT_FACTS.slotsUsed} of its ${BOT_FACTS.slotsMax} slash command slots, still under Discord's 100. ${SLOTS_OPEN} slots stay open.</p>
         <div class="roadmap-list">
-          <div class="roadmap-item"><h3>30 of 30 slots used</h3><p>Every live command is listed in the explorer. No command is in build and no slot is open.</p></div>
-          <div class="roadmap-item"><h3>No date promised</h3><p>A full slot list does not promise a future command. If a slot ever frees up, the changelog and status.json change first.</p></div>
+          <div class="roadmap-item"><h3>${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</h3><p>Every live command is listed in the explorer. ${SLOTS_OPEN} slots are open; no future command is promised.</p></div>
+          <div class="roadmap-item"><h3>No date promised</h3><p>An open slot does not promise a future command. When a command ships, the changelog and status.json change first.</p></div>
         </div>
-        <p class="small muted mt-12">PULSE 2.4.0 adds no new AI calls and no predictions of future play.</p>
+        <p class="small muted mt-12">PULSE ${CONFIG.botVersion} adds no new AI calls and no predictions of future play.</p>
       </article>
       <article class="roadmap-col">
-        <div class="tag-row"><span class="tag tag--ghost">Beyond 2.4.0 · ideas only</span></div>
-        <h2>Ideas beyond 2.4.0</h2>
+        <div class="tag-row"><span class="tag tag--ghost">Beyond ${CONFIG.botVersion} · ideas only</span></div>
+        <h2>Ideas beyond ${CONFIG.botVersion}</h2>
         <p>Seven ideas from the idea bank that are not live. None is a promise.</p>
         <div class="roadmap-list">
           ${BEYOND_IDEAS.map(([title, text]) => `<div class="roadmap-item"><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`).join('\n          ')}
@@ -654,13 +659,13 @@ ${pageHero({
 <section class="section section--deep" id="ideas" aria-labelledby="ideas-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Beyond 2.4.0 · not a promise</span><h2 id="ideas-title">Eight bot ideas on the shelf.</h2></div>
-      <div class="section-head__more"><p class="lead">Bot feature ideas beyond PULSE 2.4.0. None is scheduled, none is live, and nothing here should be read as a delivery date.</p><span class="tag tag--ghost">Idea only · no date</span></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">Beyond ${CONFIG.botVersion} · not a promise</span><h2 id="ideas-title">Bot ideas on the shelf.</h2></div>
+      <div class="section-head__more"><p class="lead">Bot feature ideas beyond PULSE ${CONFIG.botVersion}. None is scheduled, none is live, and nothing here should be read as a delivery date.</p><span class="tag tag--ghost">Idea only · no date</span></div>
     </div>
     <div class="idea-grid reveal-group">
       ${BEYOND_IDEAS.map(([title, text], i) => `<article class="idea-card"><div class="idea-card__top"><span class="idea-card__num">${String(i + 1).padStart(2, '0')}</span><span class="tag tag--ghost">Idea</span></div><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('\n      ')}
     </div>
-    <p class="idea-note">8 ideas listed. None are scheduled and none is live. Everything marked live above shipped in bot 2.4.0 or earlier. When a version ships, the changelog and status page change first.</p>
+    <p class="idea-note">${BEYOND_IDEAS.length} ideas listed. None are scheduled and none is live. Everything marked live above shipped in bot ${CONFIG.botVersion} or earlier. When a version ships, the changelog and status page change first.</p>
   </div>
 </section>
 

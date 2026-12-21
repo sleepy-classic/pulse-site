@@ -1,27 +1,33 @@
 # PULSE website
 
-Public static website for PULSE, the read-only Roblox tracking Discord bot. It has 61 pages (32 English, 29 German), one blue glass design system and no runtime dependencies.
+Public static website for PULSE, the read-only Roblox tracking Discord bot. It has 73 pages (38 English incl. 404, 35 German), the 3.1.0 heartbeat design with seven new PULSE world pages, and no runtime dependencies.
 
 - Production: <https://pulse-li3x7n.freebuff.site>
 - Preview: <https://pulse-li3x7n-preview.freebuff.site>
 - Host: Freebuff Sites (site ID in `site-id.txt`)
 
-Current facts on the site: bot **2.4.0**, **30 of 30 slash commands**, **478 tests**, share PNGs **112 KB** and **183 KB**, **24 achievements**, **26 profile milestones**, site version **v3.1** (`3.1.0`, living heartbeat world).
+Current facts on the site: bot **2.5.0** (read from the bot repo), **31 of 35 command slots used** (**31 live commands**), **486 tests**, share PNGs **112 KB** and **183 KB**, **24 achievements**, **26 profile milestones**, site version **v3.2** (`3.2.0`, heartbeat world plus the PULSE world pages). If a newer bot release lands in the bot repo before deploy, `site.config.json`, `COMMANDS` and `CHANGELOG` are updated from that repo and the checks enforce the same numbers everywhere.
 
 ## Pages
 
-### English (32, one is 404)
+### English (38, one is 404)
 
 | Page | Clean URL | What it does |
 | --- | --- | --- |
 | Home | `/` | 8-word headline visible at full state, preloaded 9 KB hero still, live 5-card Pulse Glass 2 stack, German block, real invite button, examples, features, setup, FAQ and CTA |
-| Features | `/features` | Card gallery, timeline, heatmap, score, radar, AI, 2.1.0 and 2.4.0 blocks, the profile section and the ASCII panel (30 commands) |
-| Commands | `/commands` | Search all 30 live commands, filter by group, copy examples; 30 of 30 slots used; `/help` terms line; German block |
-| Demo command | `/commands/demo` | The 30th command `/demo`: drawn example card with `Example data` label, three steps, what it never does |
+| Features | `/features` | Card gallery, timeline, heatmap, score, radar, AI, 2.1.0 and 2.4.0 blocks, the profile section and the ASCII panel (31 commands) |
+| Commands | `/commands` | Search all 31 live commands, filter by group, copy examples; 31 of 35 slots used; `/foryou` and every new command; `/help` terms line; German block |
+| Demo command | `/commands/demo` | `/demo`: drawn example card with `Example data` label, three steps, what it never does |
+| Hub | `/hub` | The PULSE HUB as a phone-width HTML/CSS mock with example data: greeting and local time, status line, game tiles with Jump in, follow row, buttons Games, Quests, Party, Search, Passport; exact Jump in line under it; home hero CTA points here |
+| Portal | `/portal` | How Jump in works: Roblox start link for the game place, app on a phone, game page on desktop, no auto-join, no private servers; what a game card shows |
+| Friends | `/friends` | Friend codes, party ready-up, one jump in, game night poll, play nights, join me, duo quests, nickname, block, leave quietly; Roblox 2026 rules; exact play-time line near the top (boards content lives at `/boards`) |
+| Quests | `/quests` | Daily and weekly quests, at most three a week, duo quests, badges, streak freezes earned by playing, `/pause streak`; exact no-leaderboards line |
+| Passport | `/passport` | Own profile card, avatar, badges, milestones, games played, share image, what it never shows and the honesty line |
+| Search | `/search` | Player search shows public profile info only; online/in-game/offline status is own-account only; privacy mode can hide it; one honest why line |
+| Creator | `/creator` | Creator deck for your own game: players now, visits, likes, favourites, created date, milestones, Jump in preview; public numbers only, never revenue |
 | Score | `/score` | Live calculator that uses the real Pulse Score formula from the bot |
 | Profile | `/profile` | Profile card page, 720 px share image, Edit modal, the honesty line and the money-figure line |
 | Profile card | `/profile-card` | Real example card: Roblox headshot, full-body avatar, badge strip, tagline, five depth levels, thumb-zone action, honesty line |
-| Friends | `/friends` | Five subsections, compare card, challenges and four plain privacy lines |
 | Friends and boards | `/boards` | One metric, one window, own weekly change, leave with one press |
 | What you share | `/what-you-share` | One table of the three sharing switches in `/settings` |
 | Share cards | `/share-cards` | 1200×630 and 1080×1350 PNG (112 KB and 183 KB), footer "Your numbers only." |
@@ -32,7 +38,7 @@ Current facts on the site: bot **2.4.0**, **30 of 30 slash commands**, **478 tes
 | Glass and depth demo | `/glass` | Three glass tiers, five depth levels, three springs with a Replay button, card with motion on and off |
 | Playground | `/playground` | Timeline, heatmap, profile builder, wrapped sample, quiz, 12-card wall, five written card states, honesty line in the profile builder |
 | Discover | `/discover` | Radar method with sample picks and six example `/ask` answers |
-| Compare | `/compare` | PULSE 2.4.0 today vs a password-based bot |
+| Compare | `/compare` | PULSE 2.5.0 today vs a password-based bot |
 | Listing | `/listing` | The bot's own listing words from `listing.json`: pitch, description opening, five tags, five listing images with captions, invite link with permissions 19456 |
 | Privacy | `/privacy` | Real policy: seven stored fields with where/how long/who sees, never-sees list, cookie vault, delete steps, site privacy |
 | Imprint | `/imprint` | Operator block ("Operator details to be added before public listing") filled from one `imprint` value in `site.config.json`, contact email, no dispute-platform link |
@@ -40,20 +46,27 @@ Current facts on the site: bot **2.4.0**, **30 of 30 slash commands**, **478 tes
 | Accessibility | `/accessibility` | Aiming for WCAG 2.1 AA / EN 301 549 v3.2.1: what was tested and what was not, no conformance claim |
 | What PULSE never does | `/what-pulse-never-does` | Six short lines with drawn glyphs, no emoji |
 | Setup | `/setup` | Welcome with two buttons, three steps ending in a real card under 30 seconds, real invite 19456, cookie explainer |
-| Changelog | `/changelog` | Real bot versions, newest first (2.4.0 current, 2.3.0, 2.2.0, 2.1.0, 2.0.0, ...), plus the site v3.1 note |
+| Changelog | `/changelog` | Real bot versions, newest first (2.5.0 current, 2.4.1, 2.4.0, 2.3.0, 2.2.0, ...), plus the site v3.2 note for the new PULSE world and the earlier site v3.1 note |
 | FAQ | `/faq` | 24 short answers, with FAQPage structured data |
 | About | `/about` | Who builds PULSE and how this site is made |
-| Status | `/status` | Reads `/status.json`; falls back to static text: 2.4.0, 30 of 30 commands, 478 tests, 112/183 KB, v3.1, 61 pages |
-| Roadmap | `/roadmap` | Live in 2.4.0, all 30 slots used, seven ideas beyond 2.4.0 (ideas only) |
+| Status | `/status` | Reads `/status.json`; falls back to static text: 2.5.0, 31 of 35 commands, 486 tests, 112/183 KB, v3.2, 73 pages |
+| Roadmap | `/roadmap` | Live in 2.5.0, 31 of 35 slots used (6 open), ideas beyond 2.5.0 (ideas only) |
 | 404 | `/404` | Styled not-found page; unknown paths return this page with HTTP 404 |
 
-### German (29)
+### German (35)
 
-Home `/de/`, features `/de/features`, commands `/de/commands`, demo `/de/commands/demo`, score `/de/score`, profile `/de/profile`, profile card `/de/profile-card`, friends `/de/friends`, boards `/de/boards`, what you share `/de/what-you-share`, share cards `/de/share-cards`, history `/de/history`, my data `/de/my-data`, how PULSE is different `/de/different`, your first minute `/de/first-minute`, glass `/de/glass`, playground `/de/playground`, discover `/de/discover`, compare `/de/compare`, changelog `/de/changelog`, about `/de/about`, status `/de/status`, listing `/de/listing`, roadmap `/de/roadmap`, privacy policy `/de/datenschutz`, imprint `/de/impressum`, terms `/de/agb`, setup `/de/setup`, FAQ `/de/faq`. Accessibility, what PULSE never does and the 404 page stay English.
+Home `/de/`, features `/de/features`, commands `/de/commands`, demo `/de/commands/demo`, hub `/de/hub`, portal `/de/portal`, friends `/de/friends`, quests `/de/quests`, passport `/de/passport`, search `/de/search`, creator `/de/creator`, score `/de/score`, profile `/de/profile`, profile card `/de/profile-card`, boards `/de/boards`, what you share `/de/what-you-share`, share cards `/de/share-cards`, history `/de/history`, my data `/de/my-data`, how PULSE is different `/de/different`, your first minute `/de/first-minute`, glass `/de/glass`, playground `/de/playground`, discover `/de/discover`, compare `/de/compare`, changelog `/de/changelog`, about `/de/about`, status `/de/status`, listing `/de/listing`, roadmap `/de/roadmap`, privacy policy `/de/datenschutz`, imprint `/de/impressum`, terms `/de/agb`, setup `/de/setup`, FAQ `/de/faq`. Accessibility, what PULSE never does and the 404 page stay English.
 
 German pages use the same layout as English, plain German button labels, a header language switch that stays on the same page, and `hreflang` tags both ways. The old `/de/privacy` path redirects to `/de/datenschutz` in the Worker. Accessibility (`/accessibility`) and what PULSE never does (`/what-pulse-never-does`) stay English and are linked from the German footer.
 
-## Bot 2.4.0 on the site
+## Bot 2.5.0 and the PULSE world on the site
+
+- Bot 2.5.0 adds streak freezes (every 7th played day earns one, banked up to 2), first-time cards at 10 counted minutes, a Monday week card via `/alerts week on|off`, `/foryou` with sponsored rows marked, and the pattern card in `/stats`. It uses 31 of 35 command slots (under Discord's 100) and the suite runs 486 tests. Every number is read from the bot repo or `site.config.json`.
+- Seven new pages in English and German: Hub, Portal, Friends, Quests, Passport, Search and Creator. The HUB is a phone-width HTML/CSS card with example data; Jump in opens a Roblox start link and never joins a game; friends never see play time; quests have no leaderboards, no buying, no nagging; `/pause streak` stops the counter with nothing lost; Passport and every profile mock keep the exact honesty line; Search shows public profile info only; Creator shows public numbers only, never revenue.
+- Home hero: the Hub button sits next to Add to server in the same bold primary style. New command cards come from the bot repo command facts, never guessed. Nav and footer list the seven pages in the same order in both languages.
+- The 3.1.0 heartbeat world stays exactly: warm obsidian, bone text, crimson light, glass heart, beat clock, tiers, speed numbers.
+
+## Bot 2.4.0 history on the site
 
 - `/settings` holds one saved language per member (English or Deutsch), numbers follow de-DE (1.234,5), dates use TT.MM.JJJJ and time uses the 24-hour clock. Home and `/commands` carry a short German block in both languages.
 - `/alerts streak on|off` adds one nightly warning when a streak is at risk: off by default, at most once a day.
@@ -102,7 +115,7 @@ Needs Node 20 or newer. `npm run build` and `npm run check` use Node built-ins o
 ```sh
 npm install        # only needed for images (sharp), local QA and perf
 npm run assets     # fetch missing WebP/font files from the live site
-npm run build      # writes dist/: 61 pages, CSS, JS, fonts, WebP images, robots.txt, sitemap.xml, status.json; prints page weight per page
+npm run build      # writes dist/: 73 pages, CSS, JS, fonts, WebP images, robots.txt, sitemap.xml, status.json; prints page weight per page
 npm run dev        # http://localhost:3000, clean URLs, real 404 status, gzip
 npm run check      # static checks; run after npm run build
 npm run perf       # throttled phone budget run (Playwright, local dev server); exits 1 when a page is over budget
@@ -132,8 +145,9 @@ Deploy steps:
 
 - Bot version, release date and site version: `site.config.json` (`botVersion`, `botReleaseDate`, `siteVersion`), `SITE_VERSION` in `scripts/data.mjs`, `package.json` and `package-lock.json`.
 - Changelog versions, command list, achievements, FAQ and roadmap: `scripts/data.mjs` (English and German fields).
-- Status values: generated from `scripts/data.mjs` and `site.config.json` into `dist/status.json` during `npm run build` (2.4.0, 30 commands, 478 tests, share PNGs 112/183 KB).
-- Sitemap: 60 indexable URLs (31 English + 29 German); translated pairs carry `hreflang` alternates for en, de and x-default.
+- Bot facts fields in `site.config.json`: `botVersion`, `botReleaseDate`, `botTests`, `botSlotsUsed`, `botSlotsMax`. The command count is `COMMANDS.length` in `scripts/data.mjs` (every command comes from the bot's `src/command-spec.js`). These four facts are the only source for version, command count and test count on home, features, commands, changelog, status, status.json and checks.
+- Status values: generated from `scripts/data.mjs`, `BOT_FACTS` and `site.config.json` into `dist/status.json` during `npm run build` (2.5.0, 31 commands, 31 of 35 slots, 486 tests, share PNGs 112/183 KB).
+- Sitemap: 72 indexable URLs (37 English + 35 German); translated pairs carry `hreflang` alternates for en, de and x-default.
 
 The site prints no invented user counts, uptime percentages, latency numbers or review scores.
 
@@ -142,9 +156,9 @@ The site prints no invented user counts, uptime percentages, latency numbers or 
 - Local WebP card images: `site/assets/img/card-{pulse,timeline,heatmap,records,radar,profile,ask}.webp` (7 files), plus the 9 KB hero still `site/assets/img/hero-bg.webp`.
 - Listing images: `site/assets/listing/01-card-in-channel.webp` to `05-privacy-promise.webp` (5 files, under 100 KB each).
 - Example share PNGs: `site/assets/share/share-1200x630.png` (112 KB) and `share-1080x1350.png` (183 KB). Both carry the footer "Your numbers only." and an EXAMPLE DATA chip.
-- OG images: `site/assets/og/{slug}.webp` (61 files: 32 English + 29 German, 1200x630). Every OG image labels example data.
+- OG images: `site/assets/og/{slug}.webp` (73 files: 38 English incl. 404 + 35 German, 1200x630, data date 21 Dec 2026). Every OG image labels example data.
 - Fonts: local WOFF2 files in `site/assets/fonts/` (Familjen Grotesk, Space Mono). No external font or script requests; no trackers.
-- Screenshots: `screenshots/` holds 390 px PNGs for the home, glass, profile, friends and sharing pages, motion on and off. The v3.1 heartbeat audit set lives in `screenshots/v31/`: all 61 pages at 390 and 320, key desktop views, beat-off / reduced-motion / save-data / empty states, live shader proofs and `audit.json`.
+- Screenshots: `screenshots/` holds 390 px PNGs for the home, glass, profile, friends and sharing pages, motion on and off. The v3.1 heartbeat audit set lives in `screenshots/v31/`. The v3.2 audit set lives in `screenshots/v32/`: the 14 new PULSE world pages at 390 and 320 plus home and commands at 390, with a QA report.
 
 ## Home page weight
 
@@ -153,16 +167,19 @@ Home HTML + CSS + JS stays under the 200 KB gzip budget. Images are excluded and
 ## Structure
 
 ```text
-scripts/build.mjs          Build dist/ (61 pages, CSS concat, assets, robots, sitemap, status.json, page weight report)
+scripts/build.mjs          Build dist/ (73 pages, CSS concat, assets, robots, sitemap, status.json, page weight report)
 scripts/data.mjs           Page registry (EN + DE), DE_TRANSLATED_KEYS, commands, FAQ, changelog, footer
 scripts/ui.mjs             Head/meta/OG, hreflang, hero still, honesty line, German block, header with language switch, footer, trust note
 scripts/pages/trust.mjs    Demo command page, imprint/impressum, privacy policy/datenschutz, terms/agb, accessibility, never-does
 scripts/pages/listing.mjs  /listing and /de/listing in the bot's own words
 scripts/pages/de-info.mjs  German twins for changelog, about, status, roadmap and compare
 scripts/pages/de-tools.mjs German twins for playground and discover
+scripts/pages/world.mjs    Seven PULSE world pages (Hub, Portal, Friends, Quests, Passport, Search, Creator) in English and German
+site/assets/css/14-world.css  PULSE world page styles (phone mock, cards, 48 px taps, 320 px support)
 scripts/pages/…            Home, core, info, playground, social, people, different, glass and German builders
 scripts/cards3.mjs         Drawn card pieces incl. welcome mock with two buttons, first card, blocked notice, actions
-scripts/check.mjs          Static checks incl. footer 404 link test, 2.4.0 facts, German twins, honesty line, speed rules 691-700
+scripts/check.mjs          Static checks incl. footer 404 link test, bot facts, German twins, honesty line, PULSE world checks, speed rules 691-700
+scripts/check-world.mjs    Playwright overflow check for the PULSE world pages at 390 and 320 (run with `npm run check:world`)
 scripts/perf.mjs           Throttled phone budget run: LCP, INP, CLS and JavaScript long tasks
 tools/site-worker.js       Worker: clean URLs, /de/privacy redirect, 404, CSP and security headers
 site/assets/css/12-trust.css  Trust page lines and /demo card art (no blur recipe)
@@ -171,4 +188,4 @@ screenshots/               390 px reference screenshots (tracked)
 
 ## Checks
 
-`npm run check` runs after `npm run build`. It checks page registry counts, meta and hreflang, every internal link and anchor, footer links for 404s, per-page size budgets (trust pages under 20 KB), the 2.4.0 commands and facts, the German block, the welcome mock, the exact listing words and captions, the honesty line on every profile card mock, German twins for every needed page, OG and share images, sitemap, status.json, README and version strings, the accessibility wording (tested, not claimed), the six promises, no money figures, no emoji, CSS blur allowlist, reduced motion and speed rules 691-700.
+`npm run check` runs after `npm run build`. It checks page registry counts, meta and hreflang, every internal link and anchor, footer links for 404s, per-page size budgets (trust pages under 20 KB), the bot version, command count and test count read from the facts file, the German block, the welcome mock, the exact listing words and captions, the honesty line on every profile card mock, German twins for every needed page, OG and share images, sitemap, status.json, README and version strings, the accessibility wording (tested, not claimed), the six promises, no money figures, no emoji, CSS blur allowlist, reduced motion and speed rules 691-700, plus the PULSE world checks: both languages exist, exact required lines, example data labelled, first screen under 55 words, nav/footer order, 48 px taps, overflow guards at 390 and 320 and the unchanged honesty line. `npm run check:world` runs the browser overflow check at 390 and 320 on the 14 new routes against a local dev server.

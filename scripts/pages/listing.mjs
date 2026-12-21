@@ -4,7 +4,7 @@
    The five listing images are the bot's real listing images, converted to local WebP.
    The real invite URL lives only in site.config.json and is used through inviteButton(). */
 import { layout, pageMeta, pageHero, crumbs, ctaSection, esc, linkArrow, inviteButton, trustNote, inviteAskBlock, routeFor, DE_CHROME, EN_CHROME } from '../ui.mjs';
-import { DE_PAGES } from '../data.mjs';
+import { DE_PAGES, BOT_FACTS } from '../data.mjs';
 
 const metaFor = (de, key) => (de ? DE_PAGES.find((p) => p.key === key) : pageMeta(key));
 
@@ -151,7 +151,7 @@ ${pageHero({
         <a class="btn btn--ghost btn--sm" href="${termsHref}">${L('Terms', 'AGB')} <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn--ghost btn--sm" href="${supportHref}">${L('Support FAQ', 'Hilfe-FAQ')} <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <p class="small muted mt-12">${L('Listing link paths: privacy /privacy, terms /terms, support /faq. The bot registers 30 slash commands and speaks English and German.', 'Listungs-Linkpfade: Datenschutz /privacy, AGB /terms, Hilfe /faq. Der Bot registriert 30 Slash-Befehle und spricht Englisch und Deutsch.')}</p>
+      <p class="small muted mt-12">${L('Listing link paths: privacy /privacy, terms /terms, support /faq. The bot registers ${BOT_FACTS.slotsUsed} slash commands and speaks English and German.', 'Listungs-Linkpfade: Datenschutz /privacy, AGB /terms, Hilfe /faq. Der Bot registriert ${BOT_FACTS.slotsUsed} Slash-Befehle und spricht Englisch und Deutsch.')}</p>
     </div>
   </div>
 </section>

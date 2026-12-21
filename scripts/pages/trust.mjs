@@ -1,7 +1,7 @@
 /* PULSE site v2.5.0 trust pages (imprint, privacy policy, terms, accessibility,
    what PULSE never does), the /demo command page (EN + DE), and the lean
    text-first layout for the trust set. Static, no external requests. */
-import { CONFIG, SITE_VERSION, DE_PAGES } from '../data.mjs';
+import { CONFIG, SITE_VERSION, DE_PAGES, BOT_FACTS } from '../data.mjs';
 import { esc, layout, pageMeta, pageHero, crumbs, chips, linkArrow, trustNote, ctaSection, EN_CHROME, DE_CHROME } from '../ui.mjs';
 import { gActions } from '../cards3.mjs';
 
@@ -75,7 +75,7 @@ export function demoPage(lang = 'en') {
 ${pageHero({
     eyebrow: t.eyebrow, title: t.title, lead: t.lead,
     crumbs: crumbs(t.crumbs),
-    extra: `<div class="tag-row"><span class="tag">${esc(t.chip)}</span><span class="tag tag--ghost">PULSE 2.4.0</span><span class="tag tag--ghost">${de ? '30 von 30 Befehlen' : '30 of 30 commands'}</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">${esc(t.chip)}</span><span class="tag tag--ghost">PULSE ${BOT_FACTS.version}</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} ${de ? 'von' : 'of'} ${BOT_FACTS.slotsMax} ${de ? 'Befehlen' : 'commands'}</span></div>`,
   })}
 <section class="section section--tight" aria-labelledby="demo-card-title">
   <div class="wrap">

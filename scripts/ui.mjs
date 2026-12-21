@@ -119,8 +119,8 @@ export const EN_CHROME = {
   inviteShort: 'Add PULSE',
   inviteCta: 'Add PULSE to Discord',
   primaryNav: [
-    ['features', 'Features'], ['commands', 'Commands'], ['profile', 'Profile'], ['friends', 'Friends'],
-    ['history', 'History'], ['playground', 'Playground'], ['faq', 'FAQ'],
+    ['hub', 'Hub'], ['portal', 'Portal'], ['friends', 'Friends'], ['quests', 'Quests'],
+    ['passport', 'Passport'], ['search', 'Search'], ['creator', 'Creator'],
   ],
   footerBlurb: 'Read-only Roblox tracking for Discord, built like a living heartbeat. Your own numbers only. No password. No game actions. No emoji.',
   footerGroups: FOOTER_GROUPS,
@@ -140,12 +140,12 @@ export const DE_CHROME = {
   inviteShort: 'PULSE hinzufügen',
   inviteCta: 'PULSE zu Discord hinzufügen',
   primaryNav: [
-    ['features', 'Funktionen'], ['commands', 'Befehle'], ['profile', 'Profil'], ['friends', 'Freunde'],
-    ['history', 'Verlauf'], ['playground', 'Playground'], ['faq', 'FAQ'],
+    ['hub', 'Hub'], ['portal', 'Portal'], ['friends', 'Freunde'], ['quests', 'Quests'],
+    ['passport', 'Passport'], ['search', 'Suche'], ['creator', 'Creator'],
   ],
   footerBlurb: 'Nur-Lese-Roblox-Tracker für Discord, gebaut wie ein lebendiger Herzschlag. Nur deine eigenen Zahlen. Kein Passwort. Keine Spielaktionen. Keine Emoji.',
   footerGroups: [
-    { title: 'Produkt', links: [['Funktionen', '/features'], ['Befehle', '/commands'], ['Deine erste Minute', '/first-minute'], ['Glas- und Tiefen-Demo', '/glass'], ['Profil', '/profile'], ['Profilkarte', '/profile-card'], ['Freunde', '/friends'], ['Freunde und Boards', '/boards'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
+    { title: 'Produkt', links: [['Hub', '/hub'], ['Portal', '/portal'], ['Freunde', '/friends'], ['Quests', '/quests'], ['Passport', '/passport'], ['Suche', '/search'], ['Creator', '/creator'], ['Funktionen', '/features'], ['Befehle', '/commands'], ['Deine erste Minute', '/first-minute'], ['Glas- und Tiefen-Demo', '/glass'], ['Profil', '/profile'], ['Profilkarte', '/profile-card'], ['Freunde und Boards', '/boards'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
     { title: 'Vertrauen', links: [['Wie PULSE anders ist', '/different'], ['Datenschutz', '/privacy'], ['Was du teilst', '/what-you-share'], ['Teilen-Bilder', '/share-cards'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Was PULSE nie tut', '/what-pulse-never-does'], ['Impressum', '/imprint'], ['AGB', '/terms'], ['Barrierefreiheit', '/accessibility'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
     { title: 'Mehr', links: [['Einrichtung', '/setup'], ['Listung', '/listing'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['Über PULSE', '/about'], ['GitHub', CONFIG.githubRepo]] },
   ],
@@ -269,7 +269,7 @@ export function footer({ lang = 'en', chrome = EN_CHROME, activeKey = 'index' } 
       <div class="footer-brand">
         ${brand(lang)}
         <p>${esc(chrome.footerBlurb)}</p>
-        <div class="tag-row"><span class="tag">${lang === 'de' ? 'Nur Lesen' : 'Read-only'}</span><span class="tag tag--ghost">PULSE 3.1</span></div>
+        <div class="tag-row"><span class="tag">${lang === 'de' ? 'Nur Lesen' : 'Read-only'}</span><span class="tag tag--ghost">PULSE 3.2</span></div>
         <div class="footer-beat"><span class="footer-beat__label">${esc(chrome.beatLabel)}</span>${beat}</div>
       </div>
       ${groups}
