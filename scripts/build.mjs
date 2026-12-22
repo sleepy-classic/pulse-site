@@ -19,6 +19,7 @@ import { differentPage, firstMinutePage } from './pages/different.mjs';
 import { deProfile, deFriends, deHistory, deMyData, deProfileCard, deBoards, deWhatYouShare, deShareCards, deDifferent, deFirstMinute } from './pages/de-social.mjs';
 import { glassPage } from './pages/glass.mjs';
 import { hubPage, portalPage, friendsWorldPage, questsPage, passportPage, searchPage, creatorPage, gamePage, chartsPage } from './pages/world.mjs';
+import { pactsPage } from './pages/pacts.mjs';
 
 const DIST = join(ROOT_DIR, 'dist');
 const SITE = join(ROOT_DIR, 'site');
@@ -36,7 +37,7 @@ const BUILDERS = {
   listing: () => listingPage('en'),
   hub: () => hubPage('en'), portal: () => portalPage('en'), quests: () => questsPage('en'),
   passport: () => passportPage('en'), search: () => searchPage('en'), creator: () => creatorPage('en'),
-  game: () => gamePage('en'), charts: () => chartsPage('en'),
+  game: () => gamePage('en'), charts: () => chartsPage('en'), pacts: () => pactsPage('en'),
 };
 const DE_BUILDERS = {
   index: deHome, features: deFeatures, commands: deCommands, score: deScore,
@@ -49,7 +50,7 @@ const DE_BUILDERS = {
   compare: deCompare, changelog: deChangelog, about: deAbout, status: deStatus, roadmap: deRoadmap,
   hub: () => hubPage('de'), portal: () => portalPage('de'), quests: () => questsPage('de'),
   passport: () => passportPage('de'), search: () => searchPage('de'), creator: () => creatorPage('de'),
-  game: () => gamePage('de'), charts: () => chartsPage('de'),
+  game: () => gamePage('de'), charts: () => chartsPage('de'), pacts: () => pactsPage('de'),
 };
 
 function copyDir(from, to) {
@@ -84,11 +85,14 @@ copyDir(join(SITE, 'assets/js'), join(DIST, 'assets/js'));
 
 /* Pages: all English + German pages from the registry (404 is noindex). */
 let pageCount = 0;
+const pageLastmod = new Map();
+const isoZ = (d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
 for (const page of PAGES) {
   const builder = BUILDERS[page.slug];
   if (!builder) throw new Error(`No builder for page "${page.slug}"`);
   mkdirSync(dirname(join(DIST, page.file)), { recursive: true });
   writeFileSync(join(DIST, page.file), builder());
+  pageLastmod.set(page.file, isoZ(statSync(join(DIST, page.file)).mtime));
   pageCount++;
 }
 for (const page of DE_PAGES) {
@@ -96,26 +100,36 @@ for (const page of DE_PAGES) {
   if (!builder) throw new Error(`No German builder for page "${page.key}"`);
   mkdirSync(dirname(join(DIST, page.file)), { recursive: true });
   writeFileSync(join(DIST, page.file), builder());
+  pageLastmod.set(page.file, isoZ(statSync(join(DIST, page.file)).mtime));
   pageCount++;
 }
 
-/* robots.txt */
+/* robots.txt with the absolute Sitemap line. */
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
-/* sitemap.xml: all indexable English and German pages with hreflang alternates. */
-const today = '2026-12-22';
+/* IndexNow key file at the site root: only the key, served as plain text. */
+const INDEXNOW_KEY = CONFIG.indexNowKey;
+if (typeof INDEXNOW_KEY !== 'string' || !/^[A-Za-z0-9-]{8,128}$/.test(INDEXNOW_KEY)) {
+  throw new Error('site.config.json indexNowKey must be 8 to 128 letters, digits or hyphens');
+}
+writeFileSync(join(DIST, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`);
+
+/* sitemap.xml: all indexable English and German pages with hreflang alternates.
+   lastmod is the real build time of each page file. No changefreq or priority. */
+const buildStamp = isoZ(new Date());
 const enPage = (key) => PAGES.find((p) => p.slug === key);
 const dePage = (key) => DE_PAGES.find((p) => p.key === key);
 const enAlt = (key) => `${SITE_URL}${key === 'index' ? '/' : (enPage(key) ? enPage(key).path : `/${key}`)}`;
 const deAlt = (key) => { const d = dePage(key); return `${SITE_URL}${d ? d.path : (key === 'index' ? '/de/' : `/de/${key}`)}`; };
 const DE_SET = new Set(DE_TRANSLATED_KEYS);
 const sitemapPages = [
-  ...PAGES.filter((p) => !p.noindex).map((p) => ({ loc: `${SITE_URL}${p.path === '/' ? '/' : p.path}`, key: p.slug })),
-  ...DE_PAGES.map((p) => ({ loc: `${SITE_URL}${p.path}`, key: p.key, de: true })),
+  ...PAGES.filter((p) => !p.noindex).map((p) => ({ loc: `${SITE_URL}${p.path === '/' ? '/' : p.path}`, key: p.slug, file: p.file })),
+  ...DE_PAGES.map((p) => ({ loc: `${SITE_URL}${p.path}`, key: p.key, de: true, file: p.file })),
 ];
 const urls = sitemapPages.map((p) => {
   const links = DE_SET.has(p.key) ? `    <xhtml:link rel="alternate" hreflang="en" href="${enAlt(p.key)}"/><xhtml:link rel="alternate" hreflang="de" href="${deAlt(p.key)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${enAlt(p.key)}"/>\n` : '';
-  return `  <url>\n    <loc>${p.loc}</loc>\n${links}    <lastmod>${today}</lastmod>\n    <changefreq>${p.key === 'index' && !p.de ? 'weekly' : 'monthly'}</changefreq>\n    <priority>${p.key === 'index' && !p.de ? '1.0' : '0.7'}</priority>\n  </url>`;
+  const lastmod = pageLastmod.get(p.file) || isoZ(statSync(join(DIST, p.file)).mtime);
+  return `  <url>\n    <loc>${p.loc}</loc>\n${links}    <lastmod>${lastmod}</lastmod>\n  </url>`;
 }).join('\n');
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
 
@@ -131,9 +145,9 @@ const status = {
   commands: BOT_FACTS.commands,
   tests: BOT_FACTS.tests,
   sharePngs: [{ w: 1200, h: 630, kb: 112 }, { w: 1080, h: 1350, kb: 183 }],
-  note: `Bot ${CONFIG.botVersion} is live: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used (under Discord's 100), ${BOT_FACTS.tests} tests. New in ${CONFIG.botVersion}: /game shows pictures of a game from Roblox in a glass picture frame, each with its own alt text, and lists public servers sorted fullest first with players, fps and ping. Ping means the delay to the server: lower is better. One server needs no pager, and no public servers shows one clear line. PULSE stays read only. Site ${CONFIG.siteVersion} adds the Pictures and Servers blocks on /game and /de/game with clearly marked example data, on top of thick liquid glass over a live scene, one shared easing, soft button ripples and a scroll frame-time budget. The "If the name is close, not exact" block on /game and /de/game, the what changed strip on the home page and the heartbeat world stay, plus ${PAGES.length + DE_PAGES.length} pages in English and German, the hub, the honesty line and the trust pages in the footer. A release updates status.json; nothing here claims a live connection.`,
+  note: `Bot ${CONFIG.botVersion} is live: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used (under Discord's 100), ${BOT_FACTS.tests} tests. New in ${CONFIG.botVersion}: the play pact, a two-person card. Two people both press join, and the card shows only flags: You both played on 3 days this week, and You both played {game} when both turned game sharing on. It never shows play time, one person's numbers or a leaderboard: the card shares flags only. Either side can leave and the card deletes for both; when one side is not tracking, the card says One side is not tracking, so this card waits. The "If the name is close, not exact" block on /game and /de/game stays. PULSE stays read only. Site ${CONFIG.siteVersion} adds /pacts and /de/pacts with clearly marked example data in the glass look, an IndexNow key file at the root, per-page build times in sitemap.xml without changefreq or priority, and a robots.txt check with the absolute Sitemap line. The what changed strip on the home page stays, plus ${PAGES.length + DE_PAGES.length} pages in English and German, the hub, the honesty line and the trust pages in the footer. A release updates status.json; nothing here claims a live connection.`,
   siteVersion: `${SITE_VERSION} · static multi-page build`,
-  updated: today,
+  updated: buildStamp,
 };
 writeFileSync(join(DIST, 'status.json'), JSON.stringify(status, null, 2) + '\n');
 

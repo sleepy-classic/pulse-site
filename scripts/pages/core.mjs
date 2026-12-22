@@ -73,10 +73,21 @@ function featuresPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Features', title: 'Every Roblox stat. One living pulse system.',
-    lead: `PULSE turns read-only Roblox data into a small set of cards you can read on a phone in seconds. Bot ${CONFIG.botVersion} adds pictures and servers on /game: game pictures from Roblox in a glass frame and public servers sorted fullest first with players, fps and ping, where lower ping is better, plus ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used and ${BOT_FACTS.tests} tests. Everything here is live in bot ${CONFIG.botVersion}: profile, friends, nine history views, /mydata, the PULSE world pages, the chart shelves, close-name game search and all ${BOT_FACTS.commands} commands.`,
+    lead: `PULSE turns read-only Roblox data into a small set of cards you can read on a phone in seconds. Bot ${CONFIG.botVersion} adds the play pact, a two-person card that shares flags only, plus ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used and ${BOT_FACTS.tests} tests. Everything here is live in bot ${CONFIG.botVersion}: profile, friends, nine history views, /mydata, the play pact, the PULSE world pages, the chart shelves, pictures and servers on /game, close-name game search and all ${BOT_FACTS.commands} commands.`,
     crumbs: crumbs([['Home', '/'], ['Features', '/features']]),
     extra: `<div class="page-hero__actions">${inviteButton('Add PULSE to your server', 'btn btn--primary')}${linkArrow('/commands', `Search all ${BOT_FACTS.commands} commands`)}</div>${trustNote('en')}<div class="tag-row"><span class="tag">Live version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} commands</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Five card states</span></div>`,
   })}
+<section class="section section--tight" id="new-28" aria-labelledby="new-28-title">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Live since 2.28.0</span><h2 id="new-28-title">Play pact: one card for two people, flags only.</h2></div>
+    <div class="grid grid--3 reveal-group">
+      <article class="info-card"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">◊</span><h3 class="mt-12">Two people, both press join</h3><p>A play pact is one card for two people who both use PULSE. Both press join first. The card then shows only flags: on how many days this week you both played, and which game you both played when both turned game sharing on.</p></article>
+      <article class="info-card"><h3>Never play time, never a leaderboard</h3><p>No play time, no one person's numbers, no leaderboard. Either side can leave, and the card deletes for both. When one side is not tracking, the card says one side is not tracking, so this card waits.</p></article>
+      <article class="info-card"><h3>Why only flags</h3><p>Roblox does not allow one person's play data to be shown to another person, so PULSE shares flags only. A pact stores two user ids, the two dates and the flags; leave or /delete-my-data removes it.</p></article>
+    </div>
+    <div class="btn-row mt-16">${linkArrow('/pacts', 'Open the play pact')}</div>
+  </div>
+</section>
 <section class="section section--tight" id="new-24" aria-labelledby="new-24-title">
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">Live since 2.4.0</span><h2 id="new-24-title">German next to English, a streak warning and one share channel.</h2></div>

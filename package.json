@@ -1,6 +1,6 @@
 {
   "name": "pulse-site",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "private": true,
   "type": "module",
   "description": "Public static website for PULSE, the read-only Roblox tracking Discord bot.",
@@ -13,6 +13,7 @@
     "qa": "node scripts/qa.mjs",
     "preview": "node scripts/dev.mjs",
     "perf": "node scripts/perf.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "verify": "node scripts/build.mjs && node scripts/check.mjs && node scripts/perf.mjs",
     "check:world": "node scripts/check-world.mjs"
   },

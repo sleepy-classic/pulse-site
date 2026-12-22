@@ -128,7 +128,7 @@ ${worldHero(lang, 'hub', {
       <article class="info-card"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">▦</span><h3 class="mt-12">${de ? 'Spiele-Kacheln' : 'Game tiles'}</h3><p>${de ? 'Jede Kachel nennt Spielname, aktuelle Spielerzahl, Altersfreigabe und einen „Jump in“-Knopf. Der Knopf öffnet Roblox, nicht PULSE.' : 'Each tile names the game, players now, the age rating and a “Jump in” button. The button opens Roblox, not PULSE.'}</p></article>
       <article class="info-card"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●●</span><h3 class="mt-12">${de ? 'Folgen und fünf Wege' : 'Follow row and five ways'}</h3><p>${de ? 'Darunter stehen deine gefolgten Freunde und die Knöpfe Spiele, Quests, Party, Suche und Pass. Jeder Weg führt zu einer Seite in deiner Sprache.' : 'Below sit the friends you follow and the buttons Games, Quests, Party, Search and Passport. Each one leads to a page in your language.'}</p></article>
     </div>
-    <div class="btn-row mt-16">${linkArrow(base + '/portal', de ? 'So funktioniert Jump in' : 'How Jump in works')}${linkArrow(base + '/quests', de ? 'Quests ansehen' : 'See the quests')}${linkArrow(base + '/friends', de ? 'Freunde und Party' : 'Friends and party')}</div>
+    <div class="btn-row mt-16">${linkArrow(base + '/pacts', de ? 'Spielpakt ansehen' : 'Open the play pact')}${linkArrow(base + '/portal', de ? 'So funktioniert Jump in' : 'How Jump in works')}${linkArrow(base + '/quests', de ? 'Quests ansehen' : 'See the quests')}${linkArrow(base + '/friends', de ? 'Freunde und Party' : 'Friends and party')}</div>
   </div>
 </section>
 ${worldFooter(lang)}

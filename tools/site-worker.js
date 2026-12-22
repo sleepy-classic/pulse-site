@@ -27,6 +27,12 @@ export default {
     }
 
     let response = await env.ASSETS.fetch(request);
+    // robots.txt and the IndexNow key file are always plain text.
+    if (response.status === 200 && /\.txt$/i.test(url.pathname)) {
+      const txtHeaders = new Headers(response.headers);
+      txtHeaders.set('Content-Type', 'text/plain; charset=utf-8');
+      response = new Response(head ? null : response.body, { status: 200, statusText: 'OK', headers: txtHeaders });
+    }
     if ((url.pathname === '/404.html' || url.pathname === '/404') && response.status === 200) {
       return secure(response, { notFound: true, head });
     }

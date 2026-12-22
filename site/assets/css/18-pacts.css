@@ -1,0 +1,89 @@
+/* ==========================================================================
+   PULSE site 3.7.0 — play pact pages (/pacts and /de/pacts).
+   Reuses the thick liquid glass tokens. Phone-first grids with minmax(0,1fr)
+   tracks, fixed example card, no motion of its own, blur pauses while scrolling.
+   ========================================================================== */
+.pacts-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.pacts-grid > *{min-width:0}
+.pacts-points{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;margin-top:18px}
+.pacts-points > *{min-width:0}
+.pact-point{display:grid;gap:8px;align-content:start;min-width:0;padding:16px;border-radius:6px}
+.pact-point__num{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--cyan-100)}
+.pact-point h3{margin:0;font-size:1.04rem;line-height:1.3;overflow-wrap:anywhere}
+.pact-point p{margin:0;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.pacts-example-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;min-width:0}
+.pacts-section .section-head{margin-bottom:0}
+.pacts-buttons-note{margin:14px 0 0;overflow-wrap:anywhere}
+
+.pact-card{
+  display:grid;gap:14px;align-content:start;min-width:0;padding:18px;border-radius:8px;
+  background:var(--lgx-glass);
+  border:1px solid rgba(255,246,236,.18);
+  border-top-color:var(--lgx-edge-bright);
+  border-bottom-color:var(--lgx-edge-dark);
+  box-shadow:var(--lgx-inset),var(--lgx-shadow-layers);
+  -webkit-backdrop-filter:var(--lgx-blur);
+  backdrop-filter:var(--lgx-blur);
+  overflow-wrap:anywhere;
+}
+.pact-card--waiting{background:var(--lgx-glass-soft)}
+.pact-card__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.pact-card__mark{
+  display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;
+  border-radius:50%;border:1px solid rgba(255,246,236,.26);background:rgba(8,6,5,.5);
+  color:var(--cyan-100);font-size:.92rem;line-height:1;
+}
+.pact-card__state{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-right:auto;min-width:0}
+.pact-lines{display:grid;gap:8px;min-width:0}
+.pact-line{margin:0;min-width:0;overflow-wrap:anywhere}
+.pact-line--title{font-size:1.06rem;font-weight:700;line-height:1.25;color:var(--cyan-100)}
+.pact-line--pair{font-size:.9rem;font-weight:600;line-height:1.35;color:var(--muted)}
+.pact-line--flag,.pact-line--wait{
+  display:block;padding:10px 12px;border-radius:5px;min-width:0;
+  border:1px solid rgba(255,246,236,.16);border-top-color:rgba(255,246,236,.26);
+  background:rgba(8,6,5,.42);
+  font-size:.95rem;line-height:1.45;color:var(--text, #fff3e8);
+}
+.pact-line--wait{color:var(--cyan-100)}
+.pact-actions{display:flex;flex-wrap:wrap;gap:10px;min-width:0}
+.pact-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;
+  border-radius:6px;border:1px solid rgba(255,246,236,.24);
+  background:rgba(255,246,236,.06);color:var(--text, #fff3e8);
+  font-size:.9rem;font-weight:650;line-height:1.2;
+}
+.pact-btn--primary{
+  border-color:rgba(255,246,236,.34);color:#1a0d09;
+  background:linear-gradient(180deg,#ffd9cd,#ffb9a6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(100,22,11,.3);
+}
+.pact-honest{margin:0;font-size:.88rem;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.pact-flags__lead{margin:0;font-size:1.02rem;line-height:1.5;color:var(--text, #fff3e8);overflow-wrap:anywhere}
+.pacts-flags,.pacts-stored{display:grid;gap:10px;min-width:0;padding:18px;border-radius:8px}
+.pacts-flags h2,.pacts-stored h2{margin:0;overflow-wrap:anywhere}
+.pacts-flags p,.pacts-stored p{margin:0;overflow-wrap:anywhere}
+.pact-stored__line{font-size:1.02rem;line-height:1.5;color:var(--text, #fff3e8)}
+.pacts-links{margin-top:4px}
+
+@media (min-width:760px){
+  .pacts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pacts-points{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+html.is-scrolling .pact-card,
+html.is-scrolling .pacts-flags,
+html.is-scrolling .pacts-stored{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  background:#1b110e;
+}
+html[data-bg="still"] .pact-card,
+html[data-bg="still"] .pacts-flags,
+html[data-bg="still"] .pacts-stored{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  background:#1b110e;
+}
+@media (prefers-reduced-motion:reduce){
+  .pact-card,.pacts-flags,.pacts-stored,.pact-btn,.pact-point{transition:none!important;animation:none!important}
+}

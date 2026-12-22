@@ -20,11 +20,11 @@
    on a desktop context (DPR 1): 160 rAF frame intervals during a smooth programmatic scroll with the
    active-scroll blur pause and light scroll-time shadows on, budget avg <= 18 ms (60 fps = 16.67 ms)
    and p95 <= 20 ms; frames over 25 ms are recorded in the audit but do not fail the budget.
-   Saves screenshots and screenshots/v360/audit.json. Fails (exit 1) on any failed check. */
+   Saves screenshots and screenshots/v370/audit.json. Fails (exit 1) on any failed check. */
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
-import { PAGES, DE_PAGES } from './data.mjs';
+import { PAGES, DE_PAGES, CONFIG } from './data.mjs';
 
 const PORT = Number(process.env.WORLD_PORT || 4181);
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -33,9 +33,9 @@ const WORLD_ROUTES = WORLD.flatMap((k) => ['/' + k, '/de/' + k]);
 const ALL_ROUTES = [...PAGES.filter((p) => !p.noindex).map((p) => p.path), ...DE_PAGES.map((p) => p.path)];
 const WIDTHS = [390, 1280, 320];
 const HEIGHTS = { 390: 844, 1280: 900, 320: 720 };
-const OUT = 'screenshots/v360';
+const OUT = 'screenshots/v370';
 const SCROLL_BUDGET = { avg: 18, p95: 20 };
-const SCROLL_ROUTES = [['/', 390], ['/game', 390], ['/features', 390], ['/charts', 390], ['/', 1280]];
+const SCROLL_ROUTES = [['/', 390], ['/game', 390], ['/features', 390], ['/charts', 390], ['/pacts', 390], ['/', 1280]];
 
 async function waitForServer() {
   for (let i = 0; i < 100; i++) {
@@ -53,11 +53,25 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
   mkdirSync(OUT, { recursive: true });
+
+  // Anonymous visitor fetches (no cookies): robots.txt and the IndexNow key file must be plain text.
+  {
+    const rRes = await fetch(BASE + '/robots.txt', { headers: { Accept: 'text/plain' } });
+    const rText = await rRes.text();
+    const rCt = rRes.headers.get('content-type') || '';
+    results.robots = { status: rRes.status, contentType: rCt, absoluteSitemap: /^Sitemap: https:\/\/pulse-li3x7n\.freebuff\.site\/sitemap\.xml$/m.test(rText), singleSitemap: (rText.match(/^Sitemap:/gm) || []).length === 1 };
+    if (!(results.robots.status === 200 && /^text\/plain/.test(rCt) && results.robots.absoluteSitemap && results.robots.singleSitemap)) { results.failures++; console.log('ROBOTS ANON', JSON.stringify(results.robots)); }
+    const kRes = await fetch(`${BASE}/${CONFIG.indexNowKey}.txt`, { headers: { Accept: 'text/plain' } });
+    const kText = await kRes.text();
+    const kCt = kRes.headers.get('content-type') || '';
+    results.key = { file: `/${CONFIG.indexNowKey}.txt`, status: kRes.status, contentType: kCt, onlyKey: kText.trim() === CONFIG.indexNowKey && kText.trim().split('\n').length === 1 };
+    if (!(results.key.status === 200 && /^text\/plain/.test(kCt) && results.key.onlyKey)) { results.failures++; console.log('KEY ANON', JSON.stringify(results.key)); }
+  }
   browser = await chromium.launch({ args: ['--no-sandbox'] });
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -463,8 +477,60 @@ try {
     }
   }
 
-  // Main pages in both languages at 390 px for the v3.6.0 visual review.
-  const MAIN_SHOTS = [['/', 'home'], ['/features', 'features'], ['/commands', 'commands'], ['/game', 'game'], ['/charts', 'charts'], ['/hub', 'hub'], ['/profile', 'profile'], ['/glass', 'glass'], ['/de/', 'de-home'], ['/de/features', 'de-features'], ['/de/commands', 'de-commands'], ['/de/game', 'de-game'], ['/de/charts', 'de-charts'], ['/de/hub', 'de-hub'], ['/de/profile', 'de-profile'], ['/de/glass', 'de-glass']];
+  // /pacts and /de/pacts dedicated checks at 390 px and 1280 px: example cards, lines, drawn buttons, both states, no img.
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    for (const route of ['/pacts', '/de/pacts']) {
+      const de = route.startsWith('/de/');
+      const slug = route.replace(/^\//, '').replace(/\//g, '-');
+      await page.goto(BASE + route, { waitUntil: 'load' });
+      await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await page.waitForTimeout(140);
+      const p = await page.evaluate(() => {
+        const vw = window.innerWidth;
+        const h1 = document.querySelector('h1');
+        const h1r = h1 ? h1.getBoundingClientRect() : null;
+        const cards = [...document.querySelectorAll('.pact-card')].map((c) => { const r = c.getBoundingClientRect(); const cs = getComputedStyle(c); return { state: c.getAttribute('data-pact-state'), lines: c.querySelectorAll('.pact-line').length, text: c.textContent.replace(/\s+/g, ' ').trim(), w: Math.round(r.width), right: Math.round(r.right), tag: !!c.querySelector('.example-tag'), blur: cs.backdropFilter || cs.webkitBackdropFilter || '' }; });
+        const btns = [...document.querySelectorAll('.pact-btn')].map((b) => { const r = b.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), text: b.textContent.trim(), tag: b.tagName.toLowerCase() }; });
+        const flags = document.querySelector('#flags');
+        const stored = document.querySelector('#stored');
+        const still = document.documentElement.dataset.bg === 'still' || document.documentElement.classList.contains('is-scrolling');
+        return { vw, still, scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), h1: h1 ? { text: h1.textContent.trim(), opacity: getComputedStyle(h1).opacity, top: Math.round(h1r.top), inView: h1r.top >= 0 && h1r.top < window.innerHeight, fits: h1r.left >= -1 && h1r.right <= vw + 1 } : null, cards, btns, flags: flags ? flags.textContent.replace(/\s+/g, ' ').trim() : '', stored: stored ? stored.textContent.replace(/\s+/g, ' ').trim() : '', imgs: document.querySelectorAll('main img').length, examples: document.querySelectorAll('.example-tag').length };
+      });
+      const joined = p.cards.find((c) => c.state === 'joined') || {};
+      const waiting = p.cards.find((c) => c.state === 'waiting') || {};
+      const linesJoined = (joined.text || '').match(/Play pact|Spielpakt|ExamplePlayer|You both played|Ihr habt|Refresh|Leave|Aktualisieren|Verlassen/g) || [];
+      const checks = {
+        viewport: p.vw === width && p.scrollWidth <= p.vw + 1,
+        hero: !!p.h1 && p.h1.opacity === '1' && p.h1.inView && p.h1.fits && p.h1.text.length > 5,
+        cards: p.cards.length === 2 && joined.lines === 4 && joined.tag && waiting.lines === 3 && waiting.tag && joined.right <= p.vw + 1 && waiting.right <= p.vw + 1,
+        lines: linesJoined.length >= 6,
+        honest: (joined.text || '').includes(de ? 'Jede Seite kann gehen. Dann wird die Karte für beide gelöscht.' : 'Either side can leave. Then the card deletes for both.'),
+        waiting: (waiting.text || '').includes(de ? 'Eine Seite verfolgt gerade nicht, deshalb wartet diese Karte.' : 'One side is not tracking, so this card waits.'),
+        buttons: p.btns.length === 2 && p.btns.every((b) => b.tag === 'span' && b.h >= 40 && (de ? ['Aktualisieren', 'Verlassen'] : ['Refresh', 'Leave']).includes(b.text)),
+        flags: (p.flags || '').includes(de ? 'Deshalb teilt PULSE nur Flags.' : 'so PULSE shares flags only.'),
+        stored: (p.stored || '').includes(de ? 'zwei Nutzer-IDs, die zwei Daten und die Flags' : 'two user ids, the two dates and the flags') && (p.stored || '').includes('/delete-my-data'),
+        noImg: p.imgs === 0,
+        example: p.examples >= 3,
+        glass: p.cards.every((c) => /blur\(\d+px\)/.test(c.blur) || (p.still && c.blur === 'none')),
+      };
+      results.pacts.push({ route, width, checks, cards: p.cards.map((c) => ({ state: c.state, lines: c.lines, w: c.w })), btns: p.btns, h1: p.h1 });
+      for (const [k, v] of Object.entries(checks)) {
+        if (!v) { results.failures++; console.log('PACTS', k, width, route, JSON.stringify({ h1: p.h1, cards: p.cards.map((c) => ({ state: c.state, lines: c.lines, w: c.w, right: c.right })), btns: p.btns, imgs: p.imgs, blur: p.cards.map((c) => c.blur) })); break; }
+      }
+      const file = `${OUT}/${slug}-${width}.png`;
+      await page.screenshot({ path: file });
+      results.screenshots.push(file);
+      if (width === 390) {
+        const full = `${OUT}/${slug}-full-390.png`;
+        await page.screenshot({ path: full, fullPage: true });
+        results.screenshots.push(full);
+      }
+    }
+  }
+
+  // Main pages in both languages at 390 px for the v3.7.0 visual review.
+  const MAIN_SHOTS = [['/', 'home'], ['/features', 'features'], ['/commands', 'commands'], ['/game', 'game'], ['/charts', 'charts'], ['/pacts', 'pacts'], ['/hub', 'hub'], ['/profile', 'profile'], ['/glass', 'glass'], ['/de/', 'de-home'], ['/de/features', 'de-features'], ['/de/commands', 'de-commands'], ['/de/game', 'de-game'], ['/de/charts', 'de-charts'], ['/de/pacts', 'de-pacts'], ['/de/hub', 'de-hub'], ['/de/profile', 'de-profile'], ['/de/glass', 'de-glass']];
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [route, slug] of MAIN_SHOTS) {
     await page.goto(BASE + route, { waitUntil: 'load' });
@@ -654,7 +720,7 @@ try {
       try { new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__pulseCls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* noop */ }
     });
     await fontPage.setViewportSize({ width: 390, height: 844 });
-    for (const route of ['/my-data', '/quests', '/profile', '/de/commands', '/passport', '/game', '/de/game']) {
+    for (const route of ['/my-data', '/quests', '/profile', '/de/commands', '/passport', '/game', '/de/game', '/pacts', '/de/pacts']) {
       await fontPage.goto(BASE + route, { waitUntil: 'load' });
       await fontPage.waitForTimeout(1150);
       const fg = await fontPage.evaluate(async () => {
