@@ -72,9 +72,9 @@ export function trustNote(lang = 'en', cls = '') {
 export function inviteAskBlock(lang = 'en', cls = '') {
   const de = lang === 'de';
   const title = de ? 'Was PULSE braucht' : 'What PULSE asks for';
-  const items = de ? ['Kanäle sehen', 'Nachrichten senden', 'Embeds senden'] : ['See channels', 'Post messages', 'Send embeds'];
-  const line = de ? 'Kein Administrator, kein Server verwalten, kein Kick.' : 'No Administrator, no Manage Server, no Kick.';
-  return `<div class="invite-ask${cls ? ' ' + cls : ''}" role="group" aria-label="${att(title)}">
+  const items = de ? ['Kanal sehen', 'Nachrichten senden', 'Embeds senden', 'Dateien anhängen', 'Verlauf lesen', 'Reaktionen hinzufügen'] : ['View Channel', 'Send Messages', 'Embed Links', 'Attach Files', 'Read History', 'Add Reactions'];
+  const line = de ? 'Nur sechs Berechtigungen. PULSE fragt nie nach Administrator.' : 'Six permissions only. PULSE never asks for Administrator.';
+  return `<div class="invite-ask honest-permissions${cls ? ' ' + cls : ''}" role="group" aria-label="${att(title)}">
   <span class="invite-ask__title">${esc(title)}</span>
   <ul class="invite-ask__list">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
   <p class="invite-ask__line">${esc(line)}</p>
@@ -305,7 +305,7 @@ ${hreflang}
 <link rel="preload" href="/assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/pulse.css">
-<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('pulse-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('pulse-theme')==='light')document.documentElement.dataset.theme='light';if(/[?&]glass=off(?:&|$)/.test(location.search))document.documentElement.dataset.glass='off';}catch(e){}</script>
 </head>`;
 }
 
@@ -388,6 +388,7 @@ export function footer({ lang = 'en', chrome = EN_CHROME, activeKey = 'index' } 
       </div>
       ${groups}
     </div>
+    <div class="footer-help"><a class="help-link" href="${de ? '/de/tutorial#step-1' : '/tutorial#step-1'}" data-help-link>${de ? 'Hilfe' : 'Help'}</a></div>
     <div class="footer-bottom">
       <p>${esc(chrome.footerCopy)} ${esc(chrome.footerNote)}</p>
       <p class="footer-affiliate">${esc(chrome.notAffiliated || EN_CHROME.notAffiliated)}</p>

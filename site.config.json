@@ -4,16 +4,16 @@
   "previewUrl": "https://pulse-li3x7n-preview.freebuff.site",
   "githubRepo": "https://github.com/sleepy-classic/pulse-site",
   "issuesUrl": "https://github.com/sleepy-classic/pulse-site/issues",
-  "inviteUrl": "https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=bot+applications.commands&permissions=19456",
-  "invitePermissions": "19456",
+  "inviteUrl": "https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=bot+applications.commands&permissions=117824",
+  "invitePermissions": "117824",
   "inviteScopes": "bot applications.commands",
-  "botVersion": "2.28.0",
+  "botVersion": "2.31.0",
   "botReleaseDate": "2026-12-22",
   "botCommands": 44,
-  "botTests": 839,
+  "botTests": 866,
   "botSlotsUsed": 44,
   "botSlotsMax": 45,
-  "siteVersion": "4.1.0",
+  "siteVersion": "4.2.0",
   "indexNowKey": "pulse7a3f9c2e5b1d",
   "imprint": {
     "toBeAdded": true,
@@ -25,5 +25,5 @@
     "email": "mamoses788@gmail.com",
     "responsibility": ""
   },
-  "version": "4.1.0"
+  "version": "4.2.0"
 }

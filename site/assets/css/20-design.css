@@ -151,7 +151,7 @@ html[data-theme="light"] .overview-card small,html[data-theme="light"] .hero-tut
 .tut-shell .example-tag,.tut-demo .example-tag,.what-changed .example-tag,.day-card .example-tag,.cmp-alt .example-tag,.next-page .example-tag,.nf-map .example-tag,.cmp-shell .example-tag{background:rgba(19,12,10,.86);color:var(--glass-ink);border-color:rgba(255,248,240,.32)}
 
 /* ---------- Sticky glass bar: solid edge + smallest blur ---------- */
-.site-header{background:rgba(19,12,10,.88)!important;-webkit-backdrop-filter:blur(6px) saturate(140%)!important;backdrop-filter:blur(6px) saturate(140%)!important;border-bottom:1px solid rgba(255,248,240,.18)!important;box-shadow:0 1px 0 rgba(5,3,2,.6),0 10px 30px -22px rgba(0,0,0,.6)!important}
+.site-header{background:rgba(19,12,10,.88)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:1px solid rgba(255,248,240,.18)!important;box-shadow:0 1px 0 rgba(5,3,2,.6),0 10px 30px -22px rgba(0,0,0,.6)!important}
 .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,248,240,.34),transparent);pointer-events:none}
 .site-footer{background:var(--ink-950)!important;border-top:1px solid var(--line-strong);margin-top:0}
 .footer-affiliate{margin-top:8px;font-size:.8125rem;color:var(--muted);font-weight:600;letter-spacing:.01em}
@@ -449,3 +449,80 @@ html[data-theme="light"] .game-pic__label{background:#1a110e;color:#fffaf6}
   .lg-glow::after{display:none!important}
   .glass-ripple{display:none!important}
 }
+
+/* ==========================================================================
+   Site 4.2.0 — iPhone Safari and WCAG 2.2 AA layer (loaded last)
+   ========================================================================== */
+:root{--header-h:65px;--focus-ring-in:#fffaf6;--focus-ring-out:#0e0907}
+@media (max-width:719px){:root{--header-h:59px}}
+html{scroll-padding-top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 8px)}
+:target,.anchor-section{scroll-margin-top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 12px)}
+body{min-height:100vh;min-height:100svh}
+
+/* iPhone first screen 100svh with 100vh above, 100lvh behind it, 100dvh only on the menu shell. */
+.hero{min-height:100vh;min-height:100svh}
+body::before{height:100vh;height:100lvh}
+.pulse-field{height:100vh;height:100lvh}
+.mobile-nav{max-height:calc(100dvh - var(--header-h) - env(safe-area-inset-top,0px) - 16px - env(safe-area-inset-bottom,0px))}
+dialog.invite-dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+
+/* Header stays direct under body and carries no backdrop-filter for Safari 26 chrome tint. */
+.site-header,.site-header.lg-blur,.site-header.is-scrolled,.site-header.lg-blur.is-scrolled{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-top:env(safe-area-inset-top,0px)}
+html.is-scrolling .site-header,html.is-scrolling .site-header.lg-blur{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* Safe areas on fixed bars and sheets. */
+.skip-link{left:calc(12px + env(safe-area-inset-left,0px))}
+.skip-link:focus,.skip-link:focus-visible{top:calc(12px + env(safe-area-inset-top,0px))}
+.read-progress{top:env(safe-area-inset-top,0px)}
+.back-top{right:calc(14px + env(safe-area-inset-right,0px))!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+.mobile-nav{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 13px);padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.tut-top{top:calc(var(--header-h) + env(safe-area-inset-top,0px))}
+.notfound{padding-bottom:calc(clamp(40px,7vw,80px) + env(safe-area-inset-bottom,0px))}
+.pc-thumb-zone{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+
+/* 2 px focus ring with two-tone halo at 3:1 on glass and live background; never clipped. */
+:focus-visible{outline:2px solid var(--focus-ring-in)!important;outline-offset:2px!important;box-shadow:0 0 0 6px var(--focus-ring-out)!important;border-radius:8px}
+html[data-theme="light"] :focus-visible{outline-color:var(--focus-ring-out)!important;box-shadow:0 0 0 6px var(--focus-ring-in)!important}
+.tut-step h2[tabindex="-1"]:focus,.tut-step h2[tabindex="-1"]:focus-visible,.tut-step[tabindex="-1"]:focus,.tut-step[tabindex="-1"]:focus-visible,.page-hero h1[data-tut-return]:focus,.page-hero h1[data-tut-return]:focus-visible{outline:none!important;box-shadow:none!important}
+.cmp-range:focus-visible{opacity:1;outline:none!important;box-shadow:none!important}
+.cmp-shell:has(.cmp-range:focus-visible){outline:2px solid var(--focus-ring-in)!important;outline-offset:2px!important;box-shadow:0 0 0 6px var(--focus-ring-out)!important}
+html[data-theme="light"] .cmp-shell:has(.cmp-range:focus-visible){outline-color:var(--focus-ring-out)!important;box-shadow:0 0 0 6px var(--focus-ring-in)!important}
+.search-box input:focus-visible,.world-searchbox input:focus-visible{outline:none!important;box-shadow:none!important}
+.search-box:focus-within,.world-searchbox:focus-within{outline:2px solid var(--focus-ring-in)!important;outline-offset:2px!important;box-shadow:0 0 0 6px var(--focus-ring-out)!important}
+html[data-theme="light"] .search-box:focus-within,html[data-theme="light"] .world-searchbox:focus-within{outline-color:var(--focus-ring-out)!important;box-shadow:0 0 0 6px var(--focus-ring-in)!important}
+.swatch input:focus-visible,.badge-check input:focus-visible,.quiz-opt input:focus-visible{outline:none!important;box-shadow:none!important}
+.swatch input:focus-visible + label,.badge-check input:focus-visible + label,.quiz-opt:has(input:focus-visible){outline:2px solid var(--focus-ring-in)!important;outline-offset:2px!important;box-shadow:0 0 0 6px var(--focus-ring-out)!important}
+html[data-theme="light"] .swatch input:focus-visible + label,html[data-theme="light"] .badge-check input:focus-visible + label,html[data-theme="light"] .quiz-opt:has(input:focus-visible){outline-color:var(--focus-ring-out)!important;box-shadow:0 0 0 6px var(--focus-ring-in)!important}
+.qa summary:focus-visible,.faq-item summary:focus-visible,.tl-day:focus-visible{outline:2px solid var(--focus-ring-in)!important;outline-offset:-4px!important;box-shadow:inset 0 0 0 6px var(--focus-ring-out)!important;border-radius:12px}
+html[data-theme="light"] .qa summary:focus-visible,html[data-theme="light"] .faq-item summary:focus-visible,html[data-theme="light"] .tl-day:focus-visible{outline-color:var(--focus-ring-out)!important;box-shadow:inset 0 0 0 6px var(--focus-ring-in)!important}
+.note-card a{display:inline-flex;align-items:center;min-height:24px}
+
+/* Compare slider step buttons, visible on phones and desktop. */
+.cmp-steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cmp-step{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(24,15,12,.76);color:var(--text);font:inherit;font-weight:650;font-size:.95rem;cursor:pointer;touch-action:manipulation}
+.cmp-step span{font-family:var(--font-mono);line-height:1}
+html[data-theme="light"] .cmp-step{background:#fffaf5;color:#1a110e;border-color:rgba(90,38,25,.24)}
+
+/* Help link in the same place on every page, and 24 px pointer targets. */
+.footer-help{display:flex;justify-content:flex-start;margin-top:16px}
+.help-link{display:inline-flex;align-items:center;min-height:32px;min-width:32px;padding:4px 2px;font-weight:650;color:var(--cyan-300)}
+.footer-col a,.footer-bottom a{display:inline-flex;align-items:center;min-height:24px}
+.pact-thread{max-width:68ch;margin-top:12px;color:var(--text-2)}
+
+/* Glass off: forced solid mode from ?glass=off, same geometry, no backdrop-filter. */
+html[data-glass="off"]{--lgx-blur:none;--lgx-blur-soft:none;--lg-blur:none}
+html[data-glass="off"] *,html[data-glass="off"] *::before,html[data-glass="off"] *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-glass="off"] .site-header,html[data-glass="off"] .mobile-nav{background:#130c0a!important}
+html[data-glass="off"] .site-footer{background:#0d0806!important}
+html[data-glass="off"] .hero-hub{background:#1a110e!important}
+html[data-glass="off"] :is(.glass,.info-card,.feature-tile,.status-card,.notfound__card,.hero-stage,.day-card,.cmp-shell,.next-page__card,.pact-card,.invite-panel,.note-card,.faq-item,.log-entry,.step,.setup-step,.device-wrap,.world-card,.charts-shelf,.charts-row,.game-card,.hub-phone,.pc-card,.tf-card,.tp-card,.quiz-panel,.demo-panel,.builder-form,.profile-frame,.range-demo,.compare-grid,.tut-mini,.tut-art-card,.what-changed__item){background:#1e1410!important;color:var(--glass-ink)!important}
+html[data-glass="off"] :is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.lang-switch,.tab,.filter-chip,.option-pill,.search-box,.hub-jump,.hub-dock__btn,.world-ghostbtn,.world-searchbox,.pc-leave-btn,.pc-invite-btn,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn,.link-btn,.tut-skip,.tut-btn,.tut-demo__btn,input,select,textarea,.cmp-step){background:#241712!important;color:var(--text)!important}
+html[data-glass="off"] .btn--primary{background:#e6532a!important;color:#140c09!important}
+html[data-glass="off"] .back-top{background:#130c0a!important;color:var(--text)!important}
+html[data-glass="off"][data-theme="light"] .site-header,html[data-glass="off"][data-theme="light"] .mobile-nav{background:#fbf3ec!important}
+html[data-glass="off"][data-theme="light"] .site-footer{background:#f4e9df!important}
+html[data-glass="off"][data-theme="light"] :is(.glass,.info-card,.feature-tile,.status-card,.notfound__card,.hero-stage,.day-card,.cmp-shell,.next-page__card,.pact-card,.invite-panel,.note-card,.faq-item,.log-entry,.step,.setup-step,.device-wrap,.world-card,.charts-shelf,.charts-row,.game-card,.hub-phone,.pc-card,.tf-card,.tp-card,.quiz-panel,.demo-panel,.builder-form,.profile-frame,.range-demo,.compare-grid,.tut-mini,.tut-art-card,.what-changed__item){background:#fffaf5!important;color:var(--glass-ink-light)!important}
+html[data-glass="off"][data-theme="light"] :is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.lang-switch,.tab,.filter-chip,.option-pill,.search-box,.hub-jump,.hub-dock__btn,.world-ghostbtn,.world-searchbox,.pc-leave-btn,.pc-invite-btn,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn,.link-btn,.tut-skip,.tut-btn,.tut-demo__btn,input,select,textarea,.cmp-step){background:#fffaf5!important;color:#1a110e!important}
+html[data-glass="off"][data-theme="light"] .btn--primary{background:#b2381f!important;color:#fffaf6!important}
+html[data-glass="off"][data-theme="light"] .hero-hub{background:#241712!important}
+html[data-glass="off"][data-theme="light"] .back-top{background:#fbf3ec!important;color:#1a110e!important}

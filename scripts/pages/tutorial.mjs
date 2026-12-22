@@ -43,9 +43,9 @@ const COPY = {
       },
       {
         key: 'invite', title: 'Add PULSE to your Discord server.',
-        text: 'Press the invite button. Discord asks for three small permissions only: View Channels, Send Messages and Embed Links. That is the least-permission invite.',
+        text: 'Press the invite button. Discord asks for six small permissions only: View Channel, Send Messages, Embed Links, Attach Files, Read History and Add Reactions (117824). That is the least-permission invite.',
         tip: 'PULSE never asks for Administrator, Manage Server or Kick.',
-        art: `<div class="tut-art-card glass"><span class="tut-art-label">Add PULSE · permissions 19456</span><ul class="tut-perm"><li>View Channels</li><li>Send Messages</li><li>Embed Links</li></ul><p class="tut-art-line"><b>No Administrator.</b> No Manage Server. No Kick.</p><div class="tut-art-row"><span class="example-tag">Example data</span><span class="tut-drawn-btn" aria-hidden="true">Add to Discord</span></div></div>`,
+        art: `<div class="tut-art-card glass"><span class="tut-art-label">Add PULSE · permissions 117824</span><ul class="tut-perm"><li>View Channel</li><li>Send Messages</li><li>Embed Links</li><li>Attach Files</li><li>Read History</li><li>Add Reactions</li></ul><p class="tut-art-line"><b>Never Administrator.</b> No Manage Server. No Kick.</p><div class="tut-art-row"><span class="example-tag">Example data</span><span class="tut-drawn-btn" aria-hidden="true">Add to Discord</span></div></div>`,
       },
       {
         key: 'hub', title: 'Open your private HUB with /hub.',
@@ -121,9 +121,9 @@ const COPY = {
       },
       {
         key: 'invite', title: 'Füge PULSE zu deinem Discord-Server hinzu.',
-        text: 'Drücke auf die Einladung. Discord fragt nur nach drei kleinen Rechten: Kanäle sehen, Nachrichten senden und Embeds senden. Das ist die Einladung mit den wenigsten Rechten.',
+        text: 'Drücke auf die Einladung. Discord fragt nur nach sechs kleinen Rechten: Kanal sehen, Nachrichten senden, Embeds senden, Dateien anhängen, Verlauf lesen und Reaktionen hinzufügen (117824). Das ist die Einladung mit den wenigsten Rechten.',
         tip: 'PULSE fragt nie nach Administrator, Server verwalten oder Kick.',
-        art: `<div class="tut-art-card glass"><span class="tut-art-label">PULSE hinzufügen · Rechte 19456</span><ul class="tut-perm"><li>Kanäle sehen</li><li>Nachrichten senden</li><li>Embeds senden</li></ul><p class="tut-art-line"><b>Kein Administrator.</b> Kein Server verwalten. Kein Kick.</p><div class="tut-art-row"><span class="example-tag">Beispieldaten</span><span class="tut-drawn-btn" aria-hidden="true">Zu Discord hinzufügen</span></div></div>`,
+        art: `<div class="tut-art-card glass"><span class="tut-art-label">PULSE hinzufügen · Rechte 117824</span><ul class="tut-perm"><li>Kanal sehen</li><li>Nachrichten senden</li><li>Embeds senden</li><li>Dateien anhängen</li><li>Verlauf lesen</li><li>Reaktionen hinzufügen</li></ul><p class="tut-art-line"><b>Nie Administrator.</b> Kein Server verwalten. Kein Kick.</p><div class="tut-art-row"><span class="example-tag">Beispieldaten</span><span class="tut-drawn-btn" aria-hidden="true">Zu Discord hinzufügen</span></div></div>`,
       },
       {
         key: 'hub', title: 'Öffne deinen privaten HUB mit /hub.',

@@ -103,7 +103,19 @@ ${pageHero({
       <article class="info-card"><h3>Your share channel</h3><p><a href="/commands#cmd-profile">/profile settings</a> saves one channel and /profile share posts your share PNG(s) there. A gone or unwritable channel gives one private line with a fresh channel picker.</p></article>
       <article class="info-card"><h3>Readable cards</h3><p>Every card has a one-line text fallback with its hero number, every uploaded image has an attachment description with its main number, and button labels start with a verb and stay within 38 characters.</p></article>
       <article class="info-card"><h3>One welcome, two buttons</h3><p>On join PULSE posts exactly one welcome card with two buttons: Try it (primary) and Setup (secondary). Nothing else is posted on join, and a restart never reposts it.</p></article>
-      <article class="info-card"><h3>Listing words in the open</h3><p>The bot's pitch, description, five tags and five listing images now live on the <a href="/listing">listing page</a> in English and German, with the install link and permissions 19456.</p></article>
+      <article class="info-card"><h3>Listing words in the open</h3><p>The bot's pitch, description, five tags and five listing images now live on the <a href="/listing">listing page</a> in English and German, with the install link and permissions 117824.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="honest-permissions" aria-labelledby="honest-permissions-title">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Honest permissions</span><h2 id="honest-permissions-title">Six small permissions. Never Administrator.</h2></div>
+    <div class="info-card honest-permissions" data-honest-permissions>
+      <p>The invite asks for permission 117824 only: View Channel (1024), Send Messages (2048), Embed Links (16384), Attach Files (32768), Read History (65536) and Add Reactions (64). PULSE never asks for Administrator, Manage Server or Kick.</p>
+      <div class="invite-facts">
+        <span class="tag">View Channel · 1024</span><span class="tag">Send Messages · 2048</span><span class="tag">Embed Links · 16384</span><span class="tag">Attach Files · 32768</span><span class="tag">Read History · 65536</span><span class="tag">Add Reactions · 64</span><span class="tag tag--ghost">Total · 117824</span><span class="tag tag--preview">Never Administrator</span>
+      </div>
     </div>
   </div>
 </section>

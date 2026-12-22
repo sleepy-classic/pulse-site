@@ -351,7 +351,7 @@ ${germanBlock('de')}
       <div class="section-head__more"><p class="lead">Vom Einladen bis zur ersten gezählten Sitzung. Die Rechte bleiben klein, und kein privilegiertes Intent ist nötig.</p><a class="link-arrow" href="/de/setup">Zur Einrichtung <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="steps reveal-group">
-      <article class="step"><span class="step__geom step__geom--circle" aria-hidden="true"></span><span class="step__num">01</span><h3>PULSE zu deinem Server hinzufügen</h3><p>Die Einladung fragt nur nach Kanäle sehen, Nachrichten senden und Embeds senden (Rechte 19456). Kein Administrator, kein Server verwalten, kein Kick. Kein Message-Content-Intent.</p>${linkArrow('/de/setup#invite', 'Einladung ansehen')}</article>
+      <article class="step"><span class="step__geom step__geom--circle" aria-hidden="true"></span><span class="step__num">01</span><h3>PULSE zu deinem Server hinzufügen</h3><p>Die Einladung fragt nur nach sechs kleinen Rechten: Kanal sehen, Nachrichten senden, Embeds senden, Dateien anhängen, Verlauf lesen und Reaktionen hinzufügen (Rechte 117824). Kein Administrator, kein Server verwalten, kein Kick. Kein Message-Content-Intent.</p>${linkArrow('/de/setup#invite', 'Einladung ansehen')}</article>
       <article class="step"><span class="step__geom step__geom--square" aria-hidden="true"></span><span class="step__num">02</span><h3>Öffne /help und /today</h3><p>Öffentliche Roblox-Karten gehen ohne Cookie. Jedes Mitglied kann sein eigenes Konto-Cookie in einem privaten Ablauf für die Spielzeit hinterlegen; es ist im Ruhezustand verschlüsselt und wird nie ausgedruckt.</p>${deChips(['/help', '/today'])}</article>
       <article class="step"><span class="step__geom step__geom--tri" aria-hidden="true"></span><span class="step__num">03</span><h3>Beende eine Sitzung mit 2+ Minuten</h3><p>Dann starte /week, /timeline oder /pulse. Eine offene Sitzung bleibt „Noch nicht gezählt“, bis sie endet. Lücken werden nie mit Schätzungen gefüllt.</p>${linkArrow('/playground#timeline', 'Beispiel-Zeitachse ansehen')}</article>
     </div>
@@ -374,7 +374,7 @@ ${germanBlock('de')}
       <div class="comic-wrap reveal" aria-label="Comic: deine ersten 20 Sekunden mit PULSE">
         <div class="comic-head"><h3>Deine ersten 20 Sekunden mit PULSE</h3><span class="tag tag--ghost">4 Panels · Beispielgeschichte</span></div>
         <div class="comic-grid">
-          <article class="comic-panel"><span class="comic-panel__num">Panel 01 · 0–5 Sek</span><h4>PULSE hinzufügen</h4><p>Einladen mit drei kleinen Rechten. Kein Administrator. Kein Message-Content-Intent.</p><div class="comic-art"><span class="comic-bubble">„Kein Passwort.“</span></div></article>
+          <article class="comic-panel"><span class="comic-panel__num">Panel 01 · 0–5 Sek</span><h4>PULSE hinzufügen</h4><p>Einladen mit sechs kleinen Rechten. Kein Administrator. Kein Message-Content-Intent.</p><div class="comic-art"><span class="comic-bubble">„Kein Passwort.“</span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 02 · 5–10 Sek</span><h4>/help starten</h4><p>Öffne das Themenmenü und sieh die echten ${BOT_FACTS.slotsUsed} Befehle. Starte mit /demo oder /today.</p><div class="comic-art"><span class="comic-glyph" aria-hidden="true">›</span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 03 · 10–15 Sek</span><h4>Sitzung beenden</h4><p>Zeit zählt erst ab 2 Minuten. Ein offener Lauf zeigt „Noch nicht gezählt“.</p><div class="comic-art" aria-hidden="true"><span class="comic-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:92%"></i><i style="height:70%"></i></span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 04 · 15–20 Sek</span><h4>Erste Karte lesen</h4><p>Heute, Serie, Top-Spiel. Dann setze ein Ziel in /settings und lass PULSE schauen.</p><div class="comic-art"><span class="comic-bubble">„Das sind 1h 40m.“</span></div></article>
@@ -514,7 +514,19 @@ ${pageHero({
       <article class="info-card"><h3>Dein Teilen-Kanal</h3><p><a href="/de/commands#cmd-profile">/profile settings</a> speichert einen Kanal, und /profile share postet deine Teilen-PNG(s) dorthin. Ist der Kanal weg oder nicht beschreibbar, kommt eine private Zeile mit neuer Kanalauswahl.</p></article>
       <article class="info-card"><h3>Lesbare Karten</h3><p>Jede Karte hat eine einzeilige Textfassung mit ihrer Hauptzahl, jedes hochgeladene Bild eine Bildbeschreibung mit seiner Hauptzahl, und Knopfbeschriftungen beginnen mit einem Verb und bleiben unter 38 Zeichen.</p></article>
       <article class="info-card"><h3>Eine Begrüßung, zwei Knöpfe</h3><p>Beim Beitritt postet PULSE genau eine Willkommenskarte mit zwei Knöpfen: Try it (primär) und Setup (sekundär). Sonst wird nichts gepostet, und ein Neustart postet sie nie erneut.</p></article>
-      <article class="info-card"><h3>Listungsworte offen</h3><p>Pitch, Beschreibung, fünf Tags und fünf Listungsbilder des Bots stehen jetzt auf der <a href="/de/listing">Listungsseite</a> auf Deutsch und Englisch, mit Einladungslink und Rechten 19456.</p></article>
+      <article class="info-card"><h3>Listungsworte offen</h3><p>Pitch, Beschreibung, fünf Tags und fünf Listungsbilder des Bots stehen jetzt auf der <a href="/de/listing">Listungsseite</a> auf Deutsch und Englisch, mit Einladungslink und Rechten 117824.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="honest-permissions" aria-labelledby="honest-permissions-title">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Ehrliche Berechtigungen</span><h2 id="honest-permissions-title">Sechs kleine Berechtigungen. Nie Administrator.</h2></div>
+    <div class="info-card honest-permissions" data-honest-permissions>
+      <p>Die Einladung fragt nur nach Recht 117824: Kanal sehen (1024), Nachrichten senden (2048), Embeds senden (16384), Dateien anhängen (32768), Verlauf lesen (65536) und Reaktionen hinzufügen (64). PULSE fragt nie nach Administrator, Server verwalten oder Kick.</p>
+      <div class="invite-facts">
+        <span class="tag">Kanal sehen · 1024</span><span class="tag">Nachrichten senden · 2048</span><span class="tag">Embeds senden · 16384</span><span class="tag">Dateien anhängen · 32768</span><span class="tag">Verlauf lesen · 65536</span><span class="tag">Reaktionen hinzufügen · 64</span><span class="tag tag--ghost">Summe · 117824</span><span class="tag tag--preview">Nie Administrator</span>
+      </div>
     </div>
   </div>
 </section>
@@ -1010,18 +1022,23 @@ ${pageHero({
 <section class="section section--tight anchor-section" id="invite" aria-labelledby="invite-title">
   <div class="wrap">
     <div class="invite-panel">
-      <div class="invite-panel__head"><span class="tag">Einladung ist live</span><span class="tag tag--ghost">Rechte: 19456</span><span class="tag tag--ghost">Berechtigungen: bot + applications.commands</span></div>
-      <h2 id="invite-title">Füge PULSE mit drei kleinen Rechten hinzu.</h2>
-      <p>Der Knopf öffnet Discords eigene Einladungsseite für PULSE. Er fragt nach Recht 19456: Kanäle sehen (1024), Nachrichten senden (2048) und Embeds senden (16384). Mehr braucht PULSE nicht, um Roblox-Daten zu lesen und Karten in deinem Server zu posten.</p>
+      <div class="invite-panel__head"><span class="tag">Einladung ist live</span><span class="tag tag--ghost">Rechte: 117824</span><span class="tag tag--ghost">Berechtigungen: bot + applications.commands</span></div>
+      <h2 id="invite-title">Füge PULSE mit sechs kleinen Rechten hinzu.</h2>
+      <p>Der Knopf öffnet Discords eigene Einladungsseite für PULSE. Er fragt nach Recht 117824: Kanal sehen (1024), Nachrichten senden (2048), Embeds senden (16384), Dateien anhängen (32768), Verlauf lesen (65536) und Reaktionen hinzufügen (64). Mehr braucht PULSE nicht, um Roblox-Daten zu lesen und Karten in deinem Server zu posten. PULSE fragt nie nach Administrator.</p>
       <div class="invite-cta-row">
         ${inviteButton('Zu Discord hinzufügen', 'btn btn--primary')}
         ${inviteAskBlock('de')}
       </div>
       ${trustNote('de')}
       <div class="invite-facts">
-        <span class="tag">Kanäle sehen · 1024</span>
+        <span class="tag">Kanal sehen · 1024</span>
         <span class="tag">Nachrichten senden · 2048</span>
         <span class="tag">Embeds senden · 16384</span>
+        <span class="tag">Dateien anhängen · 32768</span>
+        <span class="tag">Verlauf lesen · 65536</span>
+        <span class="tag">Reaktionen hinzufügen · 64</span>
+        <span class="tag">Summe · 117824</span>
+        <span class="tag tag--preview">Nie Administrator</span>
         <span class="tag tag--preview">Kein Administrator</span>
         <span class="tag tag--preview">Kein Server verwalten</span>
         <span class="tag tag--preview">Kein Kick</span>
@@ -1041,7 +1058,7 @@ ${pageHero({
         <div class="setup-step__copy">
           <span class="setup-step__num">Schritt 01</span>
           <h2>PULSE hinzufügen und eine Begrüßung sehen.</h2>
-          <p>Nutze den Knopf PULSE hinzufügen. Stimme nur Recht 19456 zu: Kanäle sehen, Nachrichten senden und Embeds senden. Kein Administrator, kein Server verwalten, kein Kick und kein Message-Content-Intent. Beim Beitritt postet PULSE genau eine Nachricht mit zwei Knöpfen: Try it und Setup. Sonst wird nichts gepostet.</p>
+          <p>Nutze den Knopf PULSE hinzufügen. Stimme nur Recht 117824 zu: Kanal sehen, Nachrichten senden, Embeds senden, Dateien anhängen, Verlauf lesen und Reaktionen hinzufügen. Kein Administrator, kein Server verwalten, kein Kick und kein Message-Content-Intent. Beim Beitritt postet PULSE genau eine Nachricht mit zwei Knöpfen: Try it und Setup. Sonst wird nichts gepostet.</p>
           <ul class="clean-list clean-list--x">
             <li>Kein Administrator-Recht.</li>
             <li>Kein Message-Content-Intent und kein Chat-Mitlesen.</li>

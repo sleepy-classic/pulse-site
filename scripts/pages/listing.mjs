@@ -78,9 +78,9 @@ export function listingPage(lang = 'en') {
 ${pageHero({
   eyebrow: L('LISTING · THE BOT’S OWN WORDS', 'LISTUNG · DIE WORTE DES BOTS'),
   title: L('The listing, in PULSE’s own words.', 'Die Listung, in den Worten von PULSE.'),
-  lead: L('This page shows the real PULSE listing text without a rewrite: the pitch sentence, the opening of the long description, the five tags, the install link with permissions 19456 and the five listing images with their captions. Every word comes from the bot’s own listing.json.', 'Diese Seite zeigt den echten PULSE-Listungstext ohne Umschreiben: den Pitch-Satz, den Anfang der Langbeschreibung, die fünf Tags, den Einladungslink mit Rechten 19456 und die fünf Listing-Bilder mit ihren Bildtexten. Jedes Wort stammt aus der listing.json des Bots.'),
+  lead: L('This page shows the real PULSE listing text without a rewrite: the pitch sentence, the opening of the long description, the five tags, the install link with permissions 117824 and the five listing images with their captions. Every word comes from the bot’s own listing.json.', 'Diese Seite zeigt den echten PULSE-Listungstext ohne Umschreiben: den Pitch-Satz, den Anfang der Langbeschreibung, die fünf Tags, den Einladungslink mit Rechten 117824 und die fünf Listing-Bilder mit ihren Bildtexten. Jedes Wort stammt aus der listing.json des Bots.'),
   crumbs: crumbs([[L('Home', 'Start'), de ? '/de/' : '/'], [L('Listing', 'Listung'), de ? '/de/listing' : '/listing']]),
-  extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">Bot ${BOT_FACTS.version}</span><span class="tag tag--ghost">${L('Permissions 19456', 'Rechte 19456')}</span></div><nav class="jump-nav" aria-label="${L('On this page', 'Auf dieser Seite')}"><a href="#pitch">${L('Pitch', 'Pitch')}</a><a href="#description">${L('Description opening', 'Anfang der Beschreibung')}</a><a href="#tags">Tags</a><a href="#install">${L('Install link', 'Einladungslink')}</a><a href="#images">${L('Images', 'Bilder')}</a></nav>`,
+  extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">Bot ${BOT_FACTS.version}</span><span class="tag tag--ghost">${L('Permissions 117824', 'Rechte 117824')}</span></div><nav class="jump-nav" aria-label="${L('On this page', 'Auf dieser Seite')}"><a href="#pitch">${L('Pitch', 'Pitch')}</a><a href="#description">${L('Description opening', 'Anfang der Beschreibung')}</a><a href="#tags">Tags</a><a href="#install">${L('Install link', 'Einladungslink')}</a><a href="#images">${L('Images', 'Bilder')}</a></nav>`,
 })}
 
 <section class="section section--tight anchor-section" id="pitch" aria-labelledby="listing-pitch-title">
@@ -127,19 +127,23 @@ ${pageHero({
 <section class="section anchor-section" id="install" aria-labelledby="listing-install-title">
   <div class="wrap wrap--narrow">
     <div class="invite-panel">
-      <div class="invite-panel__head"><span class="tag">${L('Install link is live', 'Einladungslink ist live')}</span><span class="tag tag--ghost">${L('Permissions: 19456', 'Rechte: 19456')}</span><span class="tag tag--ghost">bot + applications.commands</span><span class="example-tag">${L('Example data on demos', 'Beispieldaten in Demos')}</span></div>
-      <h2 id="listing-install-title">${L('Add PULSE with permissions 19456.', 'PULSE mit den Rechten 19456 hinzufügen.')}</h2>
-      <p>${L('The Add button opens Discord’s own invite screen for PULSE, the same install link the listing uses. It asks for permission 19456: View Channels (1024), Send Messages (2048) and Embed Links (16384). That is all PULSE needs to read public Roblox data and post cards in one channel. No Administrator, no Manage Server, no Kick and no Message Content intent.', 'Der Knopf öffnet Discords eigenen Einladungsbildschirm für PULSE, denselben Einladungslink wie in der Listung. Er fragt nach Recht 19456: Kanäle sehen (1024), Nachrichten senden (2048) und Embeds senden (16384). Mehr braucht PULSE nicht, um öffentliche Roblox-Daten zu lesen und Karten in einem Kanal zu posten. Kein Administrator, kein Server verwalten, kein Kick und keine Nachrichteninhalts-Absicht.')}</p>
+      <div class="invite-panel__head"><span class="tag">${L('Install link is live', 'Einladungslink ist live')}</span><span class="tag tag--ghost">${L('Permissions: 117824', 'Rechte: 117824')}</span><span class="tag tag--ghost">bot + applications.commands</span><span class="example-tag">${L('Example data on demos', 'Beispieldaten in Demos')}</span></div>
+      <h2 id="listing-install-title">${L('Add PULSE with permissions 117824.', 'PULSE mit den Rechten 117824 hinzufügen.')}</h2>
+      <p>${L('The Add button opens Discord’s own invite screen for PULSE, the same install link the listing uses. It asks for permission 117824: View Channel (1024), Send Messages (2048), Embed Links (16384), Attach Files (32768), Read History (65536) and Add Reactions (64). That is all PULSE needs to read public Roblox data and post cards in one channel. PULSE never asks for Administrator, Manage Server or Kick, and no Message Content intent is needed.', 'Der Knopf öffnet Discords eigenen Einladungsbildschirm für PULSE, denselben Einladungslink wie in der Listung. Er fragt nach Recht 117824: Kanal sehen (1024), Nachrichten senden (2048), Embeds senden (16384), Dateien anhängen (32768), Verlauf lesen (65536) und Reaktionen hinzufügen (64). Mehr braucht PULSE nicht, um öffentliche Roblox-Daten zu lesen und Karten in einem Kanal zu posten. PULSE fragt nie nach Administrator, Server verwalten oder Kick, und keine Nachrichteninhalts-Absicht ist nötig.')}</p>
       <div class="invite-cta-row">
         ${inviteButton(L('Add PULSE to Discord', 'Zu Discord hinzufügen'), 'btn btn--primary')}
         ${inviteAskBlock(lang)}
       </div>
       ${trustNote(lang)}
       <div class="invite-facts">
-        <span class="tag">View Channels · 1024</span>
+        <span class="tag">View Channel · 1024</span>
         <span class="tag">Send Messages · 2048</span>
         <span class="tag">Embed Links · 16384</span>
-        <span class="tag">${L('Total · 19456', 'Summe · 19456')}</span>
+        <span class="tag">Attach Files · 32768</span>
+        <span class="tag">Read History · 65536</span>
+        <span class="tag">Add Reactions · 64</span>
+        <span class="tag">${L('Total · 117824', 'Summe · 117824')}</span>
+        <span class="tag tag--preview">Never Administrator</span>
         <span class="tag tag--preview">No Administrator</span>
         <span class="tag tag--preview">${L('No Manage Server', 'Kein Server verwalten')}</span>
         <span class="tag tag--preview">${L('No Kick', 'Kein Kick')}</span>

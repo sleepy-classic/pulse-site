@@ -737,6 +737,17 @@
     }
     on(range, 'input', sync);
     on(range, 'change', sync);
+    $all('[data-cmp-step]', shell.parentNode).forEach(function (btn) {
+      var inShell = btn.closest('[data-cmp-slider]');
+      if (inShell && inShell !== shell) return;
+      on(btn, 'click', function () {
+        var step = parseInt(btn.getAttribute('data-cmp-step'), 10) || 0;
+        var next = Math.max(0, Math.min(100, (parseInt(range.value, 10) || 0) + step));
+        range.value = String(next);
+        range.dispatchEvent(new Event('input', { bubbles: true }));
+        sync();
+      });
+    });
     sync();
   });
 

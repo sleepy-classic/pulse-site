@@ -90,7 +90,7 @@ ${pageHero({
     title: t.title,
     lead: t.lead,
     crumbs: crumbs([[de ? 'Start' : 'Home', base + '/'], [t.crumb, base + '/pacts']]),
-    extra: `<div class="tag-row"><span class="example-tag">${esc(t.example)}</span><span class="tag tag--ghost">${de ? 'Nur Flags' : 'Flags only'}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace('v', '')}</span></div>${trustNote(lang)}`,
+    extra: `<div class="tag-row"><span class="example-tag">${esc(t.example)}</span><span class="tag tag--ghost">${de ? 'Nur Flags' : 'Flags only'}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace('v', '')}</span></div>${trustNote(lang)}<p class="pact-thread" data-pact-thread>${de ? 'Eine Paktkarte kann in einem eigenen privaten Thread liegen, und wenn der Server keine Threads erlaubt, bleibt sie im Kanal; Serverpersonal kann den privaten Thread lesen, und die Karte ist vor ihm nie verborgen.' : 'A pact card can sit in its own private thread, and when the server allows no threads it stays in the channel; server staff can read the private thread, and the card is never hidden from them.'}</p>`,
   })}
 
 <section class="section section--tight" aria-labelledby="pact-steps-title">

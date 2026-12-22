@@ -27,10 +27,10 @@ export function glassPage(lang = 'en') {
       chip: L('Tier 2 · blur 18 px', 'Stufe 2 · Blur 18 px'),
     },
     {
-      n: '3', cls: 'lg-refract', id: 'refract', badge: L('SVG filter', 'SVG-Filter'),
-      title: L('SVG refraction', 'SVG-Brechung'),
-      body: L('One feDisplacementMap with scale 30 and sRGB colour. If a browser cannot draw refraction, this card shows blurred glass, then the solid panel.', 'Eine feDisplacementMap mit Skala 30 und sRGB-Farben. Kann ein Browser keine Brechung zeichnen, zeigt diese Karte Blur-Glas und dann die feste Fläche.'),
-      chip: L('Tier 3 · scale 30', 'Stufe 3 · Skala 30'),
+      n: '3', cls: 'lg-blur lg-glow lg-edge', id: 'shimmer', badge: L('Edge shimmer', 'Kanten-Schimmer'),
+      title: L('Edge shimmer', 'Kanten-Schimmer'),
+      body: L('A soft moving edge highlight over the same small blur as tier 2. It uses gradients and a mask only, with no SVG filter.', 'Ein weicher wandernder Kanten-Glanz über demselben kleinen Blur wie Stufe 2. Er nutzt nur Verläufe und eine Maske, ohne SVG-Filter.'),
+      chip: L('Tier 3 · edge shimmer', 'Stufe 3 · Kanten-Schimmer'),
     },
   ];
 
@@ -67,7 +67,7 @@ ${pageHero({
     <div class="section-head">
       <span class="eyebrow">${L('Three glass tiers', 'Drei Glas-Stufen')}</span>
       <h2 id="tiers-h">${L('One recipe. Three fallback tiers.', 'Ein Rezept. Drei Fallback-Stufen.')}</h2>
-      <p class="lead">${L('The browser picks the best tier it can draw, in this order: solid panel, then blurred glass, then SVG refraction. A browser without refraction still gets a deliberate panel.', 'Der Browser wählt die beste Stufe, die er zeichnen kann, in dieser Reihenfolge: feste Fläche, dann Blur-Glas, dann SVG-Brechung. Ein Browser ohne Brechung bekommt trotzdem eine bewusste Fläche.')}</p>
+      <p class="lead">${L('The browser picks the best tier it can draw, in this order: solid panel, then blurred glass, then edge shimmer. A browser without extra effects still gets a deliberate panel.', 'Der Browser wählt die beste Stufe, die er zeichnen kann, in dieser Reihenfolge: feste Fläche, dann Blur-Glas, dann SVG-Brechung. Ein Browser ohne Brechung bekommt trotzdem eine bewusste Fläche.')}</p>
     </div>
     <div class="demo-stripes">
       <div class="demo-tiers">
@@ -79,7 +79,7 @@ ${pageHero({
         </article>`).join('\n        ')}
       </div>
     </div>
-    <p class="small muted mt-12">${L('The stripes under the three cards are a plain surface, so blur and refraction are easy to see. Never glass on glass: a glass card sits on a plain surface. One backdrop read per group: one bar behind a row of icons.', 'Die Streifen unter den drei Karten sind eine schlichte Fläche, damit Blur und Brechung gut sichtbar sind. Nie Glas auf Glas: Eine Glaskarte sitzt auf einer schlichten Fläche. Ein Backdrop-Lesen pro Gruppe: Ein Balken hinter einer Reihe von Symbolen.')}</p>
+    <p class="small muted mt-12">${L('The stripes under the three cards are a plain surface, so blur and edge shimmer are easy to see. Never glass on glass: a glass card sits on a plain surface. One backdrop read per group: one bar behind a row of icons.', 'Die Streifen unter den drei Karten sind eine schlichte Fläche, damit Blur und Brechung gut sichtbar sind. Nie Glas auf Glas: Eine Glaskarte sitzt auf einer schlichten Fläche. Ein Backdrop-Lesen pro Gruppe: Ein Balken hinter einer Reihe von Symbolen.')}</p>
   </div>
 </section>
 

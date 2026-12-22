@@ -31,9 +31,9 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const WORLD = ['game', 'hub', 'portal', 'friends', 'quests', 'passport', 'search', 'creator', 'charts'];
 const WORLD_ROUTES = WORLD.flatMap((k) => ['/' + k, '/de/' + k]);
 const ALL_ROUTES = [...PAGES.filter((p) => !p.noindex).map((p) => p.path), ...DE_PAGES.map((p) => p.path)];
-const WIDTHS = [390, 1280, 320];
-const HEIGHTS = { 390: 844, 1280: 900, 320: 720 };
-const OUT = 'screenshots/v410';
+const WIDTHS = [390, 402, 1280, 320];
+const HEIGHTS = { 390: 844, 402: 874, 1280: 900, 320: 720 };
+const OUT = 'screenshots/v420';
 const SCROLL_BUDGET = { avg: 18, p95: 20 };
 const SCROLL_ROUTES = [['/', 390], ['/game', 390], ['/features', 390], ['/charts', 390], ['/pacts', 390], ['/tutorial', 390], ['/de/tutorial', 390], ['/compare', 390], ['/de/compare', 390], ['/status', 390], ['/', 1280]];
 const stripHtml = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
@@ -54,7 +54,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -190,8 +190,8 @@ try {
     if (!okg) { results.failures++; console.log('OG FETCH', slug, r.status, buf.length); }
   }
   for (const [route, need] of [
-    ['/tutorial', ['Step 1 of 8', 'PULSE never sees your password.', 'PULSE cannot see your inventory, Robux, trades, private messages or password.', 'No Administrator', 'New here?']],
-    ['/de/tutorial', ['Schritt 1 von 8', 'PULSE sieht dein Passwort nie.', 'Kein Administrator', 'Beispieldaten']],
+    ['/tutorial', ['Step 1 of 8', 'PULSE never sees your password.', 'PULSE cannot see your inventory, Robux, trades, private messages or password.', 'Never Administrator', 'New here?']],
+    ['/de/tutorial', ['Schritt 1 von 8', 'PULSE sieht dein Passwort nie.', 'Nie Administrator', 'Beispieldaten']],
   ]) {
     const r = await fetch(BASE + route); const t = stripHtml(await r.text());
     if (r.status !== 200 || !need.every((x) => t.includes(x))) { results.failures++; console.log('TUT TEXT', route, need.filter((x) => !t.includes(x)).join(' | ')); }
@@ -459,11 +459,11 @@ try {
   results.design = { pages: [], accentIds: [], hero: null, theme: null, compare: null, day: null, scroll: null, status: null, themeMobile: null, nav: null, reducedMotion: null, reducedTransparency: null, notFound: null };
   const accentSeen = new Set();
   const CHANGED_PAGES = [
-    ['/', 'home'], ['/tutorial', 'tutorial'], ['/compare', 'compare'], ['/game', 'game'], ['/status', 'status'], ['/404.html', '404'],
-    ['/de/', 'de-home'], ['/de/tutorial', 'de-tutorial'], ['/de/compare', 'de-compare'], ['/de/game', 'de-game'], ['/de/status', 'de-status'],
+    ['/', 'home'], ['/tutorial', 'tutorial'], ['/compare', 'compare'], ['/pacts', 'pacts'], ['/features', 'features'], ['/setup', 'setup'], ['/listing', 'listing'], ['/faq', 'faq'], ['/changelog', 'changelog'], ['/glass', 'glass'], ['/game', 'game'], ['/status', 'status'], ['/404.html', '404'],
+    ['/de/', 'de-home'], ['/de/tutorial', 'de-tutorial'], ['/de/compare', 'de-compare'], ['/de/pacts', 'de-pacts'], ['/de/features', 'de-features'], ['/de/setup', 'de-setup'], ['/de/listing', 'de-listing'], ['/de/faq', 'de-faq'], ['/de/changelog', 'de-changelog'], ['/de/glass', 'de-glass'], ['/de/game', 'de-game'], ['/de/status', 'de-status'],
     ['/playground', 'playground'], ['/de/playground', 'de-playground'],
   ];
-  for (const width of [390, 320]) {
+  for (const width of [390, 402, 320]) {
     await page.setViewportSize({ width, height: HEIGHTS[width] });
     for (const [route, slug] of CHANGED_PAGES) {
       await page.goto(BASE + route, { waitUntil: 'load' });
@@ -500,7 +500,7 @@ try {
       if (slug === 'compare' || slug === 'de-compare') { if (!(dm.cmpAlt === 10 && dm.cmpAltTitle.length > 6)) extra.push('compare alt'); }
       results.design.pages.push({ width, route, accent: dm.accent, big: dm.big, ok: ok && !extra.length });
       if (!ok || extra.length) { results.failures++; console.log('DESIGN PAGE', width, route, JSON.stringify({ accent: dm.accent, chipGlyph: dm.chipGlyph, chipWord: dm.chipWord, npLinks: dm.npLinks, npLineLen: dm.npLineLen, npArrow: dm.npArrow, npFits: dm.npFits, npH: dm.npH, big: dm.big, extra })); }
-      const file = `${OUT}/v410-${slug}-${width}.png`;
+      const file = `${OUT}/v420-${slug}-${width}.png`;
       await page.screenshot({ path: file });
       results.screenshots.push(file);
     }
@@ -695,6 +695,276 @@ try {
     const nfHtml = await nfRes.text();
     const nfOk = nfRes.status === 404 && /notfound__card glass/.test(nfHtml) && /data-nf-map/.test(nfHtml) && (nfHtml.match(/class="nf-map__tile"/g) || []).length === 4;
     if (!nfOk) { results.failures++; console.log('404 RESPONSE', nfRes.status, nfHtml.length); }
+  }
+
+  // ---------- Site 4.2.0: iPhone Safari at 402x874, glass off, fixed ancestors, keyboard walk, targets, paste, help, skip ----------
+  {
+    const iphoneRoutes = ['/', '/tutorial', '/compare', '/pacts', '/features', '/setup', '/status', '/404.html', '/de/', '/de/tutorial', '/de/compare', '/de/pacts', '/de/features', '/de/setup'];
+    const pctx402 = await browser.newContext({ viewport: { width: 402, height: 874 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
+    const p402 = await pctx402.newPage();
+    for (const route of iphoneRoutes) {
+      await p402.goto(BASE + route, { waitUntil: 'load' });
+      await p402.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await p402.waitForTimeout(160);
+      const ip = await p402.evaluate(() => {
+        const header = document.querySelector('.site-header'); const hcs = getComputedStyle(header); const hr = header.getBoundingClientRect();
+        const hero = document.querySelector('.hero'); const field = document.querySelector('.pulse-field'); const back = document.querySelector('[data-back-top]'); const skip = document.querySelector('.skip-link');
+        const fixedBad = [];
+        for (const el of document.querySelectorAll('body *')) {
+          if (getComputedStyle(el).position !== 'fixed') continue;
+          for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+            const pc = getComputedStyle(p); const bf = pc.backdropFilter || pc.webkitBackdropFilter || 'none';
+            const bad = (pc.transform && pc.transform !== 'none') || (pc.filter && pc.filter !== 'none') || (bf && bf !== 'none') || (pc.willChange && pc.willChange !== 'auto') || (pc.contain && pc.contain !== 'none');
+            if (bad) { fixedBad.push({ el: String(el.className || el.tagName).slice(0, 40), anc: String(p.className || p.tagName).slice(0, 40), t: pc.transform, f: pc.filter, bf, wc: pc.willChange, ct: pc.contain }); break; }
+          }
+        }
+        const help = document.querySelector('.help-link'); const footer = help ? help.closest('footer') : null; const bottom = footer ? footer.querySelector('.footer-bottom') : null;
+        const skipLink = skip ? { href: skip.getAttribute('href'), text: skip.textContent.trim(), beforeHeader: !!(skip.compareDocumentPosition(header) & Node.DOCUMENT_POSITION_FOLLOWING) } : null;
+        return {
+          vw: innerWidth, vh: innerHeight, sw: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+          headerTop: Math.round(hr.top), headerH: Math.round(hr.height), headerDirect: header.parentElement === document.body, headerBlur: hcs.backdropFilter || hcs.webkitBackdropFilter || 'none', headerBg: hcs.backgroundColor,
+          heroMin: hero ? getComputedStyle(hero).minHeight : '', heroH: hero ? Math.round(hero.getBoundingClientRect().height) : 0,
+          fieldH: field ? Math.round(field.getBoundingClientRect().height) : 0, fieldDisplay: field ? getComputedStyle(field).display : '', beforeH: Math.round(parseFloat(getComputedStyle(document.body, '::before').height) || 0),
+          backVisible: !!back && !back.hidden, viewportMeta: (document.querySelector('meta[name="viewport"]') || {}).content || '',
+          fixedBad, help: help ? { text: help.textContent.trim(), href: help.getAttribute('href'), inFooter: !!footer, beforeBottom: !!(footer && bottom && (bottom.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_PRECEDING)) } : null, skip: skipLink,
+        };
+      });
+      const isDe = route.startsWith('/de/');
+      const isHome = route === '/' || route === '/de/';
+      const helpOk = !!ip.help && ip.help.inFooter && ip.help.beforeBottom && ip.help.text === (isDe ? 'Hilfe' : 'Help') && ip.help.href === (isDe ? '/de/tutorial#step-1' : '/tutorial#step-1');
+      const skipOk = !!ip.skip && ip.skip.href === '#main' && ip.skip.text === (isDe ? 'Zum Hauptinhalt springen' : 'Skip to main content') && ip.skip.beforeHeader;
+      const fieldOk = ip.fieldDisplay === 'none' || ip.fieldH >= 874;
+      const heroOk = !isHome || (ip.heroMin === '874px' && ip.heroH >= 873 && ip.beforeH >= 874);
+      if (!fieldOk) ip.fixedBad.push({ field: ip.fieldDisplay, h: ip.fieldH });
+      const ok = ip.vw === 402 && ip.vh === 874 && ip.sw <= 403 && ip.headerTop === 0 && ip.headerDirect && ip.headerBlur === 'none' && ip.fixedBad.length === 0 && heroOk && ip.viewportMeta.includes('viewport-fit=cover') && helpOk && skipOk && !ip.backVisible;
+      results.iphone.pages402.push({ route, ok, vw: ip.vw, vh: ip.vh, headerH: ip.headerH, headerBlur: ip.headerBlur, heroMin: ip.heroMin, heroH: ip.heroH, fieldH: ip.fieldH, beforeH: ip.beforeH, fixedBad: ip.fixedBad, help: ip.help, skip: ip.skip });
+      if (!ok) { results.failures++; console.log('IPHONE 402', route, JSON.stringify({ vw: ip.vw, vh: ip.vh, sw: ip.sw, top: ip.headerTop, direct: ip.headerDirect, blur: ip.headerBlur, heroMin: ip.heroMin, heroH: ip.heroH, fieldH: ip.fieldH, beforeH: ip.beforeH, fixedBad: ip.fixedBad, help: ip.help, skip: ip.skip, meta: ip.viewportMeta })); }
+      if (ip.fixedBad.length) { results.failures++; console.log('FIXED ANCESTOR', route, JSON.stringify(ip.fixedBad)); }
+      if (ip.headerBlur !== 'none') { results.failures++; console.log('HEADER NO BLUR', route, ip.headerBlur); }
+      if (!helpOk) { results.failures++; console.log('HELP LINK', route, JSON.stringify(ip.help)); }
+      if (!skipOk) { results.failures++; console.log('SKIP LINK', route, JSON.stringify(ip.skip)); }
+    }
+    // 402x874 as its own size: home shot, menu sheet fits, and a toolbar height change never moves layout.
+    await p402.goto(BASE + '/', { waitUntil: 'load' });
+    await p402.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await p402.waitForTimeout(240);
+    await p402.screenshot({ path: `${OUT}/home-402.png` }); results.screenshots.push(`${OUT}/home-402.png`);
+    const tbA = await p402.evaluate(() => { const h = document.querySelector('.site-header').getBoundingClientRect(); const main = document.querySelector('main').getBoundingClientRect(); const hero = document.querySelector('.hero').getBoundingClientRect(); return { headerH: Math.round(h.height), mainTop: Math.round(main.top), mainW: Math.round(main.width), heroHeaderGap: Math.round(hero.top - h.top) }; });
+    await p402.click('.menu-toggle'); await p402.waitForTimeout(220);
+    const menu402 = await p402.evaluate(() => { const nav = document.getElementById('mobile-nav'); const r = nav.getBoundingClientRect(); const cs = getComputedStyle(nav); return { hidden: nav.hidden, top: Math.round(r.top), bottom: Math.round(r.bottom), vh: innerHeight, fits: r.left >= -1 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1, maxH: cs.maxHeight, overflow: nav.scrollWidth > nav.clientWidth + 1 }; });
+    await p402.keyboard.press('Escape'); await p402.waitForTimeout(80);
+    await p402.setViewportSize({ width: 402, height: 760 }); await p402.waitForTimeout(120);
+    await p402.evaluate(() => window.scrollTo(0, 800));
+    await p402.waitForTimeout(160);
+    const tbB = await p402.evaluate(() => { const b = document.querySelector('[data-back-top]'); const br = b ? b.getBoundingClientRect() : null; const h = document.querySelector('.site-header'); const hr = h.getBoundingClientRect(); const hcs = getComputedStyle(h); return { backVisible: !!b && !b.hidden, backBottom: br ? Math.round(innerHeight - br.bottom) : null, backCssBottom: b ? getComputedStyle(b).bottom : '', headerH: Math.round(hr.height), headerTop: Math.round(hr.top), headerBlur: hcs.backdropFilter || hcs.webkitBackdropFilter || 'none', scrollPad: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, vh: innerHeight }; });
+    const tbOk = tbA.headerH === 59 && menu402.hidden === false && menu402.fits && !menu402.overflow && tbB.backVisible && tbB.backBottom !== null && Math.abs(tbB.backBottom - 16) <= 1 && tbB.headerH === tbA.headerH && tbB.headerTop === 0 && tbB.headerBlur === 'none' && tbB.scrollPad >= tbB.headerH;
+    results.iphone.toolbar = { at874: tbA, menu: menu402, at760: tbB, ok: tbOk };
+    if (!tbOk) { results.failures++; console.log('IPHONE 402', 'toolbar-height', JSON.stringify(results.iphone.toolbar)); }
+    if (tbB.headerBlur !== 'none') { results.failures++; console.log('HEADER NO BLUR', '402 scrolled', tbB.headerBlur); }
+    if (!(tbB.scrollPad >= tbB.headerH)) { results.failures++; console.log('SCROLL PAD', '402', JSON.stringify(tbB)); }
+    await pctx402.close();
+
+    // Glass off: forced solid mode at 390 and 402 on changed pages, no blur, no layout shift.
+    const gctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+    const gp = await gctx.newPage();
+    const glassRoutes = [['/', 'home'], ['/tutorial', 'tutorial'], ['/compare', 'compare'], ['/pacts', 'pacts'], ['/features', 'features'], ['/setup', 'setup'], ['/status', 'status'], ['/404.html', '404'], ['/de/', 'de-home'], ['/de/compare', 'de-compare'], ['/de/pacts', 'de-pacts'], ['/de/features', 'de-features'], ['/de/setup', 'de-setup']];
+    for (const [route, slug] of glassRoutes) {
+      for (const width of [390, 402]) {
+        await gp.setViewportSize({ width, height: width === 402 ? 874 : 844 });
+        const measure = async (url) => {
+          await gp.goto(BASE + url, { waitUntil: 'load' });
+          await gp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+          await gp.waitForTimeout(160);
+          return gp.evaluate(() => {
+            const sels = ['.site-header', 'main', '.page-hero', '.hero', '.hero-stage', '.tut-shell', '.cmp-shell', '.pact-card', '.honest-permissions', '.notfound__card', '.site-footer', '.footer-help'];
+            const boxes = {}; for (const s of sels) { const el = document.querySelector(s); if (!el) continue; const r = el.getBoundingClientRect(); boxes[s] = [Math.round((r.left + scrollX) * 10) / 10, Math.round((r.top + scrollY) * 10) / 10, Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10]; }
+            let blurCount = 0; let glassChecked = 0;
+            for (const el of document.querySelectorAll('body *')) { const cs = getComputedStyle(el); const bf = cs.backdropFilter || cs.webkitBackdropFilter || 'none'; if (bf !== 'none' && cs.display !== 'none') blurCount++; }
+            const card = document.querySelector('.glass,.info-card,.pact-card,.cmp-shell,.tut-art-card'); const hdr = document.querySelector('.site-header');
+            return { glass: document.documentElement.dataset.glass || '', boxes, blurCount, glassChecked, glassBg: card ? getComputedStyle(card).backgroundColor : '', headerBg: hdr ? getComputedStyle(hdr).backgroundColor : '', sw: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), vw: innerWidth };
+          });
+        };
+        const normal = await measure(route);
+        const off = await measure(route + (route.includes('?') ? '&' : '?') + 'glass=off');
+        const keys = Object.keys(normal.boxes);
+        const maxShift = Math.max(0, ...keys.map((k) => { const a = normal.boxes[k], b = off.boxes[k]; if (!a || !b) return 0; return Math.max(...a.map((v, i) => Math.abs(v - b[i]))); }));
+        const offOk = off.glass === 'off' && off.blurCount === 0 && normal.blurCount > 0 && off.sw <= off.vw + 1 && maxShift <= 1 && keys.length >= 4;
+        const row = { route, width, offOk, maxShift: Math.round(maxShift * 10) / 10, blurCount: off.blurCount, normalBlur: normal.blurCount, glass: off.glass, headerBg: off.headerBg, glassBg: off.glassBg };
+        results.iphone.glassOff.push(row);
+        if (!offOk) { results.failures++; console.log('GLASS OFF', route, width, JSON.stringify(row)); }
+        if (route === '/' && width === 402) {
+          await gp.screenshot({ path: `${OUT}/glass-off-home-402.png` }); results.screenshots.push(`${OUT}/glass-off-home-402.png`);
+          await gp.evaluate(() => { try { localStorage.setItem('pulse-theme', 'light'); } catch { /* noop */ } });
+          await gp.goto(BASE + '/?glass=off', { waitUntil: 'load' }); await gp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } }); await gp.waitForTimeout(180);
+          await gp.screenshot({ path: `${OUT}/glass-off-light-home-402.png` }); results.screenshots.push(`${OUT}/glass-off-light-home-402.png`);
+          await gp.evaluate(() => { try { localStorage.removeItem('pulse-theme'); } catch { /* noop */ } });
+        }
+      }
+    }
+    await gctx.close();
+
+    // Keyboard-only walk of every page in the build at 402x874: focus visible, 2 px ring, never clipped or under the header.
+    const wctx = await browser.newContext({ viewport: { width: 402, height: 874 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'reduce', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
+    const wp = await wctx.newPage();
+    const WALK_ROUTES = [...ALL_ROUTES, '/404.html'];
+    for (const route of WALK_ROUTES) {
+      await wp.goto(BASE + route, { waitUntil: 'load' });
+      await wp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await wp.waitForTimeout(70);
+      const base = await wp.evaluate(() => {
+        const header = document.querySelector('.site-header'); const hcs = getComputedStyle(header); const hr = header.getBoundingClientRect();
+        const fixedBad = [];
+        for (const el of document.querySelectorAll('body *')) {
+          if (getComputedStyle(el).position !== 'fixed') continue;
+          for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) { const pc = getComputedStyle(p); const bf = pc.backdropFilter || pc.webkitBackdropFilter || 'none'; const bad = (pc.transform && pc.transform !== 'none') || (pc.filter && pc.filter !== 'none') || (bf && bf !== 'none') || (pc.willChange && pc.willChange !== 'auto') || (pc.contain && pc.contain !== 'none'); if (bad) { fixedBad.push({ el: String(el.className || el.tagName).slice(0, 40), anc: String(p.className || p.tagName).slice(0, 40) }); break; } }
+        }
+        const help = document.querySelector('.help-link'); const footer = help ? help.closest('footer') : null; const bottom = footer ? footer.querySelector('.footer-bottom') : null;
+        return { headerBlur: hcs.backdropFilter || hcs.webkitBackdropFilter || 'none', fixedBad, scrollPad: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, headerH: Math.round(hr.height), headerDirect: header.parentElement === document.body,
+          help: help ? { text: help.textContent.trim(), href: help.getAttribute('href'), ok: !!footer && !!bottom && !!(bottom.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_PRECEDING) } : null };
+      });
+      const isDe = route.startsWith('/de/');
+      if (base.fixedBad.length) { results.failures++; console.log('FIXED ANCESTOR', route, JSON.stringify(base.fixedBad)); }
+      if (base.headerBlur !== 'none') { results.failures++; console.log('HEADER NO BLUR', route, base.headerBlur); }
+      if (!(base.scrollPad >= base.headerH)) { results.failures++; console.log('SCROLL PAD', route, base.scrollPad, base.headerH); }
+      if (!base.help || !base.help.ok || base.help.text !== (isDe ? 'Hilfe' : 'Help') || base.help.href !== (isDe ? '/de/tutorial#step-1' : '/tutorial#step-1')) { results.failures++; console.log('HELP LINK', route, JSON.stringify(base.help)); }
+
+      // Targets: 24 px minimum for interactive controls, 44 px on hero and tutorial buttons.
+      const targets = await wp.evaluate(() => {
+        const visible = (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden' && !el.closest('[hidden],.sr-only'); };
+        const small = [], big = [];
+        for (const el of document.querySelectorAll('a,button,input,select,textarea,summary')) {
+          if (!visible(el)) continue;
+          const cs = getComputedStyle(el);
+          let target = el;
+          if (el.tagName === 'INPUT') {
+            const t = (el.getAttribute('type') || 'text').toLowerCase();
+            if (t === 'hidden') continue;
+            if (t === 'radio' || t === 'checkbox') target = el.closest('label') || (el.id ? document.querySelector('label[for="' + el.id + '"]') : null) || el;
+          }
+          if (el.tagName === 'A' && cs.display === 'inline') continue;
+          const r = target.getBoundingClientRect();
+          if (r.width < 23.5 || r.height < 23.5) small.push({ tag: el.tagName.toLowerCase(), cls: String(el.className || '').slice(0, 60), text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 36), w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 });
+        }
+        for (const el of document.querySelectorAll('.hero a.btn, .hero .hero-tutorial, .hero .beat-toggle, .hero button.btn, [data-tutorial] .tut-skip, [data-tutorial] .tut-btn, [data-tutorial] .tut-demo__btn, [data-tutorial] .tut-demo__reset, [data-tutorial] .tut-finish .btn, .cmp-step')) {
+          if (!visible(el)) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width < 43.5 || r.height < 43.5) big.push({ tag: el.tagName.toLowerCase(), cls: String(el.className || '').slice(0, 50), text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30), w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 });
+        }
+        return { small, big };
+      });
+      if (targets.small.length) { results.failures++; results.iphone.targets.push({ route, small: targets.small.length, sample: targets.small.slice(0, 6) }); console.log('TARGET 24', route, JSON.stringify(targets.small.slice(0, 6))); }
+      if (targets.big.length) { results.failures++; results.iphone.targets.push({ route, big: targets.big.length, sample: targets.big.slice(0, 6) }); console.log('TARGET 44', route, JSON.stringify(targets.big.slice(0, 6))); }
+
+      // No field blocks paste; no page asks the same information twice (duplicate ids, names or field labels).
+      const f = await wp.evaluate(() => {
+        const visible = (el) => { const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0 && !el.closest('[hidden]'); };
+        const els = [...document.querySelectorAll('input, textarea')].filter((el) => { const t = (el.getAttribute('type') || 'text').toLowerCase(); return !['checkbox', 'radio', 'range', 'hidden', 'submit', 'button', 'file', 'color'].includes(t) && visible(el); });
+        const labelOf = (el) => { let t = ''; if (el.id) { const l = document.querySelector('label[for="' + el.id + '"]'); if (l) t = l.textContent; } if (!t) { const l = el.closest('label'); if (l) t = l.textContent; } if (!t) t = el.getAttribute('aria-label') || ''; return t.replace(/\s+/g, ' ').trim().slice(0, 70); };
+        const fields = els.map((el) => { let ev; try { ev = new ClipboardEvent('paste', { bubbles: true, cancelable: true }); } catch { ev = new Event('paste', { bubbles: true, cancelable: true }); } const dispatchOk = el.dispatchEvent(ev); return { id: el.id || '', name: el.getAttribute('name') || '', label: labelOf(el), prevented: !!ev.defaultPrevented || !dispatchOk }; });
+        const names = fields.map((x) => x.name).filter(Boolean); const dupNames = [...new Set(names.filter((n, i) => names.indexOf(n) !== i))];
+        const labels = fields.map((x) => x.label).filter(Boolean); const dupLabels = [...new Set(labels.filter((n, i) => labels.indexOf(n) !== i))];
+        const ids = [...document.querySelectorAll('[id]')].map((x) => x.id); const dupIds = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+        return { fields, dupNames, dupLabels, dupIds };
+      });
+      const blocked = f.fields.filter((x) => x.prevented);
+      if (blocked.length) { results.failures++; results.iphone.paste.push({ route, fields: blocked }); console.log('PASTE', route, JSON.stringify(blocked)); }
+      if (f.dupIds.length || f.dupNames.length || f.dupLabels.length) { results.failures++; results.iphone.ask.push({ route, dupIds: f.dupIds.slice(0, 4), dupNames: f.dupNames.slice(0, 4), dupLabels: f.dupLabels.slice(0, 4) }); console.log('ASK ONCE', route, JSON.stringify(results.iphone.ask[results.iphone.ask.length - 1])); }
+
+      // Skip link becomes visible on focus on every page.
+      const sf = await wp.evaluate(() => { const s = document.querySelector('.skip-link'); s.focus(); const a = document.activeElement; const r = s.getBoundingClientRect(); const cs = getComputedStyle(s); return { active: a === s, href: s.getAttribute('href'), top: Math.round(r.top), left: Math.round(r.left), w: Math.round(r.width), h: Math.round(r.height), inView: r.top >= -1 && r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 && r.height >= 24, outlineW: parseFloat(cs.outlineWidth) || 0, outlineStyle: cs.outlineStyle }; });
+      const sfOk = sf.active && sf.href === '#main' && sf.inView && sf.top >= 0;
+      if (!sfOk) { results.failures++; console.log('SKIP LINK', route, 'focus', JSON.stringify(sf)); }
+
+      // Keyboard-only walk from a fresh load of every page in the build: every Tab stop is on screen, not under the header, has a visible >=2 px ring, ring not clipped by overflow hidden.
+      await wp.goto(BASE + route, { waitUntil: 'load' });
+      await wp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await wp.waitForTimeout(60);
+      await wp.evaluate(() => window.scrollTo(0, 0));
+      await wp.waitForTimeout(25);
+      const seen = new Set(); const walkFails = []; let stops = 0; let first = '';
+      for (let i = 0; i < 160; i++) {
+        await wp.keyboard.press('Tab');
+        await wp.waitForTimeout(12);
+        const info = await wp.evaluate(() => {
+          const el = document.activeElement;
+          if (!el || el === document.body || el === document.documentElement) return { done: true };
+          const sig = el.tagName + '|' + (el.id || '') + '|' + String(el.className && el.className.toString ? el.className : '') + '|' + (el.getAttribute('href') || '') + '|' + (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+          const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); const header = document.querySelector('.site-header'); const hr = header.getBoundingClientRect();
+          const inHeader = !!el.closest('.site-header'); const isSkip = el === document.querySelector('.skip-link');
+          const insetRing = el.matches('.qa summary, .faq-item summary, .tl-day');
+          let ring; let hostEl = null;
+          if (el.matches('.cmp-range')) { const sh = el.closest('.cmp-shell'); hostEl = sh; const scs = sh ? getComputedStyle(sh) : null; ring = { kind: 'shell', w: scs ? parseFloat(scs.outlineWidth) || 0 : 0, style: scs ? scs.outlineStyle : '', rect: sh ? sh.getBoundingClientRect() : r }; }
+          else if (el.matches('.swatch input, .badge-check input')) { const lbl = el.nextElementSibling && el.nextElementSibling.tagName === 'LABEL' ? el.nextElementSibling : el.closest('.swatch, .badge-check'); hostEl = lbl; const scs = lbl ? getComputedStyle(lbl) : cs; ring = { kind: 'host', w: parseFloat(scs.outlineWidth) || 0, style: scs.outlineStyle, rect: lbl ? lbl.getBoundingClientRect() : r }; }
+          else if (el.matches('.search-box input, .world-searchbox input, .quiz-opt input')) { const host = el.closest('.search-box, .world-searchbox, .quiz-opt') || el; hostEl = host; const scs = getComputedStyle(host); ring = { kind: 'host', w: parseFloat(scs.outlineWidth) || 0, style: scs.outlineStyle, rect: host.getBoundingClientRect() }; }
+          else { ring = { kind: 'self', w: parseFloat(cs.outlineWidth) || 0, style: cs.outlineStyle, rect: r }; }
+          const visibleRing = !!(ring && ring.style !== 'none' && ring.w >= 2);
+          let ringRect;
+          if (insetRing) ringRect = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+          else { const pad = Math.max(0, parseFloat(cs.outlineOffset) || 0) + (ring.w || 0) + 4; ringRect = { left: ring.rect.left - pad, right: ring.rect.right + pad, top: ring.rect.top - pad, bottom: ring.rect.bottom + pad }; }
+          const clipped = [];
+          if (!insetRing) {
+            const startP = hostEl && hostEl.parentElement ? hostEl.parentElement : el.parentElement;
+            for (let p = startP; p && p !== document.documentElement && p !== document.body; p = p.parentElement) {
+              const pc = getComputedStyle(p);
+              if (/(hidden|clip)/.test(pc.overflowX + ' ' + pc.overflowY)) {
+                const pr = p.getBoundingClientRect();
+                if (/(hidden|clip)/.test(pc.overflowX) && (ringRect.left < pr.left - 1 || ringRect.right > pr.right + 1)) clipped.push('x:' + String(p.className || p.tagName).slice(0, 30));
+                if (/(hidden|clip)/.test(pc.overflowY) && (ringRect.top < pr.top - 1 || ringRect.bottom > pr.bottom + 1)) clipped.push('y:' + String(p.className || p.tagName).slice(0, 30));
+                if (clipped.length > 3) break;
+              }
+              if (pc.position === 'fixed') break;
+            }
+          }
+          const underHeader = !inHeader && !isSkip && r.top < hr.bottom - 1;
+          const inView = r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1 && r.bottom <= innerHeight + 1;
+          return { done: false, sig, tag: el.tagName.toLowerCase(), cls: String(el.className || '').slice(0, 50), text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30), ringOk: visibleRing, ringW: ring ? ring.w : 0, ringStyle: ring ? ring.style : '', ringKind: ring ? ring.kind : '', clipped: [...new Set(clipped)].slice(0, 3), underHeader, inView, top: Math.round(r.top), headerBottom: Math.round(hr.bottom), vh: innerHeight };
+        });
+        if (info.done) break;
+        if (seen.has(info.sig)) break;
+        seen.add(info.sig); stops++;
+        if (stops === 1) first = info.tag + '.' + info.cls;
+        const bad = []; if (!info.ringOk) bad.push('ring'); if (info.clipped.length) bad.push('clip:' + info.clipped.join(',')); if (!info.inView) bad.push('offscreen'); if (info.underHeader) bad.push('under-header');
+        if (bad.length) walkFails.push({ step: stops, tag: info.tag, cls: info.cls, text: info.text, bad, top: info.top, headerBottom: info.headerBottom, vh: info.vh, ringW: info.ringW, ringStyle: info.ringStyle, ringKind: info.ringKind });
+      }
+      const walkOk = walkFails.length === 0 && stops >= 2;
+      results.iphone.keyboard.push({ route, stops, walkOk, first, fails: walkFails.length, sample: walkFails.slice(0, 3) });
+      if (!walkOk) {
+        results.failures++; console.log('KEYBOARD WALK', route, JSON.stringify({ stops, first, fails: walkFails.length, sample: walkFails.slice(0, 3) }));
+        if (walkFails.some((w) => w.bad.includes('ring'))) console.log('FOCUS RING', route, JSON.stringify(walkFails.filter((w) => w.bad.includes('ring')).slice(0, 2)));
+      }
+    }
+    await wctx.close();
+  }
+
+  // Compare step buttons at 390, 402, 320 and 1280: pair of buttons moves the same divider, arrow keys and drag still work.
+  for (const [route, de] of [['/compare', false], ['/de/compare', true]]) {
+    for (const width of [390, 402, 320, 1280]) {
+      await page.setViewportSize({ width, height: HEIGHTS[width] || 844 });
+      await page.goto(BASE + route, { waitUntil: 'load' });
+      await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await page.waitForTimeout(120);
+      await page.locator('[data-cmp-slider]').scrollIntoViewIfNeeded();
+      const init = await page.evaluate(() => {
+        const shell = document.querySelector('[data-cmp-slider]'); const range = document.querySelector('[data-cmp-range]');
+        const btns = [...document.querySelectorAll('[data-cmp-step]')];
+        return { value: range.value, split: shell.style.getPropertyValue('--split'), steps: btns.map((b) => { const r = b.getBoundingClientRect(); const cs = getComputedStyle(b); return { text: b.textContent.replace(/\s+/g, ' ').trim(), delta: b.getAttribute('data-cmp-step'), w: Math.round(r.width), h: Math.round(r.height), visible: r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden' && r.left >= -1 && r.right <= innerWidth + 1 }; }) };
+      });
+      await page.locator('[data-cmp-step="5"]').click(); await page.waitForTimeout(70);
+      const afterRight = await page.evaluate(() => { const shell = document.querySelector('[data-cmp-slider]'); const range = document.querySelector('[data-cmp-range]'); return { value: Number(range.value), split: shell.style.getPropertyValue('--split'), valuetext: range.getAttribute('aria-valuetext') }; });
+      await page.locator('[data-cmp-step="-5"]').click(); await page.waitForTimeout(70);
+      const afterLeft = await page.evaluate(() => { const shell = document.querySelector('[data-cmp-slider]'); const range = document.querySelector('[data-cmp-range]'); return { value: Number(range.value), split: shell.style.getPropertyValue('--split') }; });
+      await page.focus('[data-cmp-range]'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(60);
+      const afterKey = await page.evaluate(() => { const shell = document.querySelector('[data-cmp-slider]'); const range = document.querySelector('[data-cmp-range]'); const sh = document.querySelector('[data-cmp-shell], [data-cmp-slider]'); const cs = getComputedStyle(sh); return { value: Number(range.value), split: shell.style.getPropertyValue('--split'), outlineW: parseFloat(cs.outlineWidth) || 0, outlineColor: cs.outlineColor }; });
+      const rb = await page.locator('[data-cmp-range]').boundingBox();
+      let afterDrag = null;
+      if (rb) { await page.mouse.move(rb.x + rb.width * 0.53, rb.y + rb.height / 2); await page.mouse.down(); await page.mouse.move(rb.x + rb.width * 0.8, rb.y + rb.height / 2, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(70); afterDrag = await page.evaluate(() => Number(document.querySelector('[data-cmp-range]').value)); }
+      const expL = de ? 'Nach links' : 'Move left'; const expR = de ? 'Nach rechts' : 'Move right';
+      const ok = init.value === '50' && init.split === '50%' && init.steps.length === 2 && init.steps.every((s) => s.visible && s.w >= 43.5 && s.h >= 43.5) && init.steps[0].text.includes(expL) && init.steps[1].text.includes(expR) && afterRight.value === 55 && afterRight.split === '55%' && /55/.test(afterRight.valuetext) && afterLeft.value === 50 && afterLeft.split === '50%' && afterKey.value === 51 && afterKey.split === '51%' && afterKey.outlineW >= 2 && afterDrag !== null && afterDrag > 60;
+      const row = { route, width, ok, init: init.steps, afterRight, afterLeft, afterKey, afterDrag };
+      results.iphone.steps.push(row);
+      if (!ok) { results.failures++; console.log('STEP BUTTONS', width, route, JSON.stringify(row)); }
+      if (route === '/compare' && width === 402) { await page.screenshot({ path: `${OUT}/compare-steps-402.png` }); results.screenshots.push(`${OUT}/compare-steps-402.png`); }
+    }
   }
 
   // Reduced motion: still hero (no tilt, pulse line shown still), still day bar, still status dot.
@@ -1150,7 +1420,7 @@ try {
   }
 
   for (const width of WIDTHS) {
-    const height = width === 390 ? 844 : 720;
+    const height = HEIGHTS[width] || 720;
     await page.setViewportSize({ width, height });
     await page.goto(BASE + '/', { waitUntil: 'load' });
     await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });

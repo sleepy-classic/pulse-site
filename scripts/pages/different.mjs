@@ -347,8 +347,8 @@ ${pageHero({
       <span class="eyebrow">${de ? 'Ein Link zu den Docs' : 'One link to the docs'}</span>
       <h2 id="docs-h" class="mt-8">${de ? 'Das war die ganze erste Minute.' : 'That is the whole first minute.'}</h2>
       <p class="mt-8">${de
-        ? 'Der Einrichtungs-Leitfaden hat die drei Schritte, die echten Einladungsrechte (19456) und die Cookie-Frage in klaren Worten. In Discord listet <span class="mono">/help</span> die Regeln: PULSE kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Nachrichten und fügt keine Freunde hinzu.'
-        : 'The setup guide has the three steps, the real invite permissions (19456) and the cookie question in plain words. In Discord, <span class="mono">/help</span> lists the rules: PULSE never buys, trades, joins games, sends messages or adds friends.'}</p>
+        ? 'Der Einrichtungs-Leitfaden hat die drei Schritte, die echten Einladungsrechte (117824) und die Cookie-Frage in klaren Worten. In Discord listet <span class="mono">/help</span> die Regeln: PULSE kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Nachrichten und fügt keine Freunde hinzu.'
+        : 'The setup guide has the three steps, the real invite permissions (117824) and the cookie question in plain words. In Discord, <span class="mono">/help</span> lists the rules: PULSE never buys, trades, joins games, sends messages or adds friends.'}</p>
       <div class="btn-row mt-16"><a class="btn btn--primary" href="${docsHref}">${de ? 'Einrichtungs-Leitfaden öffnen' : 'Open the setup guide'} <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </div>

@@ -100,8 +100,8 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
 .lg{border:1px solid rgba(255,255,255,.16)}
 .lg::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:var(--lg-rim);-webkit-mask:linear-gradient(#000000 0 0) content-box,linear-gradient(#000000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000000 0 0) content-box,linear-gradient(#000000 0 0);mask-composite:exclude;opacity:.9;z-index:1}
 
-/* Tier 1 base / fallback: solid panel. Tier 2: blurred glass. Tier 3: SVG refraction. */
-.lg-solid,.lg-blur,.lg-refract{
+/* Tier 1 base / fallback: solid panel. Tier 2: blurred glass. Tier 3: edge shimmer, same blur. */
+.lg-solid,.lg-blur{
   position:relative;isolation:isolate;border-radius:22px;
   border:1px solid rgba(255,255,255,.16);
   background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 34%,rgba(255,255,255,0) 55%),rgba(36,23,18,.78);
@@ -109,17 +109,10 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
   overflow:hidden;
 }
 @supports ((-webkit-backdrop-filter:blur(12px)) or (backdrop-filter:blur(12px))){
-  .lg-blur,.lg-refract{
+  .lg-blur{
     background:var(--lg-gradient),var(--lg-tint);
     -webkit-backdrop-filter:var(--lg-blur);
     backdrop-filter:var(--lg-blur);
-  }
-}
-@supports ((backdrop-filter:url(#lg-refract)) or (-webkit-backdrop-filter:url(#lg-refract))){
-  .lg-refract{
-    background:var(--lg-gradient),rgba(67,27,17,.5);
-    -webkit-backdrop-filter:url(#lg-refract);
-    backdrop-filter:url(#lg-refract);
   }
 }
 .lg-tint{
@@ -132,8 +125,8 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
 /* The four places that keep real blur: header bar, bottom phone dock, primary button, small badge pills. */
 .site-header.lg-blur{
   background:var(--lg-gradient),var(--lg-tint);
-  -webkit-backdrop-filter:var(--lg-blur);
-  backdrop-filter:var(--lg-blur);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
   border:0;border-bottom:1px solid rgba(255,255,255,.14);
   box-shadow:var(--lg-bevel),var(--depth-rest);
   transition:none;
