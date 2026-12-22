@@ -309,3 +309,47 @@ html[data-glass="off"] body :is(.btn.btn--danger,.btn.btn--delete,.pc-leave-btn,
 /* tutorial step heading glyph clears the sticky tutorial bar */
 .tut-top{margin-bottom:10px !important}
 .tut-step{padding-top:8px}
+
+
+/* ---------- Site 4.3.1: phone readability, near-white headings, red only as a small accent ---------- */
+/* No tinted hero wash or light sweep behind the headline. */
+.hero::before,.hero::after{display:none!important;content:none!important;background:none!important}
+/* Headings use the text colour: near-white in dark, ink in light. No red heading phrases. */
+.hero-title,.hero-title .k-word,.hero-title .k-word--accent,
+html[data-theme="light"] .hero-title,html[data-theme="light"] .hero-title .k-word,html[data-theme="light"] .hero-title .k-word--accent{
+  color:var(--fg)!important;
+  -webkit-text-fill-color:currentColor!important;
+  background:none!important}
+h1,h2,h3,h4,h5,h6,.hero-title,[role="heading"]{color:var(--fg)!important;-webkit-text-fill-color:currentColor!important;filter:none!important}
+.demo-spring__value{color:var(--fg)!important}
+.cmp-alt h4{color:var(--fg)!important}
+/* No text shadow or glow behind any letter. Soft shadows stay under glass panels only. */
+*,*::before,*::after{text-shadow:none!important}
+
+/* Version pills: readable label on a small bordered surface, never pink on pink. */
+.log-version{background:var(--surface-2)!important;color:var(--fg)!important;border:1px solid var(--line);-webkit-text-fill-color:currentColor!important}
+html[data-theme="light"] .log-version{background:var(--surface-2)!important;color:var(--fg)!important}
+
+/* ---------- Site 4.3.1 contrast fixes found by the 390 px audit ---------- */
+/* Light theme: panels that were always ink-tinted become light surfaces so ink and grey text stay readable. */
+html[data-theme="light"] :is(.panel--inset,.method-line,.ask-card,.profile-card,.qa[open],.site-log-note,.calc-tip,.formula-box,.formula-live,.invite-ask,.ascii-panel,.band-row,.tl-stat,.g-code,.g-switch){background:var(--surface-2)!important;border-color:var(--line)!important}
+html[data-theme="light"] .g-switch__state{background:var(--surface-2)!important;color:var(--fg-2)!important;border-color:var(--line)!important}
+html[data-theme="light"] :is(.g-card,.g-modal,.g-modal__note,.g-pin,.ask-q,.world-mini-art,.tl-day__val,.tl-day__label,.hm-detail__note,.hm-block__title,.hm-head,.hm-hour,.g-heat__label,.g-scale,.g-range,.pc-switch-state,.g-action,.g-chip,.pact-card__mark,.pc-board__note,.world-ready,.world-quest__progress,.demo-chip,.passport-badge,.anatomy__num,.game-server-row,.pact-line,.wk__hrs,.wk__label,.g-kicker,.hub-avatar,.tut-deeplink__n,.tut-skip,.swatch label,.tiny-label){background:var(--surface-2)!important;color:var(--fg-2)!important;border-color:var(--line)!important}
+html[data-theme="light"] .g-glyph{color:var(--fg)!important}
+html[data-theme="light"] :is(.badge-check label,.mini-link,.sub-item,.ask-meta,.anatomy li,.hist-cal,.tl-chart,.hm-block,.week-strip,.g-marks){background:var(--surface-2)!important;color:var(--fg-2)!important;border-color:var(--line)!important}
+html[data-theme="light"] .quiz-opt span{color:var(--palette-text)!important}
+html[data-theme="light"] .g-facts > div{background:var(--surface-2)!important;border-color:var(--line)!important}
+html[data-theme="light"] .passport-share__preview{background:var(--surface-2)!important;border-color:var(--line)!important}
+html[data-theme="light"] .passport-share__preview span,html[data-theme="light"] .passport-share__preview i{color:var(--fg-2)!important}
+html[data-theme="light"] .g-pin time{color:var(--fg-2)!important}
+html[data-theme="light"] :is(.hub-follow__item,.hub-dock__btn,.world-poll,.demo-card__lines,.pc-mini){background:var(--surface-2)!important;color:var(--fg-2)!important;border-color:var(--line)!important}
+html[data-theme="light"] .filter-chip span{color:var(--palette-text)!important}
+/* Dark theme: secondary text that drops below 4.5:1 on glass or mock panels stays near-white. */
+html:not([data-theme="light"]) :is(.g-board__label,.g-board__date,.g-rank,.g-arrow,.g-kicker,.g-window,.g-handle,.g-scale,.g-switch small,.g-switch__state,.g-switch__name i,.tag--ghost,.example-tag,.hub-game__art,.next-page__k,.g-glyph,.g-big small){color:var(--palette-text)!important}
+html[data-theme="light"] .next-page__k{color:var(--fg)!important}
+/* Red accents that sat on tinted grey panels: bright red in the dark theme, near-white arrows on dark cards. */
+html:not([data-theme="light"]) .day-card__num{color:var(--palette-red-bright)!important}
+html:not([data-theme="light"]) .nf-map__glyph{color:var(--palette-red-bright)!important}
+html:not([data-theme="light"]) .hero-tutorial__mark{color:var(--palette-text)!important}
+.next-page__arrow{color:var(--palette-text)!important}
+.button .arr,.btn .arr,.link-arrow .arr,.next-step__card .arr,.overview-card .arr,.hero-tutorial .arr,.tut-deeplink .arr{color:inherit!important}

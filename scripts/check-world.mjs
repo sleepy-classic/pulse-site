@@ -20,12 +20,14 @@
    on a desktop context (DPR 1): 160 rAF frame intervals during a smooth programmatic scroll with the
    active-scroll blur pause and light scroll-time shadows on, budget avg <= 18 ms (60 fps = 16.67 ms)
    and p95 <= 20 ms; frames over 25 ms are recorded in the audit but do not fail the budget.
-   Saves screenshots and screenshots/v430/audit.json. Fails (exit 1) on any failed check. */
+   Site 4.3.1 adds a 390 px contrast audit of every heading, red label and secondary text on all 77 built pages in dark and light (viewport screenshots, pixels behind the letters), checks no heading text shadow/filter/clip and no large red fill behind text, and saves phone screenshots of home, tutorial and compare in dark and light.
+   Saves screenshots, screenshots/v431/contrast431.json and screenshots/v431/audit.json. Fails (exit 1) on any failed check. */
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { PAGES, DE_PAGES, CONFIG } from './data.mjs';
+import { runContrastAudit } from './contrast-audit.mjs';
 
 const PORT = Number(process.env.WORLD_PORT || 4181);
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -34,7 +36,7 @@ const WORLD_ROUTES = WORLD.flatMap((k) => ['/' + k, '/de/' + k]);
 const ALL_ROUTES = [...PAGES.filter((p) => !p.noindex).map((p) => p.path), ...DE_PAGES.map((p) => p.path)];
 const WIDTHS = [390, 402, 1280, 320];
 const HEIGHTS = { 390: 844, 402: 874, 1280: 900, 320: 720 };
-const OUT = 'screenshots/v430';
+const OUT = 'screenshots/v431';
 const SCROLL_BUDGET = { avg: 18, p95: 20 };
 const SCROLL_ROUTES = [['/', 390], ['/game', 390], ['/features', 390], ['/charts', 390], ['/pacts', 390], ['/tutorial', 390], ['/de/tutorial', 390], ['/compare', 390], ['/de/compare', 390], ['/status', 390], ['/', 1280]];
 const parseRgb = (c) => { const m = String(c || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/); return m ? { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] } : null; };
@@ -58,7 +60,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone430: [], greyscale: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, greyscale: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -508,7 +510,7 @@ try {
       if (slug === 'compare' || slug === 'de-compare') { if (!(dm.cmpAlt === 10 && dm.cmpAltTitle.length > 6)) extra.push('compare alt'); }
       results.design.pages.push({ width, route, accent: dm.accent, chipName: dm.chipName, big: dm.big, ok: ok && !extra.length });
       if (!ok || extra.length) { results.failures++; console.log('DESIGN PAGE', width, route, JSON.stringify({ accent: dm.accent, chipGlyph: dm.chipGlyph, chipWord: dm.chipWord, npLinks: dm.npLinks, npLineLen: dm.npLineLen, npArrow: dm.npArrow, npFits: dm.npFits, npH: dm.npH, big: dm.big, extra })); }
-      const file = `${OUT}/v430-${slug}-${width}.png`;
+      const file = `${OUT}/v431-${slug}-${width}.png`;
       await page.screenshot({ path: file });
       results.screenshots.push(file);
     }
@@ -1768,11 +1770,11 @@ try {
           const words = vis.filter((el) => { const w = el.querySelector('.pglyph__word'); if (!w) return false; const r = w.getBoundingClientRect(); return r.width > 1 && r.height > 1 && ((w.textContent || '').trim().length > 1); }).length;
           return { sw: document.documentElement.scrollWidth, vw: innerWidth, bodyBg: getComputedStyle(document.body).backgroundColor, glyphs: all.length, visGlyphs: vis.length, visWords: words, h1: ((document.querySelector('h1') || {}).textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) };
         });
-        const file = `${OUT}/v430-phone-${slug}-${width}.png`;
+        const file = `${OUT}/v431-phone-${slug}-${width}.png`;
         await php.screenshot({ path: file });
         results.screenshots.push(file);
         const ok = info.sw <= info.vw + 1 && info.bodyBg === 'rgb(10, 5, 6)' && info.glyphs > 0 && info.visGlyphs > 0 && info.visWords === info.visGlyphs && info.h1.length > 2;
-        results.phone430.push({ route, width, file, ...info, ok });
+        results.phone431.push({ route, width, file, ...info, ok });
         if (!ok) { results.failures++; console.log(width === 390 ? 'PHONE 390' : 'PHONE 402', slug, JSON.stringify(info)); }
       }
     }
@@ -1789,7 +1791,7 @@ try {
       await gsp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
       await gsp.waitForTimeout(240);
       const colorBuf = await gsp.screenshot({ fullPage: true });
-      const file = `${OUT}/v430-greyscale-${slug}.png`;
+      const file = `${OUT}/v431-greyscale-${slug}.png`;
       await sharp(colorBuf).greyscale().png().toFile(file);
       const meta = await sharp(file).metadata();
       const stats = await sharp(file).stats();
@@ -1804,6 +1806,21 @@ try {
       if (!(ok && greyCrOk)) { results.failures++; console.log('GREYSCALE', slug, JSON.stringify({ file, meta: { width: meta.width, height: meta.height }, range, stdev: ch.stdev, grey, greyCR })); }
     }
     await gsctx.close();
+  }
+
+  // ---------- Site 4.3.1: phone readability, 390 px contrast audit on every heading, red label and secondary text ----------
+  {
+    console.log('CONTRAST 431 audit: 77 pages at 390 px, dark and light');
+    const c = await runContrastAudit({ browser, base: BASE, outDir: OUT, shotPrefix: 'v431', log: (m) => console.log(m) });
+    results.contrast431 = c;
+    results.phone431 = c.phone431;
+    for (const shot of c.phone431) results.screenshots.push(shot.file);
+    if (!c.ok) {
+      results.failures++;
+      console.log('CONTRAST 431', JSON.stringify({ fails: c.fails.slice(0, 12), headingColorBad: c.headingColorBad.slice(0, 6), headingFxBad: c.headingFxBad.slice(0, 4), largeRedFills: c.largeRedFills.slice(0, 4), phone: c.phone431.filter((x) => !x.ok) }));
+    } else {
+      console.log(`CONTRAST 431 ok: ${c.headings} headings, ${c.redLabels} red labels, ${c.secondary} secondary runs; lowest ${c.lowest.ratio}:1 ${c.lowest.theme} ${c.lowest.route} ${c.lowest.sel} "${c.lowest.text.slice(0, 28)}" (${c.lowest.color} on ${c.lowest.bg}); ${c.phone431.length} dark/light phone screenshots, ${c.shots} viewport shots`);
+    }
   }
 
   await browser.close();
@@ -1822,5 +1839,5 @@ const fontCls = results.mobile.fontSwap.map((f) => `${f.route} ${f.cls}`).join('
 const frameSummary = results.scrollPass.map((f) => `${f.route}@${f.width}: avg ${f.avg}ms p95 ${f.p95}ms max ${f.max}ms over25 ${f.over25}`).join('; ');
 const gameSummary = results.game.map((g) => `${g.route}@${g.width}: icon ${g.icon ? g.icon.w + 'x' + g.icon.h + ' alt "' + g.icon.alt + '"' : 'missing'} votes ${g.votes ? 'ok' : 'fail'} pics ${g.pictures && g.pictures.present ? g.pictures.frames.length : 'fail'} servers ${g.servers && g.servers.present ? g.servers.rows.length : 'fail'} taps ${g.small.length ? 'fail' : 'ok'} overflow ${g.scrollWidth > g.vw + 1 ? 'fail' : 'ok'}`).join('; ');
 const chartsSummary = results.charts.map((x) => `${x.route}@${x.width}: ${Object.entries(x.checks).filter(([, v]) => !v).map(([k]) => k).join(',') || 'ok'} rows ${x.shelves.map((s) => s.rows).join('/')}`).join('; ');
-console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; failures ${results.failures}`);
+console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; failures ${results.failures}`);
 if (results.failures) process.exit(1);
