@@ -33,9 +33,10 @@ const WORLD_ROUTES = WORLD.flatMap((k) => ['/' + k, '/de/' + k]);
 const ALL_ROUTES = [...PAGES.filter((p) => !p.noindex).map((p) => p.path), ...DE_PAGES.map((p) => p.path)];
 const WIDTHS = [390, 1280, 320];
 const HEIGHTS = { 390: 844, 1280: 900, 320: 720 };
-const OUT = 'screenshots/v370';
+const OUT = 'screenshots/v400';
 const SCROLL_BUDGET = { avg: 18, p95: 20 };
-const SCROLL_ROUTES = [['/', 390], ['/game', 390], ['/features', 390], ['/charts', 390], ['/pacts', 390], ['/', 1280]];
+const SCROLL_ROUTES = [['/', 390], ['/game', 390], ['/features', 390], ['/charts', 390], ['/pacts', 390], ['/tutorial', 390], ['/de/tutorial', 390], ['/', 1280]];
+const stripHtml = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
 
 async function waitForServer() {
   for (let i = 0; i < 100; i++) {
@@ -163,6 +164,203 @@ try {
       if (m.vw !== width) { results.failures++; console.log('VIEWPORT', width, route, 'innerWidth', m.vw); }
       if (m.cut.length) { results.failures++; results.textCut.push({ route, width, cut: m.cut }); console.log('TEXT CUT', width, route, JSON.stringify(m.cut)); }
     }
+  }
+
+  // ---------- Site 4.0.0: redirects, five-item nav, mobile sheet, overview grid, Next step row, tutorial stepper ----------
+  results.redirects = []; results.overview = []; results.mobileMenu = []; results.desktop = null; results.tutorial = [];
+  {
+    const moved = [
+      ['/first-minute', '/tutorial', '#step-2'], ['/de/first-minute', '/de/tutorial', '#step-2'],
+      ['/different', '/compare', ''], ['/de/different', '/de/compare', ''], ['/de/privacy', '/de/datenschutz', ''],
+      ['/first-minute.html', '/tutorial', '#step-2'], ['/de/different/', '/de/compare', ''], ['/de/privacy/', '/de/datenschutz', ''],
+    ];
+    for (const [from, toPath, hash] of moved) {
+      const res = await fetch(BASE + from, { redirect: 'manual' });
+      const loc = res.headers.get('location') || '';
+      let lu = null; try { lu = new URL(loc, BASE); } catch { /* noop */ }
+      const okr = res.status === 301 && !!lu && lu.pathname === toPath && (lu.hash || '') === hash;
+      results.redirects.push({ from, status: res.status, location: loc, ok: okr });
+      if (!okr) { results.failures++; console.log('REDIRECT', from, res.status, loc); }
+    }
+  }
+  for (const slug of ['tutorial', 'de-tutorial']) {
+    const r = await fetch(`${BASE}/assets/og/${slug}.webp`, { headers: { Accept: 'image/webp' } });
+    const buf = Buffer.from(await r.arrayBuffer());
+    const okg = r.status === 200 && /image\/webp/.test(r.headers.get('content-type') || '') && buf.length > 4000 && buf.subarray(0, 4).toString() === 'RIFF' && buf.subarray(8, 12).toString() === 'WEBP';
+    if (!okg) { results.failures++; console.log('OG FETCH', slug, r.status, buf.length); }
+  }
+  for (const [route, need] of [
+    ['/tutorial', ['Step 1 of 8', 'PULSE never sees your password.', 'PULSE cannot see your inventory, Robux, trades, private messages or password.', 'No Administrator', 'New here?']],
+    ['/de/tutorial', ['Schritt 1 von 8', 'PULSE sieht dein Passwort nie.', 'Kein Administrator', 'Beispieldaten']],
+  ]) {
+    const r = await fetch(BASE + route); const t = stripHtml(await r.text());
+    if (r.status !== 200 || !need.every((x) => t.includes(x))) { results.failures++; console.log('TUT TEXT', route, need.filter((x) => !t.includes(x)).join(' | ')); }
+  }
+  // Desktop header at 1280: five plain links plus the invite button, no menu toggle.
+  {
+    const dctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    const dp = await dctx.newPage();
+    await dp.goto(BASE + '/', { waitUntil: 'load' });
+    await dp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await dp.waitForTimeout(200);
+    const d = await dp.evaluate(() => {
+      const links = [...document.querySelectorAll('.nav-links a')].filter((a) => getComputedStyle(a).display !== 'none').map((a) => [a.textContent.trim(), a.getAttribute('href')]);
+      const cta = document.querySelector('.nav-cta .btn');
+      const ccr = cta ? cta.getBoundingClientRect() : null;
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('.site-header .nav');
+      return { links, cta: cta ? cta.textContent.replace(/\s+/g, ' ').trim() : '', ctaHref: cta ? cta.getAttribute('href') : '', ctaVisible: !!ccr && ccr.width > 0 && ccr.height >= 38, toggleHidden: !toggle || getComputedStyle(toggle).display === 'none', navOverflow: nav.scrollWidth > nav.clientWidth + 1 };
+    });
+    results.desktop = d;
+    const expNav = JSON.stringify([['Home', '/'], ['Tutorial', '/tutorial'], ['Features', '/features'], ['Safety', '/privacy'], ['Status', '/status']]);
+    if (JSON.stringify(d.links) !== expNav || !d.ctaVisible || !/Add to Discord/.test(d.cta) || d.ctaHref !== CONFIG.inviteUrl || !d.toggleHidden || d.navOverflow) { results.failures++; console.log('DESKTOP NAV', JSON.stringify(d)); }
+    await dp.screenshot({ path: `${OUT}/desktop-home-1280.png` });
+    results.screenshots.push(`${OUT}/desktop-home-1280.png`);
+    await dctx.close();
+  }
+  // Mobile: hero tutorial link, overview grid, Next step row, one clean menu sheet at 390 and 320.
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: HEIGHTS[width] });
+    for (const route of ['/', '/de/']) {
+      const de = route === '/de/';
+      await page.goto(BASE + route, { waitUntil: 'load' });
+      await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await page.waitForTimeout(200);
+      const hero = await page.evaluate(() => { const a = document.querySelector('[data-hero-tutorial]'); if (!a) return null; const r = a.getBoundingClientRect(); return { href: a.getAttribute('href'), text: a.textContent.replace(/\s+/g, ' ').trim(), w: Math.round(r.width), h: Math.round(r.height), inView: r.left >= -1 && r.right <= innerWidth + 1 }; });
+      if (!hero || hero.href !== (de ? '/de/tutorial' : '/tutorial') || !hero.text.includes(de ? 'Starte das Tutorial' : 'Start the tutorial') || hero.h < 47.5 || !hero.inView) { results.failures++; console.log('HERO TUTORIAL', width, route, JSON.stringify(hero)); }
+      const ov = await page.evaluate(() => {
+        const grid = document.querySelector('[data-overview] .overview-grid'); if (!grid) return null;
+        const cards = [...grid.querySelectorAll('.overview-card')];
+        const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+        const bad = cards.filter((c) => { const r = c.getBoundingClientRect(); return r.width < 1 || r.height < 44 || r.right > innerWidth + 1 || r.left < -1; });
+        return { cards: cards.length, cols, bad: bad.length, allLinks: cards.every((c) => c.getAttribute('href') && c.getAttribute('data-overview-key') && c.querySelector('.overview-card__glyph') && c.querySelector('.overview-card__body b') && c.querySelector('.overview-card__body small').textContent.trim()), tutorialFirst: cards[0] && cards[1] ? cards[1].getAttribute('href') : '' };
+      });
+      const expCards = de ? DE_PAGES.length : PAGES.filter((p) => !p.noindex).length;
+      results.overview.push({ width, route, ...(ov || {}) });
+      if (!ov || ov.cards !== expCards || ov.bad || !ov.allLinks || ov.tutorialFirst !== (de ? '/de/tutorial' : '/tutorial') || (width === 390 && ov.cols !== 2) || (width === 320 && ov.cols !== 1)) { results.failures++; console.log('OVERVIEW', width, route, JSON.stringify(ov)); }
+      const ns = await page.evaluate(() => { const row = document.querySelector('[data-next-step]'); if (!row) return null; const links = [...row.querySelectorAll('.next-step__card')]; return { n: links.length, small: links.filter((a) => { const r = a.getBoundingClientRect(); return r.height < 47.5 || r.width < 1 || r.right > innerWidth + 1; }).length, hrefs: links.map((a) => a.getAttribute('href')) }; });
+      if (!ns || ns.n !== 3 || ns.small || ns.hrefs.some((h) => de ? !h.startsWith('/de/') : h.startsWith('/de/'))) { results.failures++; console.log('NEXT STEP', width, route, JSON.stringify(ns)); }
+      if (width === 390) {
+        await page.click('.menu-toggle');
+        await page.waitForTimeout(240);
+        const menu = await page.evaluate(() => {
+          const nav = document.getElementById('mobile-nav');
+          const r = nav.getBoundingClientRect();
+          const plain = [...nav.querySelectorAll('a:not(.btn)')].filter((a) => !a.closest('.lang-switch')).map((a) => [a.textContent.trim(), a.getAttribute('href')]);
+          const small = [...nav.querySelectorAll('a, button')].filter((a) => { const b = a.getBoundingClientRect(); return b.width > 0 && b.height > 0 && (b.height < 47.5 || b.left < -1 || b.right > innerWidth + 1); }).length;
+          const langArrows = [...nav.querySelectorAll('.lang-switch a')].map((a) => getComputedStyle(a, '::after').content);
+          const invite = [...nav.querySelectorAll('a.btn')].map((a) => [a.textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]);
+          return { hidden: nav.hidden, top: Math.round(r.top), bottom: Math.round(r.bottom), vh: innerHeight, fits: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight + 1, overflow: nav.scrollWidth > nav.clientWidth + 1, plain, small, langArrows, invite };
+        });
+        const expPlain = de ? [['Start', '/de/'], ['Tutorial', '/de/tutorial'], ['Funktionen', '/de/features'], ['Sicherheit', '/de/datenschutz'], ['Status', '/de/status']] : [['Home', '/'], ['Tutorial', '/tutorial'], ['Features', '/features'], ['Safety', '/privacy'], ['Status', '/status']];
+        const menuOk = !menu.hidden && menu.fits && !menu.overflow && menu.small === 0 && JSON.stringify(menu.plain) === JSON.stringify(expPlain) && menu.langArrows.every((c) => c === 'none' || c === 'normal') && menu.invite.length === 1 && menu.invite[0][1] === CONFIG.inviteUrl && (de ? /zu Discord hinzufügen/i.test(menu.invite[0][0]) : /Add(?: PULSE)? to Discord/.test(menu.invite[0][0]));
+        results.mobileMenu.push({ route, ...menu, ok: menuOk });
+        if (!menuOk) { results.failures++; console.log('MOBILE MENU', route, JSON.stringify(menu)); }
+        await page.screenshot({ path: `${OUT}/menu-${de ? 'de-' : ''}home-390.png` });
+        results.screenshots.push(`${OUT}/menu-${de ? 'de-' : ''}home-390.png`);
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(150);
+        if (!(await page.evaluate(() => document.getElementById('mobile-nav').hidden))) { results.failures++; console.log('MOBILE MENU ESC', route); }
+      }
+    }
+  }
+  // Tutorial stepper at 390 and 320: one step at a time, progress line, Back/Next, focus, hash, arrows, deep links.
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: HEIGHTS[width] });
+    for (const [route, de] of [['/tutorial', false], ['/de/tutorial', true]]) {
+      const slug = route.replace(/^\//, '').replace(/\//g, '-');
+      await page.goto(BASE + route, { waitUntil: 'load' });
+      await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await page.waitForTimeout(250);
+      const readTut = () => page.evaluate(() => {
+        const root = document.querySelector('[data-tutorial]');
+        const steps = [...root.querySelectorAll('[data-tut-step]')];
+        const shown = steps.filter((s) => !s.hidden && s.getBoundingClientRect().height > 1);
+        const cur = shown[0];
+        const back = root.querySelector('[data-tut-back]'); const next = root.querySelector('[data-tut-next]');
+        const br = back.getBoundingClientRect(); const nr = next.getBoundingClientRect();
+        const art = cur ? cur.querySelector('.tut-step__art') : null;
+        const ar = art ? art.getBoundingClientRect() : null;
+        return {
+          shown: shown.length, id: cur ? cur.id : '', hash: location.hash,
+          count: root.querySelector('[data-tut-count]').textContent.trim(),
+          on: root.querySelectorAll('[data-tut-seg].is-on').length,
+          backDisabled: back.disabled, nextDisabled: next.disabled,
+          backLabel: back.textContent.trim(), nextLabel: next.textContent.trim(),
+          backBox: { w: Math.round(br.width), h: Math.round(br.height) }, nextBox: { w: Math.round(nr.width), h: Math.round(nr.height) },
+          artExample: !!(art && art.querySelector('.example-tag')), artFits: !!ar && ar.width > 10 && ar.height > 10 && ar.right <= innerWidth + 1,
+          sw: document.documentElement.scrollWidth, iw: innerWidth, focusHeading: !!(cur && document.activeElement === cur.querySelector('h2')),
+          ctrlHidden: root.querySelector('[data-tut-controls]').hidden,
+        };
+      });
+      const word = de ? 'Schritt' : 'Step'; const von = de ? 'von' : 'of';
+      const b = await readTut();
+      const ok1 = b.shown === 1 && b.id === 'step-1' && b.count === `${word} 1 ${von} 8` && b.on === 1 && b.backDisabled && !b.nextDisabled && b.artExample && b.artFits && b.backBox.h >= 47.5 && b.nextBox.h >= 47.5 && b.sw <= b.iw + 1 && !b.ctrlHidden;
+      results.tutorial.push({ width, route, step1: b, ok: ok1 });
+      if (!ok1) { results.failures++; console.log('TUT STEP 1', width, route, JSON.stringify(b)); }
+      for (let n = 2; n <= 8; n++) {
+        await page.click('[data-tut-next]');
+        await page.waitForTimeout(130);
+        const s = await readTut();
+        const okN = s.shown === 1 && s.id === `step-${n}` && s.hash === `#step-${n}` && s.on === n && s.count === `${word} ${n} ${von} 8` && s.focusHeading && s.artExample && s.artFits && s.sw <= s.iw + 1 && (n === 8 ? s.nextDisabled && !s.backDisabled : !s.nextDisabled && !s.backDisabled);
+        if (!okN) { results.failures++; console.log('TUT NEXT', width, route, n, JSON.stringify(s)); }
+        if (n === 6) {
+          const cards = await page.evaluate(() => [...document.querySelectorAll('#step-6 .tut-mini')].filter((c) => c.getBoundingClientRect().height > 1).map((c) => c.textContent.replace(/\s+/g, ' ').trim()));
+          const expLabel = de ? 'Beispieldaten · kein echtes Konto' : 'Example data · not a real account';
+          results.tutorial.push({ width, route, step6Cards: cards.length, labelsOk: cards.every((c) => c.includes(expLabel)) });
+          if (cards.length !== 5 || cards.some((c) => !c.includes(expLabel))) { results.failures++; console.log('TUT EXAMPLE CARDS', width, route, JSON.stringify(cards)); }
+        }
+      }
+      await page.click('[data-tut-back]');
+      await page.waitForTimeout(110);
+      const b7 = await readTut();
+      if (!(b7.id === 'step-7' && b7.hash === '#step-7' && !b7.nextDisabled)) { results.failures++; console.log('TUT BACK', width, route, JSON.stringify(b7)); }
+      await page.focus('[data-tut-next]');
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(110);
+      const k8 = await readTut();
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForTimeout(110);
+      const k7 = await readTut();
+      if (!(k8.id === 'step-8' && k7.id === 'step-7')) { results.failures++; console.log('TUT KEYS', width, route, k8.id, k7.id); }
+      await page.goto(BASE + route + (de ? '#step-5' : '#step-3'), { waitUntil: 'load' });
+      await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await page.waitForTimeout(220);
+      const dl = await readTut();
+      const expN = de ? 5 : 3;
+      if (!(dl.shown === 1 && dl.id === `step-${expN}` && dl.count === `${word} ${expN} ${von} 8` && dl.on === expN)) { results.failures++; console.log('TUT DEEPLINK', width, route, JSON.stringify(dl)); }
+      const beforeTap = dl.id;
+      const shellBox = await page.locator('.tut-shell').boundingBox();
+      if (shellBox) {
+        await page.touchscreen.tap(shellBox.x + shellBox.width / 2, shellBox.y + 40);
+        await page.waitForTimeout(120);
+        const afterTap = await readTut();
+        if (afterTap.id !== beforeTap) { results.failures++; console.log('TUT TAP CHANGED', width, route, afterTap.id); }
+      }
+      await page.goto(BASE + route, { waitUntil: 'load' });
+      await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await page.waitForTimeout(200);
+      await page.screenshot({ path: `${OUT}/${slug}-${width}.png` });
+      results.screenshots.push(`${OUT}/${slug}-${width}.png`);
+      await page.goto(BASE + route + '#step-6', { waitUntil: 'load' });
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: `${OUT}/${slug}-step6-${width}.png` });
+      results.screenshots.push(`${OUT}/${slug}-step6-${width}.png`);
+    }
+  }
+  // No-JavaScript fallback: all eight steps readable and the buttons stay hidden.
+  {
+    const nctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+    const np = await nctx.newPage();
+    await np.goto(BASE + '/tutorial', { waitUntil: 'load' });
+    const steps = await np.locator('[data-tut-step]').count();
+    let visible = 0; for (let i = 1; i <= 8; i++) if (await np.locator(`#step-${i}`).isVisible()) visible++;
+    const ctrlHidden = !(await np.locator('[data-tut-controls]').isVisible());
+    const nsText = (await np.locator('.tut-noscript').allTextContents()).join(' ');
+    if (!(steps === 8 && visible === 8 && ctrlHidden && nsText.includes('All eight steps are shown below'))) { results.failures++; console.log('TUT NOJS', JSON.stringify({ steps, visible, ctrlHidden, nsText })); }
+    await np.screenshot({ path: `${OUT}/tutorial-nojs-390.png` });
+    results.screenshots.push(`${OUT}/tutorial-nojs-390.png`);
+    await nctx.close();
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -530,7 +728,7 @@ try {
   }
 
   // Main pages in both languages at 390 px for the v3.7.0 visual review.
-  const MAIN_SHOTS = [['/', 'home'], ['/features', 'features'], ['/commands', 'commands'], ['/game', 'game'], ['/charts', 'charts'], ['/pacts', 'pacts'], ['/hub', 'hub'], ['/profile', 'profile'], ['/glass', 'glass'], ['/de/', 'de-home'], ['/de/features', 'de-features'], ['/de/commands', 'de-commands'], ['/de/game', 'de-game'], ['/de/charts', 'de-charts'], ['/de/pacts', 'de-pacts'], ['/de/hub', 'de-hub'], ['/de/profile', 'de-profile'], ['/de/glass', 'de-glass']];
+  const MAIN_SHOTS = [['/', 'home'], ['/tutorial', 'tutorial'], ['/de/tutorial', 'de-tutorial'], ['/features', 'features'], ['/setup', 'setup'], ['/commands', 'commands'], ['/game', 'game'], ['/charts', 'charts'], ['/pacts', 'pacts'], ['/compare', 'compare'], ['/status', 'status'], ['/hub', 'hub'], ['/profile', 'profile'], ['/glass', 'glass'], ['/de/', 'de-home'], ['/de/features', 'de-features'], ['/de/setup', 'de-setup'], ['/de/commands', 'de-commands'], ['/de/game', 'de-game'], ['/de/charts', 'de-charts'], ['/de/pacts', 'de-pacts'], ['/de/compare', 'de-compare'], ['/de/status', 'de-status'], ['/de/hub', 'de-hub'], ['/de/profile', 'de-profile'], ['/de/glass', 'de-glass']];
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [route, slug] of MAIN_SHOTS) {
     await page.goto(BASE + route, { waitUntil: 'load' });
@@ -629,7 +827,7 @@ try {
     });
     const frameRow = { width, mode: frames.live ? 'live' : 'still-fallback', ...frames };
     results.mobile.frames.push(frameRow);
-    if (frames.heroWords !== 8 || !/heroWord/.test(frames.heroAnim || '')) { results.failures++; console.log('HERO MOTION', width, JSON.stringify({ words: frames.heroWords, anim: frames.heroAnim })); }
+    if (frames.heroWords !== 6 || !/heroWord/.test(frames.heroAnim || '')) { results.failures++; console.log('HERO MOTION', width, JSON.stringify({ words: frames.heroWords, anim: frames.heroAnim })); }
     if (frames.live) {
       if (!(frames.canvasDisplay !== 'none' && frames.canvasCssW > 0 && frames.canvasCssH > 0 && frames.maxFrame <= 50 && frames.over50 === 0 && frames.beatBefore !== frames.beatAfter)) {
         results.failures++; console.log('LIVE BACKGROUND', width, JSON.stringify(frameRow));
@@ -654,7 +852,7 @@ try {
     results.mobile.heroButtons[results.mobile.heroButtons.length - 1].hubTap = tap;
   }
 
-  // Delayed font guard: hold both WOFF2 files for 900 ms on the five routes that shifted before.
+      // Delayed font guard: hold both WOFF2 files for 900 ms on the routes that shifted before.
     // Scroll pass: frame intervals while the page scrolls, with a simple 60 fps budget.
     // 390 px runs on the phone context (DPR 2, touch); 1280 px runs on a desktop context at DPR 1.
     let deskCtx = null;

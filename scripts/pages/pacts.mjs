@@ -1,7 +1,7 @@
 /* PULSE site 3.7.0 — /pacts and /de/pacts: the play pact, a two-person card that shares flags only.
    Fixed example data, labelled on its face. No images, no scripts, no live connection. */
 import { PAGES, DE_PAGES, SITE_VERSION, CONFIG } from '../data.mjs';
-import { layout, pageHero, crumbs, ctaSection, esc, linkArrow, trustNote, EN_CHROME, DE_CHROME } from '../ui.mjs';
+import { layout, pageHero, crumbs, ctaSection, esc, linkArrow, trustNote, EN_CHROME, DE_CHROME, tutorialLinks } from '../ui.mjs';
 
 const metaFor = (de) => (de ? DE_PAGES.find((p) => p.key === 'pacts') : PAGES.find((p) => p.slug === 'pacts'));
 const chromeFor = (de) => (de ? DE_CHROME : EN_CHROME);
@@ -93,6 +93,12 @@ ${pageHero({
     extra: `<div class="tag-row"><span class="example-tag">${esc(t.example)}</span><span class="tag tag--ghost">${de ? 'Nur Flags' : 'Flags only'}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace('v', '')}</span></div>${trustNote(lang)}`,
   })}
 
+<section class="section section--tight" aria-labelledby="pact-steps-title">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">${de ? 'Neu hier?' : 'New here?'}</span><h2 id="pact-steps-title">${de ? 'Spielpakt in 60 Sekunden: Schritt 7 im Tutorial.' : 'Play pact in 60 seconds: step 7 of the tutorial.'}</h2></div>
+    ${tutorialLinks(lang, [2, 3, 7, 8])}
+  </div>
+</section>
 <section class="section section--tight pacts-section" id="what" aria-labelledby="what-title">
   <div class="wrap">
     <div class="section-head">

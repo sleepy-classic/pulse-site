@@ -46,6 +46,12 @@
     ' float paraMid=fbm(vec2(p.x*2.6+uTime*0.010+uScroll*0.35,p.y*4.2-uScroll*2.4));',
     ' col+=vec3(0.105,0.030,0.015)*smoothstep(0.50,0.96,paraFar)*(0.42+0.28*uScroll+0.20*uBeat);',
     ' col+=vec3(0.080,0.022,0.032)*smoothstep(0.56,0.98,paraMid)*(0.30+0.24*uScroll+0.16*uBeat);',
+    // Site 4.0.0: slower drifting colour fields (rose and teal) and a soft caustic shimmer on top.
+    ' float drift=fbm(vec2(p.x*0.85-uTime*0.005+3.1,p.y*1.15+uTime*0.004));',
+    ' col+=mix(vec3(0.055,0.022,0.075),vec3(0.012,0.060,0.070),p.x)*smoothstep(0.42,0.92,drift)*(0.30+0.15*uScroll);',
+    ' float caust=fbm(vec2(p.x*4.6+uTime*0.020,p.y*5.4-uTime*0.013));',
+    ' float shimmer=pow(smoothstep(0.60,0.99,caust),2.0);',
+    ' col+=vec3(0.22,0.090,0.065)*shimmer*(0.09+0.09*uBeat)*(0.6+0.4*uScroll);',
     ' float beam=exp(-pow((p.x-0.5+0.26*sin(uTime*0.055+uScroll*2.2)+0.08*sin(uTime*0.021))*2.1,2.0));',
     ' col+=vec3(0.34,0.080,0.040)*beam*(0.08+0.07*uBeat)*(0.55+0.45*uScroll);',
     ' vec2 dp=vec2(p.x*3.1-uScroll*0.9-uTime*0.008,p.y*2.3-uScroll*1.7);',

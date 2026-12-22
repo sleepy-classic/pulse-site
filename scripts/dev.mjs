@@ -5,7 +5,7 @@ import { readFile, stat, mkdir, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { join, normalize, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES, DE_PAGES } from './data.mjs';
+import { PAGES, DE_PAGES, REDIRECTS } from './data.mjs';
 import { ogHtml, profileShareHtml } from './og.mjs';
 import { gCardPulse, gCardTimeline, gCardHeatmap, gCardRecords, gCardRadar } from './cards.mjs';
 import { gCardProfileHero } from './cards2.mjs';
@@ -61,6 +61,17 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     let pathname = decodeURIComponent(url.pathname);
     if (pathname.includes('\0')) throw new Error('bad path');
+
+    /* Moved URLs from site 4.0.0: same 301 answers as the production Worker. */
+    let cleanPath = pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+    const moved = REDIRECTS.find((r) => r.from === cleanPath || r.fromDe === cleanPath);
+    if (moved) {
+      const to = moved.fromDe && moved.fromDe === cleanPath ? moved.toDe : moved.to;
+      const [toPath, hash] = to.split('#');
+      res.writeHead(301, { Location: toPath + (url.search || '') + (hash ? '#' + hash : ''), 'Cache-Control': 'no-store' });
+      res.end();
+      return;
+    }
 
     /* Dev-only: OG share card render + save */
     /* Dev-only: save an audit screenshot into shots/ (name limited to safe characters) */

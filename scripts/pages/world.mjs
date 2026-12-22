@@ -2,7 +2,7 @@
    All copy is plain English and German. Every mock is real HTML/CSS with fixed example data, labelled on its face.
    No images of text, no external assets, no buttons inside a mock except real links to site pages. */
 import { PAGES, DE_PAGES, COMMANDS, SITE_VERSION } from '../data.mjs';
-import { layout, pageHero, crumbs, ctaSection, esc, linkArrow, trustNote, honestyLine, EN_CHROME, DE_CHROME } from '../ui.mjs';
+import { layout, pageHero, crumbs, ctaSection, esc, linkArrow, trustNote, honestyLine, EN_CHROME, DE_CHROME, tutorialLinks } from '../ui.mjs';
 
 const metaFor = (key, de) => (de ? DE_PAGES.find((p) => p.key === key) : PAGES.find((p) => p.slug === key));
 const chromeFor = (de) => (de ? DE_CHROME : EN_CHROME);
@@ -67,6 +67,12 @@ ${worldHero(lang, 'hub', {
     tag: de ? 'Startkarte' : 'Start card',
   })}
 
+<section class="section section--tight" aria-labelledby="hub-steps-title">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">${de ? 'Neu hier?' : 'New here?'}</span><h2 id="hub-steps-title">${de ? 'Der HUB ist Schritt 3 im Tutorial.' : 'The HUB is step 3 of the tutorial.'}</h2></div>
+    ${tutorialLinks(lang, [2, 3, 4, 6])}
+  </div>
+</section>
 <section class="section section--tight world-section" id="hub-card" aria-labelledby="hub-card-title">
   <div class="wrap">
     <div class="section-head section-head--split">
@@ -720,6 +726,7 @@ export function gamePage(lang = 'en') {
       <p class="small muted">${de ? 'Jeder Wert auf dieser Seite ist Beispieldaten. Die Website hat keine Live-Spielerdaten und keinen Speicher.' : 'Every value on this page is example data. The site has no live player data and no store.'}</p>
       <div class="btn-row game-jump-row"><a class="btn btn--primary btn--lg game-jump" href="${jumpUrl}" target="_blank" rel="noopener">${de ? 'Jump in' : 'Jump in'} <span class="arr" aria-hidden="true">↗</span></a></div>
       ${trustNote(lang)}
+      <div class="page-hero__pulse" aria-hidden="true"><span></span></div>
     </div>
   </div>
 </section>
@@ -1007,6 +1014,7 @@ export function chartsPage(lang = 'en') {
     <div class="tag-row"><span class="example-tag">${esc(labels.example)}</span><span class="tag tag--ghost">${de ? 'Global, nicht persönlich' : 'Global, not personal'}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace("v", "")}</span></div>
     <div class="btn-row charts-actions"><a class="btn btn--primary btn--lg" href="${base}/game">${de ? 'Zur Spielseite' : 'Open the game page'} <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--ghost btn--lg" href="${base}/commands#cmd-charts">${de ? 'Befehl /charts ansehen' : 'Open the /charts command'} <span class="arr" aria-hidden="true">→</span></a></div>
     ${trustNote(lang)}
+    <div class="page-hero__pulse" aria-hidden="true"><span></span></div>
   </div>
 </section>
 

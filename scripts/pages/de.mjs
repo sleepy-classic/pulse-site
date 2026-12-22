@@ -1,5 +1,5 @@
 import { CONFIG, DE_PAGES, COMMANDS, PLANNED_COMMANDS, FAQ_DE, ACHIEVEMENTS, SCORE_BANDS, BOT_FACTS, SITE_VERSION } from '../data.mjs';
-import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, pixelSvg, DE_CHROME, heroStill, germanBlock, beatToggle } from '../ui.mjs';
+import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, pixelSvg, DE_CHROME, heroStill, germanBlock, beatToggle, tutorialLinks } from '../ui.mjs';
 import { cardStack, gCardRecords, gCardAchievements, gCardGoals, gCardStreak } from '../cards.mjs';
 import { gCardTrend, gCardThreeNumbers } from '../cards3.mjs';
 import { flapBoard, isoSvg, bars7 } from './home.mjs';
@@ -251,8 +251,8 @@ ${germanBlock('de')}
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Live in 2.1.0</span></div>
         <h3>Neu hier? Sieh zuerst den Unterschied.</h3>
         <p>Wie PULSE sich von Spielstatistik-, Verifizierungs- und Serverstatistik-Bots unterscheidet, und wie deine erste Minute aussieht: eine Begrüßung, zwei Knöpfe, eine echte Karte. Beide Seiten gibt es auf Deutsch und Englisch.</p>
-        <a class="feature-tile__link" href="/de/different">Wie PULSE anders ist <span class="arr" aria-hidden="true">→</span></a>
-        <a class="feature-tile__link" href="/de/first-minute">Deine erste Minute <span class="arr" aria-hidden="true">→</span></a>
+        <a class="feature-tile__link" href="/de/compare">Wie PULSE anders ist <span class="arr" aria-hidden="true">→</span></a>
+        <a class="feature-tile__link" href="/de/tutorial#step-2">Deine erste Minute im Tutorial <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow" id="glass-demo">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">◈</span><span class="tag">Website v3.1</span></div>
@@ -488,6 +488,12 @@ ${pageHero({
     crumbs: crumbs([['Start', '/de/'], ['Funktionen', '/de/features']]),
     extra: `<div class="page-hero__actions">${inviteButton('PULSE zu deinem Server hinzufügen', 'btn btn--primary')}${linkArrow('/de/commands', `Alle ${BOT_FACTS.commands} Befehle durchsuchen`)}</div>${trustNote('de')}<div class="tag-row"><span class="tag">Live-Version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} Befehle</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen</span><span class="tag tag--ghost">${BOT_FACTS.tests} Tests</span><span class="tag tag--ghost">Pulse Glass 2</span></div>`,
   })}
+<section class="section section--tight" aria-labelledby="de-steps-title">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Neu hier?</span><h2 id="de-steps-title">Springe zu dem Tutorial-Schritt, der passt.</h2></div>
+    ${tutorialLinks('de')}
+  </div>
+</section>
 <section class="section section--tight" id="neu-28" aria-labelledby="neu-28-title">
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">Live seit 2.28.0</span><h2 id="neu-28-title">Spielpakt: eine Karte für zwei Personen, nur Flags.</h2></div>

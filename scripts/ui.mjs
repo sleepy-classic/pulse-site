@@ -1,4 +1,4 @@
-import { CONFIG, SITE_URL, PAGES, DE_PAGES, FOOTER_GROUPS, SITE_VERSION, DE_TRANSLATED_KEYS } from './data.mjs';
+import { CONFIG, SITE_URL, PAGES, DE_PAGES, FOOTER_GROUPS, SITE_VERSION, DE_TRANSLATED_KEYS, NAV_LINKS } from './data.mjs';
 
 /* German pages that exist. The header switch, footer link and hreflang tags follow this set. */
 export const DE_TRANSLATED = new Set(DE_TRANSLATED_KEYS);
@@ -86,6 +86,21 @@ export function chip(text, label = 'Copy', opts = {}) {
   return `<span class="copy-wrap"><code class="cmd-chip">${esc(text)}</code><button type="button" class="copy-btn" data-copy="${att(text)}" data-label="${att(label)}" data-copied="${att(copied)}" data-failed="${att(failed)}">${esc(label)}</button></span>`;
 }
 
+/* Deep links from feature, setup, hub and pact pages to the right tutorial step. */
+const TUT_STEP_LABELS = {
+  en: { 2: 'Add PULSE', 3: 'Open /hub', 4: 'Count your play', 5: 'Pick games', 6: 'Read your cards', 7: 'Play a pact', 8: 'Alerts and recap' },
+  de: { 2: 'PULSE hinzufügen', 3: '/hub öffnen', 4: 'Spielzeit zählen', 5: 'Spiele wählen', 6: 'Karten lesen', 7: 'Pakt spielen', 8: 'Alarme und Rückblick' },
+};
+export function tutorialLinks(lang = 'en', ids = [2, 3, 4, 6, 7, 8]) {
+  const de = lang === 'de';
+  const base = de ? '/de/tutorial' : '/tutorial';
+  const labels = TUT_STEP_LABELS[de ? 'de' : 'en'];
+  return `<div class="tut-deeplinks glass" data-tutorial-links>
+  <span class="eyebrow">${de ? 'Tutorial-Schritte' : 'Tutorial steps'}</span>
+  <div class="tut-deeplinks__row">${ids.map((id) => `<a class="tut-deeplink" href="${base}#step-${id}"><span class="tut-deeplink__n" aria-hidden="true">${id}</span>${esc(labels[id])} <span class="arr" aria-hidden="true">→</span></a>`).join('')}</div>
+</div>`;
+}
+
 export function chips(items, label = 'Copy', opts = {}) {
   return `<div class="chip-row">${items.map((t) => chip(t, label, opts)).join('')}</div>`;
 }
@@ -113,17 +128,23 @@ export function refractDefs() { return ''; }
 export function particles() { return ''; }
 export function phoneDock() { return ''; }
 
+/* Footer groups: three short headings, one line each, a few plain links. */
+const FOOTER_GROUPS_DE = [
+  { title: 'Nutzen', line: 'Starten, lesen und spielen.', links: [['Tutorial', '/tutorial'], ['Funktionen', '/features'], ['Befehle', '/commands'], ['Hub', '/hub'], ['Spielpakt', '/pacts']] },
+  { title: 'Vertrauen', line: 'Nur Lesen, privat, klar.', links: [['Sicherheit & Datenschutz', '/privacy'], ['AGB', '/terms'], ['Barrierefreiheit', '/accessibility'], ['Was PULSE nie tut', '/what-pulse-never-does'], ['Impressum', '/imprint']] },
+  { title: 'Über', line: 'Wer PULSE baut und was neu ist.', links: [['Über PULSE', '/about'], ['Status', '/status'], ['Änderungsprotokoll', '/changelog'], ['FAQ', '/faq'], ['GitHub', CONFIG.githubRepo]] },
+];
+
 export const EN_CHROME = {
   skip: 'Skip to main content',
   menu: 'Menu',
-  inviteShort: 'Add PULSE',
+  inviteShort: 'Add to Discord',
   inviteCta: 'Add PULSE to Discord',
-  primaryNav: [
-    ['hub', 'Hub'], ['portal', 'Portal'], ['friends', 'Friends'], ['quests', 'Quests'],
-    ['passport', 'Passport'], ['search', 'Search'], ['creator', 'Creator'], ['game', 'Game'], ['charts', 'Charts'],
-  ],
+  primaryNav: NAV_LINKS.map((n) => [n.key, n.en]),
   footerBlurb: 'Read-only Roblox tracking for Discord, built like a living heartbeat. Your own numbers only. No password. No game actions. No emoji.',
   footerGroups: FOOTER_GROUPS,
+  footerTutorial: ['New here? Start the tutorial', 'Eight steps to your open HUB.'],
+  nextLabel: 'Next step',
   footerNote: 'No trackers. No external fonts. Example data is labelled.',
   footerCopy: `© 2026 PULSE · ${SITE_VERSION} · Built by sleepy-classic.`,
   langLabel: 'Language',
@@ -137,18 +158,13 @@ export const EN_CHROME = {
 export const DE_CHROME = {
   skip: 'Zum Hauptinhalt springen',
   menu: 'Menü',
-  inviteShort: 'PULSE hinzufügen',
+  inviteShort: 'Zu Discord hinzufügen',
   inviteCta: 'PULSE zu Discord hinzufügen',
-  primaryNav: [
-    ['hub', 'Hub'], ['portal', 'Portal'], ['friends', 'Freunde'], ['quests', 'Quests'],
-    ['passport', 'Passport'], ['search', 'Suche'], ['creator', 'Creator'], ['game', 'Spiel'], ['charts', 'Charts'],
-  ],
+  primaryNav: NAV_LINKS.map((n) => [n.key, n.de]),
   footerBlurb: 'Nur-Lese-Roblox-Tracker für Discord, gebaut wie ein lebendiger Herzschlag. Nur deine eigenen Zahlen. Kein Passwort. Keine Spielaktionen. Keine Emoji.',
-  footerGroups: [
-    { title: 'Produkt', links: [['Hub', '/hub'], ['Portal', '/portal'], ['Freunde', '/friends'], ['Quests', '/quests'], ['Passport', '/passport'], ['Suche', '/search'], ['Creator', '/creator'], ['Spiel', '/game'], ['Charts', '/charts'], ['Spielpakt', '/pacts'], ['Funktionen', '/features'], ['Befehle', '/commands'], ['Deine erste Minute', '/first-minute'], ['Glas- und Tiefen-Demo', '/glass'], ['Profil', '/profile'], ['Profilkarte', '/profile-card'], ['Freunde und Boards', '/boards'], ['Verlauf', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
-    { title: 'Vertrauen', links: [['Wie PULSE anders ist', '/different'], ['Datenschutz', '/privacy'], ['Was du teilst', '/what-you-share'], ['Teilen-Bilder', '/share-cards'], ['Meine Daten', '/my-data'], ['Nur-Lese-Versprechen', '/privacy#promise'], ['Was PULSE nie tut', '/what-pulse-never-does'], ['Impressum', '/imprint'], ['AGB', '/terms'], ['Barrierefreiheit', '/accessibility'], ['Vergleich', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
-    { title: 'Mehr', links: [['Einrichtung', '/setup'], ['Listung', '/listing'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['Über PULSE', '/about'], ['GitHub', CONFIG.githubRepo]] },
-  ],
+  footerGroups: FOOTER_GROUPS_DE,
+  footerTutorial: ['Neu hier? Starte das Tutorial', 'Acht Schritte bis zu deinem offenen HUB.'],
+  nextLabel: 'Nächster Schritt',
   footerNote: 'Keine Tracker. Keine externen Schriften. Beispieldaten sind gekennzeichnet.',
   footerCopy: `© 2026 PULSE · ${SITE_VERSION} · Gebaut von sleepy-classic.`,
   langLabel: 'Sprache',
@@ -158,6 +174,39 @@ export const DE_CHROME = {
   beatOn: 'Takt an',
   beatOff: 'Takt aus',
 };
+
+/* Every page ends with two or three links to the next useful page. One ring, both languages. */
+const NEXT_RING = ['index', 'tutorial', 'setup', 'hub', 'pacts', 'features', 'commands', 'game', 'charts', 'discover', 'playground', 'score', 'profile', 'profile-card', 'boards', 'what-you-share', 'share-cards', 'my-data', 'history', 'friends', 'quests', 'passport', 'search', 'creator', 'portal', 'privacy', 'terms', 'accessibility', 'what-pulse-never-does', 'imprint', 'compare', 'about', 'status', 'roadmap', 'changelog', 'faq', 'commands-demo', 'glass'];
+const NEXT_ORDER = ['features', 'tutorial', 'setup', 'hub', 'pacts', 'game', 'commands', 'status'];
+export function nextSteps(activeKey, lang = 'en') {
+  const de = lang === 'de';
+  let start = NEXT_RING.indexOf(activeKey);
+  if (start < 0) start = NEXT_ORDER.indexOf(activeKey);
+  if (start < 0) start = -1;
+  const out = [];
+  const seen = new Set([activeKey]);
+  for (let i = 1; i <= NEXT_RING.length && out.length < 3; i++) {
+    const key = NEXT_RING[(start + i + NEXT_RING.length) % NEXT_RING.length];
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (de && !DE_TRANSLATED.has(key)) continue;
+    const meta = de ? DE_PAGES.find((p) => p.key === key) : PAGES.find((p) => p.slug === key);
+    if (!meta) continue;
+    out.push([routeFor(key, lang), meta.short]);
+  }
+  return out;
+}
+export function nextStepRow(activeKey, lang = 'en') {
+  const de = lang === 'de';
+  const items = nextSteps(activeKey, lang);
+  if (!items.length) return '';
+  return `<nav class="next-step" aria-label="${de ? 'Nächster Schritt' : 'Next step'}" data-next-step>
+  <div class="wrap next-step__inner">
+    <span class="next-step__label">${de ? 'Nächster Schritt' : 'Next step'}</span>
+    <div class="next-step__links">${items.map(([href, label], i) => `<a class="next-step__card" href="${href}"><span class="next-step__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span>${esc(label)}</span><span class="arr" aria-hidden="true">→</span></a>`).join('')}</div>
+  </div>
+</nav>`;
+}
 
 export function head(meta, { lang = 'en', ogSlug = meta.slug, titleOverride, descOverride } = {}) {
   const pageLang = meta.lang || lang;
@@ -225,8 +274,9 @@ export function brand(lang = 'en') {
 
 export function header(activeKey, { lang = 'en', chrome = EN_CHROME } = {}) {
   const linkFor = (key) => (lang === 'de' ? routeFor(key, 'de') : routeFor(key, 'en'));
-  const links = chrome.primaryNav.map(([key, label]) => `<a href="${linkFor(key)}"${key === activeKey ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
-  const mobileLinks = chrome.primaryNav.map(([key, label]) => `<a href="${linkFor(key)}"${key === activeKey ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
+  const navActive = activeKey === 'privacy' ? 'privacy' : activeKey;
+  const links = chrome.primaryNav.map(([key, label]) => `<a href="${linkFor(key)}"${key === navActive ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
+  const mobileLinks = chrome.primaryNav.map(([key, label]) => `<a href="${linkFor(key)}"${key === navActive ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
   const enHref = routeFor(activeKey, 'en');
   const deHref = DE_TRANSLATED.has(activeKey) ? routeFor(activeKey, 'de') : '/de/';
   const langSwitch = `<div class="lang-switch" role="group" aria-label="${att(chrome.langLabel || 'Language')}">
@@ -252,32 +302,41 @@ export function header(activeKey, { lang = 'en', chrome = EN_CHROME } = {}) {
 }
 
 export function footer({ lang = 'en', chrome = EN_CHROME, activeKey = 'index' } = {}) {
-  const groups = chrome.footerGroups.map((g) => `<div class="footer-col"><h3>${esc(g.title)}</h3><ul>${g.links.map(([label, href]) => {
+  const de = lang === 'de';
+  const groups = chrome.footerGroups.map((g) => `<div class="footer-col"><h3>${esc(g.title)}</h3><p class="footer-col__line">${esc(g.line)}</p><ul>${g.links.map(([label, href]) => {
     const external = href.startsWith('http');
     let realHref = href;
     if (!external) {
       const [pathPart, hashPart] = href.split('#');
       const key = pathPart.replace(/^\//, '').replace(/\.html$/, '') || 'index';
-      realHref = routeFor(key, lang) + (hashPart ? '#' + hashPart : '');
+      if (de && key === 'terms') realHref = '/de/agb';
+      else if (de && key === 'privacy') realHref = '/de/datenschutz';
+      else if (de && key === 'imprint') realHref = '/de/impressum';
+      else if (de && key === 'about') realHref = '/de/about';
+      else if (de && key === 'changelog') realHref = '/de/changelog';
+      else if (de && key === 'faq') realHref = '/de/faq';
+      else realHref = routeFor(key, lang) + (hashPart ? '#' + hashPart : '');
     }
     return `<li><a href="${realHref}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}${external ? ' ↗' : ''}</a></li>`;
   }).join('')}</ul></div>`).join('');
-  const otherHref = lang === 'de' ? routeFor(activeKey, 'en') : (DE_TRANSLATED.has(activeKey) ? routeFor(activeKey, 'de') : '/de/');
+  const otherHref = de ? routeFor(activeKey, 'en') : (DE_TRANSLATED.has(activeKey) ? routeFor(activeKey, 'de') : '/de/');
   const beat = beatToggle(lang, 'beat-toggle--footer');
+  const tut = chrome.footerTutorial || EN_CHROME.footerTutorial;
   return `<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
         ${brand(lang)}
         <p>${esc(chrome.footerBlurb)}</p>
-        <div class="tag-row"><span class="tag">${lang === 'de' ? 'Nur Lesen' : 'Read-only'}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace(/^v/, '').replace(/\.\d+$/, '')}</span></div>
+        <a class="footer-tutorial glass" href="${de ? '/de/tutorial' : '/tutorial'}" data-footer-tutorial><span class="footer-tutorial__mark" aria-hidden="true">▸</span><span><b>${esc(tut[0])}</b><small>${esc(tut[1])}</small></span></a>
+        <div class="tag-row"><span class="tag">${de ? 'Nur Lesen' : 'Read-only'}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace(/^v/, '')}</span></div>
         <div class="footer-beat"><span class="footer-beat__label">${esc(chrome.beatLabel)}</span>${beat}</div>
       </div>
       ${groups}
     </div>
     <div class="footer-bottom">
       <p>${esc(chrome.footerCopy)} ${esc(chrome.footerNote)}</p>
-      <p>${esc(chrome.langSelf)} · <a href="${otherHref}" hreflang="${lang === 'de' ? 'en' : 'de'}" lang="${lang === 'de' ? 'en' : 'de'}">${esc(chrome.langOther)}</a></p>
+      <p>${esc(chrome.langSelf)} · <a href="${otherHref}" hreflang="${de ? 'en' : 'de'}" lang="${de ? 'en' : 'de'}">${esc(chrome.langOther)}</a></p>
     </div>
   </div>
 </footer>`;
@@ -293,6 +352,7 @@ export function layout(meta, { body, lang = 'en', activeKey = meta.key || meta.s
 ${header(activeKey, { lang, chrome: pageChrome })}
 <main id="main">
 ${body}
+${nextStepRow(activeKey, lang)}
 </main>
 ${footer({ lang, chrome: pageChrome, activeKey })}
 ${scripts.map((s) => `<script src="/assets/js/${s}" defer></script>`).join('\n')}

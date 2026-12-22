@@ -10,13 +10,13 @@ import { privacyPage, imprintPage, termsPage, accessibilityPage, neverPage, demo
 import { listingPage } from './pages/listing.mjs';
 import { deChangelog, deAbout, deStatus, deRoadmap, deCompare } from './pages/de-info.mjs';
 import { dePlayground, deDiscover } from './pages/de-tools.mjs';
-import { deHome, deFeatures, deCommands, deScore, deSetup, deFaq } from './pages/de.mjs';
+import { deFeatures, deCommands, deScore, deSetup, deFaq } from './pages/de.mjs';
 import { dePrivacy, deImprint, deTerms, deDemo } from './pages/trust.mjs';
 import { historyPage } from './pages/social.mjs';
 import { profilePage, friendsPage, myDataPage } from './pages/social2.mjs';
 import { profileCardPage, boardsPage, whatYouSharePage, shareCardsPage } from './pages/people.mjs';
-import { differentPage, firstMinutePage } from './pages/different.mjs';
-import { deProfile, deFriends, deHistory, deMyData, deProfileCard, deBoards, deWhatYouShare, deShareCards, deDifferent, deFirstMinute } from './pages/de-social.mjs';
+import { deProfile, deFriends, deHistory, deMyData, deProfileCard, deBoards, deWhatYouShare, deShareCards } from './pages/de-social.mjs';
+import { tutorialPage } from './pages/tutorial.mjs';
 import { glassPage } from './pages/glass.mjs';
 import { hubPage, portalPage, friendsWorldPage, questsPage, passportPage, searchPage, creatorPage, gamePage, chartsPage } from './pages/world.mjs';
 import { pactsPage } from './pages/pacts.mjs';
@@ -31,7 +31,7 @@ const BUILDERS = {
   profile: profilePage, friends: () => friendsWorldPage('en'), history: historyPage, 'my-data': myDataPage,
   'profile-card': () => profileCardPage('en'), boards: () => boardsPage('en'),
   'what-you-share': () => whatYouSharePage('en'), 'share-cards': () => shareCardsPage('en'),
-  different: differentPage, 'first-minute': firstMinutePage, glass: glassPage,
+  tutorial: tutorialPage, glass: glassPage,
   'commands-demo': () => demoPage('en'), imprint: () => imprintPage('en'), terms: () => termsPage('en'),
   accessibility: accessibilityPage, 'what-pulse-never-does': neverPage,
   listing: () => listingPage('en'),
@@ -40,11 +40,11 @@ const BUILDERS = {
   game: () => gamePage('en'), charts: () => chartsPage('en'), pacts: () => pactsPage('en'),
 };
 const DE_BUILDERS = {
-  index: deHome, features: deFeatures, commands: deCommands, score: deScore,
+  index: () => homePage('de'), features: deFeatures, commands: deCommands, score: deScore,
   privacy: dePrivacy, setup: deSetup, faq: deFaq,
   profile: deProfile, friends: () => friendsWorldPage('de'), history: deHistory, 'my-data': deMyData,
   'profile-card': deProfileCard, boards: deBoards, 'what-you-share': deWhatYouShare, 'share-cards': deShareCards,
-  different: deDifferent, 'first-minute': deFirstMinute, glass: () => glassPage('de'),
+  tutorial: () => tutorialPage('de'), glass: () => glassPage('de'),
   'commands-demo': () => demoPage('de'), imprint: () => imprintPage('de'), terms: () => termsPage('de'),
   listing: () => listingPage('de'), playground: dePlayground, discover: deDiscover,
   compare: deCompare, changelog: deChangelog, about: deAbout, status: deStatus, roadmap: deRoadmap,
@@ -145,7 +145,7 @@ const status = {
   commands: BOT_FACTS.commands,
   tests: BOT_FACTS.tests,
   sharePngs: [{ w: 1200, h: 630, kb: 112 }, { w: 1080, h: 1350, kb: 183 }],
-  note: `Bot ${CONFIG.botVersion} is live: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used (under Discord's 100), ${BOT_FACTS.tests} tests. New in ${CONFIG.botVersion}: the play pact, a two-person card. Two people both press join, and the card shows only flags: You both played on 3 days this week, and You both played {game} when both turned game sharing on. It never shows play time, one person's numbers or a leaderboard: the card shares flags only. Either side can leave and the card deletes for both; when one side is not tracking, the card says One side is not tracking, so this card waits. The "If the name is close, not exact" block on /game and /de/game stays. PULSE stays read only. Site ${CONFIG.siteVersion} adds /pacts and /de/pacts with clearly marked example data in the glass look, an IndexNow key file at the root, per-page build times in sitemap.xml without changefreq or priority, and a robots.txt check with the absolute Sitemap line. The what changed strip on the home page stays, plus ${PAGES.length + DE_PAGES.length} pages in English and German, the hub, the honesty line and the trust pages in the footer. A release updates status.json; nothing here claims a live connection.`,
+  note: `Bot ${CONFIG.botVersion} is live: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used (under Discord's 100), ${BOT_FACTS.tests} tests. New in ${CONFIG.botVersion}: the play pact, a two-person card. Two people both press join, and the card shows only flags: You both played on 3 days this week, and You both played {game} when both turned game sharing on. It never shows play time, one person's numbers or a leaderboard: the card shares flags only. Either side can leave and the card deletes for both; when one side is not tracking, the card says One side is not tracking, so this card waits. The "If the name is close, not exact" block on /game and /de/game stays. PULSE stays read only. Site ${CONFIG.siteVersion} is a full redesign: more liquid glass with thicker frosted layers, a clear top light edge, inner shadow, soft coloured edge refraction and a slower live background with drifting colour fields and caustic shimmer. The top menu has five plain items (Home, Tutorial, Features, Safety, Status) plus one Add to Discord button, the footer has three short groups, and the home page has one overview grid of every live page. New /tutorial and /de/tutorial pages walk through eight steps with a progress line, Back and Next buttons and deep links like /tutorial#step-3. Tiny pages fold into their parent pages with 301 redirects: /first-minute to /tutorial#step-2, /different to /compare and the German twins. Every page ends with a Next step row. ${PAGES.filter((p) => !p.noindex).length + DE_PAGES.length} sitemap URLs and ${PAGES.length + DE_PAGES.length} built pages in English and German. The what changed strip, the trust pages, the honesty line and the IndexNow key file stay. A release updates status.json; nothing here claims a live connection.`,
   siteVersion: `${SITE_VERSION} · static multi-page build`,
   updated: buildStamp,
 };

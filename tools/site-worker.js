@@ -15,15 +15,36 @@ function secure(response, { notFound = false, head = false } = {}) {
   });
 }
 
+/* Site 4.0.0 moved URLs. Every old URL answers with a 301 to its parent page.
+   Keys are clean paths (no trailing slash, no .html). */
+const MOVED = {
+  '/de/privacy': '/de/datenschutz',
+  '/first-minute': '/tutorial#step-2',
+  '/de/first-minute': '/de/tutorial#step-2',
+  '/different': '/compare',
+  '/de/different': '/de/compare',
+};
+function movedTarget(pathname) {
+  let clean = pathname.replace(/\/index\.html$/, '/');
+  clean = clean.replace(/\.html$/, '').replace(/\/+$/, '');
+  if (!clean) clean = '/';
+  return MOVED[clean] || null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const isRead = request.method === 'GET' || request.method === 'HEAD';
     const head = request.method === 'HEAD';
 
-    // Old German privacy path: permanent redirect to /de/datenschutz.
-    if ((url.pathname === '/de/privacy' || url.pathname === '/de/privacy/' || url.pathname === '/de/privacy.html') && isRead) {
-      return new Response(null, { status: 301, headers: { Location: new URL('/de/datenschutz' + url.search, url).toString() } });
+    // Moved old URLs (and the old German privacy path): permanent 301 redirects.
+    const moved = isRead ? movedTarget(url.pathname) : null;
+    if (moved) {
+      const [pathPart, hashPart] = moved.split('#');
+      const location = new URL(pathPart, url);
+      location.search = url.search;
+      if (hashPart) location.hash = '#' + hashPart;
+      return new Response(null, { status: 301, headers: { Location: location.toString() } });
     }
 
     let response = await env.ASSETS.fetch(request);

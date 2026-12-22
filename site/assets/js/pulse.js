@@ -34,10 +34,15 @@
   /* Header state + mobile menu */
   var header = $('.site-header');
   var scrollTick = false;
+  var heroEl = $('.hero');
   function headerScroll() {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    /* Hero refraction angle drifts a little with scroll (only the hero layer repaints). */
+    if (heroEl) heroEl.style.setProperty('--hero-ang', (((window.scrollY || 0) * 0.06) % 40).toFixed(1) + 'deg');
     scrollTick = false;
   }
+  /* Pause decorative CSS animation while the tab is hidden. */
+  on(document, 'visibilitychange', function () { rootEl.classList.toggle('is-tab-hidden', !!document.hidden); });
   var scrollIdle = 0;
   /* While the page moves, blur pauses (class on html) so phones and software renderers keep 60 fps;
      full thick glass returns 160 ms after the last scroll event. No layout read in this handler. */
@@ -198,6 +203,9 @@
         var rect = specTarget.getBoundingClientRect();
         specTarget.style.setProperty('--spec-x', (Math.max(0, Math.min(1, (specX - rect.left) / Math.max(1, rect.width))) * 100).toFixed(1) + '%');
         specTarget.style.setProperty('--spec-y', (Math.max(0, Math.min(1, (specY - rect.top) / Math.max(1, rect.height))) * 100).toFixed(1) + '%');
+        /* Coloured edge refraction turns a little toward the pointer. */
+        var edgeAng = Math.atan2(specY - rect.top - rect.height / 2, specX - rect.left - rect.width / 2) * 180 / Math.PI + 90;
+        specTarget.style.setProperty('--edge-ang', (((edgeAng % 360) + 360) % 360).toFixed(0) + 'deg');
       });
     }, { passive: true });
   }
@@ -466,4 +474,71 @@
     });
     apply();
   }
+
+  /* Tutorial stepper: one step at a time, progress line, Back/Next buttons, arrow keys, deep links #step-N.
+     Without JavaScript all eight steps stay readable and the buttons stay hidden. */
+  $all('[data-tutorial]').forEach(function (root) {
+    var steps = $all('[data-tut-step]', root);
+    if (!steps.length) return;
+    var back = $('[data-tut-back]', root), next = $('[data-tut-next]', root);
+    var controls = $('[data-tut-controls]', root);
+    var count = $('[data-tut-count]', root);
+    var segs = $all('[data-tut-seg]', root);
+    var total = steps.length;
+    var de = document.body && document.body.getAttribute('data-lang') === 'de';
+    var cur = 0;
+    function fromHash() {
+      var m = (location.hash || '').match(/^#step-(\d+)$/);
+      if (!m) return null;
+      var n = parseInt(m[1], 10);
+      return n >= 1 && n <= total ? n - 1 : null;
+    }
+    function paint(focus) {
+      steps.forEach(function (s, i) {
+        s.hidden = i !== cur;
+        s.classList.toggle('is-current', i === cur);
+      });
+      segs.forEach(function (s, i) {
+        var on = i <= cur;
+        s.classList.toggle('is-on', on);
+        s.setAttribute('aria-current', i === cur ? 'step' : 'false');
+      });
+      if (count) count.textContent = (de ? 'Schritt ' : 'Step ') + (cur + 1) + (de ? ' von ' : ' of ') + total;
+      if (back) back.disabled = cur === 0;
+      if (next) next.disabled = cur === total - 1;
+      if (focus) {
+        var h = $('h2', steps[cur]);
+        if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+      }
+    }
+    function go(i, push) {
+      var n = Math.max(0, Math.min(total - 1, i));
+      if (n === cur && push) return;
+      cur = n;
+      paint(true);
+      if (push) { try { history.replaceState(null, '', '#step-' + (cur + 1)); } catch (e) {} }
+      var el = steps[cur];
+      var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      if (r && (r.top < 80 || r.bottom > window.innerHeight)) {
+        try { el.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { el.scrollIntoView(false); }
+      }
+    }
+    var h0 = fromHash();
+    if (h0 !== null) cur = h0;
+    paint(false);
+    root.classList.add('is-stepper');
+    if (controls) controls.hidden = false;
+    on(back, 'click', function () { if (cur > 0) go(cur - 1, true); });
+    on(next, 'click', function () { if (cur < total - 1) go(cur + 1, true); });
+    on(root, 'keydown', function (e) {
+      var tag = (e.target && e.target.tagName) || '';
+      if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); if (cur < total - 1) go(cur + 1, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); if (cur > 0) go(cur - 1, true); }
+    });
+    on(window, 'hashchange', function () {
+      var h = fromHash();
+      if (h !== null && h !== cur) { cur = h; paint(false); }
+    });
+  });
 })();

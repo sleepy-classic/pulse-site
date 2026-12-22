@@ -1,4 +1,4 @@
-import { EXAMPLE, TIMELINE, HEATMAP, DAY_SHORT, DAYS_LONG, HOUR_LABEL, EIGHT_WEEKS, RECORDS, RADAR_PICKS, ACHIEVEMENTS, EXAMPLE_ACHIEVEMENTS, EXAMPLE_GOAL, EXAMPLE_STREAK } from './data.mjs';
+import { EXAMPLE, TIMELINE, HEATMAP, DAY_SHORT, DAYS_LONG, HOUR_LABEL, EIGHT_WEEKS, RECORDS, RADAR_PICKS, ACHIEVEMENTS, EXAMPLE_ACHIEVEMENTS, EXAMPLE_GOAL, EXAMPLE_STREAK, CONFIG, BOT_FACTS } from './data.mjs';
 import { esc, att } from './ui.mjs';
 import { gCardProfileHero, gCardCollection, gCardFriends, gCardHistory, gCardMyData } from './cards2.mjs';
 import { gActions } from './cards3.mjs';
@@ -214,7 +214,7 @@ export function cardStack(lang = 'en') {
   <div class="device-orbit" aria-hidden="true"></div>
   <div class="device" data-card-tabs>
     <div class="device-top">
-      <span class="device-top__brand"><span class="brand-mark" aria-hidden="true"></span>${de ? 'Pulse Glass 2 · Live 2.4.0' : 'Pulse Glass 2 · live 2.4.0'}</span>
+      <span class="device-top__brand"><span class="brand-mark" aria-hidden="true"></span>${esc('Pulse Glass 2 · ' + (de ? 'live' : 'live') + ' ' + CONFIG.botVersion)}</span>
     </div>
     <div class="device-tabs" role="tablist" aria-label="${de ? 'Pulse-Glass-2-Beispielkarten' : 'Pulse Glass 2 example cards'}">
       ${tabButtons}
@@ -223,7 +223,7 @@ export function cardStack(lang = 'en') {
       ${panelHtml}
     </div>
     <div class="device-foot">
-      <span>${de ? 'Feste Beispieldaten, kein echtes Konto. 30 Befehle sind in Bot 2.4.0 live.' : 'Fixed example data, not a real account. 30 commands are live in bot 2.4.0.'}</span>
+      <span>${esc(de ? `Feste Beispieldaten, kein echtes Konto. ${BOT_FACTS.commands} Befehle sind in Bot ${CONFIG.botVersion} live.` : `Fixed example data, not a real account. ${BOT_FACTS.commands} commands are live in bot ${CONFIG.botVersion}.`)}</span>
       <a class="link-arrow" href="${de ? '/playground' : '/playground'}">${de ? 'Zum Playground' : 'Open the playground'} <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>

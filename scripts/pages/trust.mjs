@@ -109,7 +109,7 @@ ${pageHero({
 </section>
 <section class="section section--tight">
   <div class="wrap wrap--narrow">
-    <div class="btn-row">${linkArrow(de ? '/de/commands' : '/commands', t.next)}${linkArrow(de ? '/de/first-minute' : '/first-minute', de ? 'Deine erste Minute' : 'Your first minute')}${linkArrow(de ? '/de/datenschutz' : '/privacy', de ? 'Datenschutz' : 'Privacy')}</div>
+    <div class="btn-row">${linkArrow(de ? '/de/commands' : '/commands', t.next)}${linkArrow(de ? '/de/tutorial#step-2' : '/tutorial#step-2', de ? 'Deine erste Minute im Tutorial' : 'Your first minute in the tutorial')}${linkArrow(de ? '/de/datenschutz' : '/privacy', de ? 'Datenschutz' : 'Privacy')}</div>
     ${trustNote(lang, ' trust-note--cta')}
   </div>
 </section>

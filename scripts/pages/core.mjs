@@ -1,5 +1,5 @@
 import { COMMANDS, COMMAND_CATS, SCORE_BANDS, CONFIG, BOT_FACTS } from '../data.mjs';
-import { esc, att, layout, pageMeta, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, germanBlock, honestyLine } from '../ui.mjs';
+import { esc, att, layout, pageMeta, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, germanBlock, honestyLine, tutorialLinks } from '../ui.mjs';
 import { gCardRecords, gCardAchievements, gCardGoals, gCardStreak, gCardRadar } from '../cards.mjs';
 import { gCardProfileHero, gCardCollection, gCardFriends, gCardMyData, gCardHistory, gCardSwitches } from '../cards2.mjs';
 import { gCardTrend, gCardThreeNumbers } from '../cards3.mjs';
@@ -77,6 +77,12 @@ ${pageHero({
     crumbs: crumbs([['Home', '/'], ['Features', '/features']]),
     extra: `<div class="page-hero__actions">${inviteButton('Add PULSE to your server', 'btn btn--primary')}${linkArrow('/commands', `Search all ${BOT_FACTS.commands} commands`)}</div>${trustNote('en')}<div class="tag-row"><span class="tag">Live version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} commands</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Five card states</span></div>`,
   })}
+<section class="section section--tight" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">New here?</span><h2 id="steps-title">Jump to the tutorial step that matches.</h2></div>
+    ${tutorialLinks('en')}
+  </div>
+</section>
 <section class="section section--tight" id="new-28" aria-labelledby="new-28-title">
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">Live since 2.28.0</span><h2 id="new-28-title">Play pact: one card for two people, flags only.</h2></div>
