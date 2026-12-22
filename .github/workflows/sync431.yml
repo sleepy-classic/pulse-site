@@ -1,0 +1,39 @@
+name: Sync site 4.3.1 source
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync431.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and verify sync bundle
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sync431
+          for p in 00 01 02 03 04; do
+            curl -fsSL "https://pulse-li3x7n-preview.freebuff.site/assets/_sync/part-$p" -o "/tmp/sync431/part-$p"
+          done
+          curl -fsSL "https://pulse-li3x7n-preview.freebuff.site/assets/_sync/SHA256SUMS" -o /tmp/sync431/SHA256SUMS
+          (cd /tmp/sync431 && sha256sum -c SHA256SUMS)
+          cat /tmp/sync431/part-* > /tmp/pulse-site-4.3.1.tar.gz
+          mkdir -p /tmp/pulse431
+          tar -xzf /tmp/pulse-site-4.3.1.tar.gz -C /tmp/pulse431
+      - name: Sync source to main
+        run: |
+          set -euo pipefail
+          rsync -a --delete --exclude .git --exclude .github --exclude screenshots /tmp/pulse431/ ./
+          rm -f .github/workflows/sync431.yml
+          git config user.name "PULSE Bot"
+          git config user.email "pulse-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Site 4.3.1: phone-readable red and black theme"
+          git push origin HEAD:main
