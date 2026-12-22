@@ -1,0 +1,364 @@
+/* ==========================================================================
+   PULSE site 3.5.0 — Thick liquid glass over a live scene
+   One shared glass recipe (blur + saturation, bright top edge, inner glow, dark
+   bottom edge, layered floating shadow, pointer specular) used by every card,
+   panel, bar and button. One shared easing for reveals and pointer light, one
+   motion path per element, spring lift on hover, press + ripple on buttons.
+   The live scene runs deeper under the glass; reduced motion and low power
+   keep the still WebP and readable content.
+   ========================================================================== */
+
+:root{
+  --lgx-blur:blur(22px) saturate(170%) brightness(1.07);
+  --lgx-blur-soft:blur(13px) saturate(155%) brightness(1.05);
+  --lgx-tint:rgba(24,15,12,.40);
+  --lgx-tint-soft:rgba(22,14,12,.34);
+  --lgx-edge-bright:rgba(255,246,236,.50);
+  --lgx-edge-dark:rgba(5,3,2,.68);
+  --lgx-ease-shared:cubic-bezier(.22,.8,.24,1);
+  --lgx-spring:cubic-bezier(.2,1.25,.3,1);
+  --lgx-dur:420ms;
+  --lgx-dur-spring:360ms;
+  --lgx-lift:-3px;
+  --lgx-inset:inset 0 1px 0 rgba(255,246,236,.46),inset 0 -1px 0 rgba(5,3,2,.70),inset 0 0 0 1px rgba(255,246,236,.07),inset 0 20px 28px -24px rgba(255,246,236,.20);
+  --lgx-shadow-layers:0 2px 4px rgba(4,2,1,.50),0 14px 30px -14px rgba(4,2,1,.70),0 22px 40px -26px rgba(255,77,61,.34);
+  --lgx-shadow-lift:0 3px 6px rgba(4,2,1,.48),0 22px 42px -16px rgba(4,2,1,.74),0 28px 56px -34px rgba(255,77,61,.46);
+  --lgx-glass:
+    radial-gradient(260px 180px at var(--spec-x,22%) var(--spec-y,0%),rgba(255,246,236,.22) 0%,rgba(255,246,236,.07) 28%,rgba(255,246,236,0) 62%),
+    linear-gradient(180deg,rgba(255,246,236,.16) 0%,rgba(255,246,236,.05) 16%,rgba(255,246,236,0) 46%),
+    linear-gradient(155deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 44%),
+    var(--lgx-tint);
+  --lgx-glass-soft:
+    radial-gradient(200px 140px at var(--spec-x,24%) var(--spec-y,0%),rgba(255,246,236,.18) 0%,rgba(255,246,236,.05) 30%,rgba(255,246,236,0) 64%),
+    linear-gradient(180deg,rgba(255,246,236,.12) 0%,rgba(255,246,236,.03) 22%,rgba(255,246,236,0) 52%),
+    var(--lgx-tint-soft);
+  /* Shared liquid-glass aliases for older glass demo classes */
+  --lg-blur:blur(22px) saturate(170%) brightness(1.07);
+  --lg-tint:rgba(24,15,12,.40);
+  --lg-glow:rgba(255,77,61,.18);
+}
+
+/* ---------- One glass recipe: every card, panel and bar ---------- */
+:is(.glass,.panel:not(.panel--inset),.g-card,.info-card,.promise,.step,.pixel-badge,.friend-card,.digest-card,.diff-card,.status-card,.log-entry,.faq-item,.wrapped-card,.g-welcome,.g-blocked,.cmd-tile,.demo-card,.demo-depth,.demo-spring,.demo-tier,.docs-panel,.feature-tile,.world-card,.hub-phone,.game-card,.game-history,.charts-shelf,.game-source,.what-changed,.charts-notes,.neo-cta,.device,.pc-card,.pc-mock,.pc-state,.pc-depth,.pc-invite,.notfound__card,.vhs,.comic-wrap,.blueprint,.command-card,.roadmap-item,.idea-card,.compare-row,.hist-card,.never-item,.contact-box,.setup-step,.profile-frame,.wall-item,.demo-panel,.quiz-panel,.calc-panel,.builder-form,.profile-preview,.state-card,.radar-card,.note-card,.g-board,.passport-block,.pc-banner,.split-demo__card){
+  background:var(--lgx-glass);
+  border:1px solid rgba(255,246,236,.18);
+  border-top-color:var(--lgx-edge-bright);
+  border-bottom-color:var(--lgx-edge-dark);
+  box-shadow:var(--lgx-inset),var(--lgx-shadow-layers);
+  -webkit-backdrop-filter:var(--lgx-blur);
+  backdrop-filter:var(--lgx-blur);
+  overflow-wrap:anywhere;
+  transition:transform var(--lgx-dur) var(--lgx-ease-shared);
+}
+
+/* Nested rows and small panels: same recipe, lighter blur so the phone stays smooth. */
+:is(.device-wrap,.charts-row,.what-changed__item,.world-facts > div,.game-facts > div,.game-id__row,.hub-block,.hub-status,.hub-game,.pc-num,.pc-friend,.pc-switch-row,.pc-table-wrap,.world-steps li,.world-quest,.world-friendlist li,.world-result,.world-status-row,.world-creator__jump,.world-duo,.game-card__title){
+  background:var(--lgx-glass-soft);
+  border:1px solid rgba(255,246,236,.13);
+  border-top-color:rgba(255,246,236,.32);
+  border-bottom-color:rgba(5,3,2,.52);
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.24),inset 0 -1px 0 rgba(5,3,2,.46),0 8px 20px -16px rgba(4,2,1,.82),0 14px 36px -24px rgba(255,77,61,.26);
+  -webkit-backdrop-filter:var(--lgx-blur-soft);
+  backdrop-filter:var(--lgx-blur-soft);
+}
+:is(.device .g-card,.device .panel,.device .info-card,.hub-phone .info-card,.hub-phone .world-card,.hub-phone .hub-block){
+  background:var(--lgx-glass-soft);
+  -webkit-backdrop-filter:var(--lgx-blur-soft);
+  backdrop-filter:var(--lgx-blur-soft);
+}
+
+.blueprint{background:var(--lgx-glass)!important}
+
+/* Glass demo tiers keep their labels but wear the same thick glass */
+:is(.lg-tint,.lg-solid,.lg-blur:not(.site-header)){
+  background:var(--lgx-glass);
+  border:1px solid rgba(255,246,236,.2);
+  border-top-color:var(--lgx-edge-bright);
+  border-bottom-color:var(--lgx-edge-dark);
+  box-shadow:var(--lgx-inset),var(--lgx-shadow-layers);
+  -webkit-backdrop-filter:var(--lgx-blur);
+  backdrop-filter:var(--lgx-blur);
+}
+
+/* ---------- Bars: header, mobile menu, footer, tabs, inputs ---------- */
+.site-header.lg-blur,.site-header{
+  position:sticky;top:0;left:auto;right:auto;width:auto;margin:0;border-radius:0;
+  border:0;border-bottom:1px solid rgba(255,246,236,.26);
+  background:
+    radial-gradient(440px 120px at var(--spec-x,30%) 0%,rgba(255,246,236,.18) 0%,rgba(255,246,236,0) 70%),
+    linear-gradient(180deg,rgba(255,246,236,.12) 0%,rgba(255,246,236,0) 62%),
+    rgba(12,8,6,.42);
+  -webkit-backdrop-filter:var(--lgx-blur);
+  backdrop-filter:var(--lgx-blur);
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.34),inset 0 -1px 0 rgba(5,3,2,.6),0 10px 30px -18px rgba(4,2,1,.8);
+  overflow:visible;isolation:auto;transition:none;
+}
+.site-header.lg-blur::before{display:none!important}
+.site-header.is-scrolled,.site-header.lg-blur.is-scrolled{
+  background:
+    radial-gradient(440px 120px at var(--spec-x,30%) 0%,rgba(255,246,236,.16) 0%,rgba(255,246,236,0) 70%),
+    linear-gradient(180deg,rgba(255,246,236,.10) 0%,rgba(255,246,236,0) 62%),
+    rgba(10,7,5,.58);
+  border-bottom-color:rgba(255,246,236,.34);
+}
+.site-footer{
+  background:
+    radial-gradient(520px 180px at var(--spec-x,26%) 0%,rgba(255,246,236,.10) 0%,rgba(255,246,236,0) 70%),
+    var(--lgx-tint-soft);
+  border-top:1px solid rgba(255,246,236,.24);
+  -webkit-backdrop-filter:var(--lgx-blur);
+  backdrop-filter:var(--lgx-blur);
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.26),inset 0 -1px 0 rgba(5,3,2,.5),0 -18px 44px -30px rgba(4,2,1,.85);
+  transition:none;
+}
+.site-footer{background:radial-gradient(520px 180px at var(--spec-x,26%) 0%,rgba(255,246,236,.10) 0%,rgba(255,246,236,0) 70%),var(--lgx-tint-soft)!important}
+.mobile-nav{
+  background:
+    radial-gradient(360px 160px at var(--spec-x,28%) 0%,rgba(255,246,236,.16) 0%,rgba(255,246,236,0) 68%),
+    linear-gradient(180deg,rgba(255,246,236,.10) 0%,rgba(255,246,236,0) 30%),
+    rgba(14,10,8,.62);
+  border:1px solid rgba(255,246,236,.24);
+  border-top-color:var(--lgx-edge-bright);
+  border-bottom-color:var(--lgx-edge-dark);
+  -webkit-backdrop-filter:blur(24px) saturate(170%) brightness(1.05);
+  backdrop-filter:blur(24px) saturate(170%) brightness(1.05);
+  box-shadow:var(--lgx-inset),var(--lgx-shadow-layers);
+}
+.device-tabs{
+  background:var(--lgx-glass-soft);
+  border:1px solid rgba(255,246,236,.14);
+  border-top-color:rgba(255,246,236,.3);
+  border-bottom-color:rgba(5,3,2,.5);
+  -webkit-backdrop-filter:var(--lgx-blur-soft);
+  backdrop-filter:var(--lgx-blur-soft);
+}
+:is(input,select,textarea,.search-box,.world-searchbox){
+  background:rgba(10,7,5,.46);
+  border:1px solid rgba(255,246,236,.2);
+  border-top-color:rgba(255,246,236,.32);
+  border-bottom-color:rgba(5,3,2,.58);
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.18),inset 0 -1px 0 rgba(5,3,2,.4),0 8px 20px -16px rgba(4,2,1,.8);
+  -webkit-backdrop-filter:var(--lgx-blur-soft);
+  backdrop-filter:var(--lgx-blur-soft);
+}
+.search-box input,.world-searchbox input{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.search-box input:focus-visible,.world-searchbox input:focus-visible{outline:none}
+.search-box:focus-within,.world-searchbox:focus-within{border-color:var(--cyan-300);box-shadow:inset 0 1px 0 rgba(255,246,236,.3),0 0 0 3px rgba(255,77,61,.22),0 12px 28px -16px rgba(255,77,61,.5)}
+
+/* ---------- Buttons and controls: thick glass, vivid primary, press + ripple ---------- */
+:is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.lang-switch,.tab,.filter-chip,.option-pill,.search-box,.hub-jump,.hub-dock__btn,.world-ghostbtn,.world-searchbox,.pc-leave-btn,.pc-invite-btn,.quiz-opt,.g-btn,.link-btn),.jump-nav a,.mini-toc a{
+  position:relative;
+  overflow:hidden;
+  background:var(--lgx-glass-soft);
+  border:1px solid rgba(255,246,236,.20);
+  border-top-color:rgba(255,246,236,.46);
+  border-bottom-color:rgba(5,3,2,.62);
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.40),inset 0 -1px 0 rgba(5,3,2,.55),inset 0 14px 22px -18px rgba(255,246,236,.16),0 2px 4px rgba(4,2,1,.42),0 10px 24px -14px rgba(4,2,1,.70),0 14px 38px -22px rgba(255,77,61,.42);
+  -webkit-backdrop-filter:var(--lgx-blur-soft);
+  backdrop-filter:var(--lgx-blur-soft);
+  transition:transform var(--lgx-dur-spring) var(--lgx-spring);
+  -webkit-tap-highlight-color:transparent;
+}
+.lang-switch{overflow:visible;padding:2px;gap:4px}
+.lang-switch a{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:hidden}
+.lang-switch a[aria-current="true"]{
+  background:radial-gradient(120px 60px at 30% 0%,rgba(255,246,236,.35),rgba(255,246,236,0) 70%),linear-gradient(180deg,rgba(255,106,85,.42),rgba(211,58,32,.46));
+  border-color:rgba(255,214,200,.5);
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.5),0 8px 18px -12px rgba(255,77,61,.65);
+}
+.btn--primary,.site-header .btn--primary,.mobile-nav .btn--primary,.lg-blur .btn--primary,.lg-popover .btn--primary{
+  color:#1b0b07;
+  background:
+    radial-gradient(220px 130px at var(--spec-x,26%) var(--spec-y,0%),rgba(255,255,255,.52) 0%,rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,rgba(255,176,158,.96) 0%,rgba(243,89,61,.95) 52%,rgba(210,58,32,.97) 100%);
+  border:1px solid rgba(255,220,208,.72);
+  border-top-color:rgba(255,246,236,.88);
+  border-bottom-color:rgba(110,24,12,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(100,22,11,.5),inset 0 18px 26px -20px rgba(255,255,255,.35),0 2px 4px rgba(40,10,5,.5),0 14px 30px -14px rgba(255,77,61,.72),0 0 42px -10px rgba(255,77,61,.55);
+  -webkit-backdrop-filter:var(--lgx-blur-soft);
+  backdrop-filter:var(--lgx-blur-soft);
+}
+.btn--ghost,.btn--ink{color:var(--text);background:var(--lgx-glass-soft)}
+.btn--brutal{
+  color:#1b0b07;
+  background:
+    radial-gradient(180px 100px at var(--spec-x,26%) 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,rgba(255,140,118,.96),rgba(240,58,44,.96));
+  border-color:rgba(255,220,208,.66);
+  border-top-color:rgba(255,246,236,.85);
+  border-bottom-color:rgba(120,26,14,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(100,22,11,.45),0 12px 28px -14px rgba(255,77,61,.62);
+}
+.filter-chip[aria-pressed="true"],.option-pill.is-on,.tab[aria-selected="true"]{
+  color:#1b0b07;
+  background:radial-gradient(180px 90px at 28% 0%,rgba(255,255,255,.48),rgba(255,255,255,0) 70%),linear-gradient(180deg,rgba(255,160,138,.94),rgba(236,72,48,.94));
+  border-color:rgba(255,220,208,.62);
+  border-top-color:rgba(255,246,236,.84);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -14px rgba(255,77,61,.6);
+}
+.g-btn{color:#1b0b07;background:radial-gradient(180px 90px at 28% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),linear-gradient(180deg,rgba(255,164,142,.96),rgba(236,72,48,.96));border-color:rgba(255,220,208,.62);border-top-color:rgba(255,246,236,.84)}
+.g-btn--ghost{color:var(--text);background:var(--lgx-glass-soft);border-color:rgba(255,246,236,.2);border-top-color:rgba(255,246,236,.44);border-bottom-color:rgba(5,3,2,.6)}
+.copy-btn{border-radius:2px}
+.pc-thumb-zone .pc-invite-btn{color:#1b0b07;background:radial-gradient(200px 100px at 26% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),linear-gradient(180deg,rgba(255,176,158,.96),rgba(240,86,58,.96) 55%,rgba(208,56,31,.97));border-color:rgba(255,220,208,.7);border-top-color:rgba(255,246,236,.86);border-bottom-color:rgba(110,24,12,.78);font-weight:650}
+.pc-thumb-zone .pc-invite-btn:hover{color:#1b0b07;background:radial-gradient(200px 100px at 26% 0%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%),linear-gradient(180deg,rgba(255,190,172,.98),rgba(248,96,66,.98) 55%,rgba(214,60,34,.98))}
+
+/* Tags and code chips get the rim light, without another blur layer */
+:is(.tag,.example-tag,.cmd-chip,.pc-badge,.passport-badge,.demo-chip,.spring-chip){
+  background:linear-gradient(180deg,rgba(255,246,236,.10),rgba(255,246,236,0) 55%),rgba(14,10,8,.46);
+  border:1px solid rgba(255,246,236,.18);
+  border-top-color:rgba(255,246,236,.34);
+  border-bottom-color:rgba(5,3,2,.5);
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.22),0 6px 14px -10px rgba(4,2,1,.8);
+}
+.tag--solid{background:linear-gradient(180deg,#ff8a74,#f03a2c);border-color:#ffb4a2;color:#1b0b07}
+.tag--ghost{background:transparent;box-shadow:none}
+.example-tag{background:linear-gradient(180deg,rgba(255,120,96,.2),rgba(255,77,61,.08));border-color:rgba(255,120,96,.5);border-top-color:rgba(255,220,208,.7);color:var(--text)}
+
+/* ---------- Hover lift, tap press, ripple ---------- */
+.glass-ripple{
+  position:absolute;left:var(--ripple-x,50%);top:var(--ripple-y,50%);
+  width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;
+  pointer-events:none;z-index:0;opacity:.75;transform:scale(.2);
+  background:radial-gradient(circle,rgba(255,246,236,.55) 0%,rgba(255,246,236,.22) 42%,rgba(255,246,236,0) 70%);
+  animation:glassRipple 560ms var(--lgx-ease-shared) forwards;
+}
+@keyframes glassRipple{0%{transform:scale(.2);opacity:.8}100%{transform:scale(14);opacity:0}}
+:is(.btn:not(.btn--primary):not(.btn--brutal),.menu-toggle,.beat-toggle,.copy-btn,.tab:not([aria-selected="true"]),.filter-chip:not([aria-pressed="true"]),.option-pill:not(.is-on),.hub-jump,.hub-dock__btn,.world-ghostbtn,.pc-leave-btn,.pc-invite-btn,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn--ghost,.link-btn){
+  background:var(--lgx-glass-soft);
+  border-top-color:rgba(255,246,236,.46);
+  border-bottom-color:rgba(5,3,2,.62);
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.40),inset 0 -1px 0 rgba(5,3,2,.55),inset 0 14px 22px -18px rgba(255,246,236,.16),0 2px 4px rgba(4,2,1,.42),0 10px 24px -14px rgba(4,2,1,.70),0 14px 38px -22px rgba(255,77,61,.42);
+}
+:is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.tab,.filter-chip,.option-pill,.hub-jump,.hub-dock__btn,.world-ghostbtn,.pc-leave-btn,.pc-invite-btn,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn){display:inline-flex;align-items:center}
+@media (hover:hover){
+  :is(.info-card,.feature-tile,.world-card,.charts-shelf,.game-card,.game-history,.command-card,.cmd-tile,.log-entry,.roadmap-item,.idea-card,.faq-item,.status-card,.note-card,.radar-card,.pc-card,.pc-mock,.pc-invite,.demo-card,.demo-depth,.demo-spring,.demo-tier,.state-card,.promise,.never-item,.contact-box,.hist-card,.compare-row,.diff-card,.charts-notes,.game-source,.what-changed,.neo-cta):not(.reveal):not(.lg-tilt):not(.hs-tilt):hover{
+    transform:translate3d(0,var(--lgx-lift),0);
+    background:var(--lgx-glass);
+    border-color:rgba(255,246,236,.22);
+    border-top-color:rgba(255,250,242,.66);
+    border-bottom-color:var(--lgx-edge-dark);
+    box-shadow:var(--lgx-inset),var(--lgx-shadow-lift);
+  }
+  :is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.tab,.filter-chip,.option-pill,.search-box,.hub-jump,.hub-dock__btn,.world-ghostbtn,.world-searchbox,.pc-leave-btn,.pc-invite-btn,.quiz-opt,.g-btn):hover,.jump-nav a:hover,.mini-toc a:hover{
+    transform:translate3d(0,-2px,0);
+    color:var(--text);
+  }
+  .g-btn:hover,.g-btn:focus-visible{color:#1b0b07}
+  .btn--primary:hover,.site-header .btn--primary:hover,.mobile-nav .btn--primary:hover,.lg-blur .btn--primary:hover{
+    color:#1b0b07;
+    background:radial-gradient(220px 130px at var(--spec-x,26%) var(--spec-y,0%),rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,rgba(255,190,172,.98) 0%,rgba(248,96,66,.98) 52%,rgba(216,62,34,.98) 100%);
+    border-color:rgba(255,228,216,.8);
+  }
+  .btn--ghost:hover,.btn--ink:hover,.g-btn--ghost:hover{background:var(--lgx-glass);border-color:rgba(255,246,236,.3);border-top-color:rgba(255,250,242,.62);color:var(--text)}
+  .tag--solid:hover{background:linear-gradient(180deg,#ff8a74,#f03a2c)}
+}
+:is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.tab,.filter-chip,.option-pill,.hub-jump,.hub-dock__btn,.world-ghostbtn,.pc-leave-btn,.pc-invite-btn,.quiz-opt,.g-btn,.link-btn):active,.jump-nav a:active,.mini-toc a:active,.is-pressed{
+  transform:translate3d(0,1px,0) scale(.965);
+  transition-duration:120ms;
+}
+.g-card,.device,.charts-shelf{touch-action:manipulation}
+
+/* Lift uses the spring; reveal elements keep the one shared easing */
+:is(.info-card,.feature-tile,.world-card,.charts-shelf,.game-card,.game-history,.command-card,.cmd-tile,.log-entry,.roadmap-item,.idea-card,.faq-item,.status-card,.note-card,.radar-card,.pc-card,.pc-mock,.pc-invite,.demo-card,.demo-depth,.demo-spring,.demo-tier,.state-card,.promise,.never-item,.contact-box,.hist-card,.compare-row,.diff-card,.charts-notes,.game-source,.what-changed,.what-changed__item,.neo-cta):not(.reveal):not(.lg-tilt):not(.hs-tilt){
+  transition:transform var(--lgx-dur-spring) var(--lgx-spring);
+}
+
+/* ---------- Motion: one path per element, shared easing, transform only ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* Scroll reveals: JS adds .is-in, full opacity from the first paint, shared easing */
+  .js .reveal{opacity:1;transform:none;transition:transform var(--lgx-dur) var(--lgx-ease-shared)}
+  .js .reveal:not(.is-in){transform:translate3d(0,12px,0)}
+  .js .reveal.is-in{transform:none}
+  .js .reveal-group{opacity:1;transform:none;transition:transform var(--lgx-dur) var(--lgx-ease-shared)}
+  .js .reveal-group:not(.is-in){transform:translate3d(0,10px,0)}
+  .js .reveal-group.is-in{transform:none}
+  .js .kinetic-scroll .k-word{display:inline-block;opacity:1;transform:none;transition:transform var(--lgx-dur) var(--lgx-ease-shared);transition-delay:calc(var(--i,0) * 22ms)}
+  .js .kinetic-scroll:not(.is-in) .k-word{transform:translate3d(0,.28em,0)}
+  .js .kinetic-scroll.is-in .k-word{transform:none}
+
+  /* Bars fill once when their group scrolls in */
+  .js .bars7 .bar7__fill{transform-origin:center bottom;transform:scaleY(.04);transition:transform 560ms var(--lgx-ease-shared)}
+  .js .bars7.is-in .bar7__fill,.js .bars7 .is-in .bar7__fill{transform:scaleY(1)}
+  .js .tl-day__fill{transform-origin:center bottom;transform:scaleY(.04);transition:transform 560ms var(--lgx-ease-shared)}
+  .js .tl-chart.is-in .tl-day__fill{transform:scaleY(1)}
+  .js .tl-day[data-zero="true"] .tl-day__fill{transform:scaleY(1)}
+  .js .world-poll .world-poll__bar i,.js .pc-bars .pc-bar i,.js .g-progress span,.js .weight-track span{transform-origin:left center;transform:scaleX(.02);transition:transform 600ms var(--lgx-ease-shared)}
+  .js .world-poll.is-in .world-poll__bar i,.js .pc-bars.is-in .pc-bar i,.js .g-progress.is-in span,.js .weight-track.is-in span,.js .g-card.is-in .g-progress span{transform:scaleX(1)}
+
+  /* One motion path: old scroll-timeline reveal, word, bar and parallax animations are off */
+  @supports (animation-timeline:view()){
+    .js .reveal,.js .reveal-group,.js .kinetic-scroll .k-word,.js .bars7 .bar7__fill,.js .tl-day__fill,
+    .feature-grid > .feature-tile:nth-child(3n+1),.feature-grid > .feature-tile:nth-child(3n+2),.feature-grid > .feature-tile:nth-child(3n),
+    .pixel-strip .pixel-badge:nth-child(2n+1),.pixel-strip .pixel-badge:nth-child(2n),
+    .friends-row .friend-card:nth-child(2n+1),.friends-row .friend-card:nth-child(2n),
+    .steps > .step:nth-child(2n),.ba-grid > *,.page-hero__pulse{animation:none!important}
+  }
+}
+
+/* ---------- Smaller phones: lighter blur, no heavy layer on nested cards ---------- */
+@media (max-width:700px){
+  :root{--lgx-blur:blur(15px) saturate(160%) brightness(1.06);--lgx-blur-soft:blur(9px) saturate(150%) brightness(1.04);--lgx-tint:rgba(24,15,12,.42);--lgx-tint-soft:rgba(22,14,12,.36)}
+  .site-header.lg-blur,.site-header{-webkit-backdrop-filter:blur(16px) saturate(165%) brightness(1.05);backdrop-filter:blur(16px) saturate(165%) brightness(1.05)}
+  .site-footer{-webkit-backdrop-filter:blur(14px) saturate(150%) brightness(1.04);backdrop-filter:blur(14px) saturate(150%) brightness(1.04)}
+  .mobile-nav{-webkit-backdrop-filter:blur(18px) saturate(165%) brightness(1.05);backdrop-filter:blur(18px) saturate(165%) brightness(1.05)}
+  :is(.device-wrap,.charts-row,.what-changed__item,.world-facts > div,.game-facts > div,.game-id__row,.hub-block,.hub-status,.hub-game,.pc-num,.pc-friend,.pc-switch-row,.pc-table-wrap,.world-steps li,.world-quest,.world-friendlist li,.world-result,.world-status-row,.world-creator__jump,.world-duo,.game-card__title,.device .g-card,.device .panel,.device .info-card,.hub-phone .info-card,.hub-phone .world-card,.hub-phone .hub-block){-webkit-backdrop-filter:blur(8px) saturate(145%) brightness(1.04);backdrop-filter:blur(8px) saturate(145%) brightness(1.04)}
+  :is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.lang-switch,.tab,.filter-chip,.option-pill,.hub-jump,.hub-dock__btn,.world-ghostbtn,.pc-leave-btn,.pc-invite-btn,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn,input,select,textarea,.search-box,.world-searchbox){-webkit-backdrop-filter:blur(8px) saturate(150%) brightness(1.04);backdrop-filter:blur(8px) saturate(150%) brightness(1.04)}
+}
+
+/* ---------- Reduced motion and low power: still background, no lift, no count, readable ---------- */
+@media (prefers-reduced-motion:reduce){
+  .js .reveal,.js .reveal-group,.js .kinetic-scroll .k-word{transform:none!important;transition:none!important}
+  .js .bars7 .bar7__fill,.js .tl-day__fill,.js .world-poll .world-poll__bar i,.js .pc-bars .pc-bar i,.js .g-progress span,.js .weight-track span{transform:none!important;transition:none!important}
+  .glass-ripple{display:none!important}
+  :is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.tab,.filter-chip,.option-pill,.hub-jump,.hub-dock__btn,.world-ghostbtn,.pc-leave-btn,.pc-invite-btn,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn):hover,:is(.info-card,.feature-tile,.world-card,.charts-shelf,.game-card,.command-card,.cmd-tile,.log-entry,.roadmap-item,.idea-card,.faq-item):hover{transform:none!important}
+  :root{--spec-x:22%;--spec-y:0%}
+}
+html[data-bg="still"] .js .bars7 .bar7__fill,html[data-bg="still"] .js .tl-day__fill,html[data-bg="still"] .js .world-poll .world-poll__bar i,html[data-bg="still"] .js .pc-bars .pc-bar i,html[data-bg="still"] .js .g-progress span,html[data-bg="still"] .js .weight-track span{transform:none!important;transition:none!important}
+html[data-bg="still"] .glass-ripple{display:none!important}
+html[data-bg="still"] .js .reveal,html[data-bg="still"] .js .reveal-group,html[data-bg="still"] .js .kinetic-scroll .k-word{transform:none!important;transition:none!important}
+
+/* Long button labels wrap on small phones instead of being cut (320 px guard) */
+.btn{white-space:normal;line-height:1.15;text-wrap:balance}
+
+/* ---------- Active scroll: blur pauses so scrolling stays at 60 fps, tint keeps the glass readable ----------
+   The full layered blur returns the moment scrolling stops. Header, cards and panels keep their
+   bright top edge, inner glow, dark bottom edge and glow shadow while the page moves. */
+html.is-scrolling :is(.glass,.panel:not(.panel--inset),.g-card,.info-card,.promise,.step,.pixel-badge,.friend-card,.digest-card,.diff-card,.status-card,.log-entry,.faq-item,.wrapped-card,.g-welcome,.g-blocked,.cmd-tile,.demo-card,.demo-depth,.demo-spring,.demo-tier,.docs-panel,.feature-tile,.world-card,.hub-phone,.game-card,.game-history,.charts-shelf,.game-source,.what-changed,.charts-notes,.neo-cta,.device,.pc-card,.pc-mock,.pc-state,.pc-depth,.pc-invite,.notfound__card,.vhs,.comic-wrap,.blueprint,.command-card,.roadmap-item,.idea-card,.compare-row,.hist-card,.never-item,.contact-box,.setup-step,.profile-frame,.wall-item,.demo-panel,.quiz-panel,.calc-panel,.builder-form,.profile-preview,.state-card,.radar-card,.note-card,.g-board,.passport-block,.pc-banner,.split-demo__card){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background:
+    radial-gradient(260px 180px at var(--spec-x,22%) var(--spec-y,0%),rgba(255,246,236,.20) 0%,rgba(255,246,236,.06) 28%,rgba(255,246,236,0) 62%),
+    linear-gradient(180deg,rgba(255,246,236,.16) 0%,rgba(255,246,236,.05) 16%,rgba(255,246,236,0) 46%),
+    rgba(24,15,12,.62);
+}
+html.is-scrolling :is(.device-wrap,.charts-row,.what-changed__item,.world-facts > div,.game-facts > div,.game-id__row,.hub-block,.hub-status,.hub-game,.pc-num,.pc-friend,.pc-switch-row,.pc-table-wrap,.world-steps li,.world-quest,.world-friendlist li,.world-result,.world-status-row,.world-creator__jump,.world-duo,.game-card__title,.device .g-card,.device .panel,.device .info-card,.hub-phone .info-card,.hub-phone .world-card,.hub-phone .hub-block){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background:linear-gradient(180deg,rgba(255,246,236,.12) 0%,rgba(255,246,236,0) 52%),rgba(22,14,12,.56);
+}
+html.is-scrolling :is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.lang-switch,.lang-switch a,.tab,.filter-chip,.option-pill,.search-box,.hub-jump,.hub-dock__btn,.world-ghostbtn,.world-searchbox,.pc-leave-btn,.pc-invite-btn,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn,.link-btn,input,select,textarea,.device-tabs,.lg-tint,.lg-solid,.lg-blur:not(.site-header)){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html.is-scrolling .site-header.lg-blur,html.is-scrolling .site-header,html.is-scrolling .mobile-nav{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background:linear-gradient(180deg,rgba(255,246,236,.10) 0%,rgba(255,246,236,0) 62%),rgba(12,8,6,.86);
+}
+html.is-scrolling .site-footer{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background:linear-gradient(180deg,rgba(255,246,236,.08) 0%,rgba(255,246,236,0) 60%),rgba(10,7,5,.86)!important;
+}
+html.is-scrolling :is(.glass,.panel:not(.panel--inset),.g-card,.info-card,.promise,.step,.pixel-badge,.friend-card,.digest-card,.diff-card,.status-card,.log-entry,.faq-item,.wrapped-card,.g-welcome,.g-blocked,.cmd-tile,.demo-card,.demo-depth,.demo-spring,.demo-tier,.docs-panel,.feature-tile,.world-card,.hub-phone,.game-card,.game-history,.charts-shelf,.game-source,.what-changed,.charts-notes,.neo-cta,.device,.pc-card,.pc-mock,.pc-state,.pc-depth,.pc-invite,.notfound__card,.vhs,.comic-wrap,.blueprint,.command-card,.roadmap-item,.idea-card,.compare-row,.hist-card,.never-item,.contact-box,.setup-step,.profile-frame,.wall-item,.demo-panel,.quiz-panel,.calc-panel,.builder-form,.profile-preview,.state-card,.radar-card,.note-card,.g-board,.passport-block,.pc-banner,.split-demo__card){
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.34),inset 0 -1px 0 rgba(5,3,2,.55),0 2px 4px rgba(4,2,1,.42),0 10px 22px -14px rgba(4,2,1,.68),0 12px 24px -18px rgba(255,77,61,.28)!important;
+}
+html.is-scrolling :is(.device-wrap,.charts-row,.what-changed__item,.world-facts > div,.game-facts > div,.game-id__row,.hub-block,.hub-status,.hub-game,.pc-num,.pc-friend,.pc-switch-row,.pc-table-wrap,.world-steps li,.world-quest,.world-friendlist li,.world-result,.world-status-row,.world-creator__jump,.world-duo,.game-card__title,.device .g-card,.device .panel,.device .info-card,.hub-phone .info-card,.hub-phone .world-card,.hub-phone .hub-block){
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.22),inset 0 -1px 0 rgba(5,3,2,.45),0 2px 4px rgba(4,2,1,.40),0 8px 16px -12px rgba(4,2,1,.65)!important;
+}
+html.is-scrolling :is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.lang-switch,.tab,.filter-chip,.option-pill,.search-box,.hub-jump,.hub-dock__btn,.world-ghostbtn,.world-searchbox,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn,button,input,select,textarea){
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.32),inset 0 -1px 0 rgba(5,3,2,.45),0 2px 4px rgba(4,2,1,.40),0 8px 18px -12px rgba(4,2,1,.62)!important;
+}
+html.is-scrolling :is(.btn--primary,.btn--brutal){box-shadow:inset 0 1px 0 rgba(255,255,255,.44),inset 0 -1px 0 rgba(100,22,11,.42),0 2px 4px rgba(40,10,5,.42),0 8px 18px -12px rgba(255,77,61,.48)!important}
+html.is-scrolling .site-header.lg-blur,html.is-scrolling .site-header{box-shadow:inset 0 1px 0 rgba(255,246,236,.30),0 2px 4px rgba(4,2,1,.42)!important}
+html.is-scrolling .site-footer{box-shadow:inset 0 1px 0 rgba(255,246,236,.20),0 -2px 4px rgba(4,2,1,.4)!important}

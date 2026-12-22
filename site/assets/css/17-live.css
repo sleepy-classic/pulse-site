@@ -1,0 +1,73 @@
+/* ==========================================================================
+   PULSE site 3.6.0 — Pictures and Servers blocks on /game and /de/game.
+   Thick liquid glass from the 3.5 tokens, fixed 16:9 picture boxes so
+   nothing shifts (CLS 0), phone-first grids with minmax(0,1fr) tracks.
+   No new motion; blur pauses while scrolling like the other glass panels.
+   ========================================================================== */
+.game-pictures,.game-servers__card,.game-state-card{
+  background:var(--lgx-glass);
+  border:1px solid rgba(255,246,236,.18);
+  border-top-color:var(--lgx-edge-bright);
+  border-bottom-color:var(--lgx-edge-dark);
+  box-shadow:var(--lgx-inset),var(--lgx-shadow-layers);
+  -webkit-backdrop-filter:var(--lgx-blur);
+  backdrop-filter:var(--lgx-blur);
+  overflow-wrap:anywhere;
+}
+.game-pictures{display:grid;gap:14px;min-width:0;padding:16px;border-radius:6px}
+.game-pictures__head,.game-servers__head,.game-state-card__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.game-pictures__head b,.game-servers__head b,.game-state-card__head b{font-size:1.02rem;line-height:1.25;color:var(--cyan-100);font-weight:650;min-width:0}
+.game-pictures__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.game-pic{margin:0;display:grid;gap:6px;min-width:0}
+.game-pic__frame{
+  position:relative;display:block;width:100%;min-width:0;aspect-ratio:16/9;overflow:hidden;
+  border-radius:4px;border:1px solid rgba(255,246,236,.26);border-top-color:var(--lgx-edge-bright);border-bottom-color:var(--lgx-edge-dark);
+  background:#130d0b;box-shadow:inset 0 1px 0 rgba(255,246,236,.28),inset 0 -1px 0 rgba(5,3,2,.6),0 10px 24px -18px rgba(4,2,1,.9);
+}
+.game-pic__art{display:block;width:100%;height:100%}
+.game-pic__label{
+  position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;min-height:22px;padding:2px 8px;
+  border:1px solid rgba(255,246,236,.34);border-radius:3px;background:rgba(8,6,5,.74);
+  font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;color:var(--cyan-100);white-space:nowrap;
+}
+.game-pic__cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 8px;font-size:.74rem;line-height:1.3;color:var(--muted);min-width:0}
+.game-pictures__foot{display:grid;gap:4px;min-width:0}
+.game-pictures__count{margin:0;font-size:.9rem;font-weight:650;line-height:1.35;color:var(--cyan-100);overflow-wrap:anywhere}
+.game-pictures__foot .small,.game-servers__card > .small,.game-state-card .small{margin:0;overflow-wrap:anywhere}
+
+.game-servers{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.game-servers > *{min-width:0}
+.game-servers__card,.game-state-card{display:grid;gap:10px;align-content:start;min-width:0;padding:16px;border-radius:6px}
+.game-servers__head b,.game-state-card__head b{overflow-wrap:anywhere}
+.game-server-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.game-server-row,.game-server-row--empty{
+  margin:0;min-width:0;padding:10px 12px;border:1px solid var(--line-soft);border-radius:4px;background:rgba(10,7,6,.46);
+  font-size:.92rem;line-height:1.45;font-weight:600;color:var(--text);overflow-wrap:anywhere;
+}
+.game-servers__ping{margin:0;font-size:.9rem;line-height:1.45;color:var(--text-2);overflow-wrap:anywhere}
+.game-servers__ping b{color:var(--cyan-100);font-weight:650}
+.game-servers__states{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.game-servers__states > *{min-width:0}
+.game-state-card__sub{margin:0;font-size:.82rem;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.game-state-card .game-server-row{font-size:.88rem}
+
+@media (min-width:760px){
+  .game-pictures__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1000px){
+  .game-servers{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:start}
+}
+@media (max-width:420px){
+  .game-pictures,.game-servers__card,.game-state-card{padding:12px}
+  .game-server-row,.game-server-row--empty{padding:9px 10px}
+}
+html.is-scrolling .game-pictures,html.is-scrolling .game-servers__card,html.is-scrolling .game-state-card{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 2px 4px rgba(4,2,1,.4),0 8px 18px -12px rgba(4,2,1,.6);
+}
+html[data-bg="still"] .game-pictures,html[data-bg="still"] .game-servers__card,html[data-bg="still"] .game-state-card{
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+@media (prefers-reduced-motion:reduce){
+  .game-pictures,.game-servers__card,.game-state-card{transition:none}
+}

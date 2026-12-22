@@ -7,8 +7,20 @@ export const CONFIG = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'u
 export const SITE_URL = CONFIG.siteUrl.replace(/\/$/, '');
 export const ROOT_DIR = ROOT;
 
-export const SITE_VERSION = 'v3.2.1';
-export const DE_TRANSLATED_KEYS = ['index', 'features', 'commands', 'score', 'playground', 'discover', 'compare', 'privacy', 'setup', 'changelog', 'faq', 'about', 'status', 'profile', 'friends', 'history', 'my-data', 'different', 'first-minute', 'glass', 'profile-card', 'boards', 'what-you-share', 'share-cards', 'commands-demo', 'imprint', 'terms', 'listing', 'roadmap', 'hub', 'portal', 'quests', 'passport', 'search', 'creator'];
+export const SITE_VERSION = `v${CONFIG.siteVersion}`;
+export const DE_TRANSLATED_KEYS = ['index', 'features', 'commands', 'score', 'playground', 'discover', 'compare', 'privacy', 'setup', 'changelog', 'faq', 'about', 'status', 'profile', 'friends', 'history', 'my-data', 'different', 'first-minute', 'glass', 'profile-card', 'boards', 'what-you-share', 'share-cards', 'commands-demo', 'imprint', 'terms', 'listing', 'roadmap', 'hub', 'portal', 'quests', 'passport', 'search', 'creator', 'game', 'charts'];
+
+/* Single facts guard: the site version and command count must match site.config.json.
+   Build fails at import time and check.mjs fails on any drift. */
+export function factsDrift({ config = CONFIG, commands = COMMANDS, siteVersion = SITE_VERSION } = {}) {
+  const errors = [];
+  if (siteVersion !== `v${config.siteVersion}`) errors.push(`site version ${siteVersion} does not match config siteVersion ${config.siteVersion}`);
+  if (commands.length !== config.botCommands) errors.push(`command registry has ${commands.length} commands, config botCommands is ${config.botCommands}`);
+  if (config.botSlotsUsed !== config.botCommands) errors.push(`botSlotsUsed ${config.botSlotsUsed} does not match botCommands ${config.botCommands}`);
+  const names = commands.map((c) => c.name);
+  if (new Set(names).size !== names.length) errors.push('command registry has duplicate command names');
+  return errors;
+}
 
 export const ACHIEVEMENTS = [
   { id: 'first_hour', name: 'First Hour', nameDe: 'Erste Stunde', desc: 'Reach 1 hour of counted play.', descDe: 'Erreiche 1 Stunde gezählte Spielzeit.', target: '1h counted', targetDe: '1h gezählt', pattern: [' 3333  ', ' 3  3  ', ' 3  3  ', ' 333333 ', ' 3  3  ', ' 3  3  ', ' 3  3  ', '        '] },
@@ -168,19 +180,7 @@ export const COMMANDS = [
     },
   },
   {
-    name: 'search', glyph: '◎', cat: 'discover', catLabel: 'Discover', access: 'Member', visibility: 'Ephemeral (only you)', isNew: true,
-    line: 'Search a public Roblox player profile by username or display name: username, display name, user id, created date, verified badge, one short description line and headshot. Play activity stays private.',
-    options: [{ name: 'player', text: 'name: Roblox username or display name, 1–60 characters' }],
-    example: '/search player name:ExamplePlayer', note: 'Public profile info only. Another person’s online, in-game or offline state, play time, game history, friends and inventory are never shown; an activity request gets one clear line. Cached one hour; on 429 or a failed refresh older data stays with its fetch time.',
-    de: {
-      catLabel: 'Entdecken', access: 'Mitglied', visibility: 'Nur für dich (ephemeral)',
-      line: 'Suche ein öffentliches Roblox-Spielerprofil nach Benutzername oder Anzeigename: Name, Anzeigename, Nutzer-ID, Beitrittsdatum, Verifiziert-Abzeichen, eine kurze Beschreibungszeile und Kopfbild. Spielaktivität bleibt privat.',
-      note: 'Nur öffentliche Profilangaben. Online-, Im-Spiel- oder Offline-Status, Spielzeit, Spielverlauf, Freunde und Inventar einer anderen Person werden nie gezeigt; eine Aktivitätsabfrage bekommt eine klare Zeile. Eine Stunde zwischengespeichert; bei 429 oder fehlgeschlagenem Abruf bleiben ältere Daten mit Abrufzeit.',
-      optionsDe: ['name: Roblox-Benutzername oder Anzeigename, 1–60 Zeichen'],
-    },
-  },
-  {
-    name: 'privacy', glyph: '■', cat: 'settings', catLabel: 'Settings', access: 'Member', visibility: 'Always private', isNew: true,
+    name: 'privacy', glyph: '■', cat: 'settings', catLabel: 'Settings', access: 'Member', visibility: 'Always private',
     line: 'Turn privacy mode on or off, open the privacy buttons, and show your own status card from the tracker. When privacy mode is on, your status says Private.',
     options: [{ name: 'mode', text: 'on | off' }, { name: 'show', text: 'Turn privacy on/off and Show my status buttons' }, { name: 'status', text: 'your own status card with the last update in Berlin time' }],
     example: '/privacy status', note: 'Saved per person and off by default. Only you see this card. With privacy mode on, every card that could show live activity says Private; numbers stay.',
@@ -311,6 +311,92 @@ const COMMANDS_20 = [
 ];
 COMMANDS.push(...COMMANDS_20);
 
+/* 2.21.0: the live command set matched the bot at 43 commands. /search was removed by the bot and 11 commands were added. */
+const COMMANDS_221 = [
+  {
+    name: 'goal', glyph: '◎', cat: 'progress', catLabel: 'Progress', access: 'Member', visibility: 'Always private',
+    line: 'Set one weekly play goal and see progress, time left this week and a Set or Clear button.',
+    options: [{ name: 'weekly_hours', text: 'weekly goal in hours, 1–168' }], example: '/goal weekly_hours:8',
+    note: 'A missed day is never punished. Open sessions count only after they finish.',
+    de: { catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat', line: 'Setze ein Wochenziel für Spielzeit und sieh Fortschritt, Restzeit dieser Woche sowie Setzen- oder Leeren-Knopf.', note: 'Ein verpasster Tag wird nie bestraft. Offene Sitzungen zählen erst nach ihrem Ende.', optionsDe: ['Wochenziel in Stunden, 1–168'] },
+  },
+  {
+    name: 'game', glyph: '▲', cat: 'discover', catLabel: 'Discover', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'Look up a Roblox game: icon, creator, genre, playing now with a time, total visits as a count, max players per server, favourites, created and updated dates, and the up/down vote share from 20 votes up. Shows game pictures from Roblox and public servers sorted fullest first with players, fps and ping. Finds a game by a close, partial or misspelled name through Roblox\'s own search, with up to 5 games to pick from. Your own history comes from the store.',
+    options: [{ name: 'game', text: 'game name or Roblox game id (autocomplete)' }], example: '/game game:Crossroads',
+    note: 'Public numbers come from public Roblox game calls. History comes from the store: total time, sessions, first and last played. Pictures come from Roblox, each in a picture frame with alt text. Server rows show players, fps and ping, fullest first; ping is the delay to the server and lower is better. With one server there is no pager; with no public servers the card says No public servers right now. It tries your stored history first, then the exact name, then Roblox search. You get up to 5 close games to pick from, and sponsored games are marked. Search cache hits and misses show in /health. Votes show only at 20 or more. Visits are a count: 40.3M total visits, never minutes. One Jump in button opens the Roblox start link.',
+    de: { catLabel: 'Entdecken', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Rufe ein Roblox-Spiel ab: Icon, Creator, Genre, gerade aktiv mit Uhrzeit, Besuche als Zahl, maximale Spieler pro Server, Favoriten, Erstell- und Änderungsdatum sowie das Up-/Down-Stimmenverhältnis ab 20 Stimmen. Zeigt Spielbilder von Roblox und öffentliche Server, vollste zuerst, mit Spielern, fps und Ping. Findet ein Spiel auch bei einem ähnlichen, unvollständigen oder falsch geschriebenen Namen über Roblox\' eigene Suche, mit bis zu 5 Spielen zur Auswahl. Dein eigener Verlauf kommt aus dem Speicher.', note: 'Öffentliche Zahlen kommen aus öffentlichen Roblox-Spielabfragen. Der Verlauf kommt aus dem Speicher: Gesamtzeit, Sitzungen, zuerst und zuletzt gespielt. Bilder kommen von Roblox, jedes in einem Bilderrahmen mit Alt-Text. Serverzeilen zeigen Spieler, fps und Ping, vollste zuerst; Ping ist die Verzögerung zum Server und niedriger ist besser. Bei einem Server gibt es keine Seitenblätterung; ohne öffentliche Server sagt die Karte „No public servers right now.“. Zuerst wird dein gespeicherter Verlauf versucht, dann der exakte Name, dann die Roblox-Suche. Du bekommst bis zu 5 ähnliche Spiele zur Auswahl, und gesponserte Spiele sind markiert. Cache-Treffer und -Fehlschläge der Suche stehen in /health. Stimmen erscheinen erst ab 20. Besuche sind eine Zahl: 40.3M total visits, nie Minuten. Ein Jump-in-Knopf öffnet den Roblox-Startlink.', optionsDe: ['Spielname oder Roblox-Spiel-ID (Autovervollständigung)'] },
+  },
+  {
+    name: 'export', glyph: '↓', cat: 'settings', catLabel: 'Settings', access: 'Member', visibility: 'Always private',
+    line: 'Export your own PULSE data as pulse-data.json in a private reply. The cookie is never included.',
+    options: [], example: '/export', note: 'The export contains your account, sessions, totals, profile, privacy settings, notes, capsules and connections. Never the cookie.',
+    de: { catLabel: 'Einstellungen', access: 'Mitglied', visibility: 'Immer privat', line: 'Exportiere deine eigenen PULSE-Daten als pulse-data.json in einer privaten Antwort. Das Cookie ist nie enthalten.', note: 'Der Export enthält Konto, Sitzungen, Summen, Profil, Datenschutz-Einstellungen, Notizen, Kapseln und Verbindungen. Nie das Cookie.' },
+  },
+  {
+    name: 'delete-my-data', glyph: '×', cat: 'settings', catLabel: 'Settings', access: 'Member', visibility: 'Always private',
+    line: 'Delete all data PULSE stores for you, including your cookie, after one clear confirmation.',
+    options: [], example: '/delete-my-data', note: 'This cannot be undone. /mydata lists every stored item before you decide.',
+    de: { catLabel: 'Einstellungen', access: 'Mitglied', visibility: 'Immer privat', line: 'Lösche alle Daten, die PULSE für dich speichert, einschließlich deines Cookies, nach einer klaren Bestätigung.', note: 'Das lässt sich nicht rückgängig machen. /mydata listet vorher jedes gespeicherte Element.' },
+  },
+  {
+    name: 'hub', glyph: '▦', cat: 'social', catLabel: 'HUB', access: 'Member', visibility: 'Always private',
+    line: 'One phone-width start card before you play: greeting, local time, game tiles with Jump in, followed friends, five quick buttons and Weekly Rhythm.',
+    options: [], example: '/hub', note: 'Shows only your own status, your own tiles and friends who opted in. Jump in opens Roblox; PULSE never joins a game for you.',
+    de: { catLabel: 'HUB', access: 'Mitglied', visibility: 'Immer privat', line: 'Eine Handy-Startkarte vor dem Spielen: Begrüßung, Ortszeit, Spiele-Kacheln mit Jump in, gefolgte Freunde, fünf schnelle Knöpfe und Weekly Rhythm.', note: 'Zeigt nur deinen eigenen Status, deine eigenen Kacheln und Freunde, die zugestimmt haben. Jump in öffnet Roblox; PULSE tritt keinem Spiel für dich bei.' },
+  },
+  {
+    name: 'friend', glyph: '●●', cat: 'social', catLabel: 'Friends', access: 'Member', visibility: 'Always private',
+    line: 'Add a friend by friend code or manage one friend: ready-up, nickname, block or leave quietly. Play time is never shared.',
+    options: [{ name: 'code', text: 'add a friend with their friend code' }, { name: 'ready', text: 'mark yourself ready for the party' }], example: '/friend code:PULSE-1234',
+    note: 'Connections need approval from both sides. Only opted-in friends appear, and play time is never shared unless the member turns it on.',
+    de: { catLabel: 'Freunde', access: 'Mitglied', visibility: 'Immer privat', line: 'Füge einen Freund per Freundescode hinzu oder verwalte einen Freund: Bereit, Spitzname, Block oder leise gehen. Spielzeit wird nie geteilt.', note: 'Verbindungen brauchen Zustimmung von beiden Seiten. Nur Freunde, die zugestimmt haben, erscheinen, und Spielzeit wird nie geteilt, außer das Mitglied schaltet es ein.', optionsDe: ['Freund per Freundescode hinzufügen', 'sich für die Party bereit melden'] },
+  },
+  {
+    name: 'party', glyph: '◈', cat: 'social', catLabel: 'Party', access: 'Member', visibility: 'Always private',
+    line: 'Party ready-up: see who is ready and share one Jump in for the whole party.',
+    options: [], example: '/party', note: 'No auto-join and no private servers. Everyone presses Jump in themselves.',
+    de: { catLabel: 'Party', access: 'Mitglied', visibility: 'Immer privat', line: 'Party-Bereit: sieh, wer bereit ist, und teile einen Jump in für die ganze Party.', note: 'Kein Auto-Beitritt und keine privaten Server. Jede Person drückt selbst auf Jump in.' },
+  },
+  {
+    name: 'night', glyph: '◐', cat: 'social', catLabel: 'Game night', access: 'Member', visibility: 'Always private',
+    line: 'Plan a game night: a short poll on the game and a time, with one Jump in when the party is ready.',
+    options: [], example: '/night', note: 'Only members of the party see it. No notifications spam and no forced join.',
+    de: { catLabel: 'Spieleabend', access: 'Mitglied', visibility: 'Immer privat', line: 'Plane einen Spieleabend: eine kurze Umfrage zu Spiel und Zeit, mit einem Jump in, wenn die Party bereit ist.', note: 'Nur Mitglieder der Party sehen es. Keine Benachrichtigungsflut und kein erzwungener Beitritt.' },
+  },
+  {
+    name: 'whatplay', glyph: '?', cat: 'discover', catLabel: 'Discover', access: 'Member', visibility: 'Always private',
+    line: 'Ask what to play next and get one pick from your own counted history, with a plain why line.',
+    options: [], example: '/whatplay', note: 'Uses only your own counted play time. No sponsored placement and no guess about your mood.',
+    de: { catLabel: 'Entdecken', access: 'Mitglied', visibility: 'Immer privat', line: 'Frag, was du als Nächstes spielen sollst, und erhalte einen Vorschlag aus deinem eigenen gezählten Verlauf mit einer klaren Warum-Zeile.', note: 'Nutzt nur deine eigene gezählte Spielzeit. Keine gesponserten Plätze und keine Vermutung über deine Stimmung.' },
+  },
+  {
+    name: 'apply', glyph: '›', cat: 'help', catLabel: 'Staff', access: 'Member', visibility: 'Ephemeral (only you)',
+    line: 'Open the PULSE staff application in a private modal. Answers are checked, cleaned and never posted in a public channel.',
+    options: [], example: '/apply', note: 'One application per member at a time. A team member can ask a follow-up privately.',
+    de: { catLabel: 'Team', access: 'Mitglied', visibility: 'Nur für dich (ephemeral)', line: 'Öffne die PULSE-Team-Bewerbung in einem privaten Formular. Antworten werden geprüft, bereinigt und nie in einem öffentlichen Kanal gepostet.', note: 'Eine Bewerbung pro Mitglied gleichzeitig. Ein Teammitglied kann privat nachfragen.' },
+  },
+  {
+    name: 'setup', glyph: '▤', cat: 'help', catLabel: 'Setup', access: 'Owner', visibility: 'Always private',
+    line: 'Set up PULSE on your server: staff role, application channel and a clean check of the one welcome card.',
+    options: [{ name: 'server', text: 'set up the staff role and the application channel' }], example: '/setup server', note: 'Server setup stays with the bot owner. PULSE asks for no Administrator permission and never creates duplicate roles or panels.',
+    de: { catLabel: 'Einrichtung', access: 'Inhaber', visibility: 'Immer privat', line: 'Richte PULSE auf deinem Server ein: Team-Rolle, Bewerbungskanal und eine klare Prüfung der einen Willkommenskarte.', note: 'Die Server-Einrichtung bleibt beim Bot-Inhaber. PULSE verlangt keine Administrator-Rechte und legt nie doppelte Rollen oder Panels an.', optionsDe: ['Team-Rolle und Bewerbungskanal einrichten'] },
+  },
+];
+COMMANDS.push(...COMMANDS_221);
+
+/* 2.22.0: /charts is the 44th command. The radar now reads Roblox's own charts. */
+const COMMANDS_222 = [
+  {
+    name: 'charts', glyph: '▦', cat: 'discover', catLabel: 'Discover', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
+    line: 'Read Roblox\'s own five chart shelves: Up and coming, Top revisited, Fun with friends, Top playing now and Top trending, with players now, visits as counts, up vote share and sponsored rows marked.',
+    options: [], example: '/charts',
+    note: 'Reads Roblox\'s own public charts: the radar now reads Roblox\'s own charts. Shelves are global, not personal. Sponsored rows are marked and never counted as earned trending. Visits are counts: 40.3M total visits, never minutes. Votes show only from 20 up.',
+    de: { catLabel: 'Entdecken', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Lies Roblox\' eigene fünf Chart-Regale: Im Kommen, Top wiederbesucht, Spaß mit Freunden, Top jetzt gespielt und Top im Trend, mit Spielern jetzt, Besuchen als Zahl, Up-Stimmenanteil und markierten gesponserten Zeilen.', note: 'Liest Roblox\' eigene öffentliche Charts: Das Radar liest jetzt Roblox\' eigene Charts. Regale sind global, nicht persönlich. Gesponserte Zeilen sind markiert und zählen nie als verdienter Trend. Besuche sind eine Zahl: 40,3 Mio. Besuche, nie Minuten. Stimmen erscheinen erst ab 20.' },
+  },
+];
+COMMANDS.push(...COMMANDS_222);
+
 /* German copy for the commands that existed in 0.10.0. */
 const COMMAND_DE = {
   goals: { catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat', line: 'Setze ein Wochenziel, ein optionales Tagesziel und ein optionales Ziel für ein Spiel, sieh die Restzeit dieser Woche und nutze Setzen- und Leeren-Knöpfe. Ein verpasster Tag wird nie bestraft.', note: 'Im Beispiel bleiben 2 Std. 10 Min. diese Woche. Offene Sitzungen zählen erst nach ihrem Ende. clear_game entfernt nur das Spielziel, nicht dein Wochen- oder Tagesziel.', optionsDe: ['Wochenziel in Stunden, 1–168 (optional)', 'Tagesziel in Minuten, 1–1440 (optional)', 'ein Spiel für ein eigenes Ziel (Autovervollständigung)', 'Stunden pro Woche für dieses Spiel (optional)', 'true entfernt das Spielziel'] },
@@ -368,11 +454,16 @@ export const PLANNED_COMMANDS = [];
 export const BOT_FACTS = {
   version: CONFIG.botVersion,
   releaseDate: CONFIG.botReleaseDate,
-  commands: COMMANDS.length,
+  commands: CONFIG.botCommands,
   tests: CONFIG.botTests,
   slotsUsed: CONFIG.botSlotsUsed,
   slotsMax: CONFIG.botSlotsMax,
 };
+export const WHAT_CHANGED = [
+  { id: 'game-pictures', href: '/game#pictures', title: 'Game pictures on /game', text: `Bot ${CONFIG.botVersion} shows game pictures from Roblox in a glass picture frame, each with its own alt text.` },
+  { id: 'game-servers', href: '/game#servers', title: 'Servers, fullest first', text: `Public server rows show players, fps and ping, sorted fullest first. Ping is lower is better, with clear states for one server and no servers.` },
+  { id: 'command-facts', href: '/status', title: `${COMMANDS.length} commands, ${CONFIG.botTests} tests`, text: `Site ${SITE_VERSION} matches live PULSE ${CONFIG.botVersion}: ${COMMANDS.length} commands, ${CONFIG.botSlotsUsed} of ${CONFIG.botSlotsMax} command slots and ${CONFIG.botTests} tests.` },
+];
 
 /* ------------------------------------------------------------------ */
 /* Pulse Score, exact formula from src/core/pulse-score.js             */
@@ -656,7 +747,8 @@ export const FAQS = [
   { q: 'What is the Pulse Score?', a: 'A 0–100 play-habit score from time (50), consistency (30) and variety (20), using stored counted sessions only.' },
   { q: 'Does PULSE use AI?', a: '/ask and the AI button on /review try NVIDIA, Gemini, then a keyless endpoint, and fall back to a plain data answer if none replies.' },
   { q: 'What do /records, /achievements, /goals and /streak show?', a: '/records shows personal bests with dates. /achievements shows badge progress and the 24-badge total. /goals shows daily and weekly targets with time left. /streak shows days in a row with a 14-day mark row in the example.' },
-  { q: 'What is new in PULSE 2.4?', a: 'Version 2.4.0 puts German next to English: one saved language per member in /settings, with de-DE numbers (1.234,5), dates as TT.MM.JJJJ and 24-hour time. Cards gain a one-line text fallback, attachment descriptions and shorter button labels. On join PULSE posts exactly one welcome card with two buttons, Try it (primary) and Setup (secondary), then nothing else. /profile settings saves one share channel and /profile share posts there. /alerts streak on|off adds one nightly warning when a streak is at risk, at most once a day, off by default. listing.json shares the listing words and five images. ' + BOT_FACTS.tests + ' tests run against the bot, and ' + BOT_FACTS.slotsUsed + ' of ' + BOT_FACTS.slotsMax + ' slash commands are live.' },
+  { q: `What is new in PULSE ${CONFIG.botVersion}?`, a: `Version ${CONFIG.botVersion} adds two things on /game: game pictures from Roblox, and a list of public servers sorted fullest first with players, fps and ping. Ping means the delay to the server: lower is better. One server needs no pager, and with no public servers the card says No public servers right now. ${BOT_FACTS.tests} tests run against the bot, and ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slash commands are live.` },
+  { q: 'Why does /game show a list of games?', a: 'PULSE first tries your history, then the exact name, then Roblox search. You get up to 5 close games to pick from. Sponsored games are marked.' },
   { q: 'What does the weekly "Your three numbers" message show?', a: 'Every Monday after 09:00 Berlin the bot owner gets one private DM: active members, commands that worked as a share, the top failure by command name and a quiet-hour reading. Each line says "not enough data yet" when there is too little data. It never names a member.' },
   { q: 'Does PULSE keep a log of what I run?', a: 'PULSE keeps a usage log of five events only. It is written so that a failed log never breaks a command. No message text is stored.' },
   { q: 'How fast does PULSE reply, and what if a channel blocks posting?', a: 'A guard keeps every reply inside Discord\'s 3 second window, and cards follow hard budgets: a title of up to 60 characters, three fields, up to 6,000 characters in total, a phone stack check, a plain fallback line above every card and no empty strings. If a channel blocks posting, no card can appear there: use a channel where PULSE can post, or open your DMs with PULSE.' },
@@ -683,7 +775,8 @@ export const FAQ_DE = [
   { q: 'Was ist der Pulse Score?', a: 'Ein Wert von 0 bis 100 für Spielgewohnheiten: Zeit (50), Beständigkeit (30) und Vielfalt (20), nur aus gespeicherten gezählten Sitzungen.' },
   { q: 'Nutzt PULSE KI?', a: '/ask und der KI-Knopf auf /review versuchen NVIDIA, dann Gemini, dann einen kostenlosen Endpunkt und fallen auf eine einfache Datenantwort zurück.' },
   { q: 'Was zeigen /records, /achievements, /goals und /streak?', a: '/records zeigt persönliche Bestwerte mit Datum. /achievements zeigt Abzeichen-Fortschritt und 24 insgesamt. /goals zeigt Tages- und Wochenziele mit restlicher Zeit. /streak zeigt Tage in Folge, im Beispiel als 14-Tage-Reihe.' },
-  { q: 'Was ist neu in PULSE 2.4?', a: 'Version 2.4.0 stellt Deutsch neben Englisch: eine gespeicherte Sprache pro Mitglied in /settings, mit de-DE-Zahlen (1.234,5), Datum als TT.MM.JJJJ und 24-Stunden-Zeit. Karten bekommen eine einzeilige Textfassung, Bildbeschreibungen und kürzere Knopfbeschriftungen. Beim Beitritt postet PULSE genau eine Willkommenskarte mit zwei Knöpfen, Try it (primär) und Setup (sekundär), danach nichts weiter. /profile settings speichert einen Teilen-Kanal und /profile share postet dorthin. /alerts streak on|off bringt eine nächtliche Warnung bei gefährdeter Serie, höchstens einmal am Tag, standardmäßig aus. listing.json teilt die Listungsworte und fünf Bilder. ' + BOT_FACTS.tests + ' Tests laufen gegen den Bot, und ' + BOT_FACTS.slotsUsed + ' von ' + BOT_FACTS.slotsMax + ' Slash-Befehlen sind live.' },
+  { q: `Was ist neu in PULSE ${CONFIG.botVersion}?`, a: `Version ${CONFIG.botVersion} bringt zwei Dinge auf /game: Spielbilder von Roblox und eine Liste öffentlicher Server, vollste zuerst, mit Spielern, fps und Ping. Ping ist die Verzögerung zum Server: niedriger ist besser. Ein Server braucht keine Seitenblätterung, und ohne öffentliche Server sagt die Karte „No public servers right now.“. ${BOT_FACTS.tests} Tests laufen gegen den Bot, und ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Slash-Befehlen sind live.` },
+  { q: 'Warum zeigt /game eine Liste von Spielen?', a: 'PULSE versucht zuerst deinen Verlauf, dann den exakten Namen, dann die Roblox-Suche. Du bekommst bis zu 5 ähnliche Spiele zur Auswahl. Gesponserte Spiele sind markiert.' },
   { q: 'Was zeigt die wöchentliche Nachricht „Deine drei Zahlen“?', a: 'Jeden Montag nach 09:00 Berliner Zeit bekommt der Bot-Inhaber eine private DM: aktive Mitglieder, Befehle, die als Anteil funktioniert haben, der häufigste Fehler nach Befehlsnamen und ein Ruhezeit-Wert. Jede Zeile sagt „Noch nicht genug Daten“, wenn zu wenig da ist. Ein Mitgliedername steht nie darin.' },
   { q: 'Führt PULSE ein Protokoll über meine Befehle?', a: 'PULSE führt ein Nutzungsprotokoll mit fünf Ereignissen. Es ist so gebaut, dass ein fehlgeschlagenes Protokoll nie einen Befehl bricht. Nachrichtentexte werden nicht gespeichert.' },
   { q: 'Wie schnell antwortet PULSE, und was ist, wenn ein Kanal das Posten blockiert?', a: 'Eine Bremse hält jede Antwort in Discords 3-Sekunden-Fenster, und Karten halten feste Budgets ein: Titel bis 60 Zeichen, drei Felder, zusammen bis 6.000 Zeichen, eine Prüfung für die Handy-Anzeige, eine einfache Ersatzzeile über jeder Karte und keine leeren Texte. Blockiert ein Kanal das Posten, kann dort keine Karte erscheinen: Nutze einen Kanal, in dem PULSE posten darf, oder öffne deine DMs mit PULSE.' },
@@ -698,7 +791,43 @@ export const FAQ_DE = [
 /* Changelog, summarised from the real bot CHANGELOG.md                 */
 /* ------------------------------------------------------------------ */
 export const CHANGELOG = [
-  { version: '2.6.0', date: '2026-12-21', title: 'Jump in links, public player search, own status and privacy mode', tag: 'Current live version', items: [
+  { version: '2.26.0', date: '2026-12-22', title: 'Pictures and servers: /game shows both', tag: 'Current live version', items: [
+    'Game pictures: /game can show pictures of a game, and each picture comes from Roblox.',
+    'Server list: /game shows public servers with players, fps and ping, sorted fullest first. Ping means the delay to the server: lower is better. One server needs no pager, and no public servers shows one clear line.',
+  ] },
+  { version: '2.23.0', date: '2026-12-22', title: 'Game search: /game finds a game even when the name is close', items: [
+    'Game search: /game finds a game even when the name is close.',
+  ] },
+  { version: '2.22.0', date: '2026-12-22', title: 'Charts: the radar now reads Roblox\'s own charts', items: [
+    'The radar now reads Roblox\'s own charts.',
+  ] },
+  { version: '2.21.0', date: '2026-12-22', title: 'German command list for all 43 commands', items: [
+    'German command list: all 43 commands, 38 subcommands, 63 options and 30 choices carry German names and descriptions. Command names stay lowercase, every German description stays 1 to 100 characters and is never a copy of English, and choice values stay untouched.',
+    'Reader language: replies follow the interaction locale. de and de-DE get German, every other locale gets English, and a language saved with /settings language wins over the locale.',
+    'Fallback and help: a missing or blank German key returns the English text and logs one debug line per key. /help shows command names, descriptions, topics, headings, menu and footer in the reader language.',
+    'No new command was added. PULSE stays at 43 live commands, 43 of 45 slash command slots used, with the /game card unchanged.',
+  ] },
+  { version: '2.20.3', date: '2026-12-22', title: 'Fixed visit line, real icon and real votes on /game', kind: 'Fixed', items: [
+    'Visit line fixed: /game prints visit counts with the plain count formatter (40.3M total visits). The duration expander no longer reads the uppercase M in 40.3M as minutes, and the plain-header test confirms no time formatter sees a visit count.',
+    'Real icon: /game calls the public game-icons route once, matches rows by targetId and accepts only a completed image on tr.rbxcdn.com. A missing icon shows no picture and leaves the card as it was.',
+    'Real votes: /game calls the public votes route once and shows up and down as a share with the exact total from 20 votes up. Totals under 20 show no vote line, and an empty call never prints 0 up or 0 down.',
+    'Cache and limits: icons cache for 1 day and votes for 10 minutes. Details, votes and icon are at most three fact calls, and the read-only guard allowlist gains the votes GET.',
+  ] },
+  { version: '2.20.2', date: '2026-12-22', title: 'Game option values read as plain text', kind: 'Fixed', items: [
+    '/game reads its option with one helper: strings stay raw, numbers become digits, and objects use their value or name part. The live /game 1818 card no longer says No game for name "[object Object]".',
+    'Lookup order is unchanged: URL, then number, then name. Number 1818 resolves to Crossroads through universe 13058. The card builder refuses any text containing object Object, and blank values never start a name lookup.',
+  ] },
+  { version: '2.20.1', date: '2026-12-22', title: 'Game lookup accepts URL, place id, universe id or name', kind: 'Fixed', items: [
+    '/game accepts a URL, bare place id, bare universe id or name. A bare number is read as a universe id first, then converted as a place id when Roblox answers empty. Place 1818 gives universe 13058.',
+    'Roblox placeholder rows count as empty and move to the next lookup step. Empty states name the exact form that was tried. The card, 43 commands and dependencies stay the same.',
+  ] },
+  { version: '2.20.0', date: '2026-12-22', title: 'Real game page: /game is the 43rd command', items: [
+    '/game is the 43rd command. Its one required option takes a game name, id or Roblox link and offers autocomplete from played games and the radar cache.',
+    'One public game-details call fills icon, name, creator with type, genre_l1, playing now with a fetch timestamp, total visits as a count, max players per server, created and updated dates, favourites and votes. Under 20 total votes prints no percentage.',
+    'Owner history comes from the store: counted sessions add total time, session count, first and last played. A game not in history gets one short line. At most two Jump in buttons: the game and the owner history entry.',
+    'The read-only guard allowlist gains the place-to-universe GET. PULSE stays read only with no new dependency.',
+  ] },
+  { version: '2.6.0', date: '2026-12-21', title: 'Jump in links, public player search, own status and privacy mode', items: [
     'Jump in links: one helper builds only https://www.roblox.com/games/start?placeId=<rootPlaceId>. No roblox:// links, no game instance, no private server links and no auto-join. Link buttons labelled Jump in (German Losspielen) appear on every card that shows games.',
     '/search player <name>: looks up a public Roblox username or display name and shows only username, display name, user id, created date, verified badge, one short description line and the headshot. Results cache for one hour with honest read time, cache-hit age and 429 or failed-refresh stale lines. It never shows another person\'s online, in-game or offline state, play time, game history, friends or inventory; an activity request returns one clear line in English and German.',
     'Own status card: /privacy status, the Show my status button and a synthetic /status alias show the tracked owner\'s state from the tracker: in a game with the game name and Jump in, online, in Studio, offline or no update yet, plus the last update in Berlin time. With privacy mode on, or for anyone other than the owner, it says Private and shows nothing else.',
@@ -854,15 +983,15 @@ export const CHANGELOG = [
 export const PAGES = [
   { slug: 'index', path: '/', file: 'index.html', title: 'PULSE — Read-only Roblox tracking in Pulse Glass 2 cards', short: 'Home', desc: 'PULSE is a private, read-only Discord bot that turns your Roblox play into clear cards: profile, friends, history, Pulse Score and more. Example data.', kicker: 'READ-ONLY ROBLOX TRACKING FOR DISCORD', ogSub: 'Track your Roblox play. Read Pulse Glass cards.', glyph: '●' },
   { slug: 'features', path: '/features', file: 'features.html', title: 'Features — PULSE for Discord', short: 'Features', desc: `Pulse Glass 2 cards, timeline, heatmap, Pulse Score, records, profile, friends, history, radar, /demo and every live PULSE command. ${BOT_FACTS.commands} commands. Example data.`, kicker: 'WHAT PULSE DOES', ogSub: 'One living pulse system for every Roblox stat.', glyph: '▦' },
-  { slug: 'commands', path: '/commands', file: 'commands.html', title: `Commands — all ${BOT_FACTS.commands} PULSE slash commands`, short: 'Commands', desc: `Search all ${BOT_FACTS.commands} live PULSE slash commands, options and copyable examples. /search, /privacy, /foryou, /demo, /friends, /history and /mydata are live. Example data.`, kicker: 'COMMAND EXPLORER', ogSub: `${BOT_FACTS.commands} live commands. Profile, friends, history and more.`, glyph: '›' },
+  { slug: 'commands', path: '/commands', file: 'commands.html', title: `Commands — all ${BOT_FACTS.commands} PULSE slash commands`, short: 'Commands', desc: `Search all ${BOT_FACTS.commands} live PULSE slash commands, options and copyable examples. /game, /privacy, /foryou, /demo, /friends, /history and /mydata are live. Example data.`, kicker: 'COMMAND EXPLORER', ogSub: `${BOT_FACTS.commands} live commands. Profile, friends, history and more.`, glyph: '›' },
   { slug: 'score', path: '/score', file: 'score.html', title: 'Pulse Score calculator — PULSE', short: 'Pulse Score', desc: 'Try the real Pulse Score formula: time 50, consistency 30, variety 20. Example inputs, real formula, live result. Example data.', kicker: 'PULSE SCORE · 0–100', ogSub: 'Example inputs. Real formula. See your score live.', glyph: '●' },
   { slug: 'playground', path: '/playground', file: 'playground.html', title: 'Playground — PULSE demos with example data', short: 'Playground', desc: 'Play with a sample timeline, an 8-week heatmap, a profile builder, a wrapped card, eleven Pulse Glass 2 cards, five card states and a quiz. All example data.', kicker: 'PLAYGROUND · EXAMPLE DATA', ogSub: 'Timeline, heatmap, profile builder, five states. Example data.', glyph: '▦' },
   { slug: 'discover', path: '/discover', file: 'discover.html', title: 'Radar and Ask AI — PULSE', short: 'Discover', desc: 'See how PULSE radar picks games with a reason and a method line, and six example /ask answers from tracked facts. Radar is live. Example data.', kicker: 'RADAR + ASK AI', ogSub: 'Radar picks with reasons. AI answers from your own facts.', glyph: '↑' },
-  { slug: 'compare', path: '/compare', file: 'compare.html', title: 'Compare — PULSE vs password bots', short: 'Compare', desc: 'An honest comparison: PULSE 2.4.0 read-only today and a generic Roblox bot that asks for your password. Example data on demos.', kicker: 'HONEST COMPARISON', ogSub: 'Read-only by design, not by promise alone.', glyph: '▲' },
+  { slug: 'compare', path: '/compare', file: 'compare.html', title: 'Compare — PULSE vs password bots', short: 'Compare', desc: `An honest comparison: PULSE ${CONFIG.botVersion} read-only today and a generic Roblox bot that asks for your password. Example data on demos.`, kicker: 'HONEST COMPARISON', ogSub: 'Read-only by design, not by promise alone.', glyph: '▲' },
   { slug: 'privacy', path: '/privacy', file: 'privacy.html', title: 'Privacy and the read-only promise — PULSE', short: 'Privacy', desc: 'PULSE never buys, trades, joins games or adds friends. Read what is stored, the cookie vault, three sharing switches and site privacy. Example data.', kicker: 'READ-ONLY PROMISE', ogSub: 'Read-only promise. Private by default, share by choice.', glyph: '✓' },
   { slug: 'setup', path: '/setup', file: 'setup.html', title: 'Setup — from invite to first tracked session', short: 'Setup', desc: 'Three steps from adding PULSE to your server to your first counted session, with real permissions 19456, /mydata and example cards. Example data.', kicker: 'SETUP GUIDE', ogSub: 'Three steps to your first counted session.', glyph: '▲' },
-  { slug: 'changelog', path: '/changelog', file: 'changelog.html', title: 'Changelog — PULSE', short: 'Changelog', desc: `Real PULSE bot versions, newest first. Current bot version: ${CONFIG.botVersion} with streak freezes, /foryou and ${BOT_FACTS.commands} commands. Example data.`, kicker: 'CHANGELOG', ogSub: `Real versions. ${CONFIG.botVersion} adds freezes, /foryou and patterns.`, glyph: '≡' },
-  { slug: 'faq', path: '/faq', file: 'faq.html', title: 'FAQ — PULSE: cookie, safety, friends and 2.4 answers', short: 'FAQ', desc: 'Straight answers about PULSE: cookie safety, ban risk, zero play time, data storage, friends privacy, the real invite link and 2.4. Example data on demos.', kicker: 'QUESTIONS, ANSWERED', ogSub: 'Cookie safety, zero play time, data and 2.4.', glyph: '›' },
+  { slug: 'changelog', path: '/changelog', file: 'changelog.html', title: 'Changelog — PULSE', short: 'Changelog', desc: `Real PULSE bot versions, newest first. Current bot version: ${CONFIG.botVersion} adds pictures and a server list on /game. Example data.`, kicker: 'CHANGELOG', ogSub: `Real versions. ${CONFIG.botVersion} adds pictures and servers on /game.`, glyph: '≡' },
+  { slug: 'faq', path: '/faq', file: 'faq.html', title: 'FAQ — PULSE: cookie, safety, friends and current answers', short: 'FAQ', desc: `Straight answers about PULSE: cookie safety, ban risk, zero play time, data storage, friends privacy, the real invite link and version ${CONFIG.botVersion}. Example data on demos.`, kicker: 'QUESTIONS, ANSWERED', ogSub: 'Cookie safety, zero play time, data and current facts.', glyph: '›' },
   { slug: 'about', path: '/about', file: 'about.html', title: 'About — PULSE, built by sleepy-classic', short: 'About', desc: 'Who builds PULSE, how this site is made, and where to send a question. No fake team, no trackers, no real user data. Example data only.', kicker: 'ABOUT PULSE', ogSub: 'Built by sleepy-classic. No fake team. No trackers.', glyph: '●' },
   { slug: 'status', path: '/status', file: 'status.html', title: 'Status — PULSE release version and bot state', short: 'Status', desc: `Bot version and release status from a static status.json file. Current bot version ${CONFIG.botVersion} with ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used and ${BOT_FACTS.tests} tests. Example data on demos.`, kicker: 'RELEASE STATUS', ogSub: `Bot ${CONFIG.botVersion} is live. Read the release facts.`, glyph: '▲' },
   { slug: 'profile', path: '/profile', file: 'profile.html', title: 'Profile — PULSE card with headshot, avatar and share PNGs', short: 'Profile', desc: 'The PULSE 2.2 profile: one card with Roblox headshot, full-body avatar, banner, badges, numbers, a 60 character tagline and two share PNGs. Example data.', kicker: 'PROFILE · PULSE 2.2.0', ogSub: 'One profile card. Your numbers only.', glyph: '■' },
@@ -873,6 +1002,8 @@ export const PAGES = [
   { slug: 'passport', path: '/passport', file: 'passport.html', title: 'Passport — your profile card, badges and share image', short: 'Passport', desc: 'The PULSE passport: your own profile card with avatar, badges, milestones, games played and one share image. It never shows password or Robux. Example data.', kicker: 'PASSPORT · YOUR CARD', ogSub: 'Your Roblox story on one card. Example data.', glyph: '■' },
   { slug: 'search', path: '/search', file: 'search.html', title: 'Search — public Roblox profile info only', short: 'Search', desc: 'PULSE player search shows public profile info only: avatar, name, joined date and badges. Online status is for your own account only. Example data.', kicker: 'SEARCH · PUBLIC ONLY', ogSub: 'Search a player. Public facts only. Example data.', glyph: '›' },
   { slug: 'creator', path: '/creator', file: 'creator.html', title: 'Creator — your game’s public numbers, never revenue', short: 'Creator', desc: 'The PULSE creator deck for your own game: players now, visits, likes, favourites, created date, milestones and Jump in preview. Never revenue. Example data.', kicker: 'CREATOR · GAME DECK', ogSub: 'Public numbers only. Never revenue. Example data.', glyph: '▲' },
+  { slug: 'game', path: '/game', file: 'game.html', title: 'Game — PULSE /game card, pictures and servers', short: 'Game', desc: 'The PULSE /game card on a phone: Crossroads icon, example pictures, server rows with players, fps and ping, public facts, votes, history and Jump in. Example data.', kicker: 'GAME · /GAME CARD', ogSub: 'Crossroads, pictures, servers, public numbers. Example data.', glyph: '▲' },
+  { slug: 'charts', path: '/charts', file: 'charts.html', title: 'Charts — the five Roblox chart shelves PULSE reads', short: 'Charts', desc: 'Five Roblox chart shelves PULSE reads as labelled example data: players now, total visits, up votes and Sponsored tags.', kicker: 'CHARTS · FIVE ROBLOX SHELVES', ogSub: 'Five Roblox chart shelves. Sponsored rows marked. Example data.', glyph: '▦' },
   { slug: 'history', path: '/history', file: 'history.html', title: 'History — PULSE Sessions, Session DNA, Eras and more', short: 'History', desc: 'Nine ways into your real play history: Sessions, Notes, Time Capsules, Session DNA, PULSE Eras, Pairing Finder, Mystery Metric, Wheel and Calendar. Example data.', kicker: 'HISTORY · PULSE 2.1.0', ogSub: 'Nine ways to browse your real counted play history.', glyph: '≡' },
   { slug: 'my-data', path: '/my-data', file: 'my-data.html', title: 'Privacy and My Data — PULSE /mydata, /settings and export', short: 'My data', desc: 'PULSE /mydata: list stored data, encrypted cookie vault, export pulse-data.json, delete all. Three sharing switches live in /settings. Private by default. Example data.', kicker: 'PRIVACY · MY DATA', ogSub: 'List your data. Export or delete it. Share by choice.', glyph: '✓' },
   { slug: 'different', path: '/different', file: 'different.html', title: 'How PULSE is different — PULSE vs stat, verify and revenue bots', short: 'How PULSE is different', desc: 'Stat, verification and server bots count a game for an owner. PULSE counts a member for that member. No verification, no role binds, no money figures. Example data.', kicker: 'HOW PULSE IS DIFFERENT', ogSub: 'Those count a game. PULSE counts a member.', glyph: '▲' },
@@ -896,11 +1027,11 @@ export const PAGES = [
 export const DE_PAGES = [
   { slug: 'de-index', key: 'index', path: '/de/', file: 'de/index.html', lang: 'de', title: 'PULSE — Roblox-Spielzeit als klare Pulse-Glass-Karten', short: 'Start', desc: 'PULSE ist ein privater Nur-Lese-Discord-Bot, der deine Roblox-Spielzeit in klare Karten fasst: Profil, Freunde, Verlauf und mehr. Beispieldaten in jeder Demo.', kicker: 'PRIVATER ROBLOX-TRACKER FÜR DISCORD', ogSub: 'Verfolge dein Roblox-Spiel. Lies klare Pulse-Glass-Karten.', glyph: '●' },
   { slug: 'de-features', key: 'features', path: '/de/features', file: 'de/features.html', lang: 'de', title: 'Funktionen — PULSE für Discord', short: 'Funktionen', desc: `Pulse-Glass-2-Karten, Zeitachse, Heatmap, Pulse Score, Bestwerte, Profil, Freunde, Verlauf, Radar, KI, /demo und alle ${BOT_FACTS.commands} Befehle. Beispieldaten.`, kicker: 'WAS PULSE KANN', ogSub: 'Ein lebendiges Puls-System für jede Roblox-Statistik.', glyph: '▦' },
-  { slug: 'de-commands', key: 'commands', path: '/de/commands', file: 'de/commands.html', lang: 'de', title: `Befehle — alle ${BOT_FACTS.commands} PULSE-Slash-Befehle`, short: 'Befehle', desc: `Durchsuche alle ${BOT_FACTS.commands} Live-Befehle mit Optionen und Beispielen. /search, /privacy, /foryou und /settings sind live. Beispieldaten.`, kicker: 'BEFEHLS-EXPLORER', ogSub: `${BOT_FACTS.commands} Live-Befehle. Profil, Freunde, Verlauf und mehr.`, glyph: '›' },
+  { slug: 'de-commands', key: 'commands', path: '/de/commands', file: 'de/commands.html', lang: 'de', title: `Befehle — alle ${BOT_FACTS.commands} PULSE-Slash-Befehle`, short: 'Befehle', desc: `Durchsuche alle ${BOT_FACTS.commands} Live-Befehle mit Optionen und Beispielen. /game, /privacy, /foryou und /settings sind live. Beispieldaten.`, kicker: 'BEFEHLS-EXPLORER', ogSub: `${BOT_FACTS.commands} Live-Befehle. Profil, Freunde, Verlauf und mehr.`, glyph: '›' },
   { slug: 'de-score', key: 'score', path: '/de/score', file: 'de/score.html', lang: 'de', title: 'Pulse Score Rechner — PULSE', short: 'Pulse Score', desc: 'Probiere die echte Pulse-Score-Formel: Zeit 50, Beständigkeit 30, Vielfalt 20. Beispielwerte, echte Formel, sofortiges Ergebnis. Beispieldaten.', kicker: 'PULSE SCORE · 0–100', ogSub: 'Beispielwerte rein. Echte Formel. Ergebnis sofort sehen.', glyph: '●' },
   { slug: 'de-datenschutz', key: 'privacy', path: '/de/datenschutz', file: 'de/datenschutz.html', lang: 'de', title: 'Datenschutzerklärung — was PULSE speichert und nie sieht', short: 'Datenschutz', desc: 'Datenschutz bei PULSE: jedes gespeicherte Feld, Speicherort, Dauer, Sichtbarkeit und Löschung. Klar geregelt, was PULSE nie sehen kann. Beispieldaten.', kicker: 'DATENSCHUTZ · KLARE LISTE', ogSub: 'Jedes Feld, wo es liegt, wie lange, wer es sieht.', glyph: '✓' },
   { slug: 'de-setup', key: 'setup', path: '/de/setup', file: 'de/setup.html', lang: 'de', title: 'Einrichtung — vom Einladen bis zur ersten Sitzung', short: 'Einrichtung', desc: 'Drei Schritte von PULSE auf deinem Server bis zur ersten gezählten Sitzung: echte Rechte 19456, klare Hinweise und Beispielkarten. Beispieldaten.', kicker: 'EINRICHTUNG', ogSub: 'Drei Schritte bis zur ersten gezählten Sitzung.', glyph: '▲' },
-  { slug: 'de-faq', key: 'faq', path: '/de/faq', file: 'de/faq.html', lang: 'de', title: 'Häufige Fragen — PULSE: Cookie, Sicherheit, Freunde und 2.4', short: 'FAQ', desc: 'Klare Antworten zu PULSE: Cookie-Sicherheit, Sperrrisiko, Null-Spielzeit, Speicherung, Freunde-Datenschutz, Einladungslink und 2.4. Beispieldaten in jeder Demo.', kicker: 'FRAGEN, BEANTWORTET', ogSub: 'Cookie-Sicherheit, Null-Spielzeit, Daten und Version 2.4.', glyph: '›' },
+  { slug: 'de-faq', key: 'faq', path: '/de/faq', file: 'de/faq.html', lang: 'de', title: 'Häufige Fragen — PULSE: Cookie, Sicherheit, Freunde und aktuelle Fakten', short: 'FAQ', desc: `Klare Antworten zu PULSE: Cookie, Sperrrisiko, Speicherung, Freunde-Datenschutz, Einladung und Version ${CONFIG.botVersion}. Beispieldaten in jeder Demo.`, kicker: 'FRAGEN, BEANTWORTET', ogSub: 'Cookie-Sicherheit, Null-Spielzeit und aktuelle Fakten.', glyph: '›' },
   { slug: 'de-profile', key: 'profile', path: '/de/profile', file: 'de/profile.html', lang: 'de', title: 'Profil — PULSE-Karte mit Headshot, Avatar und Teilen-PNGs', short: 'Profil', desc: 'Das PULSE-2.2-Profil: eine Karte mit Roblox-Headshot, Ganzkörper-Avatar, Banner, Abzeichen, Zahlen, Tagline bis 60 Zeichen und zwei Teilen-PNGs. Beispieldaten.', kicker: 'PROFIL · PULSE 2.2.0', ogSub: 'Eine Profilkarte. Deine Zahlen allein.', glyph: '■' },
   { slug: 'de-hub', key: 'hub', path: '/de/hub', file: 'de/hub.html', lang: 'de', title: 'PULSE HUB — ein Handy-Bildschirm vor dem Spielen', short: 'Hub', desc: 'Der PULSE HUB als Handy-Karte: Begrüßung, Ortszeit, Spiele-Kacheln mit Jump in, Gefolgt-Zeile und fünf Knöpfe. Beispieldaten.', kicker: 'PULSE HUB · BEISPIELDATEN', ogSub: 'Ein Handy-Bildschirm vor dem Spielen. Beispieldaten.', glyph: '▦' },
   { slug: 'de-portal', key: 'portal', path: '/de/portal', file: 'de/portal.html', lang: 'de', title: 'Portal — wie Jump in Roblox öffnet, ohne Auto-Beitritt', short: 'Portal', desc: 'So funktioniert PULSE Jump in: Ein Roblox-Startlink öffnet auf dem Handy die App und am Desktop die Spielseite. Kein Auto-Beitritt. Beispieldaten.', kicker: 'JUMP IN · PORTAL', ogSub: 'Jump in öffnet Roblox. PULSE tritt nie bei.', glyph: '◎' },
@@ -909,6 +1040,8 @@ export const DE_PAGES = [
   { slug: 'de-passport', key: 'passport', path: '/de/passport', file: 'de/passport.html', lang: 'de', title: 'Passport — deine Profilkarte, Abzeichen und Teilen-Bild', short: 'Passport', desc: 'Der PULSE Passport: deine eigene Profilkarte mit Avatar, Abzeichen, Meilensteinen, gespielten Spielen und einem Teilen-Bild. Beispieldaten.', kicker: 'PASSPORT · DEINE KARTE', ogSub: 'Dein Roblox-Verlauf auf einer Karte. Beispieldaten.', glyph: '■' },
   { slug: 'de-search', key: 'search', path: '/de/search', file: 'de/search.html', lang: 'de', title: 'Suche — nur öffentliche Roblox-Profilangaben', short: 'Suche', desc: 'Die PULSE-Spielersuche zeigt nur öffentliche Profilangaben: Avatar, Name, Beitrittsdatum und Abzeichen. Online-Status nur für dein Konto. Beispieldaten.', kicker: 'SUCHE · NUR ÖFFENTLICH', ogSub: 'Spieler suchen. Nur öffentliche Fakten. Beispieldaten.', glyph: '›' },
   { slug: 'de-creator', key: 'creator', path: '/de/creator', file: 'de/creator.html', lang: 'de', title: 'Creator — öffentliche Zahlen deines Spiels, nie Umsatz', short: 'Creator', desc: 'Das PULSE Creator-Deck für dein Spiel: Spieler jetzt, Besuche, Likes, Favoriten, Erstelldatum, Meilensteine und Jump-in-Vorschau. Nie Umsatz. Beispieldaten.', kicker: 'CREATOR · GAME-DECK', ogSub: 'Nur öffentliche Zahlen. Nie Umsatz. Beispieldaten.', glyph: '▲' },
+  { slug: 'de-game', key: 'game', path: '/de/game', file: 'de/game.html', lang: 'de', title: 'Spiel — PULSE /game-Karte, Bilder und Server', short: 'Spiel', desc: 'Die PULSE /game-Karte als Handy-Seite: Crossroads-Icon, Beispielbilder, Server mit Spielern, fps und Ping, Fakten, Stimmen, Verlauf und Jump in. Beispieldaten.', kicker: 'SPIEL · /GAME-KARTE', ogSub: 'Crossroads, Bilder, Server, öffentliche Zahlen. Beispieldaten.', glyph: '▲' },
+  { slug: 'de-charts', key: 'charts', path: '/de/charts', file: 'de/charts.html', lang: 'de', title: 'Charts — die fünf Roblox-Chart-Regale, die PULSE liest', short: 'Charts', desc: 'Fünf Roblox-Chart-Regale, die PULSE liest, als Beispieldaten: Spieler jetzt, Besuche, Up-Stimmen und Gesponsert-Marken.', kicker: 'CHARTS · FÜNF ROBLOX-REGALE', ogSub: 'Fünf Roblox-Chart-Regale. Gesponserte Zeilen markiert. Beispieldaten.', glyph: '▦' },
   { slug: 'de-history', key: 'history', path: '/de/history', file: 'de/history.html', lang: 'de', title: 'Verlauf — PULSE Sitzungen, Sitzungs-DNA, Epochen und mehr', short: 'Verlauf', desc: 'Neun Wege in deinen echten Spielverlauf: Sitzungen, Notizen, Zeitkapseln, Sitzungs-DNA, PULSE-Epochen, Paar-Finder, Rätselwert, Rad und Kalender. Beispieldaten.', kicker: 'VERLAUF · PULSE 2.1.0', ogSub: 'Neun Wege durch deine echte gezählte Spielzeit.', glyph: '≡' },
   { slug: 'de-my-data', key: 'my-data', path: '/de/my-data', file: 'de/my-data.html', lang: 'de', title: 'Datenschutz und meine Daten — PULSE /mydata, /settings, Export', short: 'Meine Daten', desc: 'PULSE /mydata: Daten auflisten, Cookie-Tresor, JSON-Export, alles löschen. Drei Teilen-Schalter liegen in /settings. Standardmäßig privat. Beispieldaten.', kicker: 'DATENSCHUTZ · MEINE DATEN', ogSub: 'Daten auflisten. Exportieren oder löschen. Teilen per Wahl.', glyph: '✓' },
   { slug: 'de-different', key: 'different', path: '/de/different', file: 'de/different.html', lang: 'de', title: 'Wie PULSE anders ist — gegen Statistik-, Prüf- und Umsatz-Bots', short: 'Wie PULSE anders ist', desc: 'Statistik-, Prüf- und Server-Bots zählen ein Spiel für einen Inhaber. PULSE zählt ein Mitglied für dieses Mitglied. Keine Geldbeträge. Beispieldaten.', kicker: 'WIE PULSE ANDERS IST', ogSub: 'Die zählen ein Spiel. PULSE zählt ein Mitglied.', glyph: '▲' },
@@ -923,8 +1056,8 @@ export const DE_PAGES = [
   { slug: 'de-glass', key: 'glass', path: '/de/glass', file: 'de/glass.html', lang: 'de', title: 'Glas- und Tiefen-Demo — PULSE Website v3.1', short: 'Glas-Demo', desc: 'Sieh dir PULSE Website v3.1 genau an: drei Glas-Stufen nebeneinander, fünf Tiefen-Ebenen, drei Federn mit Replay und eine Karte mit Bewegung an und aus. Beispieldaten.', kicker: 'GLAS- UND TIEFEN-DEMO', ogSub: 'Drei Glas-Stufen. Fünf Tiefen-Ebenen. Ruhige Federbewegung.', glyph: '◈' },
   { slug: 'de-playground', key: 'playground', path: '/de/playground', file: 'de/playground.html', lang: 'de', title: 'Spielwiese — PULSE-Demos mit Beispieldaten', short: 'Spielwiese', desc: 'Spiele mit Beispiel-Zeitachse, 8-Wochen-Heatmap, Profil-Builder, Wrapped-Karte, elf Pulse-Glass-2-Karten, fünf Kartenzuständen und Quiz. Beispieldaten.', kicker: 'SPIELWIESE · BEISPIELDATEN', ogSub: 'Zeitachse, Heatmap, Profil-Builder, fünf Zustände. Beispieldaten.', glyph: '▦' },
   { slug: 'de-discover', key: 'discover', path: '/de/discover', file: 'de/discover.html', lang: 'de', title: 'Radar und KI fragen — PULSE', short: 'Entdecken', desc: 'So wählt PULSE-Radar Spiele mit Grund und Methodenzeile, und sechs Beispielantworten von /ask aus verfolgten Fakten. Radar ist live. Beispieldaten.', kicker: 'RADAR + KI FRAGEN', ogSub: 'Radar-Tipps mit Gründen. KI-Antworten aus deinen Fakten.', glyph: '↑' },
-  { slug: 'de-compare', key: 'compare', path: '/de/compare', file: 'de/compare.html', lang: 'de', title: 'Vergleich — PULSE gegen Passwort-Bots', short: 'Vergleich', desc: 'Ein ehrlicher Vergleich: PULSE 2.4.0 ist heute nur lesend, ein generischer Roblox-Bot fragt nach deinem Passwort. Beispieldaten in Demos.', kicker: 'EHRLICHER VERGLEICH', ogSub: 'Nur lesend by design, nicht nur als Versprechen.', glyph: '▲' },
-  { slug: 'de-changelog', key: 'changelog', path: '/de/changelog', file: 'de/changelog.html', lang: 'de', title: 'Änderungsprotokoll — PULSE', short: 'Änderungsprotokoll', desc: `Echte PULSE-Bot-Versionen, neueste zuerst. Aktuelle Bot-Version: ${CONFIG.botVersion} mit Serien-Frierern, /foryou und ${BOT_FACTS.commands} Befehlen. Beispieldaten in Demos.`, kicker: 'ÄNDERUNGSPROTOKOLL', ogSub: `Echte Versionen. ${CONFIG.botVersion} bringt Frierer, /foryou und Muster.`, glyph: '≡' },
+  { slug: 'de-compare', key: 'compare', path: '/de/compare', file: 'de/compare.html', lang: 'de', title: 'Vergleich — PULSE gegen Passwort-Bots', short: 'Vergleich', desc: `Ein ehrlicher Vergleich: PULSE ${CONFIG.botVersion} ist heute nur lesend, ein generischer Roblox-Bot fragt nach deinem Passwort. Beispieldaten in Demos.`, kicker: 'EHRLICHER VERGLEICH', ogSub: 'Nur lesend by design, nicht nur als Versprechen.', glyph: '▲' },
+  { slug: 'de-changelog', key: 'changelog', path: '/de/changelog', file: 'de/changelog.html', lang: 'de', title: 'Änderungsprotokoll — PULSE', short: 'Änderungsprotokoll', desc: `Echte PULSE-Bot-Versionen, neueste zuerst. Aktuell: ${CONFIG.botVersion} bringt Bilder und eine Serverliste auf /game. Demos mit Beispieldaten.`, kicker: 'ÄNDERUNGSVERZEICHNIS', ogSub: `Echte Versionen. ${CONFIG.botVersion} bringt Bilder und Server auf /game.`, glyph: '≡' },
   { slug: 'de-about', key: 'about', path: '/de/about', file: 'de/about.html', lang: 'de', title: 'Über PULSE — gebaut von sleepy-classic', short: 'Über', desc: 'Wer PULSE baut, wie diese Seite gemacht ist und wohin Fragen gehen. Kein falsches Team, keine Tracker, keine echten Nutzerdaten. Nur Beispieldaten.', kicker: 'ÜBER PULSE', ogSub: 'Gebaut von sleepy-classic. Kein falsches Team. Keine Tracker.', glyph: '●' },
   { slug: 'de-status', key: 'status', path: '/de/status', file: 'de/status.html', lang: 'de', title: 'Status — PULSE Version und Bot-Zustand', short: 'Status', desc: `Bot-Version und Releasestatus aus einer statischen status.json. Aktuelle Bot-Version ${CONFIG.botVersion} mit ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Befehlsplätzen und ${BOT_FACTS.tests} Tests. Beispieldaten in Demos.`, kicker: 'RELEASESTATUS', ogSub: `Bot ${CONFIG.botVersion} ist live. Lies die Release-Fakten.`, glyph: '▲' },
   { slug: 'de-listing', key: 'listing', path: '/de/listing', file: 'de/listing.html', lang: 'de', title: 'Listung — PULSE Listungstext, Bilder und Einladung', short: 'Listung', desc: 'Der echte PULSE-Listungstext: Pitch, Langbeschreibung, fünf Tags, Einladungslink mit Rechten 19456 und fünf Listing-Bilder mit Bildtexten. Beispieldaten in Demos.', kicker: 'LISTUNG · DIE WORTE DES BOTS', ogSub: 'Pitch, Beschreibung, Tags und fünf Bilder. Unverändert.', glyph: '▤' },
@@ -942,7 +1075,10 @@ export const NAV_LINKS = [
 ];
 
 export const FOOTER_GROUPS = [
-  { title: 'Product', links: [['Hub', '/hub'], ['Portal', '/portal'], ['Friends', '/friends'], ['Quests', '/quests'], ['Passport', '/passport'], ['Search', '/search'], ['Creator', '/creator'], ['Features', '/features'], ['Commands', '/commands'], ['Your first minute', '/first-minute'], ['Glass and depth demo', '/glass'], ['Profile', '/profile'], ['Profile card', '/profile-card'], ['Friends and boards', '/boards'], ['Share cards', '/share-cards'], ['History', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
+  { title: 'Product', links: [['Hub', '/hub'], ['Portal', '/portal'], ['Friends', '/friends'], ['Quests', '/quests'], ['Passport', '/passport'], ['Search', '/search'], ['Creator', '/creator'], ['Game', '/game'], ['Charts', '/charts'], ['Features', '/features'], ['Commands', '/commands'], ['Your first minute', '/first-minute'], ['Glass and depth demo', '/glass'], ['Profile', '/profile'], ['Profile card', '/profile-card'], ['Friends and boards', '/boards'], ['Share cards', '/share-cards'], ['History', '/history'], ['Pulse Score', '/score'], ['Playground', '/playground']] },
   { title: 'Trust', links: [['How PULSE is different', '/different'], ['Privacy', '/privacy'], ['What you share', '/what-you-share'], ['My data', '/my-data'], ['What PULSE never does', '/what-pulse-never-does'], ['Read-only promise', '/privacy#promise'], ['Imprint', '/imprint'], ['Terms', '/terms'], ['Accessibility', '/accessibility'], ['Compare', '/compare'], ['Status', '/status'], ['Roadmap', '/roadmap']] },
   { title: 'More', links: [['Setup', '/setup'], ['Listing', '/listing'], ['Changelog', '/changelog'], ['FAQ', '/faq'], ['About', '/about'], ['GitHub', CONFIG.githubRepo]] },
 ];
+
+const FACTS_DRIFT = factsDrift();
+if (FACTS_DRIFT.length) throw new Error('PULSE facts drift: ' + FACTS_DRIFT.join('; '));

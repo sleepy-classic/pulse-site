@@ -1,13 +1,26 @@
-/* PULSE site 3.2.1 world + phone QA: real browser checks on the seven PULSE world pages (EN + DE)
-   and the rest of the site at 390 px and 320 px wide in mobile touch emulation.
+/* PULSE site 3.3.1 world + phone QA: real browser checks on the nine PULSE world pages (EN + DE,
+   incl. /game and /charts) and the rest of the site at 390 px, 1280 px and 320 px wide.
    - no horizontal overflow (documentElement.scrollWidth <= innerWidth + 1)
-   - first-screen word count on the 14 world routes (h1 + lead + tags + trust line) <= 55
+   - first-screen word count on the 18 world routes (h1 + lead + tags + trust line) <= 55
    - 48 px minimum tap targets for the world controls (Jump in, dock, ghost buttons, search box, buttons)
-   - example data label and trust line visible on the 14 world routes
+   - example data label and trust line visible on the 18 world routes
    - no clipped text on any route at 390 or 320 px
    - phone reality: real touch context, home hero HUB and Discord buttons easy to hit, HUB tap works,
      live background or its still fallback is smooth, and delayed fonts do not move text (CLS)
-   Saves 34 screenshots and screenshots/v32/audit.json. Fails (exit 1) on any failed check. */
+   /game and /de/game get dedicated 390 px and 1280 px checks: 512 x 512 icon never stretched,
+   exact alt text, vote line, example history label, Jump in link, link to /charts and 44 px taps.
+   They also check the 3.6.0 Pictures block (3 role=img placeholder frames at 16:9 with alt text
+   "Crossroads, picture N of 7", Example picture labels, "Showing 3 of 7 pictures", Roblox note,
+   no img) and Servers block (3 example rows fullest first, exact header and ping line, no
+   overflow, one-server card without pager and no-servers card), in English and German.
+   /charts and /de/charts get dedicated 390 px and 1280 px checks: shelf order and names, sorted-by
+   lines, 6 rows per shelf, Sponsored tag in words, visits as counts, vote share, global note,
+   example data label next to the first shelf, link to /game, 44 px taps, visible hero in first paint.
+   Scroll pass at 390 (home, game, features, charts) on the phone context (DPR 2, touch) and 1280 (home)
+   on a desktop context (DPR 1): 160 rAF frame intervals during a smooth programmatic scroll with the
+   active-scroll blur pause and light scroll-time shadows on, budget avg <= 18 ms (60 fps = 16.67 ms)
+   and p95 <= 20 ms; frames over 25 ms are recorded in the audit but do not fail the budget.
+   Saves screenshots and screenshots/v360/audit.json. Fails (exit 1) on any failed check. */
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
@@ -15,11 +28,14 @@ import { PAGES, DE_PAGES } from './data.mjs';
 
 const PORT = Number(process.env.WORLD_PORT || 4181);
 const BASE = `http://127.0.0.1:${PORT}`;
-const WORLD = ['hub', 'portal', 'friends', 'quests', 'passport', 'search', 'creator'];
+const WORLD = ['game', 'hub', 'portal', 'friends', 'quests', 'passport', 'search', 'creator', 'charts'];
 const WORLD_ROUTES = WORLD.flatMap((k) => ['/' + k, '/de/' + k]);
 const ALL_ROUTES = [...PAGES.filter((p) => !p.noindex).map((p) => p.path), ...DE_PAGES.map((p) => p.path)];
-const WIDTHS = [390, 320];
-const OUT = 'screenshots/v32';
+const WIDTHS = [390, 1280, 320];
+const HEIGHTS = { 390: 844, 1280: 900, 320: 720 };
+const OUT = 'screenshots/v360';
+const SCROLL_BUDGET = { avg: 18, p95: 20 };
+const SCROLL_ROUTES = [['/', 390], ['/game', 390], ['/features', 390], ['/charts', 390], ['/', 1280]];
 
 async function waitForServer() {
   for (let i = 0; i < 100; i++) {
@@ -37,7 +53,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, screenshots: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -53,7 +69,7 @@ try {
   const page = await context.newPage();
 
   for (const width of WIDTHS) {
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 720 });
+    await page.setViewportSize({ width, height: HEIGHTS[width] });
     for (const route of ALL_ROUTES) {
       await page.goto(BASE + route, { waitUntil: 'load' });
       await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
@@ -204,6 +220,261 @@ try {
     results.screenshots.push(file);
   }
 
+  // /game and /de/game dedicated checks at 390 px and 1280 px: icon, alt, vote line, close-name search block, example history, taps, no overflow.
+  const SEARCH = {
+    en: { heading: 'If the name is close, not exact', items: ['PULSE tries your history first, then the exact name, then Roblox search.', 'You get up to 5 close games to pick from.', 'Sponsored games are marked.'] },
+    de: { heading: 'Wenn der Name ähnlich, nicht exakt ist', items: ['PULSE versucht zuerst deinen Verlauf, dann den exakten Namen, dann die Roblox-Suche.', 'Du bekommst bis zu 5 ähnliche Spiele zur Auswahl.', 'Gesponserte Spiele sind markiert.'] },
+  };
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: HEIGHTS[width] });
+    for (const route of ['/game', '/de/game']) {
+      const de = route.startsWith('/de/');
+      const slug = route.replace(/^\//, '').replace(/\//g, '-');
+      await page.goto(BASE + route, { waitUntil: 'load' });
+      await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await page.waitForTimeout(120);
+      const g = await page.evaluate(() => {
+        const vw = window.innerWidth;
+        const deEl = document.documentElement;
+        const img = document.querySelector('.game-icon');
+        const r = img ? img.getBoundingClientRect() : null;
+        const alt = img ? img.getAttribute('alt') : '';
+        const imgCount = document.querySelectorAll('main img').length;
+        const icon = img && r ? {
+          alt, count: imgCount, src: img.getAttribute('src'),
+          naturalW: img.naturalWidth, naturalH: img.naturalHeight,
+          w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10,
+          left: Math.round(r.left), right: Math.round(r.right), fits: r.left >= -1 && r.right <= vw + 1,
+          square: Math.abs((r.width / Math.max(1, r.height)) - 1) < 0.01,
+          naturalSquare: img.naturalWidth === 512 && img.naturalHeight === 512,
+          notStretched: (() => { const cs = getComputedStyle(img); return cs.objectFit === 'cover' || cs.objectFit === 'contain' || Math.abs((r.width / Math.max(1, r.height)) - (img.naturalWidth / Math.max(1, img.naturalHeight))) < 0.01; })(),
+        } : null;
+        const small = [];
+        for (const el of document.querySelectorAll('main .btn, main .link-arrow, main .game-jump')) {
+          const b = el.getBoundingClientRect();
+          if (b.width < 1 || b.height < 1) continue;
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          if (b.height < 44 || b.width < 44) small.push({ cls: String(el.className || '').slice(0, 40), w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10 });
+        }
+        const text = document.body.textContent || '';
+        const jump = document.querySelector('.game-jump');
+        const hist = document.getElementById('your-history');
+        const histText = hist ? hist.textContent : '';
+        const sn = document.getElementById('close-name');
+        const snCard = sn ? sn.querySelector('.info-card') : null;
+        const snR = snCard ? snCard.getBoundingClientRect() : null;
+        const snH = sn ? sn.querySelector('h2') : null;
+        const snHr = snH ? snH.getBoundingClientRect() : null;
+        const snItems = sn ? [...sn.querySelectorAll('li')].map((li) => { const r = li.getBoundingClientRect(); return { text: (li.textContent || '').trim(), fits: r.left >= -1 && r.right <= vw + 1, over: li.scrollWidth > li.clientWidth + 1 }; }) : [];
+        const search = sn ? {
+          present: true, cardClass: snCard ? String(snCard.className) : '', hasList: !!(sn.querySelector('.clean-list.clean-list--arrow')),
+          heading: snH ? (snH.textContent || '').trim() : '', items: snItems,
+          fits: !!snR && snR.left >= -1 && snR.right <= vw + 1, headFits: !!snHr && snHr.left >= -1 && snHr.right <= vw + 1,
+          over: sn.scrollWidth > sn.clientWidth + 1,
+        } : { present: false };
+        return {
+          search,
+          vw, scrollWidth: Math.max(deEl.scrollWidth, document.body.scrollWidth), icon, small,
+          jumpHref: jump ? jump.getAttribute('href') : '',
+          votes: /91% (up|dafür)/.test(text) && /9% (down|dagegen)/.test(text),
+          noVoteBelow: !/under 20/i.test(text) || true,
+          visitCount: text.includes('40.3M total visits') && !/40\.3M\s*(?:minutes|min\b)/i.test(text),
+          historyLabel: /Example data|Beispieldaten/.test(histText),
+          sourceLine: /Public numbers come from public Roblox game calls, and history numbers come from the store\.|Die öffentlichen Zahlen kommen aus öffentlichen Roblox-Spielabfragen, und die Verlaufszahlen kommen aus dem Speicher\./.test(text),
+          chartsHref: (() => { const a = document.querySelector('main a[href="/charts"], main a[href="/de/charts"]'); return a ? a.getAttribute('href') : ''; })(),
+          pictures: (() => {
+            const sec = document.getElementById('pictures');
+            if (!sec) return { present: false, frames: [], labels: [] };
+            const frames = [...sec.querySelectorAll('.game-pic__frame')].map((f) => {
+              const r = f.getBoundingClientRect();
+              return { label: f.getAttribute('aria-label') || '', role: f.getAttribute('role') || '', w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, ratio: r.height ? r.width / r.height : 0, fits: r.left >= -1 && r.right <= vw + 1, over: f.scrollWidth > f.clientWidth + 1, top: Math.round(r.top + window.scrollY) };
+            });
+            const box = sec.querySelector('.game-pictures');
+            const br = box ? box.getBoundingClientRect() : null;
+            const txt = sec.textContent;
+            return {
+              present: true, frames,
+              labels: [...sec.querySelectorAll('.game-pic__label')].map((x) => x.textContent.trim()),
+              line: ((sec.querySelector('[data-pictures-line]') || {}).textContent || '').trim(),
+              note: /Pictures come from Roblox\.|Bilder kommen von Roblox\./.test(txt),
+              example: /drawn example, not a copied screenshot|gezeichnetes Beispiel, kein kopierter Screenshot/.test(txt) && sec.querySelectorAll('.example-tag').length >= 1,
+              fits: !!br && br.left >= -1 && br.right <= vw + 1,
+              over: sec.scrollWidth > sec.clientWidth + 1,
+              imgs: sec.querySelectorAll('img').length,
+              beforeServers: (() => { const s = document.getElementById('servers'); return !!s && sec.getBoundingClientRect().top < s.getBoundingClientRect().top; })(),
+            };
+          })(),
+          servers: (() => {
+            const sec = document.getElementById('servers');
+            if (!sec) return { present: false, rows: [] };
+            const rows = [...sec.querySelectorAll('li.game-server-row')].map((li) => {
+              const r = li.getBoundingClientRect();
+              return { text: (li.textContent || '').trim(), players: Number(li.getAttribute('data-players')), fps: Number(li.getAttribute('data-fps')), ping: Number(li.getAttribute('data-ping')), fits: r.left >= -1 && r.right <= vw + 1, over: li.scrollWidth > li.clientWidth + 1 };
+            });
+            const boxOf = (el) => {
+              if (!el) return null;
+              const r = el.getBoundingClientRect();
+              const txt = el.textContent || '';
+              return { text: txt.trim(), fits: r.left >= -1 && r.right <= vw + 1, over: el.scrollWidth > el.clientWidth + 1, rows: el.querySelectorAll('.game-server-row:not(.game-server-row--empty)').length, example: /Example data|Beispieldaten/.test(txt), width: Math.round(r.width) };
+            };
+            const box = sec.querySelector('.game-servers');
+            const br = box ? box.getBoundingClientRect() : null;
+            const main = boxOf(sec.querySelector('.game-servers__card'));
+            return {
+              present: true, rows,
+              head: ((sec.querySelector('[data-servers-head]') || {}).textContent || '').trim(),
+              pingLine: ((sec.querySelector('[data-ping-line]') || {}).textContent || '').trim(),
+              mainExample: !!main && main.example,
+              single: boxOf(sec.querySelector('[data-server-state="single"]')),
+              empty: boxOf(sec.querySelector('[data-server-state="empty"]')),
+              fits: !!br && br.left >= -1 && br.right <= vw + 1,
+              over: sec.scrollWidth > sec.clientWidth + 1,
+              imgs: sec.querySelectorAll('img').length,
+            };
+          })(),
+        };
+      });
+      const row = { route, width, ...g };
+      results.game.push(row);
+      const iconOk = g.icon && g.icon.alt === 'Game icon: Crossroads.' && g.icon.count === 1 && g.icon.src === '/assets/img/game-crossroads.webp' && g.icon.naturalSquare && g.icon.square && g.icon.fits && g.icon.notStretched && (width === 1280 ? (g.icon.w === 512 && g.icon.h === 512) : (g.icon.w > 300 && g.icon.w <= width));
+      if (g.vw !== width) { results.failures++; console.log('GAME VIEWPORT', width, route, g.vw); }
+      if (g.scrollWidth > g.vw + 1) { results.failures++; console.log('GAME OVERFLOW', width, route, g.scrollWidth, g.vw); }
+      if (!iconOk) { results.failures++; console.log('GAME ICON', width, route, JSON.stringify(g.icon)); }
+      if (g.small.length) { results.failures++; console.log('GAME TAP', width, route, JSON.stringify(g.small)); }
+      if (g.jumpHref !== 'https://www.roblox.com/games/start?placeId=1818') { results.failures++; console.log('GAME JUMP', width, route, g.jumpHref); }
+      if (!g.votes || !g.visitCount || !g.historyLabel || !g.sourceLine) { results.failures++; console.log('GAME CONTENT', width, route, JSON.stringify({ votes: g.votes, visit: g.visitCount, hist: g.historyLabel, src: g.sourceLine })); }
+      const es = SEARCH[de ? 'de' : 'en'];
+      const so = g.search || {};
+      const searchOk = so.present && String(so.cardClass || '').split(/\s+/).includes('info-card') && so.hasList && so.heading === es.heading && Array.isArray(so.items) && so.items.length === 3 && es.items.every((t, i) => so.items[i].text === t && so.items[i].fits && !so.items[i].over) && so.fits && so.headFits && !so.over;
+      if (!searchOk) { results.failures++; console.log('GAME SEARCH BLOCK', width, route, JSON.stringify(so)); }
+      if (g.chartsHref !== (de ? '/de/charts' : '/charts')) { results.failures++; console.log('GAME CHARTS LINK', width, route, g.chartsHref); }
+      const pExp = de
+        ? { labels: ['Crossroads, Bild 1 von 7', 'Crossroads, Bild 2 von 7', 'Crossroads, Bild 3 von 7'], line: '3 von 7 Bildern werden gezeigt', label: 'Beispielbild' }
+        : { labels: ['Crossroads, picture 1 of 7', 'Crossroads, picture 2 of 7', 'Crossroads, picture 3 of 7'], line: 'Showing 3 of 7 pictures', label: 'Example picture' };
+      const sExp = de
+        ? { rows: ['Server 3 · 12 von 20 Spielern · 42 fps · 58 ms Ping', 'Server 1 · 9 von 20 Spielern · 51 fps · 44 ms Ping', 'Server 5 · 3 von 20 Spielern · 60 fps · 31 ms Ping'], head: 'Vollste zuerst · Stand 14:22 · 3 Server', ping: 'Ping ist die Verzögerung zum Server. Niedriger ist besser.', singleHead: 'Vollste zuerst · Stand 14:22 · 1 Server', singleNote: 'Ein Server: keine Seitenblätterung.', emptyMsg: 'Gerade keine öffentlichen Server.' }
+        : { rows: ['Server 3 · 12 of 20 players · 42 fps · 58 ms ping', 'Server 1 · 9 of 20 players · 51 fps · 44 ms ping', 'Server 5 · 3 of 20 players · 60 fps · 31 ms ping'], head: 'Fullest first · as of 14:22 · 3 servers', ping: 'Ping is the delay to the server. Lower is better.', singleHead: 'Fullest first · as of 14:22 · 1 server', singleNote: 'One server: no pager.', emptyMsg: 'No public servers right now.' };
+      const pic = g.pictures || { frames: [], labels: [] };
+      const picturesOk = !!pic.present && pic.frames.length === 3 && pic.frames.every((f, i) => f.role === 'img' && f.label === pExp.labels[i] && f.w >= 200 && Math.abs(f.ratio - 16 / 9) < 0.03 && f.fits && !f.over) && pic.labels.length === 3 && pic.labels.every((t) => t === pExp.label) && pic.line === pExp.line && !!pic.note && !!pic.example && !!pic.fits && !pic.over && pic.imgs === 0 && !!pic.beforeServers;
+      if (!picturesOk) { results.failures++; console.log('GAME PICTURES', width, route, JSON.stringify(pic)); }
+      const sv = g.servers || { rows: [] };
+      const rowsOk = !!sv.present && sv.rows.length === 3 && sv.rows.every((r, i) => r.text === sExp.rows[i] && r.fits && !r.over) && sv.rows[0].players === 12 && sv.rows[1].players === 9 && sv.rows[2].players === 3 && sv.rows[0].players >= sv.rows[1].players && sv.rows[1].players >= sv.rows[2].players;
+      const serversOk = rowsOk && sv.head === sExp.head && sv.pingLine === sExp.ping && !!sv.mainExample && !!sv.single && sv.single.rows === 1 && sv.single.text.includes(sExp.singleHead) && sv.single.text.includes(sExp.singleNote) && !!sv.single.example && !!sv.single.fits && !sv.single.over && !!sv.empty && sv.empty.rows === 0 && sv.empty.text.includes(sExp.emptyMsg) && !!sv.empty.example && !!sv.empty.fits && !sv.empty.over && !!sv.fits && !sv.over && sv.imgs === 0;
+      if (!serversOk) { results.failures++; console.log('GAME SERVERS', width, route, JSON.stringify(sv)); }
+      if (width === 1280) {
+        const file = `${OUT}/${slug}-1280.png`;
+        await page.screenshot({ path: file });
+        results.screenshots.push(file);
+      }
+    }
+  }
+
+
+
+  // /charts and /de/charts dedicated checks at 390 px and 1280 px.
+  const CHART_NAMES = { en: ['Up and coming', 'Top revisited', 'Fun with friends', 'Top playing now', 'Top trending'], de: ['Im Kommen', 'Top wiederbesucht', 'Spaß mit Freunden', 'Top jetzt gespielt', 'Top im Trend'] };
+  const CHART_SORTED = { en: ['Rising games this week', 'Most players back this week', 'Most played together this week', 'Most players now', 'Fastest rising players now'], de: ['Aufsteiger diese Woche', 'Meiste Rückkehrer diese Woche', 'Meist gemeinsam gespielt diese Woche', 'Meiste Spieler gerade jetzt', 'Schnellste Aufsteiger gerade jetzt'] };
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: HEIGHTS[width] });
+    for (const route of ['/charts', '/de/charts']) {
+      const de = route.startsWith('/de/');
+      const lang = de ? 'de' : 'en';
+      const slug = route.replace(/^\//, '').replace(/\//g, '-');
+      await page.goto(BASE + route, { waitUntil: 'load' });
+      await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await page.waitForTimeout(120);
+      const c = await page.evaluate(() => {
+        const vw = window.innerWidth;
+        const deEl = document.documentElement;
+        const h1 = document.querySelector('main h1');
+        const h1cs = h1 ? getComputedStyle(h1) : null;
+        const h1r = h1 ? h1.getBoundingClientRect() : null;
+        const shelves = [...document.querySelectorAll('[data-shelf]')].map((s) => ({
+          id: s.getAttribute('data-shelf'),
+          name: (s.querySelector('h2') || {}).textContent || '',
+          sorted: ((s.querySelector('[data-sorted]') || {}).textContent || '').trim(),
+          rows: [...s.querySelectorAll('.charts-row')].map((r) => ({
+            name: ((r.querySelector('.charts-row__name') || {}).textContent || '').trim(),
+            sponsored: r.getAttribute('data-sponsored') === 'true',
+            tag: ((r.querySelector('[data-sponsored-tag]') || {}).textContent || '').trim(),
+            visits: ((r.querySelector('.charts-visits') || {}).textContent || '').trim(),
+            vote: ((r.querySelector('.charts-votes') || {}).textContent || '').trim(),
+            dt: [...r.querySelectorAll('dt')].map((x) => x.textContent.trim()),
+            over: r.scrollWidth > r.clientWidth + 1,
+            right: Math.round(r.getBoundingClientRect().right),
+          })),
+        }));
+        const ex = document.querySelector('[data-charts-example]');
+        const firstShelf = document.querySelector('[data-shelf]');
+        const exR = ex ? ex.getBoundingClientRect() : null;
+        const fsR = firstShelf ? firstShelf.getBoundingClientRect() : null;
+        const note = document.querySelector('[data-charts-note]');
+        const gameLink = (() => { const a = document.querySelector('main a[href="/game"], main a[href="/de/game"]'); return a ? a.getAttribute('href') : ''; })();
+        const small = [];
+        for (const el of document.querySelectorAll('main a, main button')) {
+          const b = el.getBoundingClientRect();
+          if (b.width < 1 || b.height < 1) continue;
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          if (b.height < 44 || b.width < 44) small.push({ tag: el.tagName.toLowerCase(), text: (el.textContent || '').trim().slice(0, 30), w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10 });
+        }
+        return {
+          vw, scrollWidth: Math.max(deEl.scrollWidth, document.body.scrollWidth),
+          h1: h1 ? { text: (h1.textContent || '').trim(), opacity: h1cs.opacity, visibility: h1cs.visibility, display: h1cs.display, top: Math.round(h1r.top), inView: h1r.top >= 0 && h1r.top < window.innerHeight, fits: h1r.left >= -1 && h1r.right <= vw + 1 } : null,
+          shelves,
+          example: ex ? { text: (ex.textContent || '').trim(), gap: exR && fsR ? Math.round(fsR.top - exR.bottom) : null, before: exR && fsR ? exR.top < fsR.top : false } : null,
+          note: note ? note.textContent.trim() : '',
+          gameLink, small,
+          voteCells: [...document.querySelectorAll('.charts-votes')].map((x) => x.textContent.trim()),
+          visitCells: [...document.querySelectorAll('.charts-visits')].map((x) => x.textContent.trim()),
+          labelText: document.body.textContent || '',
+        };
+      });
+      const names = CHART_NAMES[lang]; const sorted = CHART_SORTED[lang];
+      const spWord = de ? 'Gesponsert' : 'Sponsored';
+      const checks = {
+        viewport: c.vw === width && c.scrollWidth <= c.vw + 1,
+        hero: !!c.h1 && c.h1.opacity === '1' && c.h1.visibility === 'visible' && c.h1.display !== 'none' && c.h1.inView && c.h1.fits && c.h1.text.length > 5,
+        order: c.shelves.length === 5 && c.shelves.every((s, i) => s.name === names[i]),
+        sorted: c.shelves.every((s, i) => /Sorted by:|Sortiert nach:/.test(s.sorted) && s.sorted.includes(sorted[i])),
+        rows: c.shelves.every((s) => s.rows.length >= 5 && s.rows.length <= 8 && s.rows.every((r) => r.name && r.dt.length === 3 && !r.over && r.right <= c.vw + 1)),
+        sponsored: c.shelves.every((s) => s.rows.every((r) => (r.sponsored ? r.tag === spWord : r.tag === ''))),
+        visits: c.visitCells.length === 30 && c.visitCells.every((v) => /\d/.test(v) && new RegExp(de ? 'Besuche' : 'total visits').test(v) && !/minute|Minute|\bmin\b/i.test(v)) && c.visitCells.some((v) => (de ? v.includes('40,3 Mio. Besuche') : v.includes('40.3M total visits'))),
+        votes: c.voteCells.length === 30 && c.voteCells.every((v) => /\d+% (up|dafür)/.test(v) && /(votes|Stimmen)/.test(v)) && !c.voteCells.includes('—'),
+        example: !!c.example && c.example.before && c.example.gap !== null && c.example.gap <= 60 && c.example.gap >= -1 && c.example.text.includes(de ? 'Beispieldaten' : 'Example data'),
+        note: de ? (c.note.includes('global, nicht persönlich') && c.note.includes('nie als verdienter Trend') && c.note.includes('Gesponsert')) : (c.note.includes('global, not personal') && c.note.includes('never counted as earned trending') && c.note.includes('Sponsored')),
+        gameLink: c.gameLink === (de ? '/de/game' : '/game'),
+        taps: c.small.length === 0,
+        noLiveClaim: /no live feed|keinen Live-Feed/i.test(c.labelText),
+      };
+      results.charts.push({ route, width, lang, checks, shelves: c.shelves.map((s) => ({ id: s.id, name: s.name, rows: s.rows.length })), small: c.small, h1: c.h1 });
+      for (const [k, v] of Object.entries(checks)) {
+        if (!v) { results.failures++; console.log('CHARTS', k, width, route, JSON.stringify({ h1: c.h1, example: c.example, note: c.note.slice(0, 90), gameLink: c.gameLink, small: c.small })); break; }
+      }
+      const file = `${OUT}/${slug}-${width}.png`;
+      await page.screenshot({ path: file });
+      results.screenshots.push(file);
+      if (width === 390) {
+        const full = `${OUT}/${slug}-full-390.png`;
+        await page.screenshot({ path: full, fullPage: true });
+        results.screenshots.push(full);
+      }
+    }
+  }
+
+  // Main pages in both languages at 390 px for the v3.6.0 visual review.
+  const MAIN_SHOTS = [['/', 'home'], ['/features', 'features'], ['/commands', 'commands'], ['/game', 'game'], ['/charts', 'charts'], ['/hub', 'hub'], ['/profile', 'profile'], ['/glass', 'glass'], ['/de/', 'de-home'], ['/de/features', 'de-features'], ['/de/commands', 'de-commands'], ['/de/game', 'de-game'], ['/de/charts', 'de-charts'], ['/de/hub', 'de-hub'], ['/de/profile', 'de-profile'], ['/de/glass', 'de-glass']];
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [route, slug] of MAIN_SHOTS) {
+    await page.goto(BASE + route, { waitUntil: 'load' });
+    await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await page.waitForTimeout(240);
+    const file = `${OUT}/main-${slug}-390.png`;
+    await page.screenshot({ path: file });
+    results.mainShots.push({ route, file });
+    results.screenshots.push(file);
+  }
 
   // Phone reality: real mobile emulation with touch at 390 and 320 px.
   await page.setViewportSize({ width: 390, height: 844 });
@@ -318,6 +589,63 @@ try {
   }
 
   // Delayed font guard: hold both WOFF2 files for 900 ms on the five routes that shifted before.
+    // Scroll pass: frame intervals while the page scrolls, with a simple 60 fps budget.
+    // 390 px runs on the phone context (DPR 2, touch); 1280 px runs on a desktop context at DPR 1.
+    let deskCtx = null;
+    let deskPage = null;
+    for (const [route, width] of SCROLL_ROUTES) {
+      try {
+        let sp = page;
+        if (width === 390) {
+          await page.setViewportSize({ width, height: 844 });
+        } else {
+          if (!deskPage) {
+            deskCtx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+            deskPage = await deskCtx.newPage();
+          }
+          sp = deskPage;
+        }
+        await sp.goto(BASE + route, { waitUntil: 'load' });
+        await sp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+        await sp.waitForTimeout(350);
+        const pass = await sp.evaluate(async () => {
+          const doc = document.documentElement;
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+          const frames = [];
+          const steps = 160;
+          await new Promise((resolve) => {
+            let i = 0, last = 0;
+            function tick(t) {
+              if (last) frames.push(t - last);
+              last = t;
+              i++;
+              window.scrollTo({ top: Math.round((max * i) / steps), behavior: 'instant' });
+              if (i > steps) resolve(); else requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          });
+          const sorted = frames.slice().sort((a, b) => a - b);
+          const avg = frames.reduce((a, b) => a + b, 0) / Math.max(1, frames.length);
+          return {
+            avg: Math.round(avg * 100) / 100,
+            p95: Math.round(sorted[Math.floor(sorted.length * 0.95)] * 100) / 100,
+            max: Math.round(sorted[sorted.length - 1] * 100) / 100,
+            frames: frames.length,
+            over25: frames.filter((d) => d > 25).length,
+            height: doc.scrollHeight,
+          };
+        });
+        const row = { route, width, ...pass, budget: SCROLL_BUDGET, ok: pass.avg <= SCROLL_BUDGET.avg && pass.p95 <= SCROLL_BUDGET.p95 && pass.frames >= 80 };
+        results.scrollPass.push(row);
+        if (!row.ok) { results.failures++; console.log('SCROLL FRAME', width, route, JSON.stringify(row)); }
+      } catch (err) {
+        results.failures++; console.log('SCROLL ERROR', width, route, String(err).slice(0, 160));
+      }
+    }
+    if (deskCtx) { try { await deskCtx.close(); } catch { /* noop */ } }
+
   const fontPage = await context.newPage();
   try {
     await fontPage.route('**/assets/fonts/*.woff2', async (route) => { await new Promise((r) => setTimeout(r, 900)); await route.continue(); });
@@ -326,7 +654,7 @@ try {
       try { new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__pulseCls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* noop */ }
     });
     await fontPage.setViewportSize({ width: 390, height: 844 });
-    for (const route of ['/my-data', '/quests', '/profile', '/de/commands', '/passport']) {
+    for (const route of ['/my-data', '/quests', '/profile', '/de/commands', '/passport', '/game', '/de/game']) {
       await fontPage.goto(BASE + route, { waitUntil: 'load' });
       await fontPage.waitForTimeout(1150);
       const fg = await fontPage.evaluate(async () => {
@@ -354,5 +682,8 @@ const overflowBad = results.overflow.filter((r) => r.overflow).length;
 const maxWords = results.firstScreen.reduce((a, r) => Math.max(a, r.heroWords), 0);
 const liveRows = results.mobile.frames.map((f) => `${f.width}px ${f.mode} max ${f.maxFrame}ms avg ${f.avgFrame}ms`).join(', ');
 const fontCls = results.mobile.fontSwap.map((f) => `${f.route} ${f.cls}`).join(', ');
-console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world pages first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; failures ${results.failures}`);
+const frameSummary = results.scrollPass.map((f) => `${f.route}@${f.width}: avg ${f.avg}ms p95 ${f.p95}ms max ${f.max}ms over25 ${f.over25}`).join('; ');
+const gameSummary = results.game.map((g) => `${g.route}@${g.width}: icon ${g.icon ? g.icon.w + 'x' + g.icon.h + ' alt "' + g.icon.alt + '"' : 'missing'} votes ${g.votes ? 'ok' : 'fail'} pics ${g.pictures && g.pictures.present ? g.pictures.frames.length : 'fail'} servers ${g.servers && g.servers.present ? g.servers.rows.length : 'fail'} taps ${g.small.length ? 'fail' : 'ok'} overflow ${g.scrollWidth > g.vw + 1 ? 'fail' : 'ok'}`).join('; ');
+const chartsSummary = results.charts.map((x) => `${x.route}@${x.width}: ${Object.entries(x.checks).filter(([, v]) => !v).map(([k]) => k).join(',') || 'ok'} rows ${x.shelves.map((s) => s.rows).join('/')}`).join('; ');
+console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; failures ${results.failures}`);
 if (results.failures) process.exit(1);

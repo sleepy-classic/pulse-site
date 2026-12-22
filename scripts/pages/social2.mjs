@@ -1,8 +1,8 @@
-/* English and German pages for PULSE 2.4.0: /profile, /friends and /my-data (rewritten to match the bot).
+/* English and German pages for /profile, /friends and /my-data (kept in line with the live bot).
    The drawn example cards come from cards2.mjs and every one is labelled example data.
    New deep-dive pages live in people.mjs: /profile-card, /boards, /what-you-share, /share-cards. */
 import { layout, pageMeta, pageHero, crumbs, ctaSection, esc, linkArrow, trustNote, EN_CHROME, DE_CHROME, honestyLine } from '../ui.mjs';
-import { DE_PAGES } from '../data.mjs';
+import { DE_PAGES, BOT_FACTS } from '../data.mjs';
 import {
   gCardProfileHero, gCardFriends, gCardCompare, gCardMyData, gCardSwitches,
   PRIVACY_SWITCHES, SHARE_FACTS, EXPORT_JSON,
@@ -38,11 +38,11 @@ export function profilePage(lang = 'en') {
   const sw = SWITCHES.filter((s) => ['headshot', 'streak', 'tagline'].includes(s.id));
   const body = `
 ${pageHero({
-  eyebrow: L('Profile · PULSE 2.4.0', 'Profil · PULSE 2.4.0'),
+  eyebrow: L(`Profile · PULSE ${BOT_FACTS.version}`, `Profil · PULSE ${BOT_FACTS.version}`),
   title: L('One card. Your real headshot. Two share PNGs.', 'Eine Karte. Dein echter Headshot. Zwei Teilen-PNGs.'),
-  lead: L('PULSE 2.4.0 makes /profile one card: your real Roblox headshot (420 × 420) and full-body avatar, a banner drawn from your own level, streak and best hour, a badge strip of up to six drawn glyphs plus “+N more”, seven numbers and a tagline of up to 60 characters. Share makes two PNGs only when pressed. Sharing starts private, with three switches in /settings.', 'PULSE 2.4.0 macht /profile zu einer Karte: dein echter Roblox-Headshot (420 × 420) und Ganzkörper-Avatar, ein Banner aus deinem eigenen Level, deiner Serie und deiner besten Stunde, eine Abzeichen-Leiste mit bis zu sechs gezeichneten Symbolen plus „+N mehr“, sieben Zahlen und eine Tagline bis 60 Zeichen. Teilen erzeugt zwei PNGs nur auf Knopfdruck. Teilen startet privat, mit drei Schaltern in /settings.'),
+  lead: L(`PULSE ${BOT_FACTS.version} makes /profile one card: your real Roblox headshot (420 × 420) and full-body avatar, a banner drawn from your own level, streak and best hour, a badge strip of up to six drawn glyphs plus “+N more”, seven numbers and a tagline of up to 60 characters. Share makes two PNGs only when pressed. Sharing starts private, with three switches in /settings.`, `PULSE ${BOT_FACTS.version} macht /profile zu einer Karte: dein echter Roblox-Headshot (420 × 420) und Ganzkörper-Avatar, ein Banner aus deinem eigenen Level, deiner Serie und deiner besten Stunde, eine Abzeichen-Leiste mit bis zu sechs gezeichneten Symbolen plus „+N mehr“, sieben Zahlen und eine Tagline bis 60 Zeichen. Teilen erzeugt zwei PNGs nur auf Knopfdruck. Teilen startet privat, mit drei Schaltern in /settings.`),
   crumbs: crumbs([[L('Home', 'Start'), base + '/'], [L('Profile', 'Profil'), base + '/profile']]),
-  extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">${L('Private by default', 'Standardmäßig privat')}</span><span class="tag tag--ghost">${L('30 commands live', '30 Befehle live')}</span></div>${trustNote(lang)}`,
+  extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">${L('Private by default', 'Standardmäßig privat')}</span><span class="tag tag--ghost">${L(`${BOT_FACTS.commands} commands live`, `${BOT_FACTS.commands} Befehle live`)}</span></div>${trustNote(lang)}`,
 })}
 ${toc([['card', L('The card', 'Die Karte')], ['images', L('Images and placeholder', 'Bilder und Platzhalter')], ['share', L('Share PNGs', 'Teilen-PNGs')], ['sharing', L('Sharing switches', 'Teilen-Schalter')], ['more', L('More detail', 'Mehr Details')]])}
 
@@ -170,7 +170,7 @@ export function friendsPage(lang = 'en') {
   const L = (en, g) => (de ? g : en);
   const body = `
 ${pageHero({
-  eyebrow: L('Friends and boards · PULSE 2.4.0', 'Freunde und Boards · PULSE 2.4.0'),
+  eyebrow: L(`Friends and boards · PULSE ${BOT_FACTS.version}`, `Freunde und Boards · PULSE ${BOT_FACTS.version}`),
   title: L('Nothing is shared until the member turns it on.', 'Nichts wird geteilt, bis das Mitglied es einschaltet.'),
   lead: L('Friends, boards and compare are private by default. No member appears in any list, board or compare until they opt in. A board shows one metric over one window; every rank carries that member’s own change against last week beside it. Leaving a board is one press, no reason asked, effective at once.', 'Freunde, Boards und Vergleich sind standardmäßig privat. Kein Mitglied erscheint in einer Liste, einem Board oder einem Vergleich, bis es zustimmt. Ein Board zeigt einen Wert über ein Zeitfenster; jeder Rang trägt daneben die eigene Änderung des Mitglieds gegen letzte Woche. Ein Board verlässt du mit einem Druck, ohne Begründung, sofort wirksam.'),
   crumbs: crumbs([[L('Home', 'Start'), base + '/'], [L('Friends', 'Freunde'), base + '/friends']]),
@@ -260,7 +260,7 @@ export function myDataPage(lang = 'en') {
   const L = (en, g) => (de ? g : en);
   const body = `
 ${pageHero({
-  eyebrow: L('Privacy · My data · PULSE 2.4.0', 'Datenschutz · Meine Daten · PULSE 2.4.0'),
+  eyebrow: L(`Privacy · My data · PULSE ${BOT_FACTS.version}`, `Datenschutz · Meine Daten · PULSE ${BOT_FACTS.version}`),
   title: L('Your data, listed. Your switches, yours.', 'Deine Daten aufgelistet. Deine Schalter, deine Wahl.'),
   lead: L('/mydata lists what PULSE stores for you, removes your cookie, exports pulse-data.json or deletes everything. The three sharing switches live in /settings: show headshot (on by default), show streak to the server (off) and show tagline (off). Sharing starts private, and nothing is shared until you turn it on.', '/mydata listet, was PULSE für dich speichert, entfernt dein Cookie, exportiert pulse-data.json oder löscht alles. Die drei Teilen-Schalter liegen in /settings: Headshot zeigen (standardmäßig an), Serie an den Server zeigen (aus) und Tagline zeigen (aus). Teilen startet privat, und nichts wird geteilt, bis du es einschaltest.'),
   crumbs: crumbs([[L('Home', 'Start'), base + '/'], [L('Privacy', 'Datenschutz'), base ? base + '/datenschutz' : '/privacy'], [L('My data', 'Meine Daten'), base + '/my-data']]),

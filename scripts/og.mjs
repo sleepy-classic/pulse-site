@@ -8,7 +8,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const FONTS = `@font-face{font-family:"Familjen Grotesk";src:url("/assets/fonts/familjen-grotesk-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:block}
 @font-face{font-family:"Anybody";src:url("/assets/fonts/anybody-variable-latin.woff2") format("woff2");font-weight:100 900;font-stretch:50% 150%;font-style:normal;font-display:block}`;
 
-export const OG_DATA_DATE = { iso: '2026-12-21', en: '21 Dec 2026', de: '21. Dez. 2026' };
+export const OG_DATA_DATE = { iso: '2026-12-22', en: '22 Dec 2026', de: '22. Dez. 2026' };
 
 export function ogHtml(meta) {
   const de = meta.lang === 'de';
@@ -22,7 +22,7 @@ export function ogHtml(meta) {
   const plateA = de ? 'NUR BEISPIELDATEN' : 'EXAMPLE DATA ONLY';
   const plateB = 'LIVING HEARTBEAT · 900 MS';
   const footLeft = de ? '<b>Beispieldaten</b> in jedem Demo' : '<b>Example data</b> on every demo';
-  const dateLine = `${de ? 'DATENSTAND' : 'DATA DATE'} · ${de ? '21. DEZ. 2026' : '21 DEC 2026'}`;
+  const dateLine = `${de ? 'DATENSTAND' : 'DATA DATE'} · ${de ? '22. DEZ. 2026' : '22 DEC 2026'}`;
   const size = title.length > 56 ? 48 : title.length > 42 ? 54 : 60;
   return `<!doctype html>
 <html lang="${de ? 'de' : 'en'}">

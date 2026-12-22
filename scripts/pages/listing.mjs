@@ -1,6 +1,6 @@
-/* PULSE site v2.6.0: /listing (English) and /de/listing (German).
+/* PULSE site v3.4.0: /listing (English) and /de/listing (German).
    The pitch, the long description opening, the five tags and the five image captions
-   are copied word for word from the bot's listing.json (PULSE 2.4.0). No rewrite.
+   are copied word for word from the bot's listing.json. No rewrite.
    The five listing images are the bot's real listing images, converted to local WebP.
    The real invite URL lives only in site.config.json and is used through inviteButton(). */
 import { layout, pageMeta, pageHero, crumbs, ctaSection, esc, linkArrow, inviteButton, trustNote, inviteAskBlock, routeFor, DE_CHROME, EN_CHROME } from '../ui.mjs';
@@ -80,7 +80,7 @@ ${pageHero({
   title: L('The listing, in PULSE’s own words.', 'Die Listung, in den Worten von PULSE.'),
   lead: L('This page shows the real PULSE listing text without a rewrite: the pitch sentence, the opening of the long description, the five tags, the install link with permissions 19456 and the five listing images with their captions. Every word comes from the bot’s own listing.json.', 'Diese Seite zeigt den echten PULSE-Listungstext ohne Umschreiben: den Pitch-Satz, den Anfang der Langbeschreibung, die fünf Tags, den Einladungslink mit Rechten 19456 und die fünf Listing-Bilder mit ihren Bildtexten. Jedes Wort stammt aus der listing.json des Bots.'),
   crumbs: crumbs([[L('Home', 'Start'), de ? '/de/' : '/'], [L('Listing', 'Listung'), de ? '/de/listing' : '/listing']]),
-  extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">Bot 2.4.0</span><span class="tag tag--ghost">${L('Permissions 19456', 'Rechte 19456')}</span></div><nav class="jump-nav" aria-label="${L('On this page', 'Auf dieser Seite')}"><a href="#pitch">${L('Pitch', 'Pitch')}</a><a href="#description">${L('Description opening', 'Anfang der Beschreibung')}</a><a href="#tags">Tags</a><a href="#install">${L('Install link', 'Einladungslink')}</a><a href="#images">${L('Images', 'Bilder')}</a></nav>`,
+  extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">Bot ${BOT_FACTS.version}</span><span class="tag tag--ghost">${L('Permissions 19456', 'Rechte 19456')}</span></div><nav class="jump-nav" aria-label="${L('On this page', 'Auf dieser Seite')}"><a href="#pitch">${L('Pitch', 'Pitch')}</a><a href="#description">${L('Description opening', 'Anfang der Beschreibung')}</a><a href="#tags">Tags</a><a href="#install">${L('Install link', 'Einladungslink')}</a><a href="#images">${L('Images', 'Bilder')}</a></nav>`,
 })}
 
 <section class="section section--tight anchor-section" id="pitch" aria-labelledby="listing-pitch-title">

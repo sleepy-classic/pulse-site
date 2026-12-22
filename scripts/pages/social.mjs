@@ -1,6 +1,6 @@
-/* History page (/history): unchanged from PULSE 2.4.0 and still true for 2.4.0. */
+/* History page (/history): unchanged feature page, kept in line with live bot facts. */
 import { layout, pageMeta, pageHero, crumbs, ctaSection, esc, linkArrow, EN_CHROME, DE_CHROME } from '../ui.mjs';
-import { DE_PAGES } from '../data.mjs';
+import { DE_PAGES, BOT_FACTS } from '../data.mjs';
 import { gCardHistory, historyExample, HISTORY_ITEMS, tt } from '../cards2.mjs';
 const metaFor = (key, de) => (de ? DE_PAGES.find((p) => p.key === key) : pageMeta(key));
 const chromeFor = (de) => (de ? DE_CHROME : EN_CHROME);
@@ -12,11 +12,11 @@ export function historyPage(lang = 'en') {
   const meta = metaFor('history', de);
   const body = `
 ${pageHero({
-  eyebrow: de ? 'Verlauf · PULSE 2.4.0' : 'History · PULSE 2.4.0',
+  eyebrow: de ? `Verlauf · PULSE ${BOT_FACTS.version}` : `History · PULSE ${BOT_FACTS.version}`,
   title: de ? 'Neun Wege in deinen eigenen Spielverlauf.' : 'Nine ways into your own play history.',
   lead: de
-    ? 'PULSE 2.4.0 bringt /history: neun Bereiche, die nur deine eigenen beendeten gezählten Sitzungen lesen. Jeder Block zeigt ein festes Beispiel mit Beispieldaten.'
-    : 'PULSE 2.4.0 adds /history: nine subsections that read only your own finished counted sessions. Every block carries a fixed example labelled as example data.',
+    ? 'PULSE hat /history: neun Bereiche, die nur deine eigenen beendeten gezählten Sitzungen lesen. Jeder Block zeigt ein festes Beispiel mit Beispieldaten.'
+    : 'PULSE has /history: nine subsections that read only your own finished counted sessions. Every block carries a fixed example labelled as example data.',
   crumbs: crumbs([[de ? 'Start' : 'Home', de ? '/de/' : '/'], [de ? 'Verlauf' : 'History', de ? '/de/history' : '/history']]),
   extra: `<div class="tag-row"><span class="example-tag">${de ? 'Beispieldaten in jeder Karte' : 'Example data in every card'}</span><span class="tag tag--ghost">${de ? 'Nur eigene Daten' : 'Your own data only'}</span><span class="tag tag--ghost">${de ? 'Notizen nur für dich' : 'Notes you only'}</span></div>`,
 })}

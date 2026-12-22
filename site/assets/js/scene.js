@@ -1,9 +1,11 @@
-/* PULSE 3.1.0 live scene: one canvas, one shader, one animation loop.
+/* PULSE 3.5.0 live scene: one canvas, one shader, one animation loop, capped at 60 fps.
    Baked glass heart light layer (hero-bg.webp) recombined in the fragment shader with a height-field
    normal, refraction offset, rim fresnel, one bright edge line, chromatic fringe, frost taps, film
-   grain, volumetric haze and an ECG trace. Beat clock is shared with the page through --beat-phase
-   and --beat-level. Quality tiers step down pixel density, blur taps and geometry after a lasting
-   drop (over 1 s); the lowest tier freezes to the still WebP poster. Pauses when the tab is hidden. */
+   grain, volumetric haze, an ECG trace, slow parallax light layers, drifting beam and a scroll
+   colour shift. Beat clock is shared with the page through --beat-phase and --beat-level.
+   Quality tiers step down pixel density, blur taps and geometry after a lasting drop (over 1 s).
+   Real devices stop at tier 1, so the scene keeps moving; software renderers (and reduced motion
+   or save data) use the still WebP poster. Pauses when the tab is hidden. */
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
@@ -19,7 +21,7 @@
     1: { factor: 0.62, taps: 0 },
     0: null
   };
-  var state = { tier: 2, gl: null, prog: null, u: {}, tex: null, texReady: false, beat: true, phase: 0, last: 0, raf: 0, running: false, hidden: false, scrollY: 0, scrollMax: 1, vw: 0, vh: 0, dpr: 1, anchor: null, anchorDoc: null, pointerX: 0, pointerY: 0, frames: 0, frameAcc: 0, slowAcc: 0, winStart: 0, degradedAt: 0, hasHeart: false, beatMs: 900, quiet: false, quietLevel: 0 };
+  var state = { tier: 2, floorTier: 1, gl: null, prog: null, u: {}, tex: null, texReady: false, beat: true, phase: 0, last: 0, lastDraw: 0, raf: 0, running: false, hidden: false, scrollY: 0, scrollMax: 1, vw: 0, vh: 0, dpr: 1, anchor: null, anchorDoc: null, pointerX: 0, pointerY: 0, frames: 0, frameAcc: 0, slowAcc: 0, winStart: 0, degradedAt: 0, hasHeart: false, beatMs: 900, quiet: false, quietLevel: 0 };
 
   var VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
   var FRAG = [
@@ -40,11 +42,23 @@
     ' col=mix(col,steel,0.55);',
     ' float haze=fbm(vec2(p.x*2.2+uTime*0.012,p.y*3.1-uScroll*2.2));',
     ' col+=vec3(0.085,0.024,0.016)*smoothstep(0.42,0.95,haze)*(0.45+uBeat*0.45);',
+    ' float paraFar=fbm(vec2(p.x*1.15-uTime*0.006,p.y*1.9-uScroll*1.05));',
+    ' float paraMid=fbm(vec2(p.x*2.6+uTime*0.010+uScroll*0.35,p.y*4.2-uScroll*2.4));',
+    ' col+=vec3(0.105,0.030,0.015)*smoothstep(0.50,0.96,paraFar)*(0.42+0.28*uScroll+0.20*uBeat);',
+    ' col+=vec3(0.080,0.022,0.032)*smoothstep(0.56,0.98,paraMid)*(0.30+0.24*uScroll+0.16*uBeat);',
+    ' float beam=exp(-pow((p.x-0.5+0.26*sin(uTime*0.055+uScroll*2.2)+0.08*sin(uTime*0.021))*2.1,2.0));',
+    ' col+=vec3(0.34,0.080,0.040)*beam*(0.08+0.07*uBeat)*(0.55+0.45*uScroll);',
+    ' vec2 dp=vec2(p.x*3.1-uScroll*0.9-uTime*0.008,p.y*2.3-uScroll*1.7);',
+    ' float dust=smoothstep(0.86,1.0,fbm(dp));',
+    ' col+=vec3(0.48,0.17,0.10)*dust*0.16;',
+    ' vec3 scrollTint=mix(vec3(0.0),vec3(0.038,0.013,0.026),smoothstep(0.0,1.0,uScroll));',
+    ' col+=scrollTint*(0.35+0.40*haze);',
     ' vec2 hc=uHasHeart>0.5?(uHeartRect.xy+uHeartRect.zw*0.5)/uRes:vec2(0.72,0.64-uScroll*0.35);',
     ' vec2 hd=(p-hc)*vec2(uRes.x/max(uRes.y,1.0),1.0);',
     ' float dist=length(hd);',
     ' float glow=exp(-dist*dist*4.2);',
     ' col+=vec3(0.62,0.075,0.042)*glow*(0.16+uBeat*0.48);',
+    ' col+=vec3(0.50,0.070,0.040)*exp(-dist*dist*1.55)*(0.10+0.10*uBeat);',
     ' col+=vec3(0.30,0.035,0.02)*exp(-dist*3.4)*(0.10+uBeat*0.14);',
     ' float baseY=0.085+uScroll*0.10;',
     ' float wave=0.032*ecg(p.x*2.35-uPhase*1.0);',
@@ -106,7 +120,7 @@
   ].join('\n');
 
   function stepTier() {
-    if (state.tier <= 0) return;
+    if (state.tier <= Math.max(1, state.floorTier || 0)) return;
     state.tier -= 1;
     state.degradedAt = performance.now();
     state.frameAcc = 0; state.frames = 0; state.slowAcc = 0; state.winStart = performance.now();
@@ -234,30 +248,34 @@
     root.style.setProperty('--beat-phase', state.phase.toFixed(3));
     root.style.setProperty('--beat-level', env.toFixed(3));
   }
+  var FRAME_CAP = 1000 / 60;
   function loop(ts) {
     state.raf = 0;
     if (!state.running || state.hidden || !state.beat) return;
-    var dt = state.last ? Math.min(120, ts - state.last) : 16.7;
-    state.last = ts;
-    updateTempo();
-    state.phase += dt / state.beatMs;
-    draw(ts);
-    /* Quality tier: a lasting drop (over 1 s) steps down density, blur taps and geometry together. */
-    if (ts - state.winStart > 1100) {
-      var avg = state.frames ? state.frameAcc / state.frames : 16;
-      if (state.tier > 0 && (avg > 23 || state.slowAcc > 340) && state.degradedAt + 900 < ts) {
-        stepTier();
-        if (!state.running) return;
+    if (!state.lastDraw || ts - state.lastDraw >= FRAME_CAP - 1.5) {
+      var dt = state.last ? Math.min(120, ts - state.last) : 16.7;
+      state.last = ts; state.lastDraw = ts;
+      updateTempo();
+      state.phase += dt / state.beatMs;
+      draw(ts);
+      /* Quality tier: a lasting drop (over 1 s) steps down density, blur taps and geometry together.
+         Real devices stop at tier 1 so motion never freezes on a phone. */
+      if (ts - state.winStart > 1100) {
+        var avg = state.frames ? state.frameAcc / state.frames : 16;
+        if (state.tier > 0 && (avg > 23 || state.slowAcc > 340) && state.degradedAt + 900 < ts) {
+          stepTier();
+          if (!state.running) return;
+        }
+        state.winStart = ts; state.frameAcc = 0; state.slowAcc = 0; state.frames = 0;
       }
-      state.winStart = ts; state.frameAcc = 0; state.slowAcc = 0; state.frames = 0;
+      if (dt > 0) { state.frameAcc += dt; state.frames++; if (dt > 26) state.slowAcc += dt; }
     }
-    if (dt > 0) { state.frameAcc += dt; state.frames++; if (dt > 26) state.slowAcc += dt; }
     state.raf = requestAnimationFrame(loop);
   }
   function start() {
     if (state.running || !state.prog) return;
     if (!state.beat || state.hidden || reduced() || saveData()) return;
-    state.running = true; state.last = 0; state.winStart = performance.now();
+    state.running = true; state.last = 0; state.lastDraw = 0; state.winStart = performance.now();
     state.frameAcc = 0; state.frames = 0; state.slowAcc = 0;
     root.classList.add('has-live');
     state.raf = requestAnimationFrame(loop);
@@ -282,7 +300,9 @@
     var mem = navigator.deviceMemory || 8;
     if (mem <= 2) tier = Math.min(tier, 1);
     state.tier = tier;
+    state.floorTier = 1;
     if (tier === 0) { goStill(); return; }
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); goStill(); }, false);
     state.beat = root.dataset.beat !== 'off';
     resizeCanvas();
     /* Build in steps so first paint has already happened and no task passes 50 ms. */
@@ -350,6 +370,6 @@
     }
   }
   /* Expose a tiny API for the perf runner and page beat control. */
-  window.__pulseScene = { get tier() { return state.tier; }, get running() { return state.running; }, get hasHeart() { return state.hasHeart; } };
+  window.__pulseScene = { get tier() { return state.tier; }, get floorTier() { return state.floorTier; }, get running() { return state.running; }, get hasHeart() { return state.hasHeart; } };
   setTimeout(init, 0);
 })();

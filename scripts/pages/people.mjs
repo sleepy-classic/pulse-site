@@ -1,9 +1,9 @@
-/* PULSE site v2.4 (bot 2.4.0): profile card, friends and boards, what you share and share card gallery.
+/* Profile card, friends and boards, what you share and share card gallery (kept in line with the live bot).
    One builder per page, English and German. Every number, name, avatar and card here is made-up example data
    and is labelled "Example data" / "Beispieldaten" on the page. All cards use the tinted card recipe (no new blur). */
 import { statSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT_DIR } from '../data.mjs';
+import { ROOT_DIR, BOT_FACTS } from '../data.mjs';
 import { layout, pageMeta, pageHero, crumbs, ctaSection, esc, linkArrow, inviteButton, trustNote, inviteAskBlock, chip, honestyLine } from '../ui.mjs';
 import { DE_PAGES } from '../data.mjs';
 
@@ -181,11 +181,11 @@ export function profileCardPage(lang = 'en') {
   const cardAria = L('Example PULSE profile card for ExamplePlayer: drawn headshot, banner from level, streak and best hour, six badges plus +5 more, seven numbers and a 60 character tagline. Example data.', 'Beispiel-PULSE-Profilkarte für ExamplePlayer: gezeichneter Headshot, Banner aus Level, Serie und bester Stunde, sechs Abzeichen plus +5 mehr, sieben Zahlen und eine Tagline bis 60 Zeichen. Beispieldaten.');
   const body = `
 ${pageHero({
-  eyebrow: L('Profile card · PULSE 2.4.0', 'Profilkarte · PULSE 2.4.0'),
+  eyebrow: L(`Profile card · PULSE ${BOT_FACTS.version}`, `Profilkarte · PULSE ${BOT_FACTS.version}`),
   title: L('Your whole profile in one card.', 'Dein ganzes Profil auf einer Karte.'),
   lead: L('This is what one member’s PULSE profile looks like: a real Roblox headshot, the full-body avatar beside the numbers, a banner drawn from level, streak and best hour, a strip of up to six drawn badges plus “+N more”, a 60 character tagline and five depth levels of the same card. Every name and number on this page is made up example data.', 'So sieht das PULSE-Profil eines Mitglieds aus: ein echter Roblox-Headshot, der Ganzkörper-Avatar neben den Zahlen, ein Banner aus Level, Serie und bester Stunde, eine Leiste mit bis zu sechs gezeichneten Abzeichen plus „+N mehr“, eine Tagline bis 60 Zeichen und fünf Tiefen-Ebenen derselben Karte. Jeder Name und jede Zahl auf dieser Seite sind erfundene Beispieldaten.'),
   crumbs: crumbs([[L('Home', 'Start'), base + '/'], [L('Profile card', 'Profilkarte'), base + '/profile-card']]),
-  extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">${L('Bot 2.4.0', 'Bot 2.4.0')}</span><span class="tag tag--ghost">${L('Read only', 'Nur Lesen')}</span></div>${thumbZone(lang)}${trustNote(lang)}`,
+  extra: `<div class="tag-row"><span class="example-tag">${L('Example data', 'Beispieldaten')}</span><span class="tag tag--ghost">${L(`Bot ${BOT_FACTS.version}`, `Bot ${BOT_FACTS.version}`)}</span><span class="tag tag--ghost">${L('Read only', 'Nur Lesen')}</span></div>${thumbZone(lang)}${trustNote(lang)}`,
 })}
 <section class="section section--tight" aria-label="${L('On this page', 'Auf dieser Seite')}">
   <div class="wrap"><nav class="mini-toc" aria-label="${L('On this page', 'Auf dieser Seite')}">
@@ -333,7 +333,7 @@ export function boardsPage(lang = 'en') {
   const rules = RULES[de ? 'de' : 'en'];
   const body = `
 ${pageHero({
-  eyebrow: L('Friends and boards · PULSE 2.4.0', 'Freunde und Boards · PULSE 2.4.0'),
+  eyebrow: L(`Friends and boards · PULSE ${BOT_FACTS.version}`, `Freunde und Boards · PULSE ${BOT_FACTS.version}`),
   title: L('Nothing is shared until the member turns it on.', 'Nichts wird geteilt, bis das Mitglied es einschaltet.'),
   lead: L('Friends, boards and compare are private by default. No member appears in any list, board or compare until they opt in. This page shows drawn example mocks: the friends list, one board of one metric over one window, a compare row written in words and the leave button that asks no reason.', 'Freunde, Boards und Vergleich sind standardmäßig privat. Kein Mitglied erscheint in einer Liste, einem Board oder einem Vergleich, bis es zustimmt. Diese Seite zeigt gezeichnete Beispiel-Mocks: die Freundesliste, ein Board mit einem Wert über ein Zeitfenster, eine Vergleichszeile in Worten und den Verlassen-Knopf ohne Begründung.'),
   crumbs: crumbs([[L('Home', 'Start'), base + '/'], [L('Friends and boards', 'Freunde und Boards'), base + '/boards']]),
@@ -469,7 +469,7 @@ export function whatYouSharePage(lang = 'en') {
   const rules = RULES[de ? 'de' : 'en'];
   const body = `
 ${pageHero({
-  eyebrow: L('What you share · PULSE 2.4.0', 'Was du teilst · PULSE 2.4.0'),
+  eyebrow: L(`What you share · PULSE ${BOT_FACTS.version}`, `Was du teilst · PULSE ${BOT_FACTS.version}`),
   title: L('Three switches. One shared thing each.', 'Drei Schalter. Je eine geteilte Sache.'),
   lead: L('Sharing is private by default. One table below shows the three switches in /settings, what each one shows and who sees it. There is no master switch. A hidden number is never inferable from another number, and a hidden member never appears in a board or a count.', 'Teilen ist standardmäßig privat. Eine Tabelle unten zeigt die drei Schalter in /settings, was jeder zeigt und wer es sieht. Es gibt keinen Hauptschalter. Eine verborgene Zahl lässt sich nie aus einer anderen Zahl ableiten, und ein verborgenes Mitglied erscheint nie in einem Board oder einer Zahl.'),
   crumbs: crumbs([[L('Home', 'Start'), base + '/'], [L('What you share', 'Was du teilst'), base + '/what-you-share']]),
@@ -572,7 +572,7 @@ export function shareCardsPage(lang = 'en') {
   const port = pngInfo('share-1080x1350.png');
   const body = `
 ${pageHero({
-  eyebrow: L('Share card gallery · PULSE 2.4.0', 'Teilen-Bilder-Galerie · PULSE 2.4.0'),
+  eyebrow: L(`Share card gallery · PULSE ${BOT_FACTS.version}`, `Teilen-Bilder-Galerie · PULSE ${BOT_FACTS.version}`),
   title: L('Two PNGs. Only when you press Share.', 'Zwei PNGs. Nur wenn du Teilen drückst.'),
   lead: L('Share makes two pictures only when pressed: 1200 × 630 for a wide post and 1080 × 1350 for a phone story. Both are PNG files, both stay under 900 KB and both end with the footer “Your numbers only.”. Here are real example files at their real pixel sizes, shown on a phone mock and side by side.', 'Teilen erzeugt nur auf Knopfdruck zwei Bilder: 1200 × 630 für einen breiten Beitrag und 1080 × 1350 für eine Handy-Story. Beide sind PNG-Dateien, beide bleiben unter 900 KB und beide enden mit der Fußzeile „Your numbers only.“. Hier sind echte Beispieldateien in ihren echten Pixelgrößen, auf einem Handy-Mock und nebeneinander.'),
   crumbs: crumbs([[L('Home', 'Start'), base + '/'], [L('Share cards', 'Teilen-Bilder'), base + '/share-cards']]),

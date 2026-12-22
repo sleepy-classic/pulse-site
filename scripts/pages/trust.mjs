@@ -5,7 +5,7 @@ import { CONFIG, SITE_VERSION, DE_PAGES, BOT_FACTS } from '../data.mjs';
 import { esc, layout, pageMeta, pageHero, crumbs, chips, linkArrow, trustNote, ctaSection, EN_CHROME, DE_CHROME } from '../ui.mjs';
 import { gActions } from '../cards3.mjs';
 
-const UPDATED = '2026-12-21';
+const UPDATED = '2026-12-22';
 const metaFor = (key, de) => (de ? DE_PAGES.find((p) => p.key === key) : pageMeta(key));
 const EMAIL = CONFIG.imprint.email;
 
@@ -38,7 +38,7 @@ export function demoPage(lang = 'en') {
   const meta = metaFor('commands-demo', de);
   const t = de ? {
     eyebrow: 'Demo-Befehl', title: 'Erst umsehen. /demo nutzt nur Beispieldaten.',
-    lead: '/demo ist der 30. Slash-Befehl von PULSE 2.4.0. Er zeigt echte Kartenformate mit Beispieldaten, klar als „Beispieldaten“ beschriftet, bevor du irgendetwas verknüpfst. Kein Konto, kein Cookie, nichts gespeichert.',
+    lead: `/demo ist einer von ${BOT_FACTS.commands} Live-Befehlen in PULSE ${BOT_FACTS.version}. Er zeigt echte Kartenformate mit Beispieldaten, klar als „Beispieldaten“ beschriftet, bevor du irgendetwas verknüpfst. Kein Konto, kein Cookie, nichts gespeichert.`,
     crumbs: [['Start', '/de/'], ['Befehle', '/de/commands'], ['/demo', '/de/commands/demo']],
     cardTitle: 'Beispielkarte', chip: 'BEISPIELDATEN', name: 'Beispielspieler', band: 'Ruhig',
     rows: [['Heute', '1 Std. 40 Min.'], ['Serie', '12 Tage'], ['Wochenziel', '8 Std. · 2 Std. 10 Min. übrig'], ['Puls-Score', '77 von 100']],
@@ -52,10 +52,10 @@ export function demoPage(lang = 'en') {
     ],
     more: 'Was /demo nicht tut',
     moreList: ['Es liest keine echten Roblox-Daten und kein Konto.', 'Es speichert nichts und ändert keine Einstellungen.', 'Es sendet keine Nachricht an andere und keine ungefragte DM.', 'Es zeigt keine Geldbeträge, keine Käufe und keine Werbung.'],
-    next: 'Alle 30 Befehle ansehen',
+    next: `Alle ${BOT_FACTS.commands} Befehle ansehen`,
   } : {
     eyebrow: 'Demo command', title: 'Look around first. /demo uses example data only.',
-    lead: '/demo is the 30th slash command in PULSE 2.4.0. It shows real card layouts with example data, clearly labelled “Example data”, before you link anything. No account, no cookie, nothing saved.',
+    lead: `/demo is one of ${BOT_FACTS.commands} live commands in PULSE ${BOT_FACTS.version}. It shows real card layouts with example data, clearly labelled “Example data”, before you link anything. No account, no cookie, nothing saved.`,
     crumbs: [['Home', '/'], ['Commands', '/commands'], ['/demo', '/commands/demo']],
     cardTitle: 'Example card', chip: 'EXAMPLE DATA', name: 'ExamplePlayer', band: 'Steady',
     rows: [['Today', '1 h 40 min'], ['Streak', '12 days'], ['Weekly goal', '8 h · 2 h 10 min left'], ['Pulse Score', '77 of 100']],
@@ -69,7 +69,7 @@ export function demoPage(lang = 'en') {
     ],
     more: 'What /demo does not do',
     moreList: ['It reads no real Roblox data and no account.', 'It stores nothing and changes no settings.', 'It sends nothing to other people and no DM you did not ask for.', 'It shows no money figures, no purchases and no ads.'],
-    next: 'See all 30 commands',
+    next: `See all ${BOT_FACTS.commands} commands`,
   };
   const body = `
 ${pageHero({

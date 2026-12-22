@@ -18,7 +18,7 @@ import { profileCardPage, boardsPage, whatYouSharePage, shareCardsPage } from '.
 import { differentPage, firstMinutePage } from './pages/different.mjs';
 import { deProfile, deFriends, deHistory, deMyData, deProfileCard, deBoards, deWhatYouShare, deShareCards, deDifferent, deFirstMinute } from './pages/de-social.mjs';
 import { glassPage } from './pages/glass.mjs';
-import { hubPage, portalPage, friendsWorldPage, questsPage, passportPage, searchPage, creatorPage } from './pages/world.mjs';
+import { hubPage, portalPage, friendsWorldPage, questsPage, passportPage, searchPage, creatorPage, gamePage, chartsPage } from './pages/world.mjs';
 
 const DIST = join(ROOT_DIR, 'dist');
 const SITE = join(ROOT_DIR, 'site');
@@ -36,6 +36,7 @@ const BUILDERS = {
   listing: () => listingPage('en'),
   hub: () => hubPage('en'), portal: () => portalPage('en'), quests: () => questsPage('en'),
   passport: () => passportPage('en'), search: () => searchPage('en'), creator: () => creatorPage('en'),
+  game: () => gamePage('en'), charts: () => chartsPage('en'),
 };
 const DE_BUILDERS = {
   index: deHome, features: deFeatures, commands: deCommands, score: deScore,
@@ -48,6 +49,7 @@ const DE_BUILDERS = {
   compare: deCompare, changelog: deChangelog, about: deAbout, status: deStatus, roadmap: deRoadmap,
   hub: () => hubPage('de'), portal: () => portalPage('de'), quests: () => questsPage('de'),
   passport: () => passportPage('de'), search: () => searchPage('de'), creator: () => creatorPage('de'),
+  game: () => gamePage('de'), charts: () => chartsPage('de'),
 };
 
 function copyDir(from, to) {
@@ -80,7 +82,7 @@ const shareCount = copyDir(join(SITE, 'assets/share'), join(DIST, 'assets/share'
 const listingImgCount = copyDir(join(SITE, 'assets/listing'), join(DIST, 'assets/listing'));
 copyDir(join(SITE, 'assets/js'), join(DIST, 'assets/js'));
 
-/* Pages: 32 English + 29 German (61 total, 404 is noindex). */
+/* Pages: all English + German pages from the registry (404 is noindex). */
 let pageCount = 0;
 for (const page of PAGES) {
   const builder = BUILDERS[page.slug];
@@ -101,7 +103,7 @@ for (const page of DE_PAGES) {
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 /* sitemap.xml: all indexable English and German pages with hreflang alternates. */
-const today = '2026-12-21';
+const today = '2026-12-22';
 const enPage = (key) => PAGES.find((p) => p.slug === key);
 const dePage = (key) => DE_PAGES.find((p) => p.key === key);
 const enAlt = (key) => `${SITE_URL}${key === 'index' ? '/' : (enPage(key) ? enPage(key).path : `/${key}`)}`;
@@ -129,7 +131,7 @@ const status = {
   commands: BOT_FACTS.commands,
   tests: BOT_FACTS.tests,
   sharePngs: [{ w: 1200, h: 630, kb: 112 }, { w: 1080, h: 1350, kb: 183 }],
-  note: `Bot ${CONFIG.botVersion} is live: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used (under Discord's 100), ${BOT_FACTS.tests} tests, German next to English with one saved language per member in /settings (de-DE numbers, TT.MM.JJJJ dates, 24-hour time), /alerts streak on|off, /alerts week on|off and /alerts records on|off, /profile settings and /profile share, exactly one welcome card on join with two buttons (Try it, Setup) and nothing else, a real card under 30 seconds, readable cards with a one-line text fallback and attachment descriptions. New in ${CONFIG.botVersion}: Jump in links, /search player, your own status card and privacy mode; 2.5.0 added streak freezes earned by playing, first-time cards, the Monday week card, /foryou and the pattern card. listing.json shares the pitch, long description, five tags, invite link with permissions 19456 and five listing images. The test suite runs ${BOT_FACTS.tests} tests; PULSE stays read only. Site ${CONFIG.siteVersion}: stability pass on site 3.2.0. Both fonts are preloaded and never swap after first paint, the beat row keeps its space, images and media boxes keep fixed size, motion stays on transform and opacity, the sticky header paints no backdrop blur, and long links, headings and grid cells wrap inside 320 px. No new pages, no new features, no design changes. The heartbeat world stays, plus seven PULSE world pages (Hub, Portal, Friends, Quests, Passport, Search, Creator) in English and German, the Hub call to action on the home hero, new command cards and the same seven pages in nav and footer in both languages. ${PAGES.length + DE_PAGES.length} pages in English and German, the honesty line and the trust pages in the footer. A release updates status.json; nothing here claims a live connection.`,
+  note: `Bot ${CONFIG.botVersion} is live: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used (under Discord's 100), ${BOT_FACTS.tests} tests. New in ${CONFIG.botVersion}: /game shows pictures of a game from Roblox in a glass picture frame, each with its own alt text, and lists public servers sorted fullest first with players, fps and ping. Ping means the delay to the server: lower is better. One server needs no pager, and no public servers shows one clear line. PULSE stays read only. Site ${CONFIG.siteVersion} adds the Pictures and Servers blocks on /game and /de/game with clearly marked example data, on top of thick liquid glass over a live scene, one shared easing, soft button ripples and a scroll frame-time budget. The "If the name is close, not exact" block on /game and /de/game, the what changed strip on the home page and the heartbeat world stay, plus ${PAGES.length + DE_PAGES.length} pages in English and German, the hub, the honesty line and the trust pages in the footer. A release updates status.json; nothing here claims a live connection.`,
   siteVersion: `${SITE_VERSION} · static multi-page build`,
   updated: today,
 };

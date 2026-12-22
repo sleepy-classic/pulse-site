@@ -129,6 +129,19 @@ export function homePage() {
   </div>
 </section>
 
+<section class="section section--tight what-changed-section" id="what-changed" aria-labelledby="what-changed-title">
+  <div class="wrap">
+    <div class="what-changed">
+      <div class="what-changed__head"><span class="eyebrow">What changed</span><h2 id="what-changed-title">New in PULSE ${CONFIG.botVersion} and site ${SITE_VERSION}.</h2></div>
+      <div class="what-changed__grid">
+        <article class="what-changed__item"><span class="what-changed__num" aria-hidden="true">01</span><h3>Game pictures on /game</h3><p>Bot ${CONFIG.botVersion}: /game shows game pictures from Roblox in a glass picture frame, each with its own alt text.</p><a class="link-arrow" href="/game#pictures">See the pictures block <span class="arr" aria-hidden="true">→</span></a></article>
+        <article class="what-changed__item"><span class="what-changed__num" aria-hidden="true">02</span><h3>Servers, fullest first</h3><p>Public server rows show players, fps and ping, sorted fullest first. Ping is lower is better, with clear states for one server and no servers.</p><a class="link-arrow" href="/game#servers">See the servers block <span class="arr" aria-hidden="true">→</span></a></article>
+        <article class="what-changed__item"><span class="what-changed__num" aria-hidden="true">03</span><h3>${BOT_FACTS.commands} commands, ${BOT_FACTS.tests} tests</h3><p>Site ${SITE_VERSION} matches live PULSE ${CONFIG.botVersion}: ${BOT_FACTS.commands} commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots and ${BOT_FACTS.tests} tests from one facts file.</p><a class="link-arrow" href="/status">Check the release facts <span class="arr" aria-hidden="true">→</span></a></article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section section--tight beat-section" id="heartbeat" aria-labelledby="beat-title">
   <div class="wrap beat-explain">
     <div class="stack">
@@ -154,8 +167,8 @@ export function homePage() {
 <section class="section section--tight" id="new-world" aria-labelledby="new-world-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">New in PULSE ${CONFIG.botVersion}</span><h2 id="new-world-title">The PULSE world, in seven pages.</h2></div>
-      <div class="section-head__more"><p class="lead">Hub, Portal, Friends, Quests, Passport, Search and Creator. Each page exists in English and German, with fixed example data labelled on every mock.</p><span class="example-tag">Example data</span></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE world · live in ${CONFIG.botVersion}</span><h2 id="new-world-title">The PULSE world, in nine pages.</h2></div>
+      <div class="section-head__more"><p class="lead">Hub, Portal, Friends, Quests, Passport, Search, Creator, Game and Charts. Each page exists in English and German, with fixed example data labelled on every mock.</p><span class="example-tag">Example data</span></div>
     </div>
     <div class="feature-grid reveal-group">
       <article class="feature-tile holo lg-tilt lg-glow">
@@ -199,6 +212,18 @@ export function homePage() {
         <h3>Creator</h3>
         <p>The creator deck for your own game: public numbers and a Jump in preview. Public numbers only, never revenue.</p>
         <a class="feature-tile__link" href="/creator">Open the creator deck <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Live since 2.20.0</span></div>
+        <h3>Game</h3>
+        <p>The /game card as a phone page: icon, example pictures in a glass frame, server rows fullest first with ping, public numbers, vote share, close-name search and your history. Every value is example data.</p>
+        <a class="feature-tile__link" href="/game">Open the game page <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▦</span><span class="tag">Live since 2.22.0</span></div>
+        <h3>Charts</h3>
+        <p>The five Roblox chart shelves the bot reads: Up and coming, Top revisited, Fun with friends, Top playing now and Top trending. Example data.</p>
+        <a class="feature-tile__link" href="/charts">Open the charts page <span class="arr" aria-hidden="true">→</span></a>
       </article>
     </div>
     ${COMMANDS.filter((c) => c.isNew).length ? `<div class="section-head mt-24"><div class="stack" style="gap:8px"><span class="eyebrow">New commands</span><h2>New in ${esc(CONFIG.botVersion)}.</h2></div></div>
@@ -427,7 +452,7 @@ ${germanBlock('en')}
         <div class="comic-head"><h3>Your first 20 seconds with PULSE</h3><span class="tag tag--ghost">4 panels · example story</span></div>
         <div class="comic-grid">
           <article class="comic-panel"><span class="comic-panel__num">Panel 01 · 0–5 sec</span><h4>Add PULSE</h4><p>Invite with three small permissions. No Administrator. No Message Content intent.</p><div class="comic-art"><span class="comic-bubble">“No password.”</span></div></article>
-          <article class="comic-panel"><span class="comic-panel__num">Panel 02 · 5–10 sec</span><h4>Run /help</h4><p>Open the topic menu and see the real 30 commands. Start with /today.</p><div class="comic-art"><span class="comic-glyph" aria-hidden="true">›</span></div></article>
+          <article class="comic-panel"><span class="comic-panel__num">Panel 02 · 5–10 sec</span><h4>Run /help</h4><p>Open the topic menu and see the real ${BOT_FACTS.commands} commands. Start with /today.</p><div class="comic-art"><span class="comic-glyph" aria-hidden="true">›</span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 03 · 10–15 sec</span><h4>Finish a session</h4><p>Time counts only after 2 minutes. An open play shows “Not counted yet”.</p><div class="comic-art" aria-hidden="true"><span class="comic-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:92%"></i><i style="height:70%"></i></span></div></article>
           <article class="comic-panel"><span class="comic-panel__num">Panel 04 · 15–20 sec</span><h4>Read your first card</h4><p>Today, streak, top game. Then set a target in /settings and let PULSE watch.</p><div class="comic-art"><span class="comic-bubble">“That is 1h 40m.”</span></div></article>
         </div>
@@ -440,7 +465,7 @@ ${germanBlock('en')}
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px">      <span class="eyebrow">PULSE ${CONFIG.botVersion} · live now</span><h2 id="two-title">Profile, friends, search and privacy are live.</h2></div>
-      <div class="section-head__more"><p class="lead">PULSE ${CONFIG.botVersion} adds Jump in links, /search player, your own status card and privacy mode, and keeps German next to English with one saved language per member in /settings, the nightly streak-at-risk warning in /alerts streak on|off, one share channel in /profile settings and /profile share, and /demo, /profile, /collection, /friends, /history and /mydata: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.tests} tests, faster cards inside Discord's 3 second window, five written card states and a private weekly note for the owner. Sharing is private by default: nothing is shared until the member turns it on. The cards below are clearly marked examples.</p><a class="link-arrow" href="/listing">Open the listing page <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="section-head__more"><p class="lead">PULSE ${CONFIG.botVersion} adds pictures and servers on /game: game pictures from Roblox in a glass frame, each with its own alt text, and public servers sorted fullest first with players, fps and ping, where lower ping is better. It sits on top of close-name game search through Roblox's own search, /charts and the radar reading Roblox's own charts, and the German command list for every command, Jump in links, your own status card and privacy mode. German sits next to English in /settings, with /demo, /profile, /collection, /friends, /history and /mydata: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.tests} tests, faster cards inside Discord's 3 second window, five written card states and a private weekly note for the owner. Sharing is private by default: nothing is shared until the member turns it on. The cards below are clearly marked examples.</p><a class="link-arrow" href="/listing">Open the listing page <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
       <article class="wrapped-card holo reveal" aria-label="Sample PULSE Wrapped card, live in 2.4.0, example data">

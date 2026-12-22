@@ -38,7 +38,10 @@
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
     scrollTick = false;
   }
-  on(window, 'scroll', function () { if (!scrollTick) { scrollTick = true; window.requestAnimationFrame(headerScroll); } }, { passive: true });
+  var scrollIdle = 0;
+  /* While the page moves, blur pauses (class on html) so phones and software renderers keep 60 fps;
+     full thick glass returns 160 ms after the last scroll event. No layout read in this handler. */
+  on(window, 'scroll', function () { document.documentElement.classList.add('is-scrolling'); if (scrollIdle) window.clearTimeout(scrollIdle); scrollIdle = window.setTimeout(function () { document.documentElement.classList.remove('is-scrolling'); scrollIdle = 0; }, 160); if (!scrollTick) { scrollTick = true; window.requestAnimationFrame(headerScroll); } }, { passive: true });
   headerScroll();
 
   var menuBtn = $('.menu-toggle'); var mobileNav = $('#mobile-nav');
@@ -79,21 +82,23 @@
     });
   });
 
-  /* Reveal on scroll: CSS scroll timelines where supported, IntersectionObserver otherwise.
-     Content is visible with no JS, and the hero never waits for this code. */
+  /* Reveal on scroll: one motion path. The feature probe stays, but content is never hidden
+     (opacity is 1 in the first paint) and IntersectionObserver adds .is-in once per element.
+     The same observer starts bar fills once. The hero never waits for this code. */
   afterPaint(function () {
     var scrollTimelines = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
-    var revealEls = $all('.reveal, .reveal-group, .kinetic-scroll, .bars7, .tl-chart, [data-reveal]');
-    if (reduced() || scrollTimelines || !('IntersectionObserver' in window)) {
+    var revealEls = $all('.reveal, .reveal-group, .kinetic-scroll, .bars7, .tl-chart, .world-poll, .pc-bars, .g-progress, .weight-track, [data-reveal]');
+    if (reduced() || saveData || !('IntersectionObserver' in window)) {
       revealEls.forEach(function (el) { el.classList.add('is-in'); });
     } else {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
         });
-      }, { threshold: 0.3, rootMargin: '0px 0px -6% 0px' });
+      }, { threshold: 0.18, rootMargin: '0px 0px -4% 0px' });
       revealEls.forEach(function (el) { io.observe(el); });
     }
+    if (!scrollTimelines) return;
   });
 
   /* One clock and one live scene. Save-data (or a 2G connection) swaps the background for the still
@@ -174,6 +179,50 @@
     }, { passive: true });
   }
 
+  /* Shared thick-glass pointer light: one rAF step per frame, desktop pointer only.
+     Touch users keep the fixed soft highlight from CSS; low power and reduced motion stay still. */
+  var SPEC_SEL = '.glass,.panel,.g-card,.info-card,.promise,.step,.pixel-badge,.friend-card,.digest-card,.diff-card,.status-card,.log-entry,.faq-item,.wrapped-card,.g-welcome,.g-blocked,.cmd-tile,.demo-card,.demo-depth,.demo-spring,.demo-tier,.docs-panel,.feature-tile,.world-card,.hub-phone,.game-card,.game-history,.charts-shelf,.charts-row,.game-source,.what-changed,.what-changed__item,.charts-notes,.neo-cta,.device,.pc-card,.pc-mock,.pc-state,.pc-depth,.pc-invite,.notfound__card,.vhs,.comic-wrap,.blueprint,.command-card,.roadmap-item,.idea-card,.compare-row,.hist-card,.never-item,.contact-box,.setup-step,.profile-frame,.wall-item,.demo-panel,.quiz-panel,.calc-panel,.builder-form,.profile-preview,.state-card,.radar-card,.note-card,.g-board,.passport-block,.pc-banner,.split-demo__card,.device-wrap,.hub-block,.hub-status,.hub-game,.game-facts > div,.game-id__row,.site-header,.site-footer,.mobile-nav,.btn,.menu-toggle,.beat-toggle,.copy-btn,.lang-switch,.tab,.filter-chip,.option-pill,.search-box,.hub-jump,.hub-dock__btn,.world-ghostbtn,.world-searchbox,.pc-leave-btn,.pc-invite-btn,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn,.link-btn';
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $all(SPEC_SEL).forEach(function (el) { el.classList.add('lgx-spec'); });
+    var specTarget = null, specX = 0, specY = 0, specRaf = 0;
+    on(document, 'pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      if (reduced() || saveData) return;
+      var t = e.target && e.target.closest ? e.target.closest('.lgx-spec') : null;
+      if (!t) return;
+      specTarget = t; specX = e.clientX; specY = e.clientY;
+      if (specRaf) return;
+      specRaf = window.requestAnimationFrame(function () {
+        specRaf = 0;
+        if (!specTarget) return;
+        var rect = specTarget.getBoundingClientRect();
+        specTarget.style.setProperty('--spec-x', (Math.max(0, Math.min(1, (specX - rect.left) / Math.max(1, rect.width))) * 100).toFixed(1) + '%');
+        specTarget.style.setProperty('--spec-y', (Math.max(0, Math.min(1, (specY - rect.top) / Math.max(1, rect.height))) * 100).toFixed(1) + '%');
+      });
+    }, { passive: true });
+  }
+
+  /* Press state + soft glass ripple on buttons: pointer and touch, never in low power. */
+  var RIPPLE_SEL = '.btn,.menu-toggle,.beat-toggle,.copy-btn,.tab,.filter-chip,.option-pill,.hub-jump,.hub-dock__btn,.world-ghostbtn,.pc-leave-btn,.pc-invite-btn,.quiz-opt,.g-btn';
+  function pressOff(el) { if (el) el.classList.remove('is-pressed'); }
+  on(document, 'pointerdown', function (e) {
+    if (reduced() || saveData) return;
+    var el = e.target && e.target.closest ? e.target.closest(RIPPLE_SEL) : null;
+    if (!el || el.disabled) return;
+    var rect = el.getBoundingClientRect();
+    var x = e.clientX ? e.clientX - rect.left : rect.width / 2;
+    var y = e.clientY ? e.clientY - rect.top : rect.height / 2;
+    var rip = document.createElement('span');
+    rip.className = 'glass-ripple'; rip.setAttribute('aria-hidden', 'true');
+    rip.style.setProperty('--ripple-x', Math.round(x) + 'px');
+    rip.style.setProperty('--ripple-y', Math.round(y) + 'px');
+    el.appendChild(rip);
+    el.classList.add('is-pressed');
+    window.setTimeout(function () { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 640);
+  }, { passive: true });
+  on(document, 'pointerup', function (e) { var el = e.target && e.target.closest ? e.target.closest(RIPPLE_SEL) : null; pressOff(el); }, { passive: true });
+  on(document, 'pointercancel', function (e) { var el = e.target && e.target.closest ? e.target.closest(RIPPLE_SEL) : null; pressOff(el); }, { passive: true });
+
   /* 3D tilt with glare: pointer only, never scroll. Returns exactly flat on leave or finger lift.
      Built in an idle step after first paint so it never blocks load. */
   function initTilt() {
@@ -251,9 +300,10 @@
   }
   window.PULSE_TICK = tickNumber;
 
-  /* Numbers count up once, when they enter the viewport. Final text is restored exactly. */
+  /* Numbers count up once, when they enter the viewport. Final text is restored exactly.
+     Reduced motion and low power (saveData) never animate a number. */
   function initCountUp() {
-    if (reduced() || saveData || !('IntersectionObserver' in window)) return;
+    if (reduced() || saveData || rootEl.dataset.bg === 'still' || !('IntersectionObserver' in window)) return;
     var els = $all('[data-countup], .beat-register dd, .g-big').filter(function (el) {
       return !el.children.length && /\d/.test(el.textContent || '') && (el.textContent || '').length <= 18;
     });

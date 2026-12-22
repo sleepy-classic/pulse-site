@@ -1,4 +1,4 @@
-import { CONFIG, DE_PAGES, COMMANDS, PLANNED_COMMANDS, FAQ_DE, ACHIEVEMENTS, SCORE_BANDS, BOT_FACTS } from '../data.mjs';
+import { CONFIG, DE_PAGES, COMMANDS, PLANNED_COMMANDS, FAQ_DE, ACHIEVEMENTS, SCORE_BANDS, BOT_FACTS, SITE_VERSION } from '../data.mjs';
 import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, pixelSvg, DE_CHROME, heroStill, germanBlock, beatToggle } from '../ui.mjs';
 import { cardStack, gCardRecords, gCardAchievements, gCardGoals, gCardStreak } from '../cards.mjs';
 import { gCardTrend, gCardThreeNumbers } from '../cards3.mjs';
@@ -53,6 +53,19 @@ function deHome() {
   </div>
 </section>
 
+<section class="section section--tight what-changed-section" id="what-changed" aria-labelledby="what-changed-title">
+  <div class="wrap">
+    <div class="what-changed">
+      <div class="what-changed__head"><span class="eyebrow">Was sich geändert hat</span><h2 id="what-changed-title">Neu in PULSE ${CONFIG.botVersion} und Website ${SITE_VERSION}.</h2></div>
+      <div class="what-changed__grid">
+        <article class="what-changed__item"><span class="what-changed__num" aria-hidden="true">01</span><h3>Spielbilder auf /game</h3><p>Bot ${CONFIG.botVersion}: /game zeigt Spielbilder von Roblox in einem Glas-Bilderrahmen, jedes mit eigenem Alt-Text.</p><a class="link-arrow" href="/de/game#pictures">Bilder-Block öffnen <span class="arr" aria-hidden="true">→</span></a></article>
+        <article class="what-changed__item"><span class="what-changed__num" aria-hidden="true">02</span><h3>Server, vollste zuerst</h3><p>Öffentliche Serverzeilen zeigen Spieler, fps und Ping, vollste zuerst. Niedriger Ping ist besser, mit klaren Zuständen für einen Server und keine Server.</p><a class="link-arrow" href="/de/game#servers">Server-Block öffnen <span class="arr" aria-hidden="true">→</span></a></article>
+        <article class="what-changed__item"><span class="what-changed__num" aria-hidden="true">03</span><h3>${BOT_FACTS.commands} Befehle, ${BOT_FACTS.tests} Tests</h3><p>Website ${SITE_VERSION} passt zu live PULSE ${CONFIG.botVersion}: ${BOT_FACTS.commands} Befehle, ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen und ${BOT_FACTS.tests} Tests aus einer Fakten-Datei.</p><a class="link-arrow" href="/de/status">Release-Fakten prüfen <span class="arr" aria-hidden="true">→</span></a></article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section section--tight beat-section" id="heartbeat" aria-labelledby="beat-title">
   <div class="wrap beat-explain">
     <div class="stack">
@@ -78,8 +91,8 @@ function deHome() {
 <section class="section section--tight" id="new-world" aria-labelledby="new-world-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">Neu in PULSE ${CONFIG.botVersion}</span><h2 id="new-world-title">Die PULSE-Welt in sieben Seiten.</h2></div>
-      <div class="section-head__more"><p class="lead">Hub, Portal, Freunde, Quests, Passport, Suche und Creator. Jede Seite gibt es auf Englisch und Deutsch, mit festen Beispieldaten auf jedem Modell.</p><span class="example-tag">Beispieldaten</span></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">PULSE-Welt · live in ${CONFIG.botVersion}</span><h2 id="new-world-title">Die PULSE-Welt in neun Seiten.</h2></div>
+      <div class="section-head__more"><p class="lead">Hub, Portal, Freunde, Quests, Passport, Suche, Creator, Spiel und Charts. Jede Seite gibt es auf Englisch und Deutsch, mit festen Beispieldaten auf jedem Modell.</p><span class="example-tag">Beispieldaten</span></div>
     </div>
     <div class="feature-grid reveal-group">
       <article class="feature-tile holo lg-tilt lg-glow">
@@ -123,6 +136,18 @@ function deHome() {
         <h3>Creator</h3>
         <p>Das Creator-Deck für dein Spiel: öffentliche Zahlen und Jump-in-Vorschau. Nur öffentliche Zahlen, nie Umsatz.</p>
         <a class="feature-tile__link" href="/de/creator">Creator-Deck öffnen <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▲</span><span class="tag">Live seit 2.20.0</span></div>
+        <h3>Spiel</h3>
+        <p>Die /game-Karte als Handyseite: Icon, Beispielbilder im Glasrahmen, Serverzeilen vollste zuerst mit Ping, öffentliche Zahlen, Stimmenanteil, Spielsuche bei ähnlichem Namen und dein Verlauf. Jeder Wert ist Beispieldaten.</p>
+        <a class="feature-tile__link" href="/de/game">Spielseite öffnen <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="feature-tile holo lg-tilt lg-glow">
+        <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">▦</span><span class="tag">Live seit 2.22.0</span></div>
+        <h3>Charts</h3>
+        <p>Die fünf Roblox-Chart-Regale, die der Bot liest: Im Kommen, Top wiederbesucht, Spaß mit Freunden, Top jetzt gespielt und Top im Trend. Beispieldaten.</p>
+        <a class="feature-tile__link" href="/de/charts">Chart-Seite öffnen <span class="arr" aria-hidden="true">→</span></a>
       </article>
     </div>
     ${COMMANDS.filter((c) => c.isNew).length ? `<div class="section-head mt-24"><div class="stack" style="gap:8px"><span class="eyebrow">Neue Befehle</span><h2>Neu in ${esc(CONFIG.botVersion)}.</h2></div></div>
@@ -363,7 +388,7 @@ ${germanBlock('de')}
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">PULSE ${BOT_FACTS.version} · jetzt live</span><h2 id="two-title">Profil, Freunde, Suche und Privatmodus sind live.</h2></div>
-      <div class="section-head__more"><p class="lead">Version ${BOT_FACTS.version} bringt Jump-in-Links, /search player, die eigene Statuskarte und den Privatmodus, dazu Deutsch neben Englisch in /settings, die nächtliche Warnung bei gefährdeter Serie in /alerts streak on|off, einen Teilen-Kanal in /profile settings und /profile share, /demo, /profile, /collection, /friends, /history, /mydata, /foryou und die sieben Seiten der PULSE-Welt: ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Slash-Befehlen sind live, ${BOT_FACTS.tests} Tests, mit schnelleren Karten in Discords 3-Sekunden-Fenster, fünf geschriebenen Karten-Zuständen und einer privaten Wochennotiz für den Inhaber. Teilen ist standardmäßig privat: nichts wird geteilt, bis das Mitglied es einschaltet. Die Karten unten sind klar als Beispiele markiert.</p><a class="link-arrow" href="/de/listing">Listungsseite öffnen <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="section-head__more"><p class="lead">Version ${BOT_FACTS.version} bringt Bilder und Server auf /game: Spielbilder von Roblox in einem Glasrahmen, jedes mit eigenem Alt-Text, und öffentliche Server, vollste zuerst, mit Spielern, fps und Ping, wobei niedriger Ping besser ist. Sie steht auf der Spielsuche bei ähnlichem Namen, /charts und dem Radar, das Roblox' eigene Charts liest, und der deutschen Befehlsliste für alle Befehle, Jump-in-Links, der eigenen Statuskarte und dem Privatmodus. Deutsch steht neben Englisch in /settings, mit /demo, /profile, /collection, /friends, /history, /mydata und den neun Seiten der PULSE-Welt: ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Slash-Befehlen sind live, ${BOT_FACTS.tests} Tests, mit schnelleren Karten in Discords 3-Sekunden-Fenster, fünf geschriebenen Karten-Zuständen und einer privaten Wochennotiz für den Inhaber. Teilen ist standardmäßig privat: nichts wird geteilt, bis das Mitglied es einschaltet. Die Karten unten sind klar als Beispiele markiert.</p><a class="link-arrow" href="/de/listing">Listungsseite öffnen <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="two-col">
       <article class="wrapped-card holo reveal" aria-label="Beispiel-Wrapped-Karte, live in 2.1.0, Beispieldaten">
@@ -459,7 +484,7 @@ function deFeatures() {
   const body = `
 ${pageHero({
     eyebrow: 'Funktionen', title: 'Jede Roblox-Statistik. Ein lebendiges Puls-System.',
-    lead: `PULSE macht aus Nur-Lese-Roblox-Daten wenige Karten, die du auf dem Handy in Sekunden liest. Bot ${CONFIG.botVersion} bringt Jump-in-Links, /search player, die eigene Statuskarte und den Privatmodus, dazu Serien-Frierer, Erstmals-Karten, die Montags-Wochenkarte, /foryou und die Musterkarte, Deutsch neben Englisch in /settings, /alerts und einen Teilen-Kanal in /profile settings, mit ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Befehlsplätzen und ${BOT_FACTS.tests} Tests. Alles hier ist live in Bot ${CONFIG.botVersion}: Profil, Freunde, neun Verlaufsansichten, /mydata, die neue PULSE-Welt und alle ${BOT_FACTS.commands} Befehle.`,
+    lead: `PULSE macht aus Nur-Lese-Roblox-Daten wenige Karten, die du auf dem Handy in Sekunden liest. Bot ${CONFIG.botVersion} bringt Bilder und Server auf /game: Spielbilder von Roblox und öffentliche Server, vollste zuerst, mit Spielern, fps und Ping, dazu ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Befehlsplätzen und ${BOT_FACTS.tests} Tests. Alles hier ist live in Bot ${CONFIG.botVersion}: Profil, Freunde, neun Verlaufsansichten, /mydata, die PULSE-Welt, die Chart-Regale, die Spielsuche bei ähnlichem Namen und alle ${BOT_FACTS.commands} Befehle.`,
     crumbs: crumbs([['Start', '/de/'], ['Funktionen', '/de/features']]),
     extra: `<div class="page-hero__actions">${inviteButton('PULSE zu deinem Server hinzufügen', 'btn btn--primary')}${linkArrow('/de/commands', `Alle ${BOT_FACTS.commands} Befehle durchsuchen`)}</div>${trustNote('de')}<div class="tag-row"><span class="tag">Live-Version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} Befehle</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen</span><span class="tag tag--ghost">${BOT_FACTS.tests} Tests</span><span class="tag tag--ghost">Pulse Glass 2</span></div>`,
   })}
@@ -535,7 +560,7 @@ ${pageHero({
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">●●</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/friends</h3><p>Nichts wird geteilt, bis das Mitglied es einschaltet. Freundesliste, ein Board mit einem Wert über ein Zeitfenster („verfolgte Tage, letzte 7 Tage“), jeder Rang mit eigener Änderung gegen letzte Woche, eine Vergleichszeile in Worten und ein Verlassen-Knopf ohne Begründung.</p><div class="mt-12">${linkArrow('/de/friends', 'Freunde-Seite öffnen')}</div></article>
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">≡</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/history</h3><p>Neun Ansichten: Sitzungen, Sitzungsnotizen, Zeitkapseln, Sitzungs-DNA, PULSE-Epochen, Paar-Finder, Rätselwert, Rotationsrad und Kalender.</p><div class="mt-12">${linkArrow('/de/history', 'Verlaufsseite öffnen')}</div></article>
       <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">✓</span><span class="tag">Neuer Befehl</span></div><h3 class="mt-12">/mydata</h3><p>Gespeicherte Daten auflisten, Cookie entfernen, pulse-data.json exportieren oder alles löschen. Drei Teilen-Schalter liegen in /settings; eine verborgene Zahl ist nie aus einer anderen ableitbar.</p><div class="mt-12">${linkArrow('/de/my-data', 'Datenschutz und meine Daten')}</div></article>
-      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">↑</span><span class="tag">Keine neuen KI-Aufrufe</span></div><h3 class="mt-12">Weiter nur Lesen</h3><p>Kein Kaufen, Handeln, Roblox-Beitritt, keine Roblox-Nachrichten und keine Roblox-Freundschaftsanfragen. Keine Vorhersagen künftiger Spielzeit. PULSE 2.4.0 bringt keine neuen KI-Aufrufe.</p><div class="mt-12">${linkArrow('/de/datenschutz', 'Versprechen lesen')}</div></article>
+      <article class="info-card holo"><div class="tag-row" style="justify-content:space-between"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">↑</span><span class="tag">Keine neuen KI-Aufrufe</span></div><h3 class="mt-12">Weiter nur Lesen</h3><p>Kein Kaufen, Handeln, Roblox-Beitritt, keine Roblox-Nachrichten und keine Roblox-Freundschaftsanfragen. Keine Vorhersagen künftiger Spielzeit. PULSE ${CONFIG.botVersion} bringt keine neuen KI-Aufrufe.</p><div class="mt-12">${linkArrow('/de/datenschutz', 'Versprechen lesen')}</div></article>
     </div>
     <div class="wall-grid wall-grid--cards reveal-group mt-24" aria-label="Sechs Beispielkarten aus 2.1.0, alle Beispieldaten">
       ${gCardProfileHero('de')}
@@ -576,7 +601,7 @@ ${pageHero({
     <div class="cmd-tile-grid reveal-group">
       ${COMMANDS.map((c) => { const t = c.de || {}; return `<article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(t.line || c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--ghost">${esc(t.catLabel || c.catLabel)}</span><span class="tag${/Nur Inhaber/.test(t.access || c.access) ? ' tag--preview' : ''}">${esc(t.access || c.access)}</span></div></div></article>`; }).join('\n      ')}
     </div>
-    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen belegt</span><b>${BOT_FACTS.commands} Befehle sind live.</b><p>PULSE ${CONFIG.botVersion} nutzt ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} eigenen Befehlsplätzen, weiter unter Discords 100, darunter <a href="/de/commands/demo">/demo</a> mit Beispieldaten und die neuen Befehle /search und /privacy. Die Testsuite läuft ${BOT_FACTS.tests} Tests. <a href="/roadmap">Zur Roadmap</a>.</p></div>
+    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen belegt</span><b>${BOT_FACTS.commands} Befehle sind live.</b><p>PULSE ${CONFIG.botVersion} nutzt ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} eigenen Befehlsplätzen, weiter unter Discords 100, darunter <a href="/de/commands/demo">/demo</a> mit Beispieldaten, die <a href="/de/game">/game-Seite</a> und /privacy. Die Testsuite läuft ${BOT_FACTS.tests} Tests. <a href="/roadmap">Zur Roadmap</a>.</p></div>
   </div>
 </section>
 
@@ -617,7 +642,7 @@ function deCommands() {
   const body = `
 ${pageHero({
     eyebrow: 'Befehls-Explorer', title: 'Finde den Befehl, den du brauchst.',
-    lead: `${COMMANDS.length} Live-Slash-Befehle in Bot ${CONFIG.botVersion}, darunter Deutsch neben Englisch in /settings, die Warnung bei gefährdeter Serie in /alerts streak on|off, /profile settings und /profile share, /demo mit Beispieldaten, /foryou, die neuen Befehle /search und /privacy und das volle /profile. Suche nach Name, Option oder Aufgabe. Filtere nach Gruppe. Kopiere jedes Beispiel mit einem Tipp.`,
+    lead: `${COMMANDS.length} Live-Slash-Befehle in Bot ${CONFIG.botVersion}, darunter die deutsche Befehlsliste für alle ${BOT_FACTS.commands} Befehle, /game mit reparierter Besuchszeile, /privacy, /demo mit Beispieldaten, /foryou und das volle /profile. Suche nach Name, Option oder Aufgabe. Filtere nach Gruppe. Kopiere jedes Beispiel mit einem Tipp.`,
     crumbs: crumbs([['Start', '/de/'], ['Befehle', '/de/commands']]),
     extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Suche starten <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen belegt</span><span class="tag tag--ghost">${BOT_FACTS.tests} Tests</span><span class="tag tag--ghost">0 tote Einträge</span></span></div><p class="small muted" style="max-width:62ch">Echte Befehlsnamen und Optionen kommen aus den Befehlsspezifikationen des Bots. „Keine Optionen“ heißt, es gibt nichts auszufüllen. Alle Beispiele nutzen Beispielwerte.</p>`,
   })}
@@ -834,7 +859,7 @@ ${pageHero({
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">Was gespeichert wird</span><h2 id="stored-h">Klein, lokal und aufgeschrieben.</h2></div>
-      <div class="section-head__more"><p class="lead">PULSE 2.4.0 führt eine Zustandsdatei auf dem Bot-Host und Mitglieder-Cookies in einem verschlüsselten Tresor. Ein kleines Nutzungsprotokoll hält nur fünf Ereignisarten fest; ein fehlgeschlagener Eintrag bricht nie einen Befehl. Die private Wochen-DM an den Inhaber nennt nie einen Mitgliedsnamen. /mydata listet alles, was für dich gespeichert ist, und du wählst, was Freunde sehen.</p></div>
+      <div class="section-head__more"><p class="lead">PULSE ${CONFIG.botVersion} führt eine Zustandsdatei auf dem Bot-Host und Mitglieder-Cookies in einem verschlüsselten Tresor. Ein kleines Nutzungsprotokoll hält nur fünf Ereignisarten fest; ein fehlgeschlagener Eintrag bricht nie einen Befehl. Die private Wochen-DM an den Inhaber nennt nie einen Mitgliedsnamen. /mydata listet alles, was für dich gespeichert ist, und du wählst, was Freunde sehen.</p></div>
     </div>
     <div class="grid grid--3 reveal-group">
       <article class="info-card holo">
@@ -879,7 +904,7 @@ ${pageHero({
       <div class="info-card">
         <span class="eyebrow">Die Cookie-Frage</span>
         <h2 id="cookie-h" class="mt-8">Warum überhaupt ein Cookie?</h2>
-        <p>Roblox zeigt „Spielt gerade“ nur mit Anmeldung. Öffentliche Roblox-Daten brauchen keine Anmeldung, die Live-Spielzeit schon. In PULSE 2.4.0 kann jedes Mitglied sein <b>eigenes</b> Konto-Cookie in einem privaten Ablauf für die eigene Spielzeit hinterlegen.</p>
+        <p>Roblox zeigt „Spielt gerade“ nur mit Anmeldung. Öffentliche Roblox-Daten brauchen keine Anmeldung, die Live-Spielzeit schon. In PULSE ${CONFIG.botVersion} kann jedes Mitglied sein <b>eigenes</b> Konto-Cookie in einem privaten Ablauf für die eigene Spielzeit hinterlegen.</p>
         <ul class="clean-list clean-list--arrow mt-12">
           <li>Im Ruhezustand mit AES-256-GCM in einem eigenen Tresor verschlüsselt, nie im Klartext in der Zustandsdatei.</li>
           <li>Nur beim festen Präsenz-POST an Roblox gesendet.</li>
@@ -922,7 +947,7 @@ ${pageHero({
       <div class="info-card">
         <span class="eyebrow">KI-Antworten</span>
         <h2 class="mt-8">Fakten rein. Nichts Geheimes raus.</h2>
-        <p>/ask sendet kompakte Fakten über deine verfolgten Sitzungen: Summen, aktive Tage, Spiele, Serien und Ziele. Es sendet nie das Cookie, Tokens, Dateipfade oder andere Mitglieder. PULSE 2.4.0 bringt keine neuen KI-Aufrufe.</p>
+        <p>/ask sendet kompakte Fakten über deine verfolgten Sitzungen: Summen, aktive Tage, Spiele, Serien und Ziele. Es sendet nie das Cookie, Tokens, Dateipfade oder andere Mitglieder. PULSE ${CONFIG.botVersion} bringt keine neuen KI-Aufrufe.</p>
         <ul class="clean-list clean-list--arrow mt-12">
           <li>Reihenfolge: NVIDIA, dann Gemini, dann ein kostenloser öffentlicher Endpunkt, dann eine einfache Datenantwort.</li>
           <li>Ein abgelehnter Anbieter wird nur für sein 10-Minuten-Fenster übersprungen.</li>
@@ -937,9 +962,9 @@ ${pageHero({
 <section class="section anchor-section" id="ai" aria-labelledby="delete-h">
   <div class="wrap wrap--narrow">
     <div class="info-card" id="delete">
-      <span class="eyebrow">Deine Kontrolle · live in 2.4.0</span>
+      <span class="eyebrow">Deine Kontrolle · heute live</span>
       <h2 id="delete-h" class="mt-8">Auflisten, schalten, exportieren oder löschen mit /mydata.</h2>
-      <p><b>Live in 2.4.0:</b> /mydata listet, was PULSE für dich speichert, entfernt dein Cookie, exportiert <span class="mono">pulse-data.json</span> privat und löscht alle deine Daten. Das Cookie wird nie gezeigt, protokolliert oder exportiert. Die 16+-Prüfung gilt. Teilen ist standardmäßig privat: kein Mitglied erscheint in einer Liste, einem Board oder einem Vergleich, bis es zustimmt.</p>
+      <p><b>Heute live:</b> /mydata listet, was PULSE für dich speichert, entfernt dein Cookie, exportiert <span class="mono">pulse-data.json</span> privat und löscht alle deine Daten. Das Cookie wird nie gezeigt, protokolliert oder exportiert. Die 16+-Prüfung gilt. Teilen ist standardmäßig privat: kein Mitglied erscheint in einer Liste, einem Board oder einem Vergleich, bis es zustimmt.</p>
       <p><b>Export und Löschen:</b> Der Export enthält Konto, Sitzungen, Summen, Profil, Datenschutz-Einstellungen, Notizen, Kapseln und Verbindungen. Alles löschen entfernt jeden genannten Eintrag, auch das Cookie; das kann nicht rückgängig gemacht werden.</p>
       <p><b>Diese Website:</b> keine Cookies, keine Analyse, keine Tracker, keine externen Schriften und keine Kontaktformulare. Schriften sind lokale WOFF2-Dateien. Alle Demo-Daten bleiben in deinem Browser und werden nie gesendet. Die Website zeigt nie echte Spielerdaten und nie den Live-Status oder Spielverlauf einer anderen Person.</p>
       <div class="btn-row mt-12">${linkArrow('/de/my-data', 'Datenschutz und meine Daten')}${linkArrow('/de/faq', 'Datenschutz-FAQ lesen')}${linkArrow('/compare', 'Designs vergleichen')}</div>
@@ -985,7 +1010,7 @@ ${pageHero({
         <span class="tag tag--preview">Kein Kick</span>
         <span class="tag tag--ghost">Kein Message-Content-Intent</span>
       </div>
-      <p class="small muted mt-12">PULSE 2.4.0 ist live für Mitglieder des Discord-Servers des Bots und noch nicht als öffentlicher Bot gelistet. Die Einladung ist echt und bereit: Nach der Zustimmung postet PULSE eine Begrüßung mit zwei Knöpfen, Try it und Setup. Sonst wird beim Beitritt nichts gepostet. Jedes Mitglied kann sein eigenes Konto-Cookie in einem privaten Ablauf hinterlegen; alle anderen Karten und /demo gehen ohne.</p>
+      <p class="small muted mt-12">PULSE ${CONFIG.botVersion} ist live für Mitglieder des Discord-Servers des Bots und noch nicht als öffentlicher Bot gelistet. Die Einladung ist echt und bereit: Nach der Zustimmung postet PULSE eine Begrüßung mit zwei Knöpfen, Try it und Setup. Sonst wird beim Beitritt nichts gepostet. Jedes Mitglied kann sein eigenes Konto-Cookie in einem privaten Ablauf hinterlegen; alle anderen Karten und /demo gehen ohne.</p>
       <div class="btn-row mt-16"><a class="btn btn--ghost" href="/status">Releasestatus ansehen <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </div>
@@ -1039,7 +1064,7 @@ ${pageHero({
       <div class="info-card">
         <span class="eyebrow">Die ehrliche Cookie-Erklärung</span>
         <h2 id="cookie-setup-title" class="mt-8">Warum braucht die Spielzeit ein Cookie?</h2>
-        <p>Roblox zeigt „Spielt gerade“ nur mit Anmeldung. Öffentliche Daten brauchen keine Anmeldung, die Live-Spielzeit schon. In PULSE 2.4.0 kann jedes Mitglied sein eigenes Konto-Cookie in einem privaten Ablauf hinterlegen, und PULSE nutzt es nur für diesen einen festen Präsenz-Abruf.</p>
+        <p>Roblox zeigt „Spielt gerade“ nur mit Anmeldung. Öffentliche Daten brauchen keine Anmeldung, die Live-Spielzeit schon. In PULSE ${CONFIG.botVersion} kann jedes Mitglied sein eigenes Konto-Cookie in einem privaten Ablauf hinterlegen, und PULSE nutzt es nur für diesen einen festen Präsenz-Abruf.</p>
         <ul class="clean-list clean-list--arrow mt-12">
           <li>Im Ruhezustand mit AES-256-GCM in einem eigenen Tresor verschlüsselt. Nie im Repo.</li>
           <li>Nur beim Präsenz-POST an Roblox gesendet.</li>
@@ -1061,9 +1086,9 @@ ${pageHero({
 <section class="section anchor-section" id="signin" aria-labelledby="signin-title">
   <div class="wrap wrap--narrow">
     <div class="info-card">
-      <span class="eyebrow">Anmeldung · live in 2.4.0</span>
+      <span class="eyebrow">Anmeldung · heute live</span>
       <h2 id="signin-title" class="mt-8">Konten leben in Discord. Diese Website hat keine Anmeldung.</h2>
-      <p>PULSE 2.4.0 hat seine Konten in Discord. Jedes Mitglied verknüpft sein eigenes Roblox-Konto, besteht die 16+-Prüfung und verwaltet seine Daten in Discord mit /mydata. Freunde werden in Discord freigegeben, und Wrapped-Rückblicke nutzen deine eigenen gezählten Sitzungen.</p>
+      <p>PULSE ${CONFIG.botVersion} hat seine Konten in Discord. Jedes Mitglied verknüpft sein eigenes Roblox-Konto, besteht die 16+-Prüfung und verwaltet seine Daten in Discord mit /mydata. Freunde werden in Discord freigegeben, und Wrapped-Rückblicke nutzen deine eigenen gezählten Sitzungen.</p>
       <p>Diese Website hat keine Anmeldung, keinen Discord-Verbinden-Knopf und keinen Roblox-Verbinden-Knopf. Sie kann dein Konto und deine Discord-Server nicht sehen.</p>
       <div class="btn-row mt-12">${linkArrow('/de/my-data', 'Datenschutz und meine Daten')}${linkArrow('/status', 'Aktuelle Version prüfen')}</div>
     </div>
@@ -1110,9 +1135,9 @@ function deFaq() {
   const body = `
 ${pageHero({
     eyebrow: 'Fragen, beantwortet', title: 'Klare Antworten, kein Kleingedrucktes.',
-    lead: `${FAQ_DE.length} kurze Antworten zu Sicherheit, Cookie, Null-Spielzeit, Speicherung, Freunde-Datenschutz, Einladungslink, Datenschutz auf dieser Website und den Neuerungen in 2.4.0. Jede Antwort passt zu den Bot-Dokumenten und Version 2.4.0.`,
+    lead: `${FAQ_DE.length} kurze Antworten zu Sicherheit, Cookie, Null-Spielzeit, Speicherung, Freunde-Datenschutz, Einladungslink, Datenschutz auf dieser Website und den Neuerungen in ${CONFIG.botVersion}. Jede Antwort passt zu den Bot-Dokumenten und Version ${CONFIG.botVersion}.`,
     crumbs: crumbs([['Start', '/de/'], ['FAQ', '/de/faq']]),
-    extra: `<div class="tag-row"><span class="tag">${FAQ_DE.length} Antworten</span><span class="tag tag--ghost">Aktueller Bot ${CONFIG.botVersion}</span><span class="tag tag--ghost">Zuletzt gegen Bot-Dokumente geprüft: 2026-12-21</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">${FAQ_DE.length} Antworten</span><span class="tag tag--ghost">Aktueller Bot ${CONFIG.botVersion}</span><span class="tag tag--ghost">Zuletzt gegen Bot-Dokumente geprüft: 2026-12-22</span></div>`,
   })}
 <section class="section section--tight" aria-label="Häufig gestellte Fragen">
   <div class="wrap">

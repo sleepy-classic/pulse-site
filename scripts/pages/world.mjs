@@ -1,7 +1,7 @@
 /* PULSE site 3.2.0 — the new PULSE world pages: hub, portal, friends, quests, passport, search, creator.
    All copy is plain English and German. Every mock is real HTML/CSS with fixed example data, labelled on its face.
    No images of text, no external assets, no buttons inside a mock except real links to site pages. */
-import { PAGES, DE_PAGES, COMMANDS } from '../data.mjs';
+import { PAGES, DE_PAGES, COMMANDS, SITE_VERSION } from '../data.mjs';
 import { layout, pageHero, crumbs, ctaSection, esc, linkArrow, trustNote, honestyLine, EN_CHROME, DE_CHROME } from '../ui.mjs';
 
 const metaFor = (key, de) => (de ? DE_PAGES.find((p) => p.key === key) : PAGES.find((p) => p.slug === key));
@@ -29,7 +29,7 @@ function worldHero(lang, key, opts) {
     title: opts.title,
     lead: opts.lead,
     crumbs: crumbs([[de ? 'Start' : 'Home', base + '/'], [opts.crumb, base + '/' + key]]),
-    extra: `<div class="tag-row"><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span><span class="tag tag--ghost">${esc(opts.tag)}</span><span class="tag tag--ghost">PULSE 3.2</span></div>${opts.plainLine || ''}${trustNote(lang)}`,
+    extra: `<div class="tag-row"><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span><span class="tag tag--ghost">${esc(opts.tag)}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace("v", "")}</span></div>${opts.plainLine || ''}${trustNote(lang)}`,
   });
 }
 
@@ -656,5 +656,381 @@ ${worldFooter(lang)}
   return layout(meta, { body, lang: de ? 'de' : 'en', activeKey: 'creator', chrome: chromeFor(de) });
 }
 
+/* ---------------------------------------------------------------- */
+/* 8. GAME (/game and /de/game)                                      */
+/* ---------------------------------------------------------------- */
+/* Vote line rule: show the up/down vote share only from 20 total votes up.
+   Below 20 the helper returns an empty string, so no vote label or line appears at all. */
+export function voteLine(total, upVotes, lang = 'en') {
+  const n = Number(total);
+  if (!Number.isFinite(n) || n < 20) return '';
+  const up = Math.min(Math.max(Number(upVotes) || 0, 0), n);
+  const upShare = Math.round((up / n) * 100);
+  const downShare = 100 - upShare;
+  const de = lang === 'de';
+  const fmt = de ? n.toLocaleString('de-DE') : n.toLocaleString('en-US');
+  return `<div class="game-id__row game-vote" data-votes="${n}"><dt>${de ? 'Stimmen' : 'Votes'}</dt><dd>${upShare}% ${de ? 'dafür' : 'up'} · ${downShare}% ${de ? 'dagegen' : 'down'} · ${fmt} ${de ? 'Stimmen gesamt' : 'total votes'}</dd></div>`;
+}
+
+/* 3.6.0: Pictures and Servers blocks on /game. Fixed example data only, drawn placeholder pictures, no <img>.
+   Picture count: 3 drawn example pictures shown of 7; alt text pattern "Crossroads, picture N of 7".
+   Server rows are sorted fullest first by players (12, 9, 3 out of 20). */
+export const GAME_PICTURES = { total: 7, shown: 3, items: [{ id: 1, variant: 'paths' }, { id: 2, variant: 'sun' }, { id: 3, variant: 'towers' }] };
+export const GAME_SERVERS = [
+  { server: 3, players: 12, max: 20, fps: 42, ping: 58 },
+  { server: 1, players: 9, max: 20, fps: 51, ping: 44 },
+  { server: 5, players: 3, max: 20, fps: 60, ping: 31 },
+];
+export function serverLine(s, lang = 'en') {
+  const de = lang === 'de';
+  return de
+    ? `Server ${s.server} · ${s.players} von ${s.max} Spielern · ${s.fps} fps · ${s.ping} ms Ping`
+    : `Server ${s.server} · ${s.players} of ${s.max} players · ${s.fps} fps · ${s.ping} ms ping`;
+}
+export function examplePictureArt(variant) {
+  if (variant === 'sun') return `<svg class="game-pic__art" viewBox="0 0 320 180" width="320" height="180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="320" height="180" fill="#130d0b"/><circle cx="236" cy="52" r="24" fill="#ff6a55" opacity=".7"/><polygon points="0,124 74,74 142,120 212,84 320,136 320,180 0,180" fill="#3a1a14"/><polygon points="0,150 88,112 170,148 256,118 320,150 320,180 0,180" fill="#1c110e"/><rect x="42" y="40" width="64" height="10" rx="5" fill="#f4eadf" opacity=".22"/><rect x="42" y="58" width="40" height="6" rx="3" fill="#f4eadf" opacity=".12"/></svg>`;
+  if (variant === 'towers') return `<svg class="game-pic__art" viewBox="0 0 320 180" width="320" height="180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="320" height="180" fill="#130d0b"/><rect x="34" y="72" width="52" height="90" rx="4" fill="#2e1612"/><rect x="102" y="46" width="62" height="116" rx="4" fill="#3d1d16"/><rect x="186" y="88" width="48" height="74" rx="4" fill="#2a1410"/><rect x="248" y="62" width="44" height="100" rx="4" fill="#351913"/><rect x="50" y="88" width="8" height="10" fill="#ff6a55" opacity=".6"/><rect x="64" y="108" width="8" height="10" fill="#f4eadf" opacity=".26"/><rect x="118" y="66" width="10" height="12" fill="#ff6a55" opacity=".62"/><rect x="136" y="92" width="10" height="12" fill="#f4eadf" opacity=".24"/><rect x="118" y="118" width="10" height="12" fill="#ff6a55" opacity=".42"/><rect x="200" y="106" width="8" height="10" fill="#f4eadf" opacity=".22"/><rect x="264" y="80" width="8" height="10" fill="#ff6a55" opacity=".55"/><rect x="0" y="162" width="320" height="18" fill="#1c110e"/></svg>`;
+  return `<svg class="game-pic__art" viewBox="0 0 320 180" width="320" height="180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="320" height="180" fill="#130d0b"/><polygon points="0,108 70,70 150,106 240,66 320,104 320,180 0,180" fill="#2a1410"/><path d="M132 180 L152 100 L170 100 L200 180 Z" fill="#4a2219"/><path d="M0 138 L320 112 L320 132 L0 162 Z" fill="#3a1a14"/><circle cx="96" cy="44" r="16" fill="#ff6a55" opacity=".6"/><rect x="212" y="40" width="54" height="8" rx="4" fill="#f4eadf" opacity=".2"/></svg>`;
+}
+
+export function gamePage(lang = 'en') {
+  const de = lang === 'de';
+  const meta = metaFor('game', de);
+  const base = de ? '/de' : '';
+  const jumpUrl = 'https://www.roblox.com/games/start?placeId=1818';
+  const body = `
+<section class="page-hero page-hero--mesh game-hero" aria-labelledby="game-title">
+  <div class="wrap page-hero__inner game-hero__grid">
+    <figure class="game-icon-wrap" data-game-icon>
+      <img class="game-icon" src="/assets/img/game-crossroads.webp" alt="Game icon: Crossroads." width="512" height="512" fetchpriority="high" decoding="async">
+      <figcaption class="small muted"><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span> 512 × 512 icon. ${de ? 'Keine Live-Daten von Roblox.' : 'Not live Roblox data.'}</figcaption>
+    </figure>
+    <div class="game-hero__copy">
+      ${crumbs([[de ? 'Start' : 'Home', base + '/'], [de ? 'Spiel' : 'Game', base + '/game']])}
+      <span class="eyebrow">/game · ${de ? 'BEISPIELDATEN' : 'EXAMPLE DATA'}</span>
+      <h1 class="page-title" id="game-title">Crossroads.</h1>
+      <p class="lead">${de ? 'Eine Spielkarte mit öffentlichen Zahlen und deinem Verlauf, gebaut aus Beispieldaten.' : 'A game card with public numbers and your history, built from example data.'}</p>
+      <div class="tag-row"><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span><span class="tag tag--ghost">${de ? 'Öffentliche Zahlen + Speicherverlauf' : 'Public numbers + store history'}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace("v", "")}</span></div>
+      <dl class="game-id">
+        <div class="game-id__row"><dt>${de ? 'Creator' : 'Creator'}</dt><dd>Roblox · ${de ? 'Creator-Typ: Brand' : 'Creator type: Brand'}</dd></div>
+        <div class="game-id__row"><dt>${de ? 'Genre' : 'Genre'}</dt><dd>${de ? 'Abenteuer' : 'Adventure'}</dd></div>
+        <div class="game-id__row"><dt>${de ? 'Gerade aktiv' : 'Playing now'}</dt><dd>${de ? '12.400 Spieler · gelesen um 14:32 Berliner Zeit (Beispiel)' : '12.4K players · read at 14:32 Berlin (example)'}</dd></div>
+        ${voteLine(12480, 11357, lang)}
+      </dl>
+      <p class="small muted">${de ? 'Jeder Wert auf dieser Seite ist Beispieldaten. Die Website hat keine Live-Spielerdaten und keinen Speicher.' : 'Every value on this page is example data. The site has no live player data and no store.'}</p>
+      <div class="btn-row game-jump-row"><a class="btn btn--primary btn--lg game-jump" href="${jumpUrl}" target="_blank" rel="noopener">${de ? 'Jump in' : 'Jump in'} <span class="arr" aria-hidden="true">↗</span></a></div>
+      ${trustNote(lang)}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight world-section" id="facts" aria-labelledby="game-facts-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'Fakten · öffentliche Zahlen' : 'Facts · public numbers'}</span><h2 id="game-facts-title">${de ? 'Was die /game-Karte zeigt.' : 'What the /game card shows.'}</h2></div>
+      <div class="section-head__more"><p class="lead">${de ? 'Die Karte des Bots, lesbar auf dem Handy. Jede Zahl ist Beispieldaten und keine Live-Abfrage.' : 'The bot card, made readable on a phone. Every number is example data, not a live lookup.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+    </div>
+    <div class="game-layout">
+      <article class="world-card game-card" role="group" aria-label="${de ? 'Beispiel /game-Karte mit Beispieldaten' : 'Example /game card with example data'}">
+        <div class="world-card__head"><b>Crossroads · /game</b><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+        <div class="game-card__title">
+          <span class="game-card__thumb game-card__thumb--mark" aria-hidden="true">C</span>
+          <div><b>Crossroads</b><span>${de ? 'Von Roblox · Abenteuer · Beispielspiel' : 'By Roblox · Adventure · example game'}</span></div>
+        </div>
+        <dl class="world-facts game-facts">
+          <div><dt>${de ? 'Besuche gesamt' : 'Total visits'}</dt><dd><span class="game-exact" data-visit-exact="40,312,458">${de ? '40.312.458 Besuche' : '40,312,458 total visits'}</span><span class="small muted game-fact-note">${de ? 'In der Karte als „40.3M total visits“ gedruckt. Eine Zahl, nie Minuten.' : 'Printed in the card as “40.3M total visits”. A count, never minutes.'}</span></dd></div>
+          <div><dt>${de ? 'Max. Spieler pro Server' : 'Max players per server'}</dt><dd>${de ? '24 Spieler' : '24 players'}</dd></div>
+          <div><dt>${de ? 'Favoriten' : 'Favourites'}</dt><dd>${de ? '1.284.506' : '1,284,506'}</dd></div>
+          <div><dt>${de ? 'Erstellt am' : 'Created date'}</dt><dd>${de ? '27.10.2006' : '27 Oct 2006'}</dd></div>
+          <div><dt>${de ? 'Aktualisiert am' : 'Updated date'}</dt><dd>${de ? '14.12.2026' : '14 Dec 2026'}</dd></div>
+        </dl>
+        <p class="small muted">${de ? 'Beispieldaten. Besuche sind eine Zahl. Stimmen erscheinen nur ab 20 Stimmen; darunter fehlt die Stimmenzeile ganz.' : 'Example data. Visits are a count. Votes show only from 20 votes up; below that the vote line is absent.'}</p>
+      </article>
+      <div class="stack" style="gap:12px">
+        <div class="info-card"><h3>${de ? 'Öffentliche Zahlen' : 'Public numbers'}</h3><p>${de ? 'Icon, Name, Creator, Genre, gerade aktiv mit Uhrzeit, Stimmenanteil, Besuche, maximale Spieler pro Server, Favoriten sowie Erstell- und Änderungsdatum.' : 'Icon, name, creator, genre, playing now with a time, vote share, total visits, max players per server, favourites, created date and updated date.'}</p></div>
+        <div class="info-card"><h3>${de ? 'Ein Besuch ist eine Zahl' : 'A visit is a count'}</h3><p>${de ? '40,3 Mio. Besuche sind eine Zahl, keine Zeit. Die Karte schreibt „40.3M total visits“ und nie Minuten.' : '40.3 million visits is a count, not a time. The card writes “40.3M total visits” and never minutes.'}</p></div>
+        <div class="info-card"><h3>${de ? 'Stimmen ab 20' : 'Votes from 20 up'}</h3><p>${de ? 'Bei 12.480 Stimmen zeigt die Karte 91 % dafür und 9 % dagegen. Unter 20 Stimmen erscheint nichts über Stimmen.' : 'At 12,480 total votes the card shows 91% up and 9% down. Under 20 total votes, nothing about votes appears.'}</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight world-section" id="pictures" aria-labelledby="pictures-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'BILDER · VON ROBLOX' : 'PICTURES · FROM ROBLOX'}</span><h2 id="pictures-title">${de ? 'Bilder' : 'Pictures'}</h2></div>
+      <div class="section-head__more"><p class="lead">${de ? 'Die /game-Karte zeigt Bilder eines Spiels in einem Glasrahmen. Jedes Bild hat einen eigenen Alt-Text.' : 'The /game card shows pictures of a game in a glass frame. Each picture has its own alt text.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+    </div>
+    <div class="game-pictures" data-game-pictures role="group" aria-label="${de ? 'Glas-Bilderrahmen mit Beispielbildern' : 'Glass picture frame with example pictures'}">
+      <div class="game-pictures__head"><b>${de ? 'Glas-Bilderrahmen' : 'Glass picture frame'}</b><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+      <div class="game-pictures__grid">
+        ${GAME_PICTURES.items.map((p, i) => `<figure class="game-pic" data-picture="${p.id}">
+          <div class="game-pic__frame" role="img" aria-label="${de ? `Crossroads, Bild ${i + 1} von ${GAME_PICTURES.total}` : `Crossroads, picture ${i + 1} of ${GAME_PICTURES.total}`}">
+            ${examplePictureArt(p.variant)}
+            <span class="game-pic__label">${de ? 'Beispielbild' : 'Example picture'}</span>
+          </div>
+          <figcaption class="game-pic__cap"><span class="tiny-label">${de ? 'Beispielbild' : 'Example picture'}</span><span>${de ? `Bild ${i + 1} von ${GAME_PICTURES.total}` : `Picture ${i + 1} of ${GAME_PICTURES.total}`}</span></figcaption>
+        </figure>`).join('\n        ')}
+      </div>
+      <div class="game-pictures__foot">
+        <p class="game-pictures__count" data-pictures-line>${de ? `${GAME_PICTURES.shown} von ${GAME_PICTURES.total} Bildern werden gezeigt` : `Showing ${GAME_PICTURES.shown} of ${GAME_PICTURES.total} pictures`}</p>
+        <p class="small muted">${de ? 'Bilder kommen von Roblox. Jedes Bild hier ist ein gezeichnetes Beispiel, kein kopierter Screenshot.' : 'Pictures come from Roblox. Every picture here is a drawn example, not a copied screenshot.'}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight world-section" id="servers" aria-labelledby="servers-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'SERVER · ÖFFENTLICHE LISTE' : 'SERVERS · PUBLIC LIST'}</span><h2 id="servers-title">${de ? 'Server' : 'Servers'}</h2></div>
+      <div class="section-head__more"><p class="lead">${de ? 'Die /game-Karte listet öffentliche Server, vollste zuerst, mit Spielern, fps und Ping.' : 'The /game card lists public servers, fullest first, with players, fps and ping.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+    </div>
+    <div class="game-servers" data-game-servers>
+      <article class="game-servers__card" role="group" aria-label="${de ? 'Beispiel-Serverliste mit Beispieldaten' : 'Example server list with example data'}">
+        <div class="game-servers__head"><b data-servers-head>${de ? `Vollste zuerst · Stand 14:22 · ${GAME_SERVERS.length} Server` : `Fullest first · as of 14:22 · ${GAME_SERVERS.length} servers`}</b><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+        <ul class="game-server-rows">
+          ${GAME_SERVERS.map((s) => `<li class="game-server-row" data-server="${s.server}" data-players="${s.players}" data-max="${s.max}" data-fps="${s.fps}" data-ping="${s.ping}">${serverLine(s, lang)}</li>`).join('\n          ')}
+        </ul>
+        <p class="game-servers__ping" data-ping-line>${de ? '<b>Ping</b> ist die Verzögerung zum Server. Niedriger ist besser.' : '<b>Ping</b> is the delay to the server. Lower is better.'}</p>
+        <p class="small muted">${de ? 'Beispieldaten: Servernummern, Spieler, fps und Ping sind für diese Seite erfunden. Die Website fragt keine echten Server ab.' : 'Example data: server numbers, players, fps and ping are made up for this page. The site makes no live server call.'}</p>
+      </article>
+      <div class="game-servers__states">
+        <article class="game-state-card" data-server-state="single" role="group" aria-label="${de ? 'Beispiel: ein Server, keine Seitenblätterung' : 'Example: one server, no pager'}">
+          <div class="game-state-card__head"><b>${de ? 'Ein Server' : 'One server'}</b><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+          <p class="game-state-card__sub">${de ? 'Vollste zuerst · Stand 14:22 · 1 Server' : 'Fullest first · as of 14:22 · 1 server'}</p>
+          <p class="game-server-row">${serverLine(GAME_SERVERS[0], lang)}</p>
+          <p class="small muted">${de ? 'Ein Server: keine Seitenblätterung.' : 'One server: no pager.'}</p>
+        </article>
+        <article class="game-state-card" data-server-state="empty" role="group" aria-label="${de ? 'Beispiel: keine öffentlichen Server' : 'Example: no public servers'}">
+          <div class="game-state-card__head"><b>${de ? 'Keine Server' : 'No servers'}</b><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+          <p class="game-state-card__sub">${de ? 'Server · Stand 14:22' : 'Servers · as of 14:22'}</p>
+          <p class="game-server-row game-server-row--empty">${de ? 'Gerade keine öffentlichen Server.' : 'No public servers right now.'}</p>
+          <p class="small muted">${de ? 'Eine klare Zeile, keine leeren Reihen.' : 'One clear line, no empty rows.'}</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight world-section" id="close-name" aria-labelledby="close-name-title">
+  <div class="wrap">
+    <div class="info-card">
+      <span class="eyebrow">/game · ${de ? 'SUCHE' : 'SEARCH'}</span>
+      <h2 id="close-name-title" class="mt-8">${de ? 'Wenn der Name ähnlich, nicht exakt ist' : 'If the name is close, not exact'}</h2>
+      <ul class="clean-list clean-list--arrow mt-12">
+        <li>${de ? 'PULSE versucht zuerst deinen Verlauf, dann den exakten Namen, dann die Roblox-Suche.' : 'PULSE tries your history first, then the exact name, then Roblox search.'}</li>
+        <li>${de ? 'Du bekommst bis zu 5 ähnliche Spiele zur Auswahl.' : 'You get up to 5 close games to pick from.'}</li>
+        <li>${de ? 'Gesponserte Spiele sind markiert.' : 'Sponsored games are marked.'}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-label="${de ? 'Herkunft der Zahlen' : 'Where the numbers come from'}">
+  <div class="wrap">
+    <div class="game-source">
+      <span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span>
+      <p>${de ? 'Die öffentlichen Zahlen kommen aus öffentlichen Roblox-Spielabfragen, und die Verlaufszahlen kommen aus dem Speicher.' : 'Public numbers come from public Roblox game calls, and history numbers come from the store.'}</p>
+      <p class="small">${linkArrow(base + '/charts', de ? 'Die fünf Chart-Regale ansehen' : 'Open the five chart shelves')}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight world-section" id="your-history" aria-labelledby="history-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'Dein Verlauf · aus dem Speicher' : 'Your history · from the store'}</span><h2 id="history-title">${de ? 'Dein Verlauf' : 'Your history'}</h2></div>
+      <div class="section-head__more"><p class="lead">${de ? 'Die Website hat keinen Speicher. Diese Zahlen sind Beispieldaten und zeigen, was /game aus dem Speicher für dein eigenes Konto liest.' : 'The site has no store. These numbers are example data and show what /game reads from the store for your own account.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+    </div>
+    <div class="game-layout">
+      <article class="world-card game-history" role="group" aria-label="${de ? 'Beispiel-Verlauf mit Beispieldaten' : 'Example history with example data'}">
+        <div class="world-card__head"><b>${de ? 'Dein Verlauf' : 'Your history'}</b><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+        <dl class="world-facts game-facts">
+          <div><dt>${de ? 'Gesamtzeit im Spiel' : 'Total time in this game'}</dt><dd>18h 42m</dd></div>
+          <div><dt>${de ? 'Gezählte Sitzungen' : 'Counted sessions'}</dt><dd>37</dd></div>
+          <div><dt>${de ? 'Zuerst gespielt' : 'First played'}</dt><dd>${de ? '03.11.2026' : '3 Nov 2026'}</dd></div>
+          <div><dt>${de ? 'Zuletzt gespielt' : 'Last played'}</dt><dd>${de ? '21.12.2026' : '21 Dec 2026'}</dd></div>
+        </dl>
+        <p class="small muted">${de ? 'Beispieldaten. Die Verlaufszahlen kommen aus dem Speicher, nicht von Roblox.' : 'Example data. History numbers come from the store, not from Roblox.'}</p>
+      </article>
+      <div class="stack" style="gap:12px">
+        <div class="info-card"><h3>${de ? 'Nur dein eigener Verlauf' : 'Your own history only'}</h3><p>${de ? 'Der Verlauf zählt nur deine eigenen beendeten, gezählten Sitzungen. Ein offener Lauf zählt erst nach seinem Ende.' : 'History counts only your own finished, counted sessions. An open play counts only after it ends.'}</p></div>
+        <div class="note-card"><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span><p>${de ? 'Diese Verlaufszahlen sind erfunden, damit du die Karte lesen kannst. Die Website speichert nichts und zeigt keine echten Spielerdaten.' : 'These history numbers are made up so you can read the card. The site stores nothing and shows no real player data.'}</p></div>
+        <p class="small">${linkArrow(base + '/creator', de ? 'Das Creator-Deck ansehen' : 'Open the creator deck')}${linkArrow(base + '/commands#cmd-game', de ? 'Befehl /game ansehen' : 'Open the /game command')}</p>
+      </div>
+    </div>
+  </div>
+</section>
+${worldFooter(lang)}
+`;
+  return layout(meta, { body, lang: de ? 'de' : 'en', activeKey: 'game', chrome: chromeFor(de) });
+}
+
 /* Keep the imported command count visible in one helper for tests that check the new world page ties to live commands. */
 export const WORLD_COMMANDS = COMMANDS;
+
+/* ---------------------------------------------------------------- */
+/* 9. CHARTS (/charts and /de/charts)                                */
+/* ---------------------------------------------------------------- */
+/* Five Roblox chart shelves the bot reads in 2.22.0. Fixed example data only, labelled on the page.
+   Each row carries players now, a visit count (never a duration), an up vote share from 20 votes up,
+   and a visible Sponsored tag on sponsored rows. Shelves are global, not personal. */
+export const CHART_SHELVES = [
+  {
+    id: 'up-and-coming', name: { en: 'Up and coming', de: 'Im Kommen' }, sorted: { en: 'Rising games this week', de: 'Aufsteiger diese Woche' },
+    rows: [
+      { name: 'Ember Forge', players: 18300, visits: 12400000, votes: 2310, up: 2130, sponsored: false },
+      { name: 'Tidepool Tactics', players: 9700, visits: 3100000, votes: 820, up: 754, sponsored: false },
+      { name: 'Cloud Castles', players: 7400, visits: 2600000, votes: 512, up: 471, sponsored: false },
+      { name: 'Lucky Lanes', players: 6900, visits: 5900000, votes: 1840, up: 1564, sponsored: true },
+      { name: 'Rune Racers', players: 5200, visits: 1400000, votes: 640, up: 576, sponsored: false },
+      { name: 'Moonlight Market', players: 4100, visits: 980120, votes: 390, up: 351, sponsored: false },
+    ],
+  },
+  {
+    id: 'top-revisited', name: { en: 'Top revisited', de: 'Top wiederbesucht' }, sorted: { en: 'Most players back this week', de: 'Meiste Rückkehrer diese Woche' },
+    rows: [
+      { name: 'Harbor Builder', players: 12400, visits: 40312458, votes: 12480, up: 11357, sponsored: false },
+      { name: 'Skyforge Tycoon', players: 8100, visits: 22600000, votes: 8940, up: 8046, sponsored: false },
+      { name: 'Pixel Kitchen', players: 5600, visits: 14200000, votes: 3210, up: 2889, sponsored: false },
+      { name: 'Brimstone Brawl', players: 4900, visits: 9700000, votes: 2480, up: 2232, sponsored: true },
+      { name: 'Cozy Camp', players: 3800, visits: 6300000, votes: 1120, up: 1008, sponsored: false },
+      { name: 'Star Sailors', players: 3100, visits: 8800000, votes: 1760, up: 1602, sponsored: false },
+    ],
+  },
+  {
+    id: 'fun-with-friends', name: { en: 'Fun with friends', de: 'Spaß mit Freunden' }, sorted: { en: 'Most played together this week', de: 'Meist gemeinsam gespielt diese Woche' },
+    rows: [
+      { name: 'Tower Twins', players: 11200, visits: 7500000, votes: 2040, up: 1860, sponsored: false },
+      { name: 'Neon Obby Rush', players: 3200, visits: 18900000, votes: 6820, up: 6002, sponsored: false },
+      { name: 'Party Plaza', players: 8700, visits: 11300000, votes: 4120, up: 3708, sponsored: false },
+      { name: 'Dino Dash', players: 6400, visits: 5100000, votes: 1340, up: 1206, sponsored: true },
+      { name: 'Campfire Quiz', players: 4300, visits: 2200000, votes: 760, up: 684, sponsored: false },
+      { name: 'Skate Squad', players: 3900, visits: 3600000, votes: 1580, up: 1390, sponsored: false },
+    ],
+  },
+  {
+    id: 'top-playing-now', name: { en: 'Top playing now', de: 'Top jetzt gespielt' }, sorted: { en: 'Most players now', de: 'Meiste Spieler gerade jetzt' },
+    rows: [
+      { name: 'Harbor Builder', players: 12400, visits: 40312458, votes: 12480, up: 11357, sponsored: false },
+      { name: 'Skyforge Tycoon', players: 8100, visits: 22600000, votes: 8940, up: 8046, sponsored: false },
+      { name: 'Party Plaza', players: 7200, visits: 11300000, votes: 4120, up: 3708, sponsored: false },
+      { name: 'Dino Dash', players: 6400, visits: 5100000, votes: 1340, up: 1206, sponsored: false },
+      { name: 'Pixel Kitchen', players: 5600, visits: 14200000, votes: 3210, up: 2889, sponsored: true },
+      { name: 'Rune Racers', players: 5200, visits: 1400000, votes: 640, up: 576, sponsored: false },
+    ],
+  },
+  {
+    id: 'top-trending', name: { en: 'Top trending', de: 'Top im Trend' }, sorted: { en: 'Fastest rising players now', de: 'Schnellste Aufsteiger gerade jetzt' },
+    rows: [
+      { name: 'Ember Forge', players: 18300, visits: 12400000, votes: 2310, up: 2130, sponsored: false },
+      { name: 'Tower Twins', players: 11200, visits: 7500000, votes: 2040, up: 1860, sponsored: false },
+      { name: 'Star Sailors', players: 9900, visits: 8800000, votes: 1760, up: 1602, sponsored: true },
+      { name: 'Tidepool Tactics', players: 9700, visits: 3100000, votes: 820, up: 754, sponsored: false },
+      { name: 'Cloud Castles', players: 7400, visits: 2600000, votes: 512, up: 471, sponsored: false },
+      { name: 'Skate Squad', players: 6800, visits: 3600000, votes: 1580, up: 1390, sponsored: false },
+    ],
+  },
+];
+
+function fmtTenth(value, de) {
+  const s = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, '');
+  return de ? s.replace('.', ',') : s;
+}
+function fmtPlayers(n, de) {
+  if (n >= 1000000) return fmtTenth(n / 1000000, de) + (de ? ' Mio.' : 'M');
+  if (n >= 1000) return fmtTenth(n / 1000, de) + 'K';
+  return de ? n.toLocaleString('de-DE') : n.toLocaleString('en-US');
+}
+function fmtVisits(n, de) {
+  if (n >= 1000000) return `${fmtTenth(n / 1000000, de)}${de ? ' Mio. Besuche' : 'M total visits'}`;
+  return de ? `${n.toLocaleString('de-DE')} Besuche` : `${n.toLocaleString('en-US')} total visits`;
+}
+
+/* Chart row vote line: show the up vote share only from 20 total votes up.
+   Below 20 votes the helper returns an empty string, so no vote text appears at all. */
+export function chartVote(total, upVotes, lang = 'en') {
+  const n = Number(total);
+  if (!Number.isFinite(n) || n < 20) return '';
+  const up = Math.min(Math.max(Number(upVotes) || 0, 0), n);
+  const upShare = Math.round((up / n) * 100);
+  const de = lang === 'de';
+  const fmt = de ? n.toLocaleString('de-DE') : n.toLocaleString('en-US');
+  return `${upShare}% ${de ? 'dafür' : 'up'} · ${fmt} ${de ? 'Stimmen' : 'votes'}`;
+}
+
+export function chartsPage(lang = 'en') {
+  const de = lang === 'de';
+  const meta = metaFor('charts', de);
+  const base = de ? '/de' : '';
+  const labels = de
+    ? { example: 'Beispieldaten', sorted: 'Sortiert nach', players: 'Spieler jetzt', visits: 'Besuche', votes: 'Up-Stimmen', sponsored: 'Gesponsert', row: 'Beispielzeile', shelf: 'Regal' }
+    : { example: 'Example data', sorted: 'Sorted by', players: 'Players now', visits: 'Visits', votes: 'Up votes', sponsored: 'Sponsored', row: 'Example row', shelf: 'Shelf' };
+  const shelfHtml = CHART_SHELVES.map((s, i) => {
+    const rows = s.rows.map((r, j) => {
+      const vote = chartVote(r.votes, r.up, lang);
+      return `<li class="charts-row" data-sponsored="${r.sponsored}" data-votes="${r.votes}" aria-label="${esc(labels.row)} ${j + 1}: ${esc(r.name)}">
+            <div class="charts-row__head">
+              <span class="charts-rank" aria-hidden="true">${String(j + 1).padStart(2, '0')}</span>
+              <span class="charts-row__name">${esc(r.name)}</span>
+              ${r.sponsored ? `<span class="charts-sponsored" data-sponsored-tag>${esc(labels.sponsored)}</span>` : ''}
+            </div>
+            <dl class="charts-row__stats">
+              <div><dt>${esc(labels.players)}</dt><dd>${esc(fmtPlayers(r.players, de))}</dd></div>
+              <div><dt>${esc(labels.visits)}</dt><dd class="charts-visits" data-visit-count="${r.visits}">${esc(fmtVisits(r.visits, de))}</dd></div>
+              <div class="charts-vote-cell"><dt>${esc(labels.votes)}</dt><dd class="charts-votes" data-vote-line="${vote ? r.votes : 'hidden'}">${vote ? esc(vote) : '—'}</dd></div>
+            </dl>
+          </li>`;
+    }).join('\n          ');
+    return `<article class="world-card charts-shelf" id="shelf-${s.id}" data-shelf="${s.id}" aria-labelledby="shelf-title-${s.id}">
+        <header class="charts-shelf__head">
+          <span class="charts-shelf__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          <div class="charts-shelf__title">
+            <h2 id="shelf-title-${s.id}">${esc(s.name[lang])}</h2>
+            <p class="charts-sorted" data-sorted="${s.id}"><b>${esc(labels.sorted)}:</b> ${esc(s.sorted[lang])}</p>
+          </div>
+          <span class="example-tag">${esc(labels.example)}</span>
+        </header>
+        <ol class="charts-rows">
+          ${rows}
+        </ol>
+      </article>`;
+  }).join('\n      ');
+  const body = `
+<section class="page-hero page-hero--mesh charts-hero" aria-labelledby="charts-title">
+  <div class="wrap page-hero__inner">
+    ${crumbs([[de ? 'Start' : 'Home', base + '/'], [de ? 'Charts' : 'Charts', base + '/charts']])}
+    <span class="eyebrow">${de ? 'CHARTS · FÜNF ROBLOX-REGALE' : 'CHARTS · FIVE ROBLOX SHELVES'}</span>
+    <h1 class="page-title" id="charts-title">${de ? 'Die fünf Chart-Regale, die PULSE liest.' : 'The five chart shelves PULSE reads.'}</h1>
+    <p class="lead">${de ? 'Bot 2.22.0 lässt das Radar Roblox\' eigene Charts lesen. Hier stehen die fünf globalen Regale, gebaut aus festen Beispieldaten.' : 'Bot 2.22.0 makes the radar read Roblox\'s own charts. Here are the five global shelves, built from fixed example data.'}</p>
+    <div class="tag-row"><span class="example-tag">${esc(labels.example)}</span><span class="tag tag--ghost">${de ? 'Global, nicht persönlich' : 'Global, not personal'}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace("v", "")}</span></div>
+    <div class="btn-row charts-actions"><a class="btn btn--primary btn--lg" href="${base}/game">${de ? 'Zur Spielseite' : 'Open the game page'} <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--ghost btn--lg" href="${base}/commands#cmd-charts">${de ? 'Befehl /charts ansehen' : 'Open the /charts command'} <span class="arr" aria-hidden="true">→</span></a></div>
+    ${trustNote(lang)}
+  </div>
+</section>
+
+<section class="section section--tight charts-section" id="shelves" aria-labelledby="shelves-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'Die fünf Regale' : 'The five shelves'}</span><h2 id="shelves-title">${de ? 'Was der Bot aus Roblox\' eigenen Charts liest.' : 'What the bot reads from Roblox\'s own charts.'}</h2></div>
+      <div class="section-head__more"><p class="lead">${de ? 'Jedes Regal zeigt sechs Beispielzeilen mit Name, Spielern jetzt, Besuchen als Zahl und Stimmenanteil.' : 'Each shelf shows six example rows with game name, players now, visits as a count and up vote share.'}</p></div>
+    </div>
+    <div class="charts-notes">
+      <p class="charts-global" data-charts-note>${de ? '<b>Global, nicht persönlich.</b> Diese Regale sind global, nicht persönlich: Sie zeigen, was Roblox-Spieler weltweit spielen, nicht dein eigenes Spiel. Gesponserte Zeilen tragen die Marke „Gesponsert“ und zählen nie als verdienter Trend.' : '<b>Global, not personal.</b> These shelves are global, not personal: they show what Roblox players worldwide play, not your own play. Sponsored rows carry a Sponsored tag and are never counted as earned trending.'}</p>
+      <p class="small muted">${de ? 'Die Website hat keinen Live-Feed. Jede Zeile ist Beispieldaten. Stimmenanteil erscheint erst ab 20 Stimmen. Besuche sind eine Zahl, nie Minuten.' : 'The site has no live feed. Every row is example data. Vote share shows only at 20 votes or more. Visits are counts, never minutes.'}</p>
+    </div>
+    <div class="charts-example" data-charts-example><span class="example-tag">${esc(labels.example)}</span> <span class="small muted">${de ? 'Ab hier: feste Beispieldaten, keine Live-Daten von Roblox.' : 'From here on: fixed example data, not live Roblox data.'}</span></div>
+    <div class="charts-shelves">
+      ${shelfHtml}
+    </div>
+    <div class="charts-foot">
+      <p class="small muted">${de ? 'Sechs Beispielzeilen pro Regal, in der Reihenfolge, in der der Bot die fünf Regale liest: Im Kommen, Top wiederbesucht, Spaß mit Freunden, Top jetzt gespielt, Top im Trend.' : 'Six example rows per shelf, in the order the bot reads the five shelves: Up and coming, Top revisited, Fun with friends, Top playing now, Top trending.'}</p>
+      <div class="btn-row"><a class="btn btn--ghost btn--sm" href="${base}/game">${de ? 'Zurück zur Spielseite' : 'Back to the game page'} <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>
+${worldFooter(lang)}
+`;
+  return layout(meta, { body, lang: de ? 'de' : 'en', activeKey: 'charts', chrome: chromeFor(de) });
+}
