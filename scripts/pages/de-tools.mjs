@@ -115,7 +115,7 @@ function wrappedSampleDe() {
 /* ---------------------------------------------------------------- */
 function profileBuilderDe() {
   const gameOptions = (selected) => EXAMPLE.gamesList.map((g) => `<option value="${att(g)}"${g === selected ? ' selected' : ''}>${esc(g)}</option>`).join('');
-  const bannerOpts = [['mesh', '#FF5A47'], ['grid', '#FF8A78'], ['deco', '#FFD0C4']];
+  const bannerOpts = [['mesh', 'var(--accent-bright)'], ['grid', 'var(--accent-bright)'], ['deco', 'var(--fg-2)']];
   const defaultBadges = new Set(PROFILE_DEFAULT.badges);
   const data = { achievements: ACHIEVEMENTS.map((a) => ({ id: a.id, name: a.nameDe || a.name })) };
   return `<div class="profile-builder">

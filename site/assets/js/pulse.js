@@ -594,7 +594,7 @@
       if (lab) lab.textContent = light ? (de ? 'Dunkel einschalten' : 'Switch to dark') : (de ? 'Hell einschalten' : 'Switch to light');
     });
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', light ? '#f4e9df' : '#080605');
+    if (meta) { const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); if (bg) meta.setAttribute('content', bg); }
   }
   $all('[data-theme-toggle]').forEach(function (btn) {
     on(btn, 'click', function () {

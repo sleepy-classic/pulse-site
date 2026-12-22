@@ -119,7 +119,7 @@ const server = createServer(async (req, res) => {
     if (pathname.startsWith('/_card/')) {
       const name = pathname.slice('/_card/'.length).replace(/\/$/, '');
       if (CARD_RENDER[name]) {
-        const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PULSE card ${name}</title><link rel="stylesheet" href="/assets/css/pulse.css"><style>html,body{margin:0;padding:0;background:#050B18}body{width:380px;overflow:hidden}.shot-card{padding:0}.shot-card .g-card{width:380px;height:auto;margin:0}</style></head><body><div class="shot-card">${CARD_RENDER[name]()}</div></body></html>`;
+        const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PULSE card ${name}</title><link rel="stylesheet" href="/assets/css/pulse.css"><style>html,body{margin:0;padding:0;background:var(--bg)}body{width:380px;overflow:hidden}.shot-card{padding:0}.shot-card .g-card{width:380px;height:auto;margin:0}</style></head><body><div class="shot-card">${CARD_RENDER[name]()}</div></body></html>`;
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
         res.end(html);
         return;

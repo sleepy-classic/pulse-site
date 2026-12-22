@@ -1,5 +1,6 @@
 import { CONFIG, SITE_URL, PAGES, DE_PAGES, FOOTER_GROUPS, SITE_VERSION, DE_TRANSLATED_KEYS, NAV_LINKS } from './data.mjs';
 import { OVERVIEW_LINES, OVERVIEW_LINES_DE } from './overview.mjs';
+import { glyphForPage, glyphSvg, GLYPH_CONTEXT } from './glyphs.mjs';
 
 /* German pages that exist. The header switch, footer link and hreflang tags follow this set. */
 export const DE_TRANSLATED = new Set(DE_TRANSLATED_KEYS);
@@ -111,7 +112,7 @@ export function linkArrow(href, label) {
 }
 
 export function pixelSvg(pattern = []) {
-  const colors = { '1': '#F2C4B4', '2': '#FF6A55', '3': '#C22A22', '4': '#FFF3E8' };
+  const colors = { '1': 'var(--fg-2)', '2': 'var(--accent-bright)', '3': 'var(--accent-deep)', '4': 'var(--fg)' };
   let rects = '';
   for (let y = 0; y < 8; y++) {
     const row = (pattern[y] || '').padEnd(8, ' ').slice(0, 8);
@@ -282,7 +283,7 @@ export function head(meta, { lang = 'en', ogSlug = meta.slug, titleOverride, des
 ${noindex}
 <link rel="canonical" href="${canonical}">
 ${hreflang}
-<meta name="theme-color" content="#080605">
+<meta name="theme-color" content="var(--bg)">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="sleepy-classic">
 <meta property="og:type" content="website">
@@ -398,31 +399,23 @@ export function footer({ lang = 'en', chrome = EN_CHROME, activeKey = 'index' } 
 </footer>`;
 }
 
-const ACCENTS = [
-  { id: 'aqua', glyph: '◈', en: 'Aqua · Cards', de: 'Aqua · Karten' },
-  { id: 'violet', glyph: '◆', en: 'Violet · Trust', de: 'Violett · Vertrauen' },
-  { id: 'slate', glyph: '■', en: 'Slate · Tools', de: 'Schiefer · Werkzeuge' },
-  { id: 'amber', glyph: '▲', en: 'Amber · Play', de: 'Bernstein · Spiel' },
-];
 export function accentFor(key = 'index') {
-  let h = 0; const s = String(key);
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return ACCENTS[h % ACCENTS.length];
+  return glyphForPage(key);
 }
 export function accentBar(key = 'index', lang = 'en') {
-  const a = accentFor(key);
-  return `<div class="wrap"><div class="page-accent" data-page-accent="${a.id}"><span class="page-accent__glyph" aria-hidden="true">${a.glyph}</span><span class="page-accent__word">${esc(lang === 'de' ? a.de : a.en)}</span></div></div>`;
+  const g = accentFor(key);
+  const ctx = GLYPH_CONTEXT[g.id] || ['Live', 'Live'];
+  return `<div class="wrap"><div class="page-accent" data-page-accent="${g.id}"><span class="page-accent__glyph pglyph" data-glyph="${g.id}">${glyphSvg(g.id)}<span class="pglyph__word">${g.word}</span></span><span class="page-accent__word">· ${esc(lang === 'de' ? ctx[1] : ctx[0])}</span></div></div>`;
 }
 const LONG_PAGES = new Set(['tutorial', 'features', 'changelog']);
 
 export function layout(meta, { body, lang = 'en', activeKey = meta.key || meta.slug, chrome = null, scripts = ['pulse.js'], bodyClass = '', jsonLd = null, ogSlug = meta.slug, titleOverride, descOverride } = {}) {
   const pageChrome = chrome || (lang === 'de' ? DE_CHROME : EN_CHROME);
   const jsonLdTag = jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : '';
-  const accent = accentFor(activeKey);
-  const progress = LONG_PAGES.has(activeKey) ? `<div class="read-progress" data-read-progress aria-hidden="true"><span></span></div>` : '';
+   const progress = LONG_PAGES.has(activeKey) ? `<div class="read-progress" data-read-progress aria-hidden="true"><span></span></div>` : '';
   const backTop = `<a class="back-top glass lg-glow" href="#main" data-back-top hidden><span class="arr" aria-hidden="true">↑</span><span>${esc(lang === 'de' ? 'Nach oben' : 'Back to top')}</span></a>`;
   return `${head(meta, { lang, ogSlug, titleOverride, descOverride })}
-<body${bodyClass ? ` class="${bodyClass}"` : ''} data-lang="${lang}" data-accent="${accent.id}">
+<body${bodyClass ? ` class="${bodyClass}"` : ''} data-lang="${lang}">
 <canvas class="pulse-field" id="pulse-field" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">${esc(pageChrome.skip)}</a>
 ${progress}

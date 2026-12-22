@@ -33,8 +33,8 @@ export function isoSvg(lang = 'en') {
   let grid = '';
   for (let i = 0; i < 7; i++) {
     const gx = 46 + i * 50;
-    grid += `<line x1="${gx}" y1="228" x2="${gx + 66}" y2="192" stroke="rgba(255,138,120,.18)" stroke-width="1"/>`;
-    grid += `<line x1="${gx - 26}" y1="196" x2="${gx + 40}" y2="232" stroke="rgba(255,138,120,.13)" stroke-width="1"/>`;
+    grid += `<line x1="${gx}" y1="228" x2="${gx + 66}" y2="192" stroke="color-mix(in srgb, var(--accent-bright) 18%, transparent)" stroke-width="1"/>`;
+    grid += `<line x1="${gx - 26}" y1="196" x2="${gx + 40}" y2="232" stroke="color-mix(in srgb, var(--accent-bright) 13%, transparent)" stroke-width="1"/>`;
   }
   let bars = '';
   minutes.forEach((m, i) => {
@@ -46,17 +46,17 @@ export function isoSvg(lang = 'en') {
     const left = [P(0, 0), P(dV.x, dV.y), P(dV.x + up.x, dV.y + up.y), P(up.x, up.y)].join(' ');
     const right = [P(0, 0), P(dU.x, dU.y), P(dU.x + up.x, dU.y + up.y), P(up.x, up.y)].join(' ');
     const top = [P(up.x, up.y), P(dU.x + up.x, dU.y + up.y), P(dU.x + dV.x + up.x, dU.y + dV.y + up.y), P(dV.x + up.x, dV.y + up.y)].join(' ');
-    bars += `<g><polygon points="${left}" fill="${m === 0 ? '#3A1E18' : '#C22A22'}"/><polygon points="${right}" fill="${m === 0 ? '#1D100D' : '#FF4D3D'}"/><polygon points="${top}" fill="${m === 0 ? '#4A221B' : '#FF8A78'}" stroke="rgba(234,247,255,.55)" stroke-width="1"/><text x="${px}" y="246" text-anchor="middle" font-family="Familjen Grotesk, monospace" font-size="11" font-weight="700" fill="#FFD0C4">${labels[i]}</text></g>`;
+    bars += `<g><polygon points="${left}" fill="${m === 0 ? 'var(--surface)' : 'var(--accent-deep)'}"/><polygon points="${right}" fill="${m === 0 ? 'var(--bg)' : 'var(--accent-bright)'}"/><polygon points="${top}" fill="${m === 0 ? 'var(--surface)' : 'var(--accent-bright)'}" stroke="color-mix(in srgb, var(--fg) 55%, transparent)" stroke-width="1"/><text x="${px}" y="246" text-anchor="middle" font-family="Familjen Grotesk, monospace" font-size="11" font-weight="700" fill="var(--fg-2)">${labels[i]}</text></g>`;
   });
   const aria = de
     ? 'Isometrisches Beispiel-Balkendiagramm für die letzten 7 Tage: Montag 48 Minuten, Dienstag 36, Mittwoch 0, Donnerstag 62, Freitag 54, Samstag 100, Sonntag 0. Beispieldaten.'
     : 'Isometric example bar chart for the last 7 days: Monday 48 minutes, Tuesday 36, Wednesday 0, Thursday 62, Friday 54, Saturday 100, Sunday 0. Example data.';
   return `<figure class="iso-stage" aria-label="${aria}">
     <svg viewBox="0 0 420 266" role="img" aria-hidden="true" focusable="false">
-      <defs><radialGradient id="isoGlow" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="rgba(255,138,120,.32)"/><stop offset="100%" stop-color="rgba(255,138,120,0)"/></radialGradient></defs>
+      <defs><radialGradient id="isoGlow" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="color-mix(in srgb, var(--accent-bright) 32%, transparent)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
       <ellipse cx="210" cy="160" rx="180" ry="102" fill="url(#isoGlow)"/>
       ${grid}${bars}
-      <text x="404" y="252" text-anchor="end" font-family="Familjen Grotesk, monospace" font-size="11" font-weight="700" fill="#C9B2A3">${de ? 'BEISPIELDATEN' : 'EXAMPLE DATA'}</text>
+      <text x="404" y="252" text-anchor="end" font-family="Familjen Grotesk, monospace" font-size="11" font-weight="700" fill="var(--fg-2)">${de ? 'BEISPIELDATEN' : 'EXAMPLE DATA'}</text>
     </svg>
     <figcaption class="tag tag--ghost">${de ? 'Fenster: letzte 7 Tage · Mittwoch und Sonntag sind Lücken · Beispieldaten' : 'Window: last 7 days · Wednesday and Sunday are gaps · example data'}</figcaption>
   </figure>`;

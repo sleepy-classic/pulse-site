@@ -79,46 +79,46 @@ export const RULES = {
 /* Drawn example headshot. No photo, no real Roblox account; the bot loads its own from Roblox thumbnails. */
 function portraitSvg(lang) {
   return `<svg viewBox="0 0 420 420" role="img" aria-label="${esc(lang === 'de' ? 'Gezeichneter Beispiel-Headshot: blockige Figur in Blautönen. Beispieldaten.' : 'Drawn example headshot: a blocky figure in PULSE blues. Example data.')}" focusable="false">
-    <rect width="420" height="420" fill="#150C09"/>
-    <circle cx="330" cy="86" r="120" fill="#3A1E18" opacity=".8"/>
-    <circle cx="70" cy="360" r="130" fill="#23120E" opacity=".9"/>
-    <rect x="64" y="286" width="292" height="134" rx="40" fill="#C22A22"/>
-    <rect x="64" y="286" width="292" height="134" rx="40" fill="none" stroke="#FF8A78" stroke-opacity=".5" stroke-width="4"/>
-    <rect x="150" y="300" width="120" height="120" rx="26" fill="#2A1712"/>
-    <rect x="122" y="84" width="176" height="176" rx="34" fill="#F1D3B8"/>
-    <rect x="122" y="84" width="176" height="72" rx="34" fill="#3A1E18"/>
-    <rect x="112" y="140" width="196" height="38" rx="16" fill="#2A1712"/>
-    <rect x="112" y="140" width="196" height="14" rx="7" fill="#B32620"/>
-    <rect x="158" y="176" width="30" height="34" rx="9" fill="#120B09"/>
-    <rect x="232" y="176" width="30" height="34" rx="9" fill="#120B09"/>
-    <rect x="166" y="184" width="10" height="10" rx="3" fill="#F4EADF"/>
-    <rect x="240" y="184" width="10" height="10" rx="3" fill="#F4EADF"/>
-    <rect x="180" y="226" width="60" height="14" rx="7" fill="#B4543F"/>
-    <circle cx="340" cy="330" r="34" fill="#FF5A47" opacity=".28"/>
-    <circle cx="340" cy="330" r="18" fill="#FF8A78" opacity=".6"/>
+    <rect width="420" height="420" fill="var(--bg)"/>
+    <circle cx="330" cy="86" r="120" fill="var(--surface)" opacity=".8"/>
+    <circle cx="70" cy="360" r="130" fill="var(--surface)" opacity=".9"/>
+    <rect x="64" y="286" width="292" height="134" rx="40" fill="var(--accent-deep)"/>
+    <rect x="64" y="286" width="292" height="134" rx="40" fill="none" stroke="var(--accent-bright)" stroke-opacity=".5" stroke-width="4"/>
+    <rect x="150" y="300" width="120" height="120" rx="26" fill="var(--surface)"/>
+    <rect x="122" y="84" width="176" height="176" rx="34" fill="var(--fg-2)"/>
+    <rect x="122" y="84" width="176" height="72" rx="34" fill="var(--surface)"/>
+    <rect x="112" y="140" width="196" height="38" rx="16" fill="var(--surface)"/>
+    <rect x="112" y="140" width="196" height="14" rx="7" fill="var(--accent-deep)"/>
+    <rect x="158" y="176" width="30" height="34" rx="9" fill="var(--bg)"/>
+    <rect x="232" y="176" width="30" height="34" rx="9" fill="var(--bg)"/>
+    <rect x="166" y="184" width="10" height="10" rx="3" fill="var(--fg)"/>
+    <rect x="240" y="184" width="10" height="10" rx="3" fill="var(--fg)"/>
+    <rect x="180" y="226" width="60" height="14" rx="7" fill="var(--accent-bright)"/>
+    <circle cx="340" cy="330" r="34" fill="var(--accent-bright)" opacity=".28"/>
+    <circle cx="340" cy="330" r="18" fill="var(--accent-bright)" opacity=".6"/>
   </svg>`;
 }
 
 /* Drawn example full-body avatar. */
 function fullBodySvg(lang) {
   return `<svg viewBox="0 0 200 420" role="img" aria-label="${esc(lang === 'de' ? 'Gezeichneter Beispiel-Ganzkörper-Avatar: blockige Figur in Blautönen. Beispieldaten.' : 'Drawn example full-body avatar: a blocky figure in PULSE blues. Example data.')}" focusable="false">
-    <rect x="40" y="16" width="120" height="104" rx="24" fill="#F1D3B8"/>
-    <rect x="40" y="16" width="120" height="46" rx="24" fill="#3A1E18"/>
-    <rect x="34" y="50" width="132" height="24" rx="10" fill="#2A1712"/>
-    <rect x="64" y="86" width="16" height="18" rx="5" fill="#120B09"/>
-    <rect x="120" y="86" width="16" height="18" rx="5" fill="#120B09"/>
-    <rect x="76" y="108" width="48" height="8" rx="4" fill="#B4543F"/>
-    <rect x="52" y="128" width="96" height="120" rx="18" fill="#C22A22"/>
-    <rect x="68" y="146" width="64" height="50" rx="12" fill="#FF5A47"/>
-    <rect x="80" y="162" width="40" height="18" rx="6" fill="#2A1712"/>
-    <rect x="16" y="134" width="32" height="108" rx="14" fill="#B32620"/>
-    <rect x="152" y="134" width="32" height="108" rx="14" fill="#B32620"/>
-    <rect x="16" y="230" width="32" height="28" rx="12" fill="#F1D3B8"/>
-    <rect x="152" y="230" width="32" height="28" rx="12" fill="#F1D3B8"/>
-    <rect x="56" y="252" width="40" height="140" rx="14" fill="#2A1712"/>
-    <rect x="104" y="252" width="40" height="140" rx="14" fill="#2A1712"/>
-    <rect x="52" y="380" width="46" height="26" rx="10" fill="#FF8A78"/>
-    <rect x="102" y="380" width="46" height="26" rx="10" fill="#FF8A78"/>
+    <rect x="40" y="16" width="120" height="104" rx="24" fill="var(--fg-2)"/>
+    <rect x="40" y="16" width="120" height="46" rx="24" fill="var(--surface)"/>
+    <rect x="34" y="50" width="132" height="24" rx="10" fill="var(--surface)"/>
+    <rect x="64" y="86" width="16" height="18" rx="5" fill="var(--bg)"/>
+    <rect x="120" y="86" width="16" height="18" rx="5" fill="var(--bg)"/>
+    <rect x="76" y="108" width="48" height="8" rx="4" fill="var(--accent-bright)"/>
+    <rect x="52" y="128" width="96" height="120" rx="18" fill="var(--accent-deep)"/>
+    <rect x="68" y="146" width="64" height="50" rx="12" fill="var(--accent-bright)"/>
+    <rect x="80" y="162" width="40" height="18" rx="6" fill="var(--surface)"/>
+    <rect x="16" y="134" width="32" height="108" rx="14" fill="var(--accent-deep)"/>
+    <rect x="152" y="134" width="32" height="108" rx="14" fill="var(--accent-deep)"/>
+    <rect x="16" y="230" width="32" height="28" rx="12" fill="var(--fg-2)"/>
+    <rect x="152" y="230" width="32" height="28" rx="12" fill="var(--fg-2)"/>
+    <rect x="56" y="252" width="40" height="140" rx="14" fill="var(--surface)"/>
+    <rect x="104" y="252" width="40" height="140" rx="14" fill="var(--surface)"/>
+    <rect x="52" y="380" width="46" height="26" rx="10" fill="var(--accent-bright)"/>
+    <rect x="102" y="380" width="46" height="26" rx="10" fill="var(--accent-bright)"/>
   </svg>`;
 }
 

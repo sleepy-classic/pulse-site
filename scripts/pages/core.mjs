@@ -412,7 +412,7 @@ ${pageHero({
         <div class="tag-row" style="justify-content:space-between;margin-bottom:6px"><h2 id="live-result-title">Live result</h2><span class="tag">Real formula</span></div>
         <div class="gauge-wrap" aria-hidden="true">
           <svg viewBox="0 0 120 120" focusable="false">
-            <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFD0C4"/><stop offset="55%" stop-color="#FF5A47"/><stop offset="100%" stop-color="#B32620"/></linearGradient></defs>
+            <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--fg-2)"/><stop offset="55%" stop-color="var(--accent-bright)"/><stop offset="100%" stop-color="var(--accent-deep)"/></linearGradient></defs>
             <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
             <circle class="gauge-fill" id="score-gauge-fill" cx="60" cy="60" r="52" stroke="url(#gaugeGrad)" stroke-dasharray="326.73" stroke-dashoffset="75.15"></circle>
           </svg>

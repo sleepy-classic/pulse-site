@@ -1,0 +1,311 @@
+/* PULSE site 4.3.0 — red and black layer, twelve drawn PULSE glyphs.
+   Palette lives only in 00-theme.css. This file uses tokens and palette mixes only. */
+
+/* ---------- base surfaces: ink, red accents, never a large red panel ---------- */
+body{background:var(--bg);color:var(--fg)}
+body::before{background:
+  radial-gradient(58% 40% at 12% 4%,color-mix(in srgb, var(--palette-red) 7%, transparent) 0%,transparent 64%),
+  radial-gradient(46% 36% at 92% 18%,color-mix(in srgb, var(--palette-red-deep) 10%, transparent) 0%,transparent 66%),
+  linear-gradient(180deg,var(--bg) 0%,var(--bg) 46%,var(--bg) 100%)}
+.section--mesh{background:
+  radial-gradient(52% 60% at 8% 18%,color-mix(in srgb, var(--palette-red) 6%, transparent),transparent 64%),
+  radial-gradient(46% 54% at 92% 70%,color-mix(in srgb, var(--palette-red-deep) 9%, transparent),transparent 66%),
+  linear-gradient(180deg,color-mix(in srgb, var(--palette-ink) 55%, transparent),color-mix(in srgb, var(--palette-ink) 22%, transparent))}
+.section--deep{background:linear-gradient(180deg,color-mix(in srgb, var(--palette-ink) 72%, transparent),color-mix(in srgb, var(--palette-ink) 46%, transparent))}
+html[data-theme="light"] body{background:var(--bg);color:var(--fg)}
+html[data-theme="light"] body::before{background:
+  radial-gradient(52% 36% at 10% 4%,color-mix(in srgb, var(--palette-red-deep) 6%, transparent) 0%,transparent 64%),
+  linear-gradient(180deg,var(--bg) 0%,var(--bg) 100%)}
+html[data-theme="light"] .section--mesh,html[data-theme="light"] .section--deep{background:color-mix(in srgb, var(--palette-text) 55%, transparent)}
+
+/* ---------- one glass recipe: 6% white on ink, 1px top highlight, inner shadow ---------- */
+.glass,.hero-stage,.hero-tutorial,.footer-tutorial,.overview-card,.cmp-shell,.tut-art-card,.tut-mini,.next-page,.info-card,.feature-tile,.status-card,.notfound__card,.note-card,.faq-item,.log-entry,.step,.setup-step,.world-card,.game-card,.pact-card,.invite-panel,.what-changed__item,.day-card,.day-card__ink,.tut-shell,.tut-demo,.cmp-alt,.next-page__ink,.nf-map__tile,.page-accent,.compare-col,.method-line,.status-kv,.roadmap-item,.idea-card,.game-history,.game-state-card,.game-servers__card,.charts-shelf,.charts-row,.game-facts > div,.wrapped-stat,.tl-stat,.compare-row,.hub-phone,.hub-block,.pc-card,.tf-card,.tp-card,.quiz-panel,.demo-panel,.builder-form,.range-demo,.profile-frame,.device-wrap,.mark-box{
+  background:var(--glass-tint) !important;
+  border:1px solid var(--glass-border);
+  border-top:1px solid var(--glass-highlight);
+  box-shadow:var(--glass-inset),var(--glass-shadow);
+  color:var(--fg);
+  -webkit-backdrop-filter:blur(12px) saturate(120%);
+  backdrop-filter:blur(12px) saturate(120%)}
+.hero-hub,.day-card__ink,.tut-shell,.tut-art-card,.tut-mini,.cmp-shell,.info-card,.feature-tile,.world-card,.game-card,.charts-shelf,.what-changed__item,.overview-card{
+  background:var(--glass-tint) !important;
+  border:1px solid var(--glass-border);
+  border-top:1px solid var(--glass-highlight);
+  box-shadow:var(--glass-inset),var(--glass-shadow)}
+.hero-hub{background:var(--surface-2) !important}
+.day-card{background:var(--glass-tint) !important}
+html[data-theme="light"] .glass,html[data-theme="light"] .hero-stage,html[data-theme="light"] .hero-tutorial,html[data-theme="light"] .footer-tutorial,html[data-theme="light"] .overview-card,html[data-theme="light"] .cmp-shell,html[data-theme="light"] .tut-art-card,html[data-theme="light"] .tut-mini,html[data-theme="light"] .next-page,html[data-theme="light"] .info-card,html[data-theme="light"] .feature-tile,html[data-theme="light"] .status-card,html[data-theme="light"] .notfound__card,html[data-theme="light"] .note-card,html[data-theme="light"] .faq-item,html[data-theme="light"] .log-entry,html[data-theme="light"] .setup-step,html[data-theme="light"] .world-card,html[data-theme="light"] .game-card,html[data-theme="light"] .pact-card,html[data-theme="light"] .invite-panel,html[data-theme="light"] .what-changed__item,html[data-theme="light"] .day-card,html[data-theme="light"] .day-card__ink,html[data-theme="light"] .tut-shell,html[data-theme="light"] .tut-demo,html[data-theme="light"] .cmp-alt,html[data-theme="light"] .next-page__ink,html[data-theme="light"] .nf-map__tile,html[data-theme="light"] .page-accent,html[data-theme="light"] .compare-col,html[data-theme="light"] .status-kv,html[data-theme="light"] .game-state-card,html[data-theme="light"] .charts-shelf,html[data-theme="light"] .game-facts > div,html[data-theme="light"] .wrapped-stat,html[data-theme="light"] .tl-stat,html[data-theme="light"] .compare-row,html[data-theme="light"] .hero-hub{
+  background:var(--glass-surface) !important;
+  color:var(--fg) !important;
+  border:1px solid var(--glass-border) !important;
+  border-top:1px solid var(--glass-highlight) !important;
+  box-shadow:var(--glass-inset),var(--glass-shadow) !important}
+html[data-theme="light"] .hero-hub{background:var(--palette-ink) !important;color:var(--palette-text) !important;border-color:var(--palette-red-deep) !important}
+html[data-theme="light"] .hero-hub__top .mono,html[data-theme="light"] .hero-hub__sub{color:var(--palette-text-2) !important}
+html[data-theme="light"] .hero-hub__hi,html[data-theme="light"] .hero-hub__stat b{color:var(--palette-text) !important}
+html[data-theme="light"] .hero-hub__stat{background:color-mix(in srgb, var(--palette-text) 8%, transparent) !important;border-color:var(--palette-red-deep) !important}
+html[data-theme="light"] .hero-hub__stat span:not(.pglyph):not(.pglyph__word){color:var(--palette-text-2) !important}
+html[data-theme="light"] .hero-hub .pglyph{color:var(--palette-red) !important}
+html[data-theme="light"] .hero-hub .pglyph__word{color:var(--palette-text-2) !important}
+html[data-theme="light"] .hero-hub__tag{background:color-mix(in srgb, var(--palette-text) 10%, transparent) !important;color:var(--palette-text) !important;border-color:var(--palette-red-deep) !important}
+html[data-theme="light"] .hero-hub__dot{background:var(--palette-red) !important}
+.glass p,.glass small,.info-card p,.feature-tile p,.status-card p,.note-card p,.world-card p,.game-card p,.day-card p,.day-card__line,.tut-art-card p,.tut-art-line,.tut-mini__s,.cmp-alt li,.what-changed__item p,.next-page__ink p{color:var(--fg-2)}
+html[data-theme="light"] .tut-art-card p,html[data-theme="light"] .tut-art-card span,html[data-theme="light"] .tut-art-card b,html[data-theme="light"] .tut-mini b,html[data-theme="light"] .tut-mini span,html[data-theme="light"] .day-card__ink p,html[data-theme="light"] .day-card__ink b,html[data-theme="light"] .day-card__ink small,html[data-theme="light"] .tut-shell p,html[data-theme="light"] .tut-shell b,html[data-theme="light"] .what-changed p,html[data-theme="light"] .what-changed b,html[data-theme="light"] .cmp-alt p,html[data-theme="light"] .cmp-alt b,html[data-theme="light"] .cmp-alt h4,html[data-theme="light"] .next-page__ink p,html[data-theme="light"] .next-page__ink b{color:var(--fg) !important}
+html[data-theme="light"] .tut-art-line,html[data-theme="light"] .tut-mini__s,html[data-theme="light"] .tut-art-label,html[data-theme="light"] .day-card__line,html[data-theme="light"] .tut-skip,html[data-theme="light"] .tut-hint,html[data-theme="light"] .tut-mini__k,html[data-theme="light"] .tut-step__num,html[data-theme="light"] .what-changed__num,html[data-theme="light"] .day-card__k{color:var(--fg-2) !important}
+.glass,.info-card,.feature-tile,.status-card,.note-card,.world-card,.game-card,.day-card,.tut-art-card,.tut-mini,.tut-shell,.cmp-shell,.what-changed__item{overflow:hidden}
+
+/* ---------- glyphs: 24px grid, 2px round stroke, red, always with the word ---------- */
+.pglyph{display:inline-flex;align-items:center;gap:.42em;color:var(--accent) !important;font-weight:700;line-height:1;vertical-align:middle;min-height:24px;max-width:100%}
+.pglyph__svg{width:24px;height:24px;flex:none;display:block;overflow:visible}
+.pglyph__word{font-family:var(--font-body);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.15;color:var(--fg-2) !important;white-space:nowrap}
+.pglyph--heading{display:flex;width:max-content;margin-bottom:9px;gap:.45em}
+.pglyph--heading .pglyph__word{font-size:.74rem}
+h2 .pglyph--heading{font-size:1rem;letter-spacing:.08em}
+.pglyph--tile{display:flex;width:max-content;margin-bottom:7px;gap:.4em}
+.pglyph--tile .pglyph__word{font-size:.66rem}
+.pglyph--day{flex:0 1 auto;margin-bottom:0}
+.day-card__top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.day-card__top .example-tag{margin-left:auto}
+.pglyph--empty{display:flex;width:max-content;margin:0 auto 12px}
+.pglyph--cmp{margin-right:6px;vertical-align:middle}
+.pglyph--cmp .pglyph__word{font-size:.66rem}
+.cmp-legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 10px;padding:8px 12px;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-tint);width:max-content;max-width:100%}
+.cmp-legend > span{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-2)}
+.cmp-pane__k .pglyph{display:inline-flex;margin-right:6px}
+.cmp-alt h4 .pglyph{display:inline-flex;margin-right:6px}
+.tut-step__num{display:inline-flex;align-items:center;gap:8px}
+.status-kv .pglyph--tile,.wrapped-stat .pglyph--tile,.tl-stat .pglyph--tile,.game-facts > div .pglyph--tile,.pc-state .pglyph--tile,.game-state-card .pglyph--tile,.state-card .pglyph--tile{display:flex;margin-bottom:5px}
+.hero-hub__stat .pglyph--tile{display:flex;margin-bottom:2px;gap:.22em;min-height:20px}
+.hero-hub__stat .pglyph__svg{width:24px;height:24px}
+.hero-hub__stat .pglyph__word{font-size:.56rem;letter-spacing:.06em}
+.state-card .pglyph--tile,.game-state-card .pglyph--tile{margin-bottom:8px}
+.no-results .pglyph--empty{margin-bottom:10px}
+
+/* ---------- typography: never red body text ---------- */
+h1,h2,h3,h4{color:var(--fg)}
+p,li,dd,figcaption,.lead,.muted,.small,.tiny-label{color:var(--fg-2)}
+strong,b{color:var(--fg)}
+a{color:var(--fg);text-decoration-color:var(--accent-deep);text-underline-offset:.18em}
+a:hover{color:var(--accent-bright)}
+.link-arrow,.link-btn,.feature-tile__link,.tut-closed a{color:var(--fg) !important}
+.link-arrow .arr,.link-btn .arr,.feature-tile__link .arr{color:var(--accent)}
+.link-arrow:hover,.link-btn:hover{color:var(--fg) !important}
+.eyebrow{color:var(--fg-2)}
+.eyebrow::before{color:var(--accent);text-shadow:none}
+.footer-col h3{color:var(--fg-2)}
+html[data-theme="light"] p,html[data-theme="light"] li,html[data-theme="light"] .lead,html[data-theme="light"] .muted,html[data-theme="light"] .small{color:var(--fg-2)}
+html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4,html[data-theme="light"] strong,html[data-theme="light"] b{color:var(--fg)}
+html[data-theme="light"] a{color:var(--fg)}
+html[data-theme="light"] .link-arrow,html[data-theme="light"] .link-btn{color:var(--fg) !important}
+
+/* ---------- buttons: primary red + ink label, secondary black + 1px red border, delete deep red ---------- */
+.btn{border-radius:12px}
+.btn--primary,html[data-theme="light"] .btn--primary,html[data-glass="off"] .btn--primary,html[data-glass="off"][data-theme="light"] .btn--primary,.site-header .btn--primary,.mobile-nav .btn--primary,.neo-cta .btn--primary,.tut-finish .btn--primary{
+  background:var(--palette-red) !important;
+  color:var(--palette-ink) !important;
+  border:1px solid var(--palette-red) !important;
+  box-shadow:var(--depth-rest);
+  text-shadow:none}
+.btn--primary:hover,html[data-theme="light"] .btn--primary:hover,html[data-glass="off"] .btn--primary:hover,html[data-theme="light"] .btn--primary:hover{
+  background:var(--palette-red-bright) !important;
+  color:var(--palette-ink) !important;
+  border-color:var(--palette-red-bright) !important}
+.btn--ghost,.btn--secondary,html[data-theme="light"] .btn--ghost,html[data-glass="off"] .btn--ghost,html[data-glass="off"][data-theme="light"] .btn--ghost,.cmp-step,.tut-btn,.tut-skip,.tut-demo__btn,.tut-demo__reset,.filter-chip,.tab,.copy-btn,.beat-toggle,.theme-toggle,.lang-switch,.menu-toggle,.world-ghostbtn,.hub-jump,.hub-dock__btn,.pc-invite-btn,.g-btn,.quiz-opt,.jump-nav a,.mini-toc a{
+  background:var(--palette-ink) !important;
+  color:var(--palette-text) !important;
+  border:1px solid var(--palette-red) !important;
+  box-shadow:none}
+.btn--ghost:hover,.btn--secondary:hover,.cmp-step:hover,.filter-chip:hover,.copy-btn:hover,.beat-toggle:hover,.theme-toggle:hover,.menu-toggle:hover,.tut-skip:hover,.tut-demo__btn:hover,.tut-demo__reset:hover,.world-ghostbtn:hover,.hub-jump:hover,.hub-dock__btn:hover,.pc-invite-btn:hover,.g-btn:hover,.quiz-opt:hover,.jump-nav a:hover,.mini-toc a:hover,html[data-theme="light"] .btn--ghost:hover{
+  background:color-mix(in srgb, var(--palette-ink) 84%, var(--palette-text)) !important;
+  color:var(--palette-text) !important;
+  border-color:var(--palette-red-bright) !important}
+.btn--danger,.btn--delete,.g-action--danger,.pc-leave-btn,.btn[data-action="delete"]{
+  background:var(--palette-red-deep) !important;
+  color:var(--palette-text) !important;
+  border:1px solid var(--palette-red-deep) !important}
+.btn--danger:hover,.btn--delete:hover,.pc-leave-btn:hover,.g-action--danger:hover{background:color-mix(in srgb, var(--palette-red-deep) 82%, var(--palette-ink)) !important;border-color:var(--palette-red) !important}
+.tut-drawn-btn{background:var(--palette-red) !important;color:var(--palette-ink) !important;border:1px solid var(--palette-red) !important}
+.tut-drawn-btn--ghost{background:var(--palette-ink) !important;color:var(--palette-text) !important;border:1px solid var(--palette-red) !important}
+.tab[aria-selected="true"],.filter-chip[aria-pressed="true"],.tag--solid,.step__num,.setup-step__num,.skip-link,.swatch input:checked + label,.badge-check input:checked + label{
+  background:var(--palette-red) !important;
+  color:var(--palette-ink) !important;
+  border-color:var(--palette-red) !important}
+.tab[aria-selected="true"] span,.filter-chip[aria-pressed="true"] span{color:var(--palette-ink) !important}
+.skip-link:focus,.skip-link:focus-visible{outline:2px solid var(--palette-red) !important;outline-offset:2px !important;box-shadow:0 0 0 5px var(--palette-ink) !important}
+.lang-switch a,html[data-theme="light"] .lang-switch a{color:var(--palette-text-2) !important;border-color:transparent !important}
+.lang-switch a:hover,html[data-theme="light"] .lang-switch a:hover{color:var(--palette-text) !important}
+.lang-switch a[aria-current="true"],html[data-theme="light"] .lang-switch a[aria-current="true"]{background:var(--palette-red) !important;color:var(--palette-ink) !important;box-shadow:none !important}
+.tag{background:color-mix(in srgb, var(--palette-ink) 52%, transparent);color:var(--fg-2);border:1px solid var(--line)}
+html[data-theme="light"] .tag{background:var(--surface-2);color:var(--fg-2);border-color:var(--line)}
+.tag--ghost{background:transparent;color:var(--fg-2);border-color:var(--line)}
+.example-tag{background:var(--surface-2);color:var(--fg-2);border:1px solid var(--line)}
+.tut-pick--off,.is-off,.status-off,.off,.is-closed,.closed{background:color-mix(in srgb, var(--palette-grey) 18%, transparent) !important;border-color:var(--palette-grey) !important;color:var(--fg-2) !important}
+
+/* ---------- header, footer, page accent ---------- */
+.site-header{background:color-mix(in srgb, var(--palette-ink) 93%, transparent) !important;border-bottom:1px solid var(--glass-border);-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.mobile-nav{background:var(--palette-ink) !important;border:1px solid var(--glass-border)}
+.site-footer{background:var(--bg) !important;border-top:1px solid var(--glass-border);color:var(--fg-2)}
+.site-header a,.site-footer a{color:var(--fg)}
+.site-header a:hover,.site-footer a:hover{color:var(--accent-bright)}
+.nav-link[aria-current="page"],.nav-link.is-active,.site-nav a[aria-current="page"]{color:var(--fg)}
+.page-accent{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid var(--glass-border);border-top:1px solid var(--glass-highlight);background:var(--glass-tint);color:var(--fg);font-size:.8125rem;font-weight:700;letter-spacing:.06em;line-height:1.2}
+.page-accent__glyph{display:inline-flex;align-items:center;gap:.38em;width:auto;height:auto;border-radius:0;background:none;border:0;padding:0;color:var(--accent);font-size:.78rem;line-height:1}
+.page-accent__glyph .pglyph__svg{width:24px;height:24px}
+.page-accent__glyph .pglyph__word{font-size:.7rem;color:var(--fg);letter-spacing:.1em}
+.page-accent__word{color:var(--fg-2);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
+.hero .page-accent,.page-hero .page-accent{margin-top:8px}
+html[data-theme="light"] .site-header{background:color-mix(in srgb, var(--palette-text) 94%, transparent) !important;border-bottom-color:var(--glass-border)}
+html[data-theme="light"] .mobile-nav{background:var(--palette-text) !important}
+html[data-theme="light"] .site-footer{background:var(--bg) !important}
+
+/* ---------- hero, day strip, pulse ---------- */
+.hero-pulse path{stroke:var(--accent) !important}
+.hero-pulse__line{filter:none}
+.hero-hub__dot{background:var(--accent);box-shadow:none}
+.hero-hub__tag{background:var(--palette-ink);color:var(--fg-2);border-color:var(--glass-border)}
+.hero-hub__stat{background:color-mix(in srgb, var(--palette-ink) 34%, transparent);border-color:var(--line)}
+.hero-hub__stat span{color:var(--fg-2)}
+.hero-hub__stat b{color:var(--fg)}
+.hero-hub__sub,.hero-hub__top .mono{color:var(--fg-2)}
+.hero-hub__hi{color:var(--fg)}
+.hero-tutorial{background:var(--glass-tint) !important;color:var(--fg)}
+.hero-tutorial__mark{color:var(--accent)}
+.day-card__num{color:var(--accent) !important;background:none !important;-webkit-text-fill-color:currentColor !important}
+.day-card__k{color:var(--fg-2)}
+.day-card__line{color:var(--fg-2)}
+.day-card__bar{background:color-mix(in srgb, var(--palette-ink) 55%, transparent);border:1px solid var(--line)}
+.day-card__bar i{background:var(--accent)}
+.day-card .example-tag,.tut-shell .example-tag,.tut-demo .example-tag,.what-changed .example-tag,.cmp-alt .example-tag,.next-page .example-tag,.nf-map .example-tag,.cmp-shell .example-tag{background:var(--surface-2);color:var(--fg-2);border-color:var(--line)}
+.hero-title .k-word--accent{color:var(--accent-bright)}
+html[data-theme="light"] .hero-title .k-word--accent{color:var(--accent)}
+.hero-title{color:var(--fg)}
+
+/* ---------- status, live, quiet ---------- */
+.status-live{color:var(--accent-bright) !important}
+.status-dot{background:var(--accent);box-shadow:none}
+html[data-theme="light"] .status-live{color:var(--accent) !important}
+html[data-theme="light"] .status-dot{background:var(--accent)}
+.pact-card__mark,.pact-card__state{color:var(--fg-2)}
+.pc-switch-state,.game-server-row--empty{color:var(--fg-2)}
+
+/* ---------- compare, tutorial, cards ---------- */
+.cmp-pane__k,.cmp-alt h4{color:var(--fg-2) !important}
+.cmp-pane__k .pglyph,.cmp-alt h4 .pglyph{color:var(--accent)}
+.cmp-shell{background:var(--glass-tint) !important}
+.cmp-list li,.cmp-card__row{background:color-mix(in srgb, var(--palette-ink) 38%, transparent);border-color:var(--line);color:var(--fg)}
+.cmp-list li b,.cmp-card__row span{color:var(--fg-2)}
+.cmp-card__row b{color:var(--fg)}
+.cmp-card__head{background:color-mix(in srgb, var(--palette-red) 14%, transparent);border-color:var(--line);color:var(--fg)}
+.cmp-handle{background:var(--palette-red);color:var(--palette-ink);border-color:var(--palette-ink)}
+.cmp-divider{background:var(--accent-deep)}
+.cmp-alt h3{color:var(--fg)}
+[data-overview-key="tutorial"]{border-color:var(--palette-red)}
+.overview-card__glyph{background:var(--surface-2);color:var(--accent);border:1px solid var(--line);font-family:var(--font-mono)}
+.next-page__k,.next-page__ink p{color:var(--fg-2)}
+.next-page__arrow{background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent)}
+.next-page__go{color:var(--fg);border-color:var(--line)}
+.nf-map__glyph{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.notfound__code span{color:var(--accent)}
+.tut-step__num{color:var(--fg-2)}
+.tut-tip{background:color-mix(in srgb, var(--palette-ink) 62%, transparent);border-color:var(--line);color:var(--fg-2)}
+.tut-demo__btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.tut-drawn-btn{font-style:normal}
+.tut-art-label,.tut-mini__k{color:var(--fg-2)}
+.tut-art-big,.tut-mini b{color:var(--fg)}
+.tut-perm li{color:var(--fg-2)}
+.tut-tile{background:var(--surface-2);border-color:var(--line)}
+.tut-drawn-btn--ghost{color:var(--palette-text) !important}
+.tut-art-card--pick{border-color:var(--accent)}
+.tut-choice-mark{color:var(--accent)}
+.tut-progress__line li{background:var(--surface-3)}
+.tut-progress__line li.is-done,.tut-progress__line li[data-done="true"]{background:var(--accent)}
+
+/* ---------- empty states and state cards ---------- */
+.no-results{text-align:center;border:1px solid var(--glass-border);background:var(--glass-tint);border-radius:16px;padding:24px 18px}
+.no-results .pglyph--empty{margin-inline:auto}
+.state-card{background:var(--glass-tint) !important;border:1px solid var(--glass-border);border-top:1px solid var(--glass-highlight)}
+.state-card[data-state="first-day"],.state-card[data-state="nothing-found"],.state-card[data-state="error"]{border-color:var(--glass-border)}
+.game-state-card{background:var(--glass-tint) !important;border:1px solid var(--glass-border)}
+.game-server-row--empty{background:color-mix(in srgb, var(--palette-grey) 14%, transparent) !important;border-color:var(--palette-grey) !important;color:var(--fg-2) !important}
+.state-note{color:var(--fg-2)}
+.state-card .g-name,.state-card .g-big{color:var(--fg)}
+
+/* ---------- status, data cards, tables, mini bits ---------- */
+.status-kv,.wrapped-stat,.tl-stat,.game-facts > div {border:1px solid var(--glass-border);border-top:1px solid var(--glass-highlight);border-radius:14px;background:var(--glass-tint) !important}
+.status-kv span,.wrapped-stat span,.tl-stat span,.game-facts dt{color:var(--fg-2)}
+.status-kv b,.wrapped-stat b,.tl-stat b,.game-facts dd{color:var(--fg)}
+.status-kv small{color:var(--fg-2)}
+.charts-row{background:var(--glass-tint) !important;border-color:var(--line)}
+.charts-row__stats dt{color:var(--fg-2)}
+.charts-row__stats dd{color:var(--fg)}
+.world-card__head,.charts-shelf__head,.game-card__title{border-color:var(--line)}
+.section-head,.what-changed__head{position:relative}
+.what-changed__num{color:var(--fg-2)}
+.footer-grid,.footer-bottom{border-color:var(--line)}
+.trust-note,.honesty-line{color:var(--fg-2)}
+
+/* ---------- focus stays visible in red everywhere ---------- */
+:focus-visible{outline:2px solid var(--focus-ring-in) !important;outline-offset:2px !important;box-shadow:0 0 0 5px var(--focus-ring-out) !important;border-radius:8px}
+html[data-theme="light"] :focus-visible{outline-color:var(--focus-ring-out) !important;box-shadow:0 0 0 5px var(--focus-ring-in) !important}
+.faq-item summary:focus-visible,.tl-day:focus-visible,.qa summary:focus-visible{outline:2px solid var(--focus-ring-in) !important;outline-offset:-4px !important;box-shadow:inset 0 0 0 4px var(--focus-ring-out) !important;border-radius:12px}
+html[data-theme="light"] .faq-item summary:focus-visible,html[data-theme="light"] .tl-day:focus-visible,html[data-theme="light"] .qa summary:focus-visible{outline-color:var(--focus-ring-out) !important;box-shadow:inset 0 0 0 4px var(--focus-ring-in) !important}
+.cmp-shell:has(.cmp-range:focus-visible),.search-box:focus-within,.world-searchbox:focus-within{outline:2px solid var(--focus-ring-in) !important;outline-offset:2px !important;box-shadow:0 0 0 5px var(--focus-ring-out) !important}
+html[data-theme="light"] .cmp-shell:has(.cmp-range:focus-visible),html[data-theme="light"] .search-box:focus-within,html[data-theme="light"] .world-searchbox:focus-within{outline-color:var(--focus-ring-out) !important;box-shadow:0 0 0 5px var(--focus-ring-in) !important}
+.swatch input:focus-visible + label,.badge-check input:focus-visible + label,.quiz-opt:has(input:focus-visible){outline:2px solid var(--focus-ring-in) !important;outline-offset:2px !important;box-shadow:0 0 0 5px var(--focus-ring-out) !important}
+html[data-theme="light"] .swatch input:focus-visible + label,html[data-theme="light"] .badge-check input:focus-visible + label,html[data-theme="light"] .quiz-opt:has(input:focus-visible){outline-color:var(--focus-ring-out) !important;box-shadow:0 0 0 5px var(--focus-ring-in) !important}
+
+/* ---------- glass-off solid mode keeps the red and black look ---------- */
+html[data-glass="off"] *,html[data-glass="off"] *::before,html[data-glass="off"] *::after{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html[data-glass="off"] body{background:var(--bg)}
+html[data-glass="off"] .site-header,html[data-glass="off"] .mobile-nav{background:var(--bg) !important}
+html[data-glass="off"] .site-footer{background:var(--bg) !important}
+html[data-glass="off"] .hero-hub{background:var(--surface-2) !important}
+html[data-glass="off"] :is(.glass,.info-card,.feature-tile,.status-card,.notfound__card,.hero-stage,.day-card,.cmp-shell,.next-page__card,.pact-card,.invite-panel,.note-card,.faq-item,.log-entry,.step,.setup-step,.device-wrap,.world-card,.charts-shelf,.charts-row,.game-card,.hub-phone,.pc-card,.tf-card,.tp-card,.quiz-panel,.demo-panel,.builder-form,.profile-frame,.range-demo,.compare-grid,.tut-mini,.tut-art-card,.what-changed__item,.status-kv,.wrapped-stat,.tl-stat,.game-facts > div,.game-state-card,.tut-shell,.tut-demo,.cmp-alt,.next-page__ink,.overview-card,.hero-tutorial,.footer-tutorial){
+  background:var(--surface) !important;color:var(--fg) !important;border-color:var(--glass-border) !important;box-shadow:var(--glass-inset) !important}
+html[data-glass="off"] :is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.lang-switch,.tab,.filter-chip,.option-pill,.search-box,.hub-jump,.hub-dock__btn,.world-ghostbtn,.world-searchbox,.pc-leave-btn,.pc-invite-btn,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn,.link-btn,.tut-skip,.tut-btn,.tut-demo__btn,input,select,textarea,.cmp-step){background:var(--palette-ink) !important;color:var(--palette-text) !important;border-color:var(--palette-red) !important}
+html[data-glass="off"] .btn--primary,html[data-glass="off"] .tag--solid,html[data-glass="off"] .step__num,html[data-glass="off"] .setup-step__num,html[data-glass="off"] .filter-chip[aria-pressed="true"],html[data-glass="off"] .tab[aria-selected="true"]{background:var(--palette-red) !important;color:var(--palette-ink) !important;border-color:var(--palette-red) !important}
+html[data-glass="off"] .back-top{background:var(--surface) !important;color:var(--fg) !important}
+html[data-theme="light"][data-glass="off"] .site-header,html[data-theme="light"][data-glass="off"] .mobile-nav,html[data-theme="light"][data-glass="off"] .site-footer{background:var(--bg) !important}
+html[data-theme="light"][data-glass="off"] :is(.glass,.info-card,.feature-tile,.status-card,.notfound__card,.hero-stage,.day-card,.cmp-shell,.next-page__card,.pact-card,.invite-panel,.note-card,.faq-item,.log-entry,.step,.setup-step,.device-wrap,.world-card,.charts-shelf,.charts-row,.game-card,.hub-phone,.pc-card,.tf-card,.tp-card,.quiz-panel,.demo-panel,.builder-form,.profile-frame,.range-demo,.compare-grid,.tut-mini,.tut-art-card,.what-changed__item,.status-kv,.wrapped-stat,.tl-stat,.game-facts > div,.game-state-card,.tut-shell,.tut-demo,.cmp-alt,.next-page__ink,.overview-card){background:var(--surface) !important;color:var(--fg) !important;border-color:var(--glass-border) !important}
+html[data-theme="light"][data-glass="off"] .btn--primary{background:var(--palette-red) !important;color:var(--palette-ink) !important;border-color:var(--palette-red) !important}
+html[data-theme="light"][data-glass="off"] .hero-hub{background:var(--surface-2) !important}
+
+/* ---------- reduced motion and reduced transparency stay calm ---------- */
+@media (prefers-reduced-motion:reduce){
+  .pglyph__svg{animation:none !important}
+  .hero-pulse__line{animation:none !important;stroke-dashoffset:0 !important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .glass,.info-card,.feature-tile,.status-card,.hero-stage,.day-card,.cmp-shell,.tut-art-card,.tut-mini,.what-changed__item,.overview-card,.next-page,.status-kv,.wrapped-stat,.tl-stat,.game-facts > div,.tut-shell,.tut-demo,.cmp-alt{background:var(--surface) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+}
+@media (prefers-contrast:more){
+  .glass,.info-card,.feature-tile,.status-card,.hero-stage,.day-card,.cmp-shell,.tut-art-card,.tut-mini,.what-changed__item,.overview-card,.next-page,.status-kv,.wrapped-stat,.tl-stat,.game-facts > div,.tut-shell,.tut-demo,.cmp-alt{background:var(--bg) !important;border:2px solid var(--fg) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+  .pglyph__word{color:var(--fg)}
+}
+@media (max-width:719px){
+  .pglyph--heading{margin-bottom:7px}
+}
+
+@media (max-width:640px){.hero-stage{aspect-ratio:auto;min-height:236px}}
+@media (max-width:420px){
+  .hero-stage{min-height:198px}
+  .hero-hub{padding:8px 10px}
+  .hero-hub__stats{gap:4px;margin-top:6px}
+  .hero-hub__stat{display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;padding:4px 6px}
+  .hero-hub__stat .pglyph--tile{margin-bottom:0;min-height:20px;gap:.2em}
+  .hero-hub__stat .pglyph__svg{width:20px;height:20px}
+  .hero-hub__stat .pglyph__word{font-size:.5rem;letter-spacing:.03em}
+  .hero-hub__stat > span:not(.pglyph):not(.pglyph__word){font-size:.58rem;line-height:1.1}
+  .hero-hub__stat b{flex-basis:100%;margin-top:1px;font-size:.74rem}
+  .hero-hub__foot{margin-top:6px}
+  .day-card__ink{padding:14px 14px 12px;gap:6px}
+  .day-card .example-tag{font-size:.66rem;padding:3px 7px}
+}
+
+/* glass-off keeps red primary, deep-red delete and red selected chips */
+html[data-glass="off"] body :is(.btn.btn--primary,.tag--solid,.step__num,.setup-step__num,.tut-drawn-btn){background:var(--palette-red) !important;color:var(--palette-ink) !important;border-color:var(--palette-red) !important}
+html[data-glass="off"] body :is(.btn.btn--danger,.btn.btn--delete,.pc-leave-btn,.g-action--danger){background:var(--palette-red-deep) !important;color:var(--palette-text) !important;border-color:var(--palette-red-deep) !important}
+
+/* tutorial step heading glyph clears the sticky tutorial bar */
+.tut-top{margin-bottom:10px !important}
+.tut-step{padding-top:8px}

@@ -2,6 +2,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync, copyFileSync, rmSy
 import { join, dirname } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { ROOT_DIR, SITE_URL, CONFIG, PAGES, DE_PAGES, SITE_VERSION, DE_TRANSLATED_KEYS, BOT_FACTS } from './data.mjs';
+import { decoratePage } from './glyphs.mjs';
 import { homePage } from './pages/home.mjs';
 import { featuresPage, commandsPage, scorePage } from './pages/core.mjs';
 import { playgroundPage, discoverPage } from './pages/playground.mjs';
@@ -70,6 +71,9 @@ mkdirSync(DIST, { recursive: true });
 
 /* CSS: concatenate partials in order into one file. */
 const cssDir = join(SITE, 'assets/css');
+const themeSource = readFileSync(join(cssDir, '00-theme.css'), 'utf8');
+const THEME_INK = (themeSource.match(/--palette-ink:\s*(#[0-9A-Fa-f]{6})/) || [])[1] || '';
+function withThemeMeta(html) { return html.replace('content="var(--bg)"', `content="${THEME_INK}"`); }
 const partials = readdirSync(cssDir).filter((f) => f.endsWith('.css')).sort();
 const css = partials.map((f) => `/* ---- ${f} ---- */\n${readFileSync(join(cssDir, f), 'utf8').trim()}\n`).join('\n');
 mkdirSync(join(DIST, 'assets/css'), { recursive: true });
@@ -91,7 +95,7 @@ for (const page of PAGES) {
   const builder = BUILDERS[page.slug];
   if (!builder) throw new Error(`No builder for page "${page.slug}"`);
   mkdirSync(dirname(join(DIST, page.file)), { recursive: true });
-  writeFileSync(join(DIST, page.file), builder());
+  writeFileSync(join(DIST, page.file), withThemeMeta(decoratePage(builder(), page.slug)));
   pageLastmod.set(page.file, isoZ(statSync(join(DIST, page.file)).mtime));
   pageCount++;
 }
@@ -99,7 +103,7 @@ for (const page of DE_PAGES) {
   const builder = DE_BUILDERS[page.key];
   if (!builder) throw new Error(`No German builder for page "${page.key}"`);
   mkdirSync(dirname(join(DIST, page.file)), { recursive: true });
-  writeFileSync(join(DIST, page.file), builder());
+  writeFileSync(join(DIST, page.file), withThemeMeta(decoratePage(builder(), page.slug)));
   pageLastmod.set(page.file, isoZ(statSync(join(DIST, page.file)).mtime));
   pageCount++;
 }
@@ -146,7 +150,7 @@ const status = {
   tests: BOT_FACTS.tests,
   sharePngs: [{ w: 1200, h: 630, kb: 112 }, { w: 1080, h: 1350, kb: 183 }],
   pollIntervalSeconds: 10,
-  note: `Bot ${CONFIG.botVersion} is live: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used (under Discord's 100), ${BOT_FACTS.tests} tests. New in ${CONFIG.botVersion}: the play pact, a two-person card. Two people both press join, and the card shows only flags: You both played on 3 days this week, and You both played {game} when both turned game sharing on. It never shows play time, one person's numbers or a leaderboard: the card shares flags only. Either side can leave and the card deletes for both; when one side is not tracking, the card says One side is not tracking, so this card waits. The "If the name is close, not exact" block on /game and /de/game stays. PULSE stays read only. Site 4.0.0 was a full redesign: more liquid glass with thicker frosted layers, a clear top light edge, inner shadow, soft coloured edge refraction and a slower live background with drifting colour fields and caustic shimmer. The top menu has five plain items (Home, Tutorial, Features, Safety, Status) plus one Add to Discord button, the footer has three short groups, and the home page has one overview grid of every live page. New /tutorial and /de/tutorial pages walk through eight steps with a progress line, Back and Next buttons and deep links like /tutorial#step-3. Tiny pages fold into their parent pages with 301 redirects: /first-minute to /tutorial#step-2, /different to /compare and the German twins. Every page ends with a Next step row. Site 4.1.0 is a design pass on top: one glass layer at a time, blur 12 px or less, solid ink behind text, 4.5:1 labels on glass, light and dark themes with their own glass tints, per-page accents with a glyph and a word, a live glass hero stage, a three-card day strip, a compare slider with a text alternative, a tutorial demo, a glass 404 map, a next-page card on every page, and a Status dot that beats at the real poll rhythm from status.json. Every page footer says Not affiliated with Roblox or Discord. ${PAGES.filter((p) => !p.noindex).length + DE_PAGES.length} sitemap URLs and ${PAGES.length + DE_PAGES.length} built pages in English and German. The what changed strip, the trust pages, the honesty line and the IndexNow key file stay. Site 4.2.0 is the iPhone Safari and WCAG 2.2 AA pass for bot ${CONFIG.botVersion}: first screen 100svh with 100vh above, 100lvh background, 100dvh shell, no fixed element inside a filtered or transformed ancestor, no header backdrop-filter, safe-area padding on the back-to-top pill, no SVG displacement refraction, and a glass-off mode with no layout shift. The compare slider adds step buttons, scroll padding matches the header, focus rings are 2 px at 3:1 and never clipped, targets are at least 24 px (44 px on hero and tutorial buttons), the help link sits in the same place on every page, no field blocks paste, a keyboard-only walk covers every page, and a skip link is visible on focus. The changelog folds in 2.29.0, 2.30.0 and 2.31.0; the invite asks for six small permissions (117824) and never Administrator; ${BOT_FACTS.tests} tests run against the bot. A release updates status.json; nothing here claims a live connection.`,
+  note: `Bot ${CONFIG.botVersion} is live: ${BOT_FACTS.commands} live slash commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used (under Discord's 100), ${BOT_FACTS.tests} tests. New in ${CONFIG.botVersion}: PULSE now keeps only what it needs, deletes everything on request, and an old backup cannot bring a deleted account back. PULSE stays read only. Site 4.0.0 was a full redesign: more liquid glass with thicker frosted layers, a clear top light edge, inner shadow, soft coloured edge refraction and a slower live background with drifting colour fields and caustic shimmer. The top menu has five plain items (Home, Tutorial, Features, Safety, Status) plus one Add to Discord button, the footer has three short groups, and the home page has one overview grid of every live page. New /tutorial and /de/tutorial pages walk through eight steps with a progress line, Back and Next buttons and deep links like /tutorial#step-3. Tiny pages fold into their parent pages with 301 redirects: /first-minute to /tutorial#step-2, /different to /compare and the German twins. Every page ends with a Next step row. Site 4.1.0 is a design pass on top: one glass layer at a time, blur 12 px or less, solid ink behind text, 4.5:1 labels on glass, light and dark themes with their own glass tints, per-page accents with a glyph and a word, a live glass hero stage, a three-card day strip, a compare slider with a text alternative, a tutorial demo, a glass 404 map, a next-page card on every page, and a Status dot that beats at the real poll rhythm from status.json. Every page footer says Not affiliated with Roblox or Discord. ${PAGES.filter((p) => !p.noindex).length + DE_PAGES.length} sitemap URLs and ${PAGES.length + DE_PAGES.length} built pages in English and German. The what changed strip, the trust pages, the honesty line and the IndexNow key file stay. Site 4.2.0 is the iPhone Safari and WCAG 2.2 AA pass for bot ${CONFIG.botVersion}: first screen 100svh with 100vh above, 100lvh background, 100dvh shell, no fixed element inside a filtered or transformed ancestor, no header backdrop-filter, safe-area padding on the back-to-top pill, no SVG displacement refraction, and a glass-off mode with no layout shift. The compare slider adds step buttons, scroll padding matches the header, focus rings are 2 px at 3:1 and never clipped, targets are at least 24 px (44 px on hero and tutorial buttons), the help link sits in the same place on every page, no field blocks paste, a keyboard-only walk covers every page, and a skip link is visible on focus. The changelog folds in 2.29.0, 2.30.0, 2.31.0 and 2.32.0; the invite asks for six small permissions (117824) and never Administrator; ${BOT_FACTS.tests} tests run against the bot. Site 4.3.0 is the red and black pass for bot ${CONFIG.botVersion}: one theme file holds the palette (ink, red, deep red, bright red, grey, text, secondary text), the old four accent colours are gone, and the twelve PULSE glyphs (Beat, Gate, Arc, Rhythm, Peak, Stamp, Shelf, Radar, Trio, Dusk, Seal, Break) sit beside every section heading, stat tile, day card, tutorial step, compare label and empty state with their words. A release updates status.json; nothing here claims a live connection.`,
   siteVersion: `${SITE_VERSION} · static multi-page build`,
   updated: buildStamp,
 };

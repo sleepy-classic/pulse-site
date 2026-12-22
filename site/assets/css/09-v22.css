@@ -13,25 +13,25 @@
 .mobile-nav__cta .trust-note{margin:0;font-size:.75rem;text-align:center}
 
 /* 2.1.0 card pieces */
-.g-window{margin-top:4px;font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.04em;color:var(--cyan-300);line-height:1.45;overflow-wrap:anywhere}
+.g-window{margin-top:4px;font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.04em;color:var(--fg-3);line-height:1.45;overflow-wrap:anywhere}
 .g-avg{margin-top:6px;font-family:var(--font-mono);font-size:.68rem;font-weight:400;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;font-variant-numeric:slashed-zero}
-.g-trend__row{margin:8px 0 0;font-family:var(--font-mono);font-size:clamp(.72rem,3vw,.86rem);font-weight:400;line-height:1.35;letter-spacing:.03em;white-space:pre;overflow:hidden;color:var(--cyan-100);font-variant-numeric:slashed-zero}
+.g-trend__row{margin:8px 0 0;font-family:var(--font-mono);font-size:clamp(.72rem,3vw,.86rem);font-weight:400;line-height:1.35;letter-spacing:.03em;white-space:pre;overflow:hidden;color:var(--fg-1);font-variant-numeric:slashed-zero}
 .g-trend .g-body{margin-top:8px}
 .g-three .g-board{margin-top:8px}
 
 /* Welcome message mock */
-.g-welcome{position:relative;padding:16px 16px 14px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(46,29,23,.9),rgba(18,12,10,.92));box-shadow:var(--shadow-card,0 18px 40px rgba(12,8,6,.45));max-width:420px}
+.g-welcome{position:relative;padding:16px 16px 14px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb, var(--palette-ink) 90%, transparent),color-mix(in srgb, var(--palette-ink) 92%, transparent));box-shadow:var(--shadow-card,0 18px 40px color-mix(in srgb, var(--palette-ink) 45%, transparent));max-width:420px}
 .g-welcome__head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9375rem;color:var(--text)}
 .g-welcome__head .avatar-disc{width:34px;height:34px;font-size:.95rem}
 .g-welcome__head .tag{margin-left:2px}
 .g-handle{display:block;flex-basis:100%;margin-left:42px;margin-top:-6px;font-family:var(--font-mono);font-size:.66rem;color:var(--muted);letter-spacing:.02em}
 .g-welcome__text{margin:12px 0 0;font-size:.9375rem;line-height:1.55;color:var(--text-2);overflow-wrap:anywhere}
 .g-welcome__one{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft)}
-.g-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:7px 13px;border-radius:10px;background:var(--cyan-400);color:var(--ink-950);font-size:.875rem;font-weight:700;line-height:1.2;white-space:nowrap}
+.g-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:7px 13px;border-radius:10px;background:var(--fg-4);color:var(--ink-950);font-size:.875rem;font-weight:700;line-height:1.2;white-space:nowrap}
 .g-welcome__one .tiny-label{font-size:.6875rem;font-weight:600;color:var(--muted)}
 
 /* Channel blocked notice mock */
-.g-blocked{position:relative;padding:16px 16px 14px;border-radius:18px;border:1px dashed var(--line-strong);background:rgba(18,12,10,.72);max-width:420px}
+.g-blocked{position:relative;padding:16px 16px 14px;border-radius:18px;border:1px dashed var(--line-strong);background:color-mix(in srgb, var(--palette-ink) 72%, transparent);max-width:420px}
 .g-blocked .g-name{margin-top:6px}
 .g-blocked .g-note{margin:8px 0 10px;font-size:.875rem;line-height:1.55;color:var(--text-2);overflow-wrap:anywhere}
 
@@ -40,14 +40,14 @@
 .diff-card{display:flex;flex-direction:column;gap:2px}
 .diff-card h3{font-size:1.0625rem;line-height:1.3}
 .diff-card p{overflow-wrap:anywhere}
-.diff-card--pulse{border-color:var(--cyan-300);background:linear-gradient(155deg,rgba(90,31,16,.86),rgba(23,15,12,.92))}
+.diff-card--pulse{border-color:var(--fg-3);background:linear-gradient(155deg,color-mix(in srgb, var(--palette-ink) 86%, transparent),color-mix(in srgb, var(--palette-ink) 92%, transparent))}
 @media (min-width:760px){
   .diff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .diff-card--pulse{grid-column:1 / -1}
 }
 
 /* Docs panel on "Your first minute" */
-.docs-panel{padding:clamp(22px,4vw,36px);border-color:var(--cyan-300);background:linear-gradient(155deg,rgba(76,26,14,.86),rgba(18,12,10,.92))}
+.docs-panel{padding:clamp(22px,4vw,36px);border-color:var(--fg-3);background:linear-gradient(155deg,color-mix(in srgb, var(--palette-ink) 86%, transparent),color-mix(in srgb, var(--palette-ink) 92%, transparent))}
 .docs-panel h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
 .docs-panel p{max-width:64ch;overflow-wrap:anywhere}
 .docs-link{display:inline-flex}

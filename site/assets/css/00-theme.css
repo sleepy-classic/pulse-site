@@ -1,0 +1,284 @@
+/* PULSE site 4.3.0 — THE ONLY COLOUR FILE.
+   Palette (exact): ink #0A0506, primary red #FF2D3F, deep red #8E0F1C,
+   bright red #FF6B5E (needs-action), grey #5A5A60 (off/closed),
+   text #FFF5F5, secondary text #F0A8AE.
+   Every other value is a mix or alias of these seven colours. Glass panels use
+   6% white on ink, a 1 px top highlight and an inner shadow. */
+:root{
+  color-scheme:dark;
+  /* The seven palette colours. No eighth hue. */
+  --palette-ink:#0A0506;
+  --palette-red:#FF2D3F;
+  --palette-red-deep:#8E0F1C;
+  --palette-red-bright:#FF6B5E;
+  --palette-grey:#5A5A60;
+  --palette-text:#FFF5F5;
+  --palette-text-2:#F0A8AE;
+
+  /* Surfaces and text (dark default) */
+  --bg:var(--palette-ink);
+  --surface:color-mix(in srgb, #FFFFFF 6%, var(--palette-ink));
+  --surface-2:color-mix(in srgb, #FFFFFF 9%, var(--palette-ink));
+  --surface-3:color-mix(in srgb, #FFFFFF 13%, var(--palette-ink));
+  --panel:var(--surface);
+  --fg:var(--palette-text);
+  --fg-2:var(--palette-text-2);
+  --fg-1:var(--fg);
+  --fg-3:var(--fg-2);
+  --fg-4:var(--accent);
+  --fg-5:var(--accent-deep);
+
+  /* Accents */
+  --accent:var(--palette-red);
+  --accent-deep:var(--palette-red-deep);
+  --accent-bright:var(--palette-red-bright);
+  --accent-soft:color-mix(in srgb, var(--palette-red) 14%, transparent);
+  --accent-glow:color-mix(in srgb, var(--palette-red) 22%, transparent);
+  --ok:var(--palette-red);
+  --bad:var(--palette-red-deep);
+
+  /* Legacy semantic aliases (all resolve to palette mixes) */
+  --ink-1000:var(--bg);
+  --ink-950:var(--bg);
+  --ink-900:var(--surface);
+  --ink-850:var(--surface-2);
+  --ink-800:var(--surface-3);
+  --ink-700:var(--grey, var(--palette-grey));
+  --text:var(--fg);
+  --text-2:var(--fg-2);
+  --muted:var(--fg-2);
+  --cyan-100:var(--fg);
+  --cyan-200:var(--fg-2);
+  --cyan-300:var(--fg-2);
+  --cyan-400:var(--accent);
+  --cyan-500:var(--accent-deep);
+  --blue-500:var(--accent);
+  --blue-600:var(--accent-deep);
+
+  /* Borders: deep red; interaction and focus: primary red */
+  --line:color-mix(in srgb, var(--palette-red-deep) 78%, transparent);
+  --line-strong:var(--palette-red-deep);
+  --line-soft:color-mix(in srgb, var(--palette-red-deep) 46%, transparent);
+  --focus-ring:var(--palette-red);
+  --focus-halo:var(--palette-ink);
+  --focus-ring-in:var(--focus-ring);
+  --focus-ring-out:var(--focus-halo);
+  --dur-scale:1;
+
+  /* Glass panel: 6% white on ink, 1 px top highlight, inner shadow */
+  --glass-tint:rgba(255,255,255,.06);
+  --glass-tint-soft:rgba(255,255,255,.04);
+  --glass-surface:color-mix(in srgb, #FFFFFF 6%, var(--palette-ink));
+  --glass-border:var(--palette-red-deep);
+  --glass-highlight:rgba(255,255,255,.24);
+  --glass-inset:inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 22px rgba(0,0,0,.42);
+  --glass-shadow:0 18px 46px -28px rgba(0,0,0,.85);
+  --glass:linear-gradient(180deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.055) 42%, rgba(255,255,255,.04) 100%);
+  --glass-soft:linear-gradient(180deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,.035) 100%);
+  --ink-fill:rgba(10,5,6,.72);
+  --shadow-1:0 24px 56px -30px rgba(0,0,0,.9), 0 12px 34px -24px rgba(142,15,28,.45);
+  --shadow-2:inset 0 1px 0 rgba(255,255,255,.14), 0 1px 0 rgba(0,0,0,.7), var(--shadow-1);
+  --glow:0 0 0 1px rgba(142,15,28,.5), 0 0 26px -8px rgba(255,45,63,.35);
+  --grad-accent:linear-gradient(180deg, var(--palette-red-bright) 0%, var(--palette-red) 58%, var(--palette-red-deep) 100%);
+  --grad-text:linear-gradient(100deg, var(--palette-text) 0%, var(--palette-text-2) 46%, var(--palette-red-bright) 100%);
+
+  --glass-tint-light:color-mix(in srgb, #FFFFFF 74%, transparent);
+  --glass-brightest:var(--glass-surface);
+  --glass-ink:var(--fg);
+  --glass-ink-2:var(--fg-2);
+  --glass-mute:var(--fg-2);
+  --glass-accent:var(--accent-bright);
+  --glass-ink-light:var(--palette-ink);
+  --glass-ink-2-light:var(--palette-grey);
+  --glass-mute-light:var(--palette-grey);
+  --glass-accent-light:var(--palette-red-deep);
+  --lgx-tint:var(--glass-tint);
+  --lgx-tint-soft:var(--glass-tint-soft);
+  --lgx-edge-bright:rgba(255,255,255,.34);
+  --lgx-edge-dark:rgba(0,0,0,.55);
+  --lgx-inset:var(--glass-inset);
+  --lgx-glass:
+    radial-gradient(280px 190px at var(--spec-x,22%) var(--spec-y,0%), rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 32%, rgba(255,255,255,0) 64%),
+    linear-gradient(180deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.035) 22%, rgba(255,255,255,0) 52%),
+    var(--lgx-tint);
+  --lgx-glass-soft:var(--glass-soft);
+  --lgx-shadow-layers:var(--glass-shadow);
+  --lgx-shadow-lift:0 24px 56px -28px rgba(0,0,0,.9), 0 10px 28px -20px rgba(142,15,28,.4);
+  --lg-tint:var(--glass-tint);
+  --lg-tint-solid:var(--glass-surface);
+  --lg-gradient:linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 55%);
+  --lg-bevel:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.5);
+  --lg-rim:linear-gradient(135deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.10) 28%, rgba(255,255,255,0) 54%);
+  --lg-glow:rgba(255,45,63,.12);
+  --depth-rest:0 1px 2px rgba(0,0,0,.55), 0 4px 10px -2px rgba(0,0,0,.42);
+  --depth-hover:0 2px 3px rgba(0,0,0,.6), 0 8px 22px -4px rgba(0,0,0,.5);
+  --depth-popover:0 2px 4px rgba(0,0,0,.64), 0 16px 40px -6px rgba(0,0,0,.54);
+  --depth-modal:0 2px 5px rgba(0,0,0,.68), 0 26px 68px -10px rgba(0,0,0,.6);
+  --depth-toast:0 2px 4px rgba(0,0,0,.64), 0 18px 56px -8px rgba(0,0,0,.56);
+  --shadow-card:var(--depth-rest);
+  --raise-rest:var(--surface);
+  --raise-hover:var(--surface-2);
+  --raise-popover:var(--surface-3);
+  --raise-modal:var(--surface-3);
+  --raise-toast:var(--surface-3);
+  --grey:var(--palette-grey);
+  --font-body:"Familjen Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"Familjen Grotesk","Segoe UI",system-ui,sans-serif;
+  --r-sm:3px;
+  --r-md:5px;
+  --r-lg:8px;
+  --r-xl:12px;
+  --pill:2px;
+  --wrap:1200px;
+  --gutter:clamp(16px,4.4vw,40px);
+  --ease:cubic-bezier(.2,.75,.25,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --lg-blur:blur(12px) saturate(165%) brightness(1.06);
+  --spring-layout:380 30;
+  --spring-card:380 30;
+  --spring-sheet:380 36;
+  --spring-gentle:200 26;
+  --ease-press:linear(0,0.0875,0.279,0.4957,0.6917,0.8454,0.9522,1.0169,1.0489,1.0583,1.054,1.0432,1.0306,1.019,1.0097,1.0033,0.9993,0.9973,0.9966,0.9968,0.9974,0.9981,0.9988,0.9994,0.9998,1,1.0002,1.0002,1.0002,1.0002,1.0001,1.0001,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
+  --ease-layout:linear(0,0.0668,0.2154,0.3899,0.5571,0.7002,0.813,0.896,0.9531,0.9893,1.0099,1.0198,1.0227,1.0215,1.0182,1.0143,1.0105,1.0071,1.0045,1.0025,1.0012,1.0003,0.9998,0.9996,0.9995,0.9995,0.9996,0.9997,0.9998,0.9998,0.9999,0.9999,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
+  --ease-card:linear(0,0.0668,0.2154,0.3899,0.5571,0.7002,0.813,0.896,0.9531,0.9893,1.0099,1.0198,1.0227,1.0215,1.0182,1.0143,1.0105,1.0071,1.0045,1.0025,1.0012,1.0003,0.9998,0.9996,0.9995,0.9995,0.9996,0.9997,0.9998,0.9998,0.9999,0.9999,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
+  --ease-sheet:linear(0,0.0644,0.2018,0.3582,0.5054,0.6316,0.7334,0.812,0.8706,0.9131,0.9432,0.9638,0.9778,0.9869,0.9927,0.9963,0.9984,0.9996,1.0002,1.0004,1.0005,1.0005,1.0004,1.0003,1.0003,1.0002,1.0001,1.0001,1.0001,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
+  --ease-gentle:linear(0,0.0363,0.1215,0.2295,0.3437,0.4537,0.5541,0.6422,0.7172,0.7797,0.8307,0.8717,0.904,0.9292,0.9486,0.9633,0.9743,0.9824,0.9883,0.9925,0.9954,0.9974,0.9988,0.9997,1.0002,1.0005,1.0006,1.0007,1.0006,1.0006,1.0005,1.0004,1.0004,1.0003,1.0002,1.0002,1.0001,1.0001,1.0001,1.0001,1,1,1,1,1,1,1,1,1);
+  --ease-no-overshoot:cubic-bezier(.25,.6,.3,1);
+  --dur-fast:calc(140ms * var(--dur-scale));
+  --dur-small:calc(220ms * var(--dur-scale));
+  --dur-press:calc(210ms * var(--dur-scale));
+  --dur-card:calc(300ms * var(--dur-scale));
+  --dur-sheet:calc(420ms * var(--dur-scale));
+  --dur-route:calc(460ms * var(--dur-scale));
+  --dur-tilt:250ms;
+  --dur-tick:380ms;
+  --font-display:"Anybody","Familjen Grotesk",system-ui,-apple-system,sans-serif;
+  --ease-spring:cubic-bezier(.2,1.25,.3,1);
+  --beat:900ms;
+  --beat-quiet:1400ms;
+  --beat-phase:0;
+  --beat-level:0;
+  --beat-scale:1;
+  --shadow-hue:0,0,0;
+  --lgx-blur:blur(12px) saturate(165%) brightness(1.06);
+  --lgx-blur-soft:blur(8px) saturate(150%) brightness(1.04);
+  --lgx-ease-shared:cubic-bezier(.22,.8,.24,1);
+  --lgx-spring:cubic-bezier(.2,1.25,.3,1);
+  --lgx-dur:420ms;
+  --lgx-dur-spring:360ms;
+  --lgx-lift:-3px;
+  --r-panel:20px;
+  --glass-brightest-light:var(--surface);
+  --header-h:65px;
+}
+@media (max-width:720px){
+  :root{
+    --lgx-blur:blur(10px) saturate(160%) brightness(1.05);
+    --lgx-blur-soft:blur(6px) saturate(150%) brightness(1.04);
+    --lg-blur:blur(10px) saturate(160%) brightness(1.05);
+  }
+}
+@media (max-width:719px){:root{--header-h:59px}}
+
+/* Light mode: the same seven colours, inverted. */
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:var(--palette-text);
+  --surface:color-mix(in srgb, #FFFFFF 72%, var(--palette-text));
+  --surface-2:color-mix(in srgb, var(--palette-text) 92%, var(--palette-ink));
+  --surface-3:color-mix(in srgb, var(--palette-text) 86%, var(--palette-ink));
+  --panel:var(--surface);
+  --fg:var(--palette-ink);
+  --fg-2:var(--palette-grey);
+  --fg-1:var(--palette-ink);
+  --fg-3:var(--palette-grey);
+  --fg-4:var(--palette-red-deep);
+  --fg-5:var(--palette-red-deep);
+  --accent:var(--palette-red-deep);
+  --accent-deep:var(--palette-red-deep);
+  --accent-bright:var(--palette-red-deep);
+  --accent-soft:color-mix(in srgb, var(--palette-red-deep) 12%, transparent);
+  --accent-glow:color-mix(in srgb, var(--palette-red-deep) 14%, transparent);
+  --ok:var(--palette-red-deep);
+  --bad:var(--palette-red-deep);
+  --ink-1000:var(--bg);
+  --ink-950:var(--bg);
+  --ink-900:var(--surface);
+  --ink-850:var(--surface-2);
+  --ink-800:var(--surface-3);
+  --ink-700:var(--surface-3);
+  --text:var(--fg);
+  --text-2:var(--fg-2);
+  --muted:var(--fg-2);
+  --cyan-100:var(--fg);
+  --cyan-200:var(--fg-2);
+  --cyan-300:var(--fg-2);
+  --cyan-400:var(--accent);
+  --cyan-500:var(--accent-deep);
+  --blue-500:var(--accent);
+  --blue-600:var(--accent-deep);
+  --line:color-mix(in srgb, var(--palette-red-deep) 62%, transparent);
+  --line-strong:var(--palette-red-deep);
+  --line-soft:color-mix(in srgb, var(--palette-red-deep) 34%, transparent);
+  --focus-ring:var(--palette-red-deep);
+  --focus-halo:var(--palette-ink);
+  --focus-ring-in:var(--focus-halo);
+  --focus-ring-out:var(--focus-ring);
+  --glass-tint:color-mix(in srgb, #FFFFFF 66%, transparent);
+  --glass-tint-soft:color-mix(in srgb, #FFFFFF 52%, transparent);
+  --glass-surface:color-mix(in srgb, #FFFFFF 68%, var(--palette-text));
+  --glass-border:var(--palette-red-deep);
+  --glass-highlight:rgba(255,255,255,.86);
+  --glass-inset:inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.24), inset 0 0 20px rgba(142,15,28,.05);
+  --glass-shadow:0 18px 44px -28px rgba(10,5,6,.28);
+  --glass:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.62) 52%, rgba(255,255,255,.58) 100%);
+  --glass-soft:linear-gradient(180deg, rgba(255,255,255,.76) 0%, rgba(255,255,255,.56) 100%);
+  --ink-fill:rgba(255,245,245,.8);
+  --shadow-1:0 22px 48px -28px rgba(10,5,6,.24), 0 10px 26px -20px rgba(142,15,28,.16);
+  --shadow-2:inset 0 1px 0 rgba(255,255,255,.86), 0 1px 0 rgba(10,5,6,.14), var(--shadow-1);
+  --glow:0 0 0 1px rgba(142,15,28,.24), 0 0 24px -8px rgba(142,15,28,.18);
+  --grad-accent:linear-gradient(180deg, var(--palette-red) 0%, var(--palette-red-deep) 100%);
+  --grad-text:linear-gradient(100deg, var(--palette-ink) 0%, var(--palette-ink) 52%, var(--palette-red-deep) 100%);
+  --glass-brightest:var(--glass-surface);
+  --glass-ink:var(--palette-ink);
+  --glass-ink-2:var(--palette-grey);
+  --glass-mute:var(--palette-grey);
+  --glass-accent:var(--palette-red-deep);
+  --glass-ink-light:var(--palette-ink);
+  --glass-ink-2-light:var(--palette-grey);
+  --glass-mute-light:var(--palette-grey);
+  --glass-accent-light:var(--palette-red-deep);
+  --lgx-tint:var(--glass-tint);
+  --lgx-tint-soft:var(--glass-tint-soft);
+  --lgx-glass:
+    radial-gradient(280px 190px at var(--spec-x,22%) var(--spec-y,0%), rgba(255,255,255,.62) 0%, rgba(255,255,255,.2) 32%, rgba(255,255,255,0) 64%),
+    linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.14) 20%, rgba(255,255,255,0) 48%),
+    var(--lgx-tint);
+  --lgx-glass-soft:var(--glass-soft);
+  --lgx-edge-bright:rgba(255,255,255,.92);
+  --lgx-edge-dark:rgba(10,5,6,.22);
+  --lgx-inset:var(--glass-inset);
+  --lgx-shadow-layers:var(--glass-shadow);
+  --lgx-shadow-lift:0 24px 52px -24px rgba(10,5,6,.26), 0 12px 30px -22px rgba(142,15,28,.18);
+  --lg-tint:var(--glass-tint);
+  --lg-tint-solid:var(--surface);
+  --depth-rest:0 1px 2px rgba(10,5,6,.16), 0 4px 10px -2px rgba(10,5,6,.12);
+  --depth-hover:0 2px 3px rgba(10,5,6,.18), 0 8px 22px -4px rgba(10,5,6,.14);
+  --depth-popover:0 2px 4px rgba(10,5,6,.2), 0 16px 40px -6px rgba(10,5,6,.16);
+  --depth-modal:0 2px 5px rgba(10,5,6,.22), 0 26px 68px -10px rgba(10,5,6,.18);
+  --depth-toast:0 2px 4px rgba(10,5,6,.2), 0 18px 56px -8px rgba(10,5,6,.16);
+  --shadow-card:var(--depth-rest);
+  --raise-rest:var(--surface);
+  --raise-hover:var(--surface-2);
+  --raise-popover:var(--surface-3);
+  --raise-modal:var(--surface-3);
+  --raise-toast:var(--surface-3);
+  --grey:var(--palette-grey);
+}
+@media (prefers-contrast:more){
+  :root{--surface:var(--bg);--surface-2:var(--bg);--surface-3:var(--bg);--glass:var(--bg);--glass-soft:var(--bg);--lgx-glass:var(--bg);--lgx-glass-soft:var(--bg);--lgx-tint:var(--bg);--fg-2:var(--fg);--glass-ink-2:var(--fg);--glass-mute:var(--fg)}
+  html[data-theme="light"]{--surface:var(--bg);--surface-2:var(--bg);--surface-3:var(--bg);--glass:var(--bg);--glass-soft:var(--bg);--lgx-glass:var(--bg);--fg-2:var(--fg);--glass-ink-2:var(--fg);--glass-mute:var(--fg)}
+}
+html[data-glass="off"]{
+  --glass:var(--bg);--glass-soft:var(--bg);--lgx-glass:var(--surface);--lgx-glass-soft:var(--surface);--lgx-tint:var(--surface);--glass-tint:var(--surface);--glass-tint-soft:var(--surface);--lg-tint:var(--surface);
+}

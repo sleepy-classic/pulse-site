@@ -20,10 +20,11 @@
    on a desktop context (DPR 1): 160 rAF frame intervals during a smooth programmatic scroll with the
    active-scroll blur pause and light scroll-time shadows on, budget avg <= 18 ms (60 fps = 16.67 ms)
    and p95 <= 20 ms; frames over 25 ms are recorded in the audit but do not fail the budget.
-   Saves screenshots and screenshots/v370/audit.json. Fails (exit 1) on any failed check. */
+   Saves screenshots and screenshots/v430/audit.json. Fails (exit 1) on any failed check. */
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
+import sharp from 'sharp';
 import { PAGES, DE_PAGES, CONFIG } from './data.mjs';
 
 const PORT = Number(process.env.WORLD_PORT || 4181);
@@ -33,9 +34,12 @@ const WORLD_ROUTES = WORLD.flatMap((k) => ['/' + k, '/de/' + k]);
 const ALL_ROUTES = [...PAGES.filter((p) => !p.noindex).map((p) => p.path), ...DE_PAGES.map((p) => p.path)];
 const WIDTHS = [390, 402, 1280, 320];
 const HEIGHTS = { 390: 844, 402: 874, 1280: 900, 320: 720 };
-const OUT = 'screenshots/v420';
+const OUT = 'screenshots/v430';
 const SCROLL_BUDGET = { avg: 18, p95: 20 };
 const SCROLL_ROUTES = [['/', 390], ['/game', 390], ['/features', 390], ['/charts', 390], ['/pacts', 390], ['/tutorial', 390], ['/de/tutorial', 390], ['/compare', 390], ['/de/compare', 390], ['/status', 390], ['/', 1280]];
+const parseRgb = (c) => { const m = String(c || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/); return m ? { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] } : null; };
+const srgbLum = (c) => { const [r, g, b] = [c.r, c.g, c.b].map((v) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrastRgb = (a, b) => { const x = srgbLum(a), y = srgbLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const stripHtml = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
 
 async function waitForServer() {
@@ -54,7 +58,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone430: [], greyscale: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -461,7 +465,7 @@ try {
   const CHANGED_PAGES = [
     ['/', 'home'], ['/tutorial', 'tutorial'], ['/compare', 'compare'], ['/pacts', 'pacts'], ['/features', 'features'], ['/setup', 'setup'], ['/listing', 'listing'], ['/faq', 'faq'], ['/changelog', 'changelog'], ['/glass', 'glass'], ['/game', 'game'], ['/status', 'status'], ['/404.html', '404'],
     ['/de/', 'de-home'], ['/de/tutorial', 'de-tutorial'], ['/de/compare', 'de-compare'], ['/de/pacts', 'de-pacts'], ['/de/features', 'de-features'], ['/de/setup', 'de-setup'], ['/de/listing', 'de-listing'], ['/de/faq', 'de-faq'], ['/de/changelog', 'de-changelog'], ['/de/glass', 'de-glass'], ['/de/game', 'de-game'], ['/de/status', 'de-status'],
-    ['/playground', 'playground'], ['/de/playground', 'de-playground'],
+    ['/playground', 'playground'], ['/de/playground', 'de-playground'], ['/boards', 'boards'], ['/privacy', 'privacy'],
   ];
   for (const width of [390, 402, 320]) {
     await page.setViewportSize({ width, height: HEIGHTS[width] });
@@ -471,10 +475,12 @@ try {
       await page.waitForTimeout(220);
       const dm = await page.evaluate(() => {
         const vw = innerWidth, vh = innerHeight, q = (vw * vh) / 4;
-        const accent = document.body.getAttribute('data-accent') || '';
         const chip = document.querySelector('[data-page-accent]');
-        const chipGlyph = chip ? (chip.querySelector('.page-accent__glyph') || {}).textContent || '' : '';
-        const chipWord = chip ? (chip.querySelector('.page-accent__word') || {}).textContent || '' : '';
+        const accent = chip ? (chip.getAttribute('data-page-accent') || '') : '';
+        const chipGlyphEl = chip ? chip.querySelector('.page-accent__glyph') : null;
+        const chipGlyph = chipGlyphEl ? (chipGlyphEl.getAttribute('data-glyph') || '') : '';
+        const chipName = chipGlyphEl ? ((chipGlyphEl.querySelector('.pglyph__word') || {}).textContent || '').trim() : '';
+        const chipWord = chip ? ((chip.querySelector('.page-accent__word') || {}).textContent || '').trim() : '';
         const np = document.querySelector('[data-next-page]');
         const npCard = np ? np.querySelector('.next-page__card') : null;
         const npLinks = np ? np.querySelectorAll('a').length : 0;
@@ -484,7 +490,7 @@ try {
         const glasses = [...document.querySelectorAll('.glass')].filter((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 1 && r.height > 1 && cs.display !== 'none' && cs.visibility !== 'hidden' && (el.checkVisibility ? el.checkVisibility() : true); }).map((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { cls: String(el.className || '').slice(0, 60), w: Math.round(r.width), h: Math.round(r.height), area: Math.round(r.width * r.height), blur: (cs.backdropFilter || cs.webkitBackdropFilter || 'none'), big: r.width * r.height > q }; });
         const big = glasses.filter((g) => g.blur && g.blur !== 'none' && g.big && !/next-step|next-page/.test(g.cls));
         return {
-          accent, chipGlyph: chipGlyph.trim(), chipWord: chipWord.trim(), npLinks, npLineLen: npLine.length, npArrow, npFits: !!npRect && npRect.right <= vw + 1 && npRect.left >= -1, npH: npRect ? Math.round(npRect.height) : 0,
+          accent, chipGlyph: chipGlyph.trim(), chipName, chipWord: chipWord.trim(), npLinks, npLineLen: npLine.length, npArrow, npFits: !!npRect && npRect.right <= vw + 1 && npRect.left >= -1, npH: npRect ? Math.round(npRect.height) : 0,
           sw: document.documentElement.scrollWidth, vw,
           big,
           nfGlass: !!document.querySelector('.notfound__card.glass'), nfLinks: [...document.querySelectorAll('.nf-map a')].map((a) => a.getAttribute('href')), nfTexts: [...document.querySelectorAll('.nf-map a')].map((a) => a.textContent.replace(/\s+/g, ' ').trim()),
@@ -493,20 +499,22 @@ try {
       });
       accentSeen.add(dm.accent);
       const de = route.startsWith('/de/');
-      const ok = ['aqua', 'violet', 'slate', 'amber'].includes(dm.accent) && dm.chipGlyph.length > 0 && dm.chipWord.includes('·') && dm.chipWord.length > 5 && dm.npLinks === 1 && dm.npLineLen > 8 && dm.npArrow === '→' && dm.npFits && dm.npH >= 56 && dm.sw <= dm.vw + 1 && dm.big.length === 0;
+      const GLYPH_IDS = ['beat', 'gate', 'arc', 'rhythm', 'peak', 'stamp', 'shelf', 'radar', 'trio', 'dusk', 'seal', 'break'];
+      const GLYPH_NAMES = { beat: 'Beat', gate: 'Gate', arc: 'Arc', rhythm: 'Rhythm', peak: 'Peak', stamp: 'Stamp', shelf: 'Shelf', radar: 'Radar', trio: 'Trio', dusk: 'Dusk', seal: 'Seal', break: 'Break' };
+      const ok = GLYPH_IDS.includes(dm.accent) && dm.chipGlyph === dm.accent && dm.chipName === GLYPH_NAMES[dm.accent] && dm.chipWord.includes('·') && dm.chipWord.length > 5 && dm.npLinks === 1 && dm.npLineLen > 8 && dm.npArrow === '→' && dm.npFits && dm.npH >= 56 && dm.sw <= dm.vw + 1 && dm.big.length === 0;
       const extra = [];
       if (slug === '404') { if (!(dm.nfGlass && JSON.stringify(dm.nfLinks) === JSON.stringify(['/', '/tutorial', '/features', '/status']) && dm.nfTexts.every((t) => t.length > 5))) extra.push('404 map'); }
       if (slug === '404' || slug === 'de-home') { /* de-compare checked below */ }
       if (slug === 'compare' || slug === 'de-compare') { if (!(dm.cmpAlt === 10 && dm.cmpAltTitle.length > 6)) extra.push('compare alt'); }
-      results.design.pages.push({ width, route, accent: dm.accent, big: dm.big, ok: ok && !extra.length });
+      results.design.pages.push({ width, route, accent: dm.accent, chipName: dm.chipName, big: dm.big, ok: ok && !extra.length });
       if (!ok || extra.length) { results.failures++; console.log('DESIGN PAGE', width, route, JSON.stringify({ accent: dm.accent, chipGlyph: dm.chipGlyph, chipWord: dm.chipWord, npLinks: dm.npLinks, npLineLen: dm.npLineLen, npArrow: dm.npArrow, npFits: dm.npFits, npH: dm.npH, big: dm.big, extra })); }
-      const file = `${OUT}/v420-${slug}-${width}.png`;
+      const file = `${OUT}/v430-${slug}-${width}.png`;
       await page.screenshot({ path: file });
       results.screenshots.push(file);
     }
   }
   results.design.accentIds = [...accentSeen].sort();
-  if (!(results.design.accentIds.length === 4 && ['aqua', 'violet', 'slate', 'amber'].every((a) => accentSeen.has(a)))) { results.failures++; console.log('DESIGN ACCENTS', JSON.stringify(results.design.accentIds)); }
+  if (!(results.design.accentIds.length === 12 && ['beat', 'gate', 'arc', 'rhythm', 'peak', 'stamp', 'shelf', 'radar', 'trio', 'dusk', 'seal', 'break'].every((a) => accentSeen.has(a)))) { results.failures++; console.log('DESIGN ACCENTS', JSON.stringify(results.design.accentIds)); }
 
   // Desktop 1280: live glass hero stage, theme switch, compare slider + text alternative.
   {
@@ -534,7 +542,7 @@ try {
       };
     });
     results.design.hero = hero;
-    const heroOk = hero.stage && hero.glass && hero.hub && hero.pulse && hero.pathStroke === 'rgb(124, 227, 255)' && /-?\d+(\.\d+)?deg/.test(hero.hx) && /-?\d+(\.\d+)?deg/.test(hero.hy) && hero.hubTransform !== 'none' && hero.hubTransform !== '' && /blur\(8px\)/.test(hero.stageBlur) && hero.stageFits && hero.hubFits && hero.lineAnim === 'pulseDraw' && hero.lineIter === '1' && hero.dayCards === 3 && hero.dayTags === 3 && JSON.stringify(hero.dayNums) === JSON.stringify(['1 h 40 min', '5 h 00 min', '1 h 48 min']) && hero.heroTag && hero.stats === 3 && hero.greyGlow;
+    const heroOk = hero.stage && hero.glass && hero.hub && hero.pulse && hero.pathStroke === 'rgb(255, 45, 63)' && /-?\d+(\.\d+)?deg/.test(hero.hx) && /-?\d+(\.\d+)?deg/.test(hero.hy) && hero.hubTransform !== 'none' && hero.hubTransform !== '' && /blur\(8px\)/.test(hero.stageBlur) && hero.stageFits && hero.hubFits && hero.lineAnim === 'pulseDraw' && hero.lineIter === '1' && hero.dayCards === 3 && hero.dayTags === 3 && JSON.stringify(hero.dayNums) === JSON.stringify(['1 h 40 min', '5 h 00 min', '1 h 48 min']) && hero.heroTag && hero.stats === 3 && hero.greyGlow;
     if (!heroOk) { results.failures++; console.log('HERO STAGE', JSON.stringify(hero)); }
     await dp.mouse.move(4, 4);
     await dp.waitForTimeout(480);
@@ -1142,7 +1150,7 @@ try {
         const snItems = sn ? [...sn.querySelectorAll('li')].map((li) => { const r = li.getBoundingClientRect(); return { text: (li.textContent || '').trim(), fits: r.left >= -1 && r.right <= vw + 1, over: li.scrollWidth > li.clientWidth + 1 }; }) : [];
         const search = sn ? {
           present: true, cardClass: snCard ? String(snCard.className) : '', hasList: !!(sn.querySelector('.clean-list.clean-list--arrow')),
-          heading: snH ? (snH.textContent || '').trim() : '', items: snItems,
+          heading: (() => { if (!snH) return ''; const c2 = snH.cloneNode(true); c2.querySelectorAll('.pglyph').forEach((x) => x.remove()); return (c2.textContent || '').trim(); })(), items: snItems,
           fits: !!snR && snR.left >= -1 && snR.right <= vw + 1, headFits: !!snHr && snHr.left >= -1 && snHr.right <= vw + 1,
           over: sn.scrollWidth > sn.clientWidth + 1,
         } : { present: false };
@@ -1265,7 +1273,7 @@ try {
         const h1r = h1 ? h1.getBoundingClientRect() : null;
         const shelves = [...document.querySelectorAll('[data-shelf]')].map((s) => ({
           id: s.getAttribute('data-shelf'),
-          name: (s.querySelector('h2') || {}).textContent || '',
+          name: (() => { const h = s.querySelector('h2'); if (!h) return ''; const c2 = h.cloneNode(true); c2.querySelectorAll('.pglyph').forEach((x) => x.remove()); return (c2.textContent || '').trim(); })(),
           sorted: ((s.querySelector('[data-sorted]') || {}).textContent || '').trim(),
           rows: [...s.querySelectorAll('.charts-row')].map((r) => ({
             name: ((r.querySelector('.charts-row__name') || {}).textContent || '').trim(),
@@ -1593,6 +1601,210 @@ try {
   } catch (err) {
     results.failures++; console.log('FONT SWAP ERROR', String(err).slice(0, 160));
   } finally { await fontPage.close(); }
+
+  // ---------- Site 4.3.0: red and black palette, twelve glyphs with words, phone 390/402, greyscale ----------
+  {
+    const pctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    const pp = await pctx.newPage();
+    await pp.goto(BASE + '/', { waitUntil: 'load' });
+    await pp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await pp.waitForTimeout(240);
+    const dark = await pp.evaluate(() => {
+      const cs = (el) => el ? getComputedStyle(el) : null;
+      const color = (el, prop = 'color') => { const c = cs(el); return c ? c[prop] : ''; };
+      const btn = document.querySelector('.hero-actions .btn--primary') || document.querySelector('.btn--primary');
+      const ghost = document.querySelector('.btn--ghost, .btn--secondary');
+      const glyphs = [...document.querySelectorAll('.pglyph')].filter((g) => { const r = g.getBoundingClientRect(); const s = getComputedStyle(g); return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden'; }).map((g) => {
+        const w = g.querySelector('.pglyph__word'); const svg = g.querySelector('svg');
+        const wr = w ? w.getBoundingClientRect() : null; const wcs = w ? getComputedStyle(w) : null; const scs = svg ? getComputedStyle(svg) : null;
+        return { id: g.getAttribute('data-glyph'), word: w ? w.textContent.trim() : '', wordVisible: !!w && !!wr && wr.width > 0 && wr.height > 0 && wcs.visibility !== 'hidden' && wcs.display !== 'none' && parseFloat(wcs.opacity) > 0, svgColor: scs ? scs.color : '', wordColor: wcs ? wcs.color : '', strokeW: svg ? svg.getAttribute('stroke-width') : '', cap: svg ? svg.getAttribute('stroke-linecap') : '', join: svg ? svg.getAttribute('stroke-linejoin') : '', vb: svg ? svg.getAttribute('viewBox') : '' };
+      });
+      const bodyCs = getComputedStyle(document.body);
+      const oldVars = ['--palette-aqua', '--palette-violet', '--palette-slate', '--palette-amber', '--aqua', '--violet', '--slate', '--amber'].map((n) => bodyCs.getPropertyValue(n).trim()).filter(Boolean);
+      const redLike = (c) => { const p = c && c.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (!p) return false; const [r, g, b] = [+p[1], +p[2], +p[3]]; return r > 150 && g < 130 && b < 130; };
+      const bodyParas = [...document.querySelectorAll('main p, main li')].filter((el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden' && (el.textContent || '').trim().length > 15; });
+      const redParas = bodyParas.filter((el) => redLike(getComputedStyle(el).color)).map((el) => ({ cls: String(el.className || '').slice(0, 40), color: getComputedStyle(el).color, text: el.textContent.trim().slice(0, 40) }));
+      return {
+        theme: document.documentElement.getAttribute('data-theme'),
+        bodyBg: bodyCs.backgroundColor, bodyColor: bodyCs.color,
+        h1: color(document.querySelector('h1')), lead: color(document.querySelector('.hero .lead, .hero-sub, main .lead, main p')),
+        btnBg: color(btn, 'backgroundColor'), btnColor: color(btn, 'color'),
+        ghostBg: color(ghost, 'backgroundColor'), ghostColor: color(ghost, 'color'), ghostBorder: color(ghost, 'borderTopColor'), ghostW: ghost ? getComputedStyle(ghost).borderTopWidth : '',
+        glyphCount: glyphs.length, glyphs,
+        dayCards: [...document.querySelectorAll('.day-card')].map((d) => ({ glyph: !!d.querySelector('.pglyph'), word: ((d.querySelector('.pglyph__word') || {}).textContent || '').trim() })),
+        heroStats: [...document.querySelectorAll('.hero-hub__stat')].map((d) => ({ glyph: !!d.querySelector('.pglyph'), word: ((d.querySelector('.pglyph__word') || {}).textContent || '').trim() })),
+        h2Bad: [...document.querySelectorAll('h2')].filter((h) => !h.classList.contains('sr-only') && !((h.querySelector('.pglyph__word') || {}).textContent || '').trim()).length,
+        h2All: [...document.querySelectorAll('h2')].filter((h) => !h.classList.contains('sr-only')).length,
+        oldVars, redParas, dataAccent: document.body.getAttribute('data-accent'),
+      };
+    });
+    const darkInk = parseRgb(dark.bodyBg), darkGlyph = parseRgb(dark.glyphs[0] ? dark.glyphs[0].svgColor : ''), darkWord = parseRgb(dark.glyphs[0] ? dark.glyphs[0].wordColor : '');
+    const darkGlyphCR = darkInk && darkGlyph ? Math.round(contrastRgb(darkGlyph, darkInk) * 100) / 100 : 0;
+    const darkWordCR = darkInk && darkWord ? Math.round(contrastRgb(darkWord, darkInk) * 100) / 100 : 0;
+    const glyphBad = dark.glyphs.filter((g) => !g.wordVisible || !g.id || g.id === 'null' || g.vb !== '0 0 24 24' || g.strokeW !== '2' || g.cap !== 'round' || g.join !== 'round');
+    const darkOk = dark.theme === null && dark.bodyBg === 'rgb(10, 5, 6)' && dark.h1 === 'rgb(255, 245, 245)' && (dark.lead === 'rgb(240, 168, 174)' || dark.lead === 'rgb(255, 245, 245)') && dark.btnBg === 'rgb(255, 45, 63)' && dark.btnColor === 'rgb(10, 5, 6)' && dark.ghostBg === 'rgb(10, 5, 6)' && dark.ghostColor === 'rgb(255, 245, 245)' && dark.ghostBorder === 'rgb(255, 45, 63)' && dark.ghostW === '1px';
+    if (!darkOk) { results.failures++; console.log('PALETTE', 'dark home', JSON.stringify({ bodyBg: dark.bodyBg, h1: dark.h1, lead: dark.lead, btnBg: dark.btnBg, btnColor: dark.btnColor, ghostBg: dark.ghostBg, ghostColor: dark.ghostColor, ghostBorder: dark.ghostBorder, ghostW: dark.ghostW })); }
+    if (dark.redParas.length) { results.failures++; console.log('BODY NO RED', 'dark home', JSON.stringify(dark.redParas.slice(0, 4))); }
+    if (glyphBad.length || dark.glyphCount < 10 || !dark.glyphs.every((g) => g.svgColor === 'rgb(255, 45, 63)') || darkGlyphCR < 3 || darkWordCR < 4.5) { results.failures++; console.log('GLYPH WORD', 'dark home', JSON.stringify({ count: dark.glyphCount, bad: glyphBad.slice(0, 4), glyphCR: darkGlyphCR, wordCR: darkWordCR, svgColors: [...new Set(dark.glyphs.map((g) => g.svgColor))] })); }
+    const daysBad = dark.dayCards.length !== 3 || !dark.dayCards.every((d) => d.glyph && ['Beat', 'Arc', 'Peak'].includes(d.word));
+    const statsBad = dark.heroStats.length !== 3 || !dark.heroStats.every((d) => d.glyph && d.word.length > 2);
+    if (daysBad || statsBad || dark.h2Bad || dark.oldVars.length || dark.dataAccent) { results.failures++; console.log('GLYPH WORD', 'home structure', JSON.stringify({ dayCards: dark.dayCards, heroStats: dark.heroStats, h2Bad: dark.h2Bad, h2All: dark.h2All, oldVars: dark.oldVars, dataAccent: dark.dataAccent })); }
+    results.palette = { dark: { bodyBg: dark.bodyBg, h1: dark.h1, lead: dark.lead, btnBg: dark.btnBg, btnColor: dark.btnColor, ghostBg: dark.ghostBg, ghostColor: dark.ghostColor, ghostBorder: dark.ghostBorder, glyphColor: dark.glyphs[0] ? dark.glyphs[0].svgColor : '', glyphCR: darkGlyphCR, wordCR: darkWordCR, glyphCount: dark.glyphCount, redParas: dark.redParas.length }, light: null, deleteBtn: null, focus: null };
+
+    // Light theme stays inside the seven-colour palette.
+    await pp.click('.nav-actions [data-theme-toggle]');
+    await pp.waitForTimeout(220);
+    await pp.mouse.move(4, 4);
+    await pp.waitForTimeout(160);
+    const light = await pp.evaluate(() => {
+      const cs = (el) => el ? getComputedStyle(el) : null;
+      const color = (el, prop = 'color') => { const c = cs(el); return c ? c[prop] : ''; };
+      const btn = document.querySelector('.hero-actions .btn--primary') || document.querySelector('.btn--primary');
+      const ghost = document.querySelector('.btn--ghost, .btn--secondary');
+      const gl = [...document.querySelectorAll('.pglyph')].filter((g) => { const r = g.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+      const g0 = gl[0]; const svg = g0 ? g0.querySelector('svg') : null; const w = g0 ? g0.querySelector('.pglyph__word') : null;
+      const bodyCs = getComputedStyle(document.body);
+      const hub = document.querySelector('.hero-hub'); const hubCs = hub ? getComputedStyle(hub) : null; const hubSub = hub ? hub.querySelector('.hero-hub__sub, .hero-hub__stat b') : null;
+      const toggle = document.querySelector('.nav-actions .theme-toggle'); const tcs = toggle ? getComputedStyle(toggle) : null;
+      const langA = document.querySelector('.lang-switch a[aria-current="true"]'); const lcs = langA ? getComputedStyle(langA) : null;
+      return { theme: document.documentElement.getAttribute('data-theme'), bodyBg: bodyCs.backgroundColor, bodyColor: bodyCs.color, hubBg: hubCs ? hubCs.backgroundColor : '', hubText: hubSub ? getComputedStyle(hubSub).color : '', toggleBg: tcs ? tcs.backgroundColor : '', toggleColor: tcs ? tcs.color : '', toggleBorder: tcs ? tcs.borderTopColor : '', langBg: lcs ? lcs.backgroundColor : '', langColor: lcs ? lcs.color : '', h1: color(document.querySelector('h1')), lead: color(document.querySelector('.hero .lead, .hero-sub, main .lead, main p')), btnBg: color(btn, 'backgroundColor'), btnColor: color(btn, 'color'), ghostBg: color(ghost, 'backgroundColor'), ghostBorder: color(ghost, 'borderTopColor'), glyphColor: svg ? getComputedStyle(svg).color : '', wordColor: w ? getComputedStyle(w).color : '', glyphCount: gl.length };
+    });
+    const lightInk = parseRgb(light.bodyBg), lightGlyph = parseRgb(light.glyphColor), lightWord = parseRgb(light.wordColor), lightH1 = parseRgb(light.h1);
+    const lightGlyphCR = lightInk && lightGlyph ? Math.round(contrastRgb(lightGlyph, lightInk) * 100) / 100 : 0;
+    const lightWordCR = lightInk && lightWord ? Math.round(contrastRgb(lightWord, lightInk) * 100) / 100 : 0;
+    const lightTextCR = lightInk && lightH1 ? Math.round(contrastRgb(lightH1, lightInk) * 100) / 100 : 0;
+    const hubTxtC = parseRgb(light.hubText), hubBgC = parseRgb(light.hubBg); const hubCR = hubTxtC && hubBgC ? Math.round(contrastRgb(hubTxtC, hubBgC) * 100) / 100 : 0;
+    const lightOk = light.theme === 'light' && light.bodyBg === 'rgb(255, 245, 245)' && light.h1 === 'rgb(10, 5, 6)' && light.hubBg === 'rgb(10, 5, 6)' && hubCR >= 4.5 && light.toggleBg === 'rgb(10, 5, 6)' && light.toggleColor === 'rgb(255, 245, 245)' && light.toggleBorder === 'rgb(255, 45, 63)' && light.langBg === 'rgb(255, 45, 63)' && light.langColor === 'rgb(10, 5, 6)' && light.btnBg === 'rgb(255, 45, 63)' && light.btnColor === 'rgb(10, 5, 6)' && light.ghostBg === 'rgb(10, 5, 6)' && light.ghostBorder === 'rgb(255, 45, 63)' && light.glyphColor === 'rgb(142, 15, 28)' && lightGlyphCR >= 3 && lightWordCR >= 4.5 && lightTextCR >= 4.5;
+    if (!lightOk) { results.failures++; console.log('PALETTE', 'light home', JSON.stringify({ ...light, lightGlyphCR, lightWordCR, lightTextCR })); }
+    results.palette.light = { bodyBg: light.bodyBg, h1: light.h1, hubBg: light.hubBg, hubCR, toggleBg: light.toggleBg, toggleColor: light.toggleColor, langBg: light.langBg, langColor: light.langColor, btnBg: light.btnBg, btnColor: light.btnColor, ghostBg: light.ghostBg, ghostBorder: light.ghostBorder, glyphColor: light.glyphColor, glyphCR: lightGlyphCR, wordCR: lightWordCR, textCR: lightTextCR };
+    await pp.evaluate(() => { try { localStorage.removeItem('pulse-theme'); } catch { /* noop */ } });
+
+    // Delete button: deep red fill.
+    await pp.goto(BASE + '/boards', { waitUntil: 'load' });
+    await pp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await pp.waitForTimeout(160);
+    const del = await pp.evaluate(() => { const b = document.querySelector('.pc-leave-btn, .btn--delete, .btn--danger'); const cs = b ? getComputedStyle(b) : null; return cs ? { bg: cs.backgroundColor, color: cs.color, border: cs.borderTopColor } : null; });
+    if (!del || del.bg !== 'rgb(142, 15, 28)' || del.color !== 'rgb(255, 245, 245)') { results.failures++; console.log('PALETTE', 'delete button', JSON.stringify(del)); }
+    results.palette.deleteBtn = del;
+
+    // Keyboard focus ring stays visible in red on the home page.
+    await pp.goto(BASE + '/', { waitUntil: 'load' });
+    await pp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await pp.waitForTimeout(160);
+    let focusInfo = null;
+    for (let i = 0; i < 90; i++) {
+      await pp.keyboard.press('Tab');
+      focusInfo = await pp.evaluate(() => { const a = document.activeElement; if (!a) return null; const cs = getComputedStyle(a); return { tag: a.tagName, cls: String(a.className && a.className.toString ? a.className : '').slice(0, 50), text: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30), primary: a.matches('.btn--primary'), outlineColor: cs.outlineColor, outlineWidth: cs.outlineWidth, outlineStyle: cs.outlineStyle, shadow: cs.boxShadow }; });
+      if (focusInfo && focusInfo.primary) break;
+    }
+    const focusOk = !!focusInfo && focusInfo.primary === true && focusInfo.outlineColor === 'rgb(255, 45, 63)' && parseFloat(focusInfo.outlineWidth) >= 2 && focusInfo.outlineStyle === 'solid' && /rgb\(10, 5, 6\)/.test(focusInfo.shadow);
+    if (!focusOk) { results.failures++; console.log('FOCUS RING', '4.3 red ring', JSON.stringify(focusInfo)); }
+    results.palette.focus = focusInfo;
+
+    // Old accent colours never show up in computed styles on key pages.
+    const huePages = [['/', 'home'], ['/tutorial', 'tutorial'], ['/compare', 'compare'], ['/features', 'features']];
+    const hueBad = [];
+    for (const [route] of huePages) {
+      await pp.goto(BASE + route, { waitUntil: 'load' });
+      await pp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await pp.waitForTimeout(150);
+      const bad = await pp.evaluate(() => {
+        const out = [];
+        const props = ['color', 'backgroundColor', 'borderTopColor', 'borderBottomColor', 'borderLeftColor', 'borderRightColor'];
+        const satHue = (c) => { const m = String(c || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/); if (!m) return null; if (m[4] !== undefined && parseFloat(m[4]) === 0) return null; const r = +m[1] / 255, g = +m[2] / 255, b = +m[3] / 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; if (d < 0.08 || l < 0.12 || l > 0.9) return null; let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360; const s = d / (1 - Math.abs(2 * l - 1)); if (s < 0.35) return null; if (h > 20 && h < 330) return { h: Math.round(h), s: Math.round(s * 100) / 100, c: m[0] }; return null; };
+        for (const el of document.querySelectorAll('body *')) {
+          const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+          const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          for (const p of props) { const c = cs[p]; const sh = satHue(c); if (sh) { out.push({ tag: el.tagName.toLowerCase(), cls: String(el.className && el.className.toString ? el.className : '').slice(0, 40), prop: p, color: c, hue: sh.h }); break; } }
+          if (out.length >= 8) break;
+        }
+        return out;
+      });
+      if (bad.length) hueBad.push({ route, bad });
+    }
+    if (hueBad.length) { results.failures++; console.log('PALETTE', 'old accent hue', JSON.stringify(hueBad)); }
+
+    // Glyph audit on key pages: headings, tutorial steps, compare labels, empty states, status keys.
+    const glyphPages = [
+      ['/', 'home', () => ({ h2Bad: [...document.querySelectorAll('h2')].filter((h) => !h.classList.contains('sr-only') && !((h.querySelector('.pglyph__word') || {}).textContent || '').trim()).length, tiles: document.querySelectorAll('.day-card .pglyph, .hero-hub__stat .pglyph').length })],
+      ['/tutorial', 'tutorial', () => ({ steps: document.querySelectorAll('.tut-step h2 .pglyph__word').length, h2Bad: [...document.querySelectorAll('.tut-step h2')].filter((h) => !((h.querySelector('.pglyph__word') || {}).textContent || '').trim()).length })],
+      ['/compare', 'compare', () => ({ pane: [...document.querySelectorAll('.cmp-pane__k')].filter((el) => ((el.querySelector('.pglyph__word') || {}).textContent || '').trim()).length, panes: document.querySelectorAll('.cmp-pane__k').length, legend: [...document.querySelectorAll('.cmp-legend .pglyph')].filter((el) => ((el.querySelector('.pglyph__word') || {}).textContent || '').trim()).length, alt: [...document.querySelectorAll('.cmp-alt h4 .pglyph')].filter((el) => ((el.querySelector('.pglyph__word') || {}).textContent || '').trim()).length })],
+      ['/playground', 'playground', () => ({ states: [...document.querySelectorAll('.state-card')].filter((el) => ((el.querySelector('.pglyph__word') || {}).textContent || '').trim()).length, all: document.querySelectorAll('.state-card').length })],
+      ['/commands', 'commands', () => ({ empty: ((document.querySelector('#command-empty .pglyph__word') || {}).textContent || '').trim(), emptyGlyph: !!document.querySelector('#command-empty .pglyph') })],
+      ['/status', 'status', () => ({ kvs: [...document.querySelectorAll('.status-kv')].filter((el) => ((el.querySelector('.pglyph__word') || {}).textContent || '').trim()).length, all: document.querySelectorAll('.status-kv').length })],
+      ['/features', 'features', () => ({ h2Bad: [...document.querySelectorAll('h2')].filter((h) => !h.classList.contains('sr-only') && !((h.querySelector('.pglyph__word') || {}).textContent || '').trim()).length })],
+    ];
+    for (const [route, slug, fn] of glyphPages) {
+      await pp.goto(BASE + route, { waitUntil: 'load' });
+      await pp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await pp.waitForTimeout(150);
+      const g = await pp.evaluate(() => {
+        const visible = (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+        const all = [...document.querySelectorAll('.pglyph')];
+        const vis = all.filter(visible);
+        const noWord = all.filter((el) => !((el.querySelector('.pglyph__word') || {}).textContent || '').trim() || !el.getAttribute('data-glyph')).map((el) => String(el.className || '').slice(0, 40));
+        const wordHidden = vis.filter((el) => { const w = el.querySelector('.pglyph__word'); if (!w) return true; const r = w.getBoundingClientRect(); const cs = getComputedStyle(w); return r.width < 2 || r.height < 2 || cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.5; }).map((el) => el.getAttribute('data-glyph'));
+        const badSvg = all.filter((el) => { const s = el.querySelector('svg'); return !s || s.getAttribute('viewBox') !== '0 0 24 24' || s.getAttribute('stroke-width') !== '2' || s.getAttribute('stroke-linecap') !== 'round' || s.getAttribute('stroke-linejoin') !== 'round'; }).length;
+        return { all: all.length, vis: vis.length, noWord, wordHidden, badSvg, words: [...new Set(all.map((el) => ((el.querySelector('.pglyph__word') || {}).textContent || '').trim()))] };
+      });
+      const extra = await pp.evaluate(fn);
+      const pageOk = g.all > 0 && g.noWord.length === 0 && g.wordHidden.length === 0 && g.badSvg === 0 && !(extra.h2Bad > 0) && !(extra.steps !== undefined && extra.steps !== 8) && !(extra.panes !== undefined && (extra.pane !== extra.panes || extra.legend !== 2 || extra.alt < 2)) && !(extra.all !== undefined && extra.states !== undefined && extra.states !== extra.all) && !(extra.empty !== undefined && (extra.empty !== 'Break' || !extra.emptyGlyph)) && !(extra.kvs !== undefined && extra.kvs !== extra.all);
+      results.glyphs.push({ route, slug, all: g.all, visible: g.vis, words: g.words.slice(0, 12), extra, ok: pageOk });
+      if (!pageOk) { results.failures++; console.log('GLYPH WORD', slug, JSON.stringify({ g, extra })); }
+    }
+    await pctx.close();
+
+    // Phone 390 and 402: home, tutorial, compare.
+    const phctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    const php = await phctx.newPage();
+    for (const width of [390, 402]) {
+      await php.setViewportSize({ width, height: width === 402 ? 874 : 844 });
+      for (const [route, slug] of [['/', 'home'], ['/tutorial', 'tutorial'], ['/compare', 'compare']]) {
+        await php.goto(BASE + route, { waitUntil: 'load' });
+        await php.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+        await php.waitForTimeout(180);
+        const info = await php.evaluate(() => {
+          const all = [...document.querySelectorAll('.pglyph')]; const vis = all.filter((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; });
+          const words = vis.filter((el) => { const w = el.querySelector('.pglyph__word'); if (!w) return false; const r = w.getBoundingClientRect(); return r.width > 1 && r.height > 1 && ((w.textContent || '').trim().length > 1); }).length;
+          return { sw: document.documentElement.scrollWidth, vw: innerWidth, bodyBg: getComputedStyle(document.body).backgroundColor, glyphs: all.length, visGlyphs: vis.length, visWords: words, h1: ((document.querySelector('h1') || {}).textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) };
+        });
+        const file = `${OUT}/v430-phone-${slug}-${width}.png`;
+        await php.screenshot({ path: file });
+        results.screenshots.push(file);
+        const ok = info.sw <= info.vw + 1 && info.bodyBg === 'rgb(10, 5, 6)' && info.glyphs > 0 && info.visGlyphs > 0 && info.visWords === info.visGlyphs && info.h1.length > 2;
+        results.phone430.push({ route, width, file, ...info, ok });
+        if (!ok) { results.failures++; console.log(width === 390 ? 'PHONE 390' : 'PHONE 402', slug, JSON.stringify(info)); }
+      }
+    }
+    await phctx.close();
+
+    // Greyscale: home, tutorial and the card-heavy features page. Check meaning survives.
+    const gsctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    const gsp = await gsctx.newPage();
+    const greyPairs = [['text on ink', parseRgb('rgb(255,245,245)'), parseRgb('rgb(10,5,6)')], ['secondary text on ink', parseRgb('rgb(240,168,174)'), parseRgb('rgb(10,5,6)')], ['red glyph on ink', parseRgb('rgb(255,45,63)'), parseRgb('rgb(10,5,6)')], ['ink on red button', parseRgb('rgb(10,5,6)'), parseRgb('rgb(255,45,63)')], ['deep red glyph on light', parseRgb('rgb(142,15,28)'), parseRgb('rgb(255,245,245)')], ['grey text on light', parseRgb('rgb(90,90,96)'), parseRgb('rgb(255,245,245)')]];
+    const greyCR = greyPairs.map(([n, a, b]) => ({ n, ratio: Math.round(contrastRgb(a, b) * 100) / 100 }));
+    const greyCrOk = greyCR.every((p) => (p.n.includes('glyph') ? p.ratio >= 3 : p.ratio >= 4.5));
+    for (const [route, slug] of [['/', 'home'], ['/tutorial', 'tutorial'], ['/features', 'features']]) {
+      await gsp.goto(BASE + route, { waitUntil: 'load' });
+      await gsp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await gsp.waitForTimeout(240);
+      const colorBuf = await gsp.screenshot({ fullPage: true });
+      const file = `${OUT}/v430-greyscale-${slug}.png`;
+      await sharp(colorBuf).greyscale().png().toFile(file);
+      const meta = await sharp(file).metadata();
+      const stats = await sharp(file).stats();
+      const ch = stats.channels[0];
+      const sample = await sharp(file).resize({ width: 80 }).raw().toBuffer({ resolveWithObject: true });
+      let grey = true; const chn = sample.info.channels;
+      for (let i = 0; i < sample.data.length; i += chn) { if (Math.abs(sample.data[i] - sample.data[i + 1]) > 1 || Math.abs(sample.data[i + 1] - sample.data[i + 2]) > 1) { grey = false; break; } }
+      const range = ch.max - ch.min;
+      const ok = grey && range > 80 && ch.stdev > 18 && meta.width === 1280 && meta.height > 1200;
+      results.greyscale.push({ route, slug, file, width: meta.width, height: meta.height, min: ch.min, max: ch.max, range, stdev: Math.round(ch.stdev * 10) / 10, grey, contrast: greyCR, ok: ok && greyCrOk });
+      results.screenshots.push(file);
+      if (!(ok && greyCrOk)) { results.failures++; console.log('GREYSCALE', slug, JSON.stringify({ file, meta: { width: meta.width, height: meta.height }, range, stdev: ch.stdev, grey, greyCR })); }
+    }
+    await gsctx.close();
+  }
 
   await browser.close();
 } catch (err) {
