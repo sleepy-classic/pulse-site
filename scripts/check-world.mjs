@@ -33,9 +33,9 @@ const WORLD_ROUTES = WORLD.flatMap((k) => ['/' + k, '/de/' + k]);
 const ALL_ROUTES = [...PAGES.filter((p) => !p.noindex).map((p) => p.path), ...DE_PAGES.map((p) => p.path)];
 const WIDTHS = [390, 1280, 320];
 const HEIGHTS = { 390: 844, 1280: 900, 320: 720 };
-const OUT = 'screenshots/v400';
+const OUT = 'screenshots/v410';
 const SCROLL_BUDGET = { avg: 18, p95: 20 };
-const SCROLL_ROUTES = [['/', 390], ['/game', 390], ['/features', 390], ['/charts', 390], ['/pacts', 390], ['/tutorial', 390], ['/de/tutorial', 390], ['/', 1280]];
+const SCROLL_ROUTES = [['/', 390], ['/game', 390], ['/features', 390], ['/charts', 390], ['/pacts', 390], ['/tutorial', 390], ['/de/tutorial', 390], ['/compare', 390], ['/de/compare', 390], ['/status', 390], ['/', 1280]];
 const stripHtml = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
 
 async function waitForServer() {
@@ -298,6 +298,23 @@ try {
       const ok1 = b.shown === 1 && b.id === 'step-1' && b.count === `${word} 1 ${von} 8` && b.on === 1 && b.backDisabled && !b.nextDisabled && b.artExample && b.artFits && b.backBox.h >= 47.5 && b.nextBox.h >= 47.5 && b.sw <= b.iw + 1 && !b.ctrlHidden;
       results.tutorial.push({ width, route, step1: b, ok: ok1 });
       if (!ok1) { results.failures++; console.log('TUT STEP 1', width, route, JSON.stringify(b)); }
+      const tutChrome = await page.evaluate(() => {
+        const root = document.querySelector('[data-tutorial]');
+        const skip = root.querySelector('[data-tut-skip]');
+        const sr = skip ? skip.getBoundingClientRect() : null;
+        const scs = skip ? getComputedStyle(skip) : null;
+        const label = document.getElementById(root.getAttribute('aria-labelledby') || '');
+        const ctrl = root.querySelector('[data-tut-controls]');
+        return {
+          role: root.getAttribute('role') || '', modal: root.getAttribute('aria-modal') || '', name: label ? label.textContent.trim() : '',
+          skipText: skip ? skip.textContent.trim() : '', skipH: sr ? Math.round(sr.height) : 0, skipVisible: !!sr && sr.width > 0 && sr.height > 0 && scs.display !== 'none' && scs.visibility !== 'hidden', skipBeforeControls: !!(skip && ctrl && (skip.compareDocumentPosition(ctrl) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          returnTarget: !!document.querySelector('[data-tut-return]'), closedHidden: !document.querySelector('[data-tut-closed]') || document.querySelector('[data-tut-closed]').hidden,
+        };
+      });
+      const skipTextExp = de ? 'Tutorial überspringen' : 'Skip tutorial';
+      const chromeOk = tutChrome.role === 'dialog' && tutChrome.modal === 'false' && !!tutChrome.name && tutChrome.skipText === skipTextExp && tutChrome.skipH >= 44 && tutChrome.skipVisible && tutChrome.skipBeforeControls && tutChrome.returnTarget && tutChrome.closedHidden;
+      results.tutorial.push({ width, route, chrome: tutChrome, chromeOk });
+      if (!chromeOk) { results.failures++; console.log('TUT DIALOG / SKIP', width, route, JSON.stringify(tutChrome)); }
       for (let n = 2; n <= 8; n++) {
         await page.click('[data-tut-next]');
         await page.waitForTimeout(130);
@@ -309,6 +326,59 @@ try {
           const expLabel = de ? 'Beispieldaten · kein echtes Konto' : 'Example data · not a real account';
           results.tutorial.push({ width, route, step6Cards: cards.length, labelsOk: cards.every((c) => c.includes(expLabel)) });
           if (cards.length !== 5 || cards.some((c) => !c.includes(expLabel))) { results.failures++; console.log('TUT EXAMPLE CARDS', width, route, JSON.stringify(cards)); }
+          const demo = await page.evaluate(() => {
+            const box = document.querySelector('#step-6 [data-tut-demo]');
+            if (!box) return null;
+            const btns = [...box.querySelectorAll('[data-demo-btn]')];
+            const sizes = btns.map((b) => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); });
+            const reset = box.querySelector('[data-demo-reset]');
+            const rr = reset ? reset.getBoundingClientRect() : null;
+            const out = box.querySelector('[data-demo-out]');
+            return { labels: btns.map((b) => b.textContent.trim()), minBtn: Math.round(Math.min(...sizes) * 10) / 10, resetText: reset ? reset.textContent.trim() : '', resetH: rr ? Math.round(rr.height) : 0, intro: out ? out.textContent.trim() : '', example: !!box.querySelector('.example-tag'), role: out ? out.getAttribute('role') : '', live: out ? out.getAttribute('aria-live') : '', hasAudio: !!document.querySelector('audio,video') };
+          });
+          const demoLabelsExp = de ? ['Start', 'Stopp', 'Bewerten', 'Fertig'] : ['Start', 'Stop', 'Rate', 'Done'];
+          const demoResetExp = de ? 'Demo zurücksetzen' : 'Reset demo';
+          const demoLinesExp = de ? ['Mit 4 von 5 bewertet', 'Nichts wurde an den Bot gesendet', 'Gestartet um 19:42', 'Gestoppt. 28 min gezählt'] : ['Rated 4 of 5', 'Nothing was sent to the bot', 'Started at 19:42', 'Stopped. 28 min counted'];
+          const demoOk = !!demo && JSON.stringify(demo.labels) === JSON.stringify(demoLabelsExp) && demo.minBtn >= 44 && demo.resetText === demoResetExp && demo.resetH >= 44 && demo.example && demo.role === 'status' && demo.live === 'polite' && !demo.hasAudio && demo.intro.length > 10;
+          const botReqs = [];
+          const onReq = (r) => { if (/discord\.com\/api|discordapp\.com\/api|roblox\.com\/api/.test(r.url())) botReqs.push(r.url()); };
+          page.on('request', onReq);
+          for (const [btn, idx] of [['rate', 0], ['done', 1], ['start', 2], ['stop', 3]]) {
+            await page.click(`#step-6 [data-demo-btn="${btn}"]`);
+            await page.waitForTimeout(50);
+          }
+          const demoAfter = await page.evaluate(() => {
+            const box = document.querySelector('#step-6 [data-tut-demo]');
+            return { out: box.querySelector('[data-demo-out]').textContent.trim(), pressed: [...box.querySelectorAll('[data-demo-btn]')].map((b) => b.getAttribute('aria-pressed')) };
+          });
+          const orderOk = demoLinesExp.every((t) => demoAfter.out.includes(t)) && demoAfter.pressed.every((p) => p === 'true');
+          await page.focus('#step-6 [data-demo-btn="start"]');
+          await page.keyboard.press('Enter');
+          await page.keyboard.press('Tab');
+          await page.click('#step-6 [data-demo-reset]');
+          await page.waitForTimeout(60);
+          const demoReset = await page.evaluate(() => {
+            const box = document.querySelector('#step-6 [data-tut-demo]');
+            return { out: box.querySelector('[data-demo-out]').textContent.trim(), pressed: [...box.querySelectorAll('[data-demo-btn]')].map((b) => b.getAttribute('aria-pressed')) };
+          });
+          page.off('request', onReq);
+          const demoResetOk = !!demo && demoReset.out === demo.intro && demoReset.pressed.every((p) => p === 'false');
+          results.tutorial.push({ width, route, demo, demoAfter, demoReset, botReqs });
+          if (!demoOk || !orderOk || !demoResetOk || botReqs.length) { results.failures++; console.log('TUT DEMO', width, route, JSON.stringify({ demo, demoAfter, demoReset, ok: { demoOk, orderOk, demoResetOk, botReqs } })); }
+        }
+        if (n === 8) {
+          const fin = await page.evaluate(() => {
+            const box = document.querySelector('#step-8 [data-tut-finish]');
+            if (!box) return null;
+            const a = box.querySelector('a[href]'); const b = box.querySelector('button[data-copy]');
+            const ar = a ? a.getBoundingClientRect() : null; const br = b ? b.getBoundingClientRect() : null;
+            const allFin = document.querySelectorAll('[data-tut-finish]').length;
+            return { href: a ? a.getAttribute('href') : '', copy: b ? b.getAttribute('data-copy') : '', label: b ? b.textContent.trim() : '', aH: ar ? Math.round(ar.height) : 0, bH: br ? Math.round(br.height) : 0, allFin, artExample: !!box.closest('.tut-step__art').querySelector('.example-tag') };
+          });
+          const finLabelExp = de ? 'Einladungslink kopieren' : 'Copy invite link';
+          const finOk = !!fin && fin.href === CONFIG.inviteUrl && fin.copy === CONFIG.inviteUrl && fin.label === finLabelExp && fin.aH >= 44 && fin.bH >= 44 && fin.allFin === 1 && fin.artExample;
+          results.tutorial.push({ width, route, finish: fin, finOk });
+          if (!finOk) { results.failures++; console.log('TUT FINISH ACTION', width, route, JSON.stringify(fin)); }
         }
       }
       await page.click('[data-tut-back]');
@@ -337,6 +407,28 @@ try {
         const afterTap = await readTut();
         if (afterTap.id !== beforeTap) { results.failures++; console.log('TUT TAP CHANGED', width, route, afterTap.id); }
       }
+      // Escape closes the dialog and focus returns to the page heading; Skip does the same.
+      await page.goto(BASE + route + (de ? '#step-4' : '#step-2'), { waitUntil: 'load' });
+      await page.waitForTimeout(220);
+      await page.focus('[data-tut-next]');
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(120);
+      const esc = await page.evaluate(() => {
+        const root = document.querySelector('[data-tutorial]'); const closed = document.querySelector('[data-tut-closed]'); const ret = document.querySelector('[data-tut-return]');
+        return { rootHidden: root.hidden, closedShown: !!closed && !closed.hidden, closedText: closed ? closed.textContent.trim() : '', focusReturned: !!ret && document.activeElement === ret, tag: document.activeElement ? document.activeElement.tagName : '' };
+      });
+      const escOk = esc.rootHidden && esc.closedShown && esc.closedText.length > 10 && esc.focusReturned;
+      if (!escOk) { results.failures++; console.log('TUT ESCAPE', width, route, JSON.stringify(esc)); }
+      await page.goto(BASE + route, { waitUntil: 'load' });
+      await page.waitForTimeout(220);
+      await page.click('[data-tut-skip]');
+      await page.waitForTimeout(120);
+      const sk = await page.evaluate(() => {
+        const root = document.querySelector('[data-tutorial]'); const closed = document.querySelector('[data-tut-closed]'); const ret = document.querySelector('[data-tut-return]');
+        return { rootHidden: root.hidden, closedShown: !!closed && !closed.hidden, focusReturned: !!ret && document.activeElement === ret, closedText: closed ? closed.textContent.trim() : '' };
+      });
+      results.tutorial.push({ width, route, escape: esc, skip: sk });
+      if (!(sk.rootHidden && sk.closedShown && sk.focusReturned && sk.closedText.length > 10)) { results.failures++; console.log('TUT SKIP CLOSE', width, route, JSON.stringify(sk)); }
       await page.goto(BASE + route, { waitUntil: 'load' });
       await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
       await page.waitForTimeout(200);
@@ -361,6 +453,305 @@ try {
     await np.screenshot({ path: `${OUT}/tutorial-nojs-390.png` });
     results.screenshots.push(`${OUT}/tutorial-nojs-390.png`);
     await nctx.close();
+  }
+
+  // ---------- Site 4.1.0 design pass: accents, next page card, glass area, changed page shots 390 + 320 ----------
+  results.design = { pages: [], accentIds: [], hero: null, theme: null, compare: null, day: null, scroll: null, status: null, themeMobile: null, nav: null, reducedMotion: null, reducedTransparency: null, notFound: null };
+  const accentSeen = new Set();
+  const CHANGED_PAGES = [
+    ['/', 'home'], ['/tutorial', 'tutorial'], ['/compare', 'compare'], ['/game', 'game'], ['/status', 'status'], ['/404.html', '404'],
+    ['/de/', 'de-home'], ['/de/tutorial', 'de-tutorial'], ['/de/compare', 'de-compare'], ['/de/game', 'de-game'], ['/de/status', 'de-status'],
+    ['/playground', 'playground'], ['/de/playground', 'de-playground'],
+  ];
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: HEIGHTS[width] });
+    for (const [route, slug] of CHANGED_PAGES) {
+      await page.goto(BASE + route, { waitUntil: 'load' });
+      await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await page.waitForTimeout(220);
+      const dm = await page.evaluate(() => {
+        const vw = innerWidth, vh = innerHeight, q = (vw * vh) / 4;
+        const accent = document.body.getAttribute('data-accent') || '';
+        const chip = document.querySelector('[data-page-accent]');
+        const chipGlyph = chip ? (chip.querySelector('.page-accent__glyph') || {}).textContent || '' : '';
+        const chipWord = chip ? (chip.querySelector('.page-accent__word') || {}).textContent || '' : '';
+        const np = document.querySelector('[data-next-page]');
+        const npCard = np ? np.querySelector('.next-page__card') : null;
+        const npLinks = np ? np.querySelectorAll('a').length : 0;
+        const npLine = np ? ((np.querySelector('.next-page__ink p') || {}).textContent || '').trim() : '';
+        const npArrow = np ? ((np.querySelector('.next-page__arrow') || {}).textContent || '').trim() : '';
+        const npRect = npCard ? npCard.getBoundingClientRect() : null;
+        const glasses = [...document.querySelectorAll('.glass')].filter((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 1 && r.height > 1 && cs.display !== 'none' && cs.visibility !== 'hidden' && (el.checkVisibility ? el.checkVisibility() : true); }).map((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { cls: String(el.className || '').slice(0, 60), w: Math.round(r.width), h: Math.round(r.height), area: Math.round(r.width * r.height), blur: (cs.backdropFilter || cs.webkitBackdropFilter || 'none'), big: r.width * r.height > q }; });
+        const big = glasses.filter((g) => g.blur && g.blur !== 'none' && g.big && !/next-step|next-page/.test(g.cls));
+        return {
+          accent, chipGlyph: chipGlyph.trim(), chipWord: chipWord.trim(), npLinks, npLineLen: npLine.length, npArrow, npFits: !!npRect && npRect.right <= vw + 1 && npRect.left >= -1, npH: npRect ? Math.round(npRect.height) : 0,
+          sw: document.documentElement.scrollWidth, vw,
+          big,
+          nfGlass: !!document.querySelector('.notfound__card.glass'), nfLinks: [...document.querySelectorAll('.nf-map a')].map((a) => a.getAttribute('href')), nfTexts: [...document.querySelectorAll('.nf-map a')].map((a) => a.textContent.replace(/\s+/g, ' ').trim()),
+          cmpAlt: document.querySelectorAll('.cmp-alt li').length, cmpAltTitle: ((document.querySelector('.cmp-alt h3') || {}).textContent || '').trim(),
+        };
+      });
+      accentSeen.add(dm.accent);
+      const de = route.startsWith('/de/');
+      const ok = ['aqua', 'violet', 'slate', 'amber'].includes(dm.accent) && dm.chipGlyph.length > 0 && dm.chipWord.includes('·') && dm.chipWord.length > 5 && dm.npLinks === 1 && dm.npLineLen > 8 && dm.npArrow === '→' && dm.npFits && dm.npH >= 56 && dm.sw <= dm.vw + 1 && dm.big.length === 0;
+      const extra = [];
+      if (slug === '404') { if (!(dm.nfGlass && JSON.stringify(dm.nfLinks) === JSON.stringify(['/', '/tutorial', '/features', '/status']) && dm.nfTexts.every((t) => t.length > 5))) extra.push('404 map'); }
+      if (slug === '404' || slug === 'de-home') { /* de-compare checked below */ }
+      if (slug === 'compare' || slug === 'de-compare') { if (!(dm.cmpAlt === 10 && dm.cmpAltTitle.length > 6)) extra.push('compare alt'); }
+      results.design.pages.push({ width, route, accent: dm.accent, big: dm.big, ok: ok && !extra.length });
+      if (!ok || extra.length) { results.failures++; console.log('DESIGN PAGE', width, route, JSON.stringify({ accent: dm.accent, chipGlyph: dm.chipGlyph, chipWord: dm.chipWord, npLinks: dm.npLinks, npLineLen: dm.npLineLen, npArrow: dm.npArrow, npFits: dm.npFits, npH: dm.npH, big: dm.big, extra })); }
+      const file = `${OUT}/v410-${slug}-${width}.png`;
+      await page.screenshot({ path: file });
+      results.screenshots.push(file);
+    }
+  }
+  results.design.accentIds = [...accentSeen].sort();
+  if (!(results.design.accentIds.length === 4 && ['aqua', 'violet', 'slate', 'amber'].every((a) => accentSeen.has(a)))) { results.failures++; console.log('DESIGN ACCENTS', JSON.stringify(results.design.accentIds)); }
+
+  // Desktop 1280: live glass hero stage, theme switch, compare slider + text alternative.
+  {
+    const dctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    const dp = await dctx.newPage();
+    await dp.goto(BASE + '/', { waitUntil: 'load' });
+    await dp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await dp.waitForTimeout(280);
+    const sb = await dp.locator('[data-hero-stage]').boundingBox();
+    if (sb) { await dp.mouse.move(sb.x + sb.width * 0.74, sb.y + sb.height * 0.28); await dp.waitForTimeout(220); }
+    const hero = await dp.evaluate(() => {
+      const stage = document.querySelector('[data-hero-stage]'); const hub = document.querySelector('[data-hero-hub]'); const line = document.querySelector('.hero-pulse__line'); const path = document.querySelector('.hero-pulse path');
+      const stageBox = stage ? stage.getBoundingClientRect() : null; const hubBox = hub ? hub.getBoundingClientRect() : null;
+      const hcs = hub ? getComputedStyle(hub) : null; const lcs = line ? getComputedStyle(line) : null; const scs = stage ? getComputedStyle(stage) : null;
+      return {
+        stage: !!stage, glass: !!stage && stage.classList.contains('glass'), hub: !!hub, pulse: !!line && !!path, pathStroke: path ? getComputedStyle(path).stroke : '',
+        hx: hub ? hub.style.getPropertyValue('--hx') : '', hy: hub ? hub.style.getPropertyValue('--hy') : '', hubTransform: hcs ? hcs.transform : '',
+        stageBlur: scs ? (scs.backdropFilter || scs.webkitBackdropFilter || '') : '', stageRadius: scs ? scs.borderTopLeftRadius : '',
+        stageFits: !!stageBox && stageBox.width <= 580 && stageBox.height > 100 && (stageBox.width * stageBox.height) > 20000,
+        hubFits: !!hubBox && !!stageBox && hubBox.top >= stageBox.top - 1 && hubBox.bottom <= stageBox.bottom + 1 && hubBox.left >= stageBox.left - 1 && hubBox.right <= stageBox.right + 1,
+        lineAnim: lcs ? lcs.animationName : '', lineIter: lcs ? lcs.animationIterationCount : '', lineDur: lcs ? lcs.animationDuration : '',
+        dayCards: document.querySelectorAll('[data-day-card]').length, dayTags: document.querySelectorAll('[data-day-card] .example-tag').length, dayNums: [...document.querySelectorAll('[data-day-num]')].map((n) => n.textContent.trim()),
+        heroTag: !!stage && !!stage.querySelector('.example-tag'), stats: stage ? stage.querySelectorAll('.hero-hub__stat').length : 0,
+        greyGlow: stage ? stage.classList.contains('lg-glow') : false,
+      };
+    });
+    results.design.hero = hero;
+    const heroOk = hero.stage && hero.glass && hero.hub && hero.pulse && hero.pathStroke === 'rgb(124, 227, 255)' && /-?\d+(\.\d+)?deg/.test(hero.hx) && /-?\d+(\.\d+)?deg/.test(hero.hy) && hero.hubTransform !== 'none' && hero.hubTransform !== '' && /blur\(8px\)/.test(hero.stageBlur) && hero.stageFits && hero.hubFits && hero.lineAnim === 'pulseDraw' && hero.lineIter === '1' && hero.dayCards === 3 && hero.dayTags === 3 && JSON.stringify(hero.dayNums) === JSON.stringify(['1 h 40 min', '5 h 00 min', '1 h 48 min']) && hero.heroTag && hero.stats === 3 && hero.greyGlow;
+    if (!heroOk) { results.failures++; console.log('HERO STAGE', JSON.stringify(hero)); }
+    await dp.mouse.move(4, 4);
+    await dp.waitForTimeout(480);
+    const heroFlat = await dp.evaluate(() => { const hub = document.querySelector('[data-hero-hub]'); return { hx: hub.style.getPropertyValue('--hx'), t: getComputedStyle(hub).transform }; });
+    if (heroFlat.hx || (heroFlat.t !== 'none' && heroFlat.t !== 'matrix(1, 0, 0, 1, 0, 0)')) { results.failures++; console.log('HERO TILT RESET', JSON.stringify(heroFlat)); }
+    await dp.screenshot({ path: `${OUT}/hero-1280.png` });
+    results.screenshots.push(`${OUT}/hero-1280.png`);
+    // Theme switch: defaults dark, remembers light, label is verb + thing, glass stays glass.
+    const th0 = await dp.evaluate(() => { const b = document.querySelector('.nav-actions [data-theme-toggle]'); const r = b ? b.getBoundingClientRect() : null; const lab = b ? b.querySelector('[data-theme-label]') : null; return { theme: document.documentElement.getAttribute('data-theme'), stored: (() => { try { return localStorage.getItem('pulse-theme'); } catch (e) { return null; } })(), label: lab ? lab.textContent.trim() : '', visible: !!r && r.width > 0 && r.height >= 44, bg: getComputedStyle(document.body).backgroundColor }; });
+    await dp.click('.nav-actions [data-theme-toggle]');
+    await dp.waitForTimeout(220);
+    const th1 = await dp.evaluate(() => { const b = document.querySelector('.nav-actions [data-theme-toggle]'); const card = document.querySelector('.overview-card.glass'); const lab = b ? b.querySelector('[data-theme-label]') : null; return { theme: document.documentElement.getAttribute('data-theme'), stored: (() => { try { return localStorage.getItem('pulse-theme'); } catch (e) { return null; } })(), label: lab ? lab.textContent.trim() : '', pressed: b ? b.getAttribute('aria-pressed') : '', bg: getComputedStyle(document.body).backgroundColor, cardBackdrop: card ? (getComputedStyle(card).backdropFilter || getComputedStyle(card).webkitBackdropFilter || '') : '', cardBg: card ? getComputedStyle(card).backgroundColor : '' }; });
+    await dp.screenshot({ path: `${OUT}/home-light-1280.png` });
+    results.screenshots.push(`${OUT}/home-light-1280.png`);
+    await dp.reload({ waitUntil: 'load' });
+    await dp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await dp.waitForTimeout(180);
+    const th2 = await dp.evaluate(() => { const b = document.querySelector('.nav-actions [data-theme-toggle]'); const lab = b ? b.querySelector('[data-theme-label]') : null; return { theme: document.documentElement.getAttribute('data-theme'), label: lab ? lab.textContent.trim() : '', stored: (() => { try { return localStorage.getItem('pulse-theme'); } catch (e) { return null; } })() }; });
+    await dp.click('.nav-actions [data-theme-toggle]');
+    await dp.waitForTimeout(160);
+    const th3 = await dp.evaluate(() => { const b = document.querySelector('.nav-actions [data-theme-toggle]'); const lab = b ? b.querySelector('[data-theme-label]') : null; return { theme: document.documentElement.getAttribute('data-theme'), label: lab ? lab.textContent.trim() : '', stored: (() => { try { return localStorage.getItem('pulse-theme'); } catch (e) { return null; } })() }; });
+    results.design.theme = { dark: th0, light: th1, reload: th2, back: th3 };
+    const themeOk = th0.theme === null && th0.label === 'Switch to light' && th0.visible && th1.theme === 'light' && th1.stored === 'light' && th1.label === 'Switch to dark' && th1.pressed === 'true' && th1.bg !== th0.bg && /blur\(/.test(th1.cardBackdrop) && th2.theme === 'light' && th2.label.includes('Switch to dark') && th2.stored === 'light' && th3.theme === null && th3.stored === 'dark' && th3.label === 'Switch to light';
+    if (!themeOk) { results.failures++; console.log('THEME SWITCH', JSON.stringify(results.design.theme)); }
+    // Compare slider at 1280: drag, arrow keys, text alternative.
+    await dp.goto(BASE + '/compare', { waitUntil: 'load' });
+    await dp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await dp.waitForTimeout(260);
+    await dp.locator('[data-cmp-slider]').scrollIntoViewIfNeeded();
+    await dp.waitForTimeout(120);
+    const cmpInit = await dp.evaluate(() => {
+      const shell = document.querySelector('[data-cmp-slider]'); const range = document.querySelector('[data-cmp-range]'); const alt = document.querySelector('[data-cmp-alt]');
+      const sr = shell ? shell.getBoundingClientRect() : null; const ar = alt ? alt.getBoundingClientRect() : null;
+      return { present: !!shell && !!range, type: range ? range.type : '', value: range ? range.value : '', split: shell ? shell.style.getPropertyValue('--split') : '', aria: range ? range.getAttribute('aria-label') : '', valuetext: range ? range.getAttribute('aria-valuetext') : '', altLis: alt ? alt.querySelectorAll('li').length : 0, altCols: alt ? alt.querySelectorAll('.cmp-alt__cols > div').length : 0, altFits: !!ar && ar.left >= -1 && ar.right <= innerWidth + 1, shellFits: !!sr && sr.left >= -1 && sr.right <= innerWidth + 1, plainText: ((document.querySelector('.cmp-pane--plain') || {}).textContent || '').trim(), cardText: ((document.querySelector('.cmp-pane--card') || {}).textContent || '').trim(), transition: shell ? getComputedStyle(shell).transitionProperty : '' };
+    });
+    await dp.focus('[data-cmp-range]');
+    for (let i = 0; i < 3; i++) await dp.keyboard.press('ArrowRight');
+    await dp.waitForTimeout(100);
+    const cmpKeys = await dp.evaluate(() => { const shell = document.querySelector('[data-cmp-slider]'); const range = document.querySelector('[data-cmp-range]'); return { value: range.value, split: shell.style.getPropertyValue('--split'), valuetext: range.getAttribute('aria-valuetext') }; });
+    const rb = await dp.locator('[data-cmp-range]').boundingBox();
+    let cmpDrag = null;
+    if (rb) {
+      await dp.mouse.move(rb.x + rb.width * 0.53, rb.y + rb.height / 2);
+      await dp.mouse.down();
+      await dp.mouse.move(rb.x + rb.width * 0.74, rb.y + rb.height / 2, { steps: 10 });
+      await dp.mouse.up();
+      await dp.waitForTimeout(120);
+      cmpDrag = await dp.evaluate(() => { const shell = document.querySelector('[data-cmp-slider]'); const range = document.querySelector('[data-cmp-range]'); return { value: Number(range.value), split: shell.style.getPropertyValue('--split') }; });
+    }
+    await dp.screenshot({ path: `${OUT}/compare-1280.png` });
+    results.screenshots.push(`${OUT}/compare-1280.png`);
+    const cmpOk = cmpInit.present && cmpInit.type === 'range' && cmpInit.value === '50' && cmpInit.split === '50%' && cmpInit.aria.length > 12 && /50 percent/.test(cmpInit.valuetext) && cmpInit.altLis === 10 && cmpInit.altCols === 2 && cmpInit.altFits && cmpInit.shellFits && /Never asked/.test(cmpInit.plainText) && /1 h 40 min/.test(cmpInit.cardText) && cmpKeys.value === '53' && cmpKeys.split === '53%' && /53 percent/.test(cmpKeys.valuetext) && !!cmpDrag && cmpDrag.value > 60 && cmpDrag.split === cmpDrag.value + '%';
+    results.design.compare = { init: cmpInit, keys: cmpKeys, drag: cmpDrag };
+    if (!cmpOk) { results.failures++; console.log('COMPARE SLIDER', JSON.stringify(results.design.compare)); }
+    // 1280 tutorial back-to-top is hidden on desktop.
+    await dp.goto(BASE + '/tutorial', { waitUntil: 'load' });
+    await dp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await dp.waitForTimeout(200);
+    await dp.evaluate(() => window.scrollTo(0, 900));
+    await dp.waitForTimeout(160);
+    const btDesk = await dp.evaluate(() => { const b = document.querySelector('[data-back-top]'); const cs = b ? getComputedStyle(b) : null; const bar = document.querySelector('[data-read-progress] span'); return { display: cs ? cs.display : '', visible: !!b && b.getBoundingClientRect().width > 0 && !b.hidden, progress: bar ? bar.style.transform : '' }; });
+    if (!(btDesk.display === 'none' && !btDesk.visible && /scaleX/.test(btDesk.progress))) { results.failures++; console.log('DESKTOP BACK TOP', JSON.stringify(btDesk)); }
+    results.design.nav = btDesk;
+    await dctx.close();
+  }
+
+  // Mobile 390: day strip fill, headings settle, theme in the sheet, progress + back-to-top, status beat, 404 map.
+  await page.setViewportSize({ width: 390, height: 844 });
+  {
+    await page.goto(BASE + '/', { waitUntil: 'load' });
+    await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await page.waitForTimeout(220);
+    const top = await page.evaluate(() => { const bt = document.querySelector('[data-back-top]'); return { hidden: bt ? bt.hidden : null, display: bt ? getComputedStyle(bt).display : '', progressBar: !!document.querySelector('[data-read-progress]') }; });
+    if (!(top.hidden === true && top.progressBar === false)) { results.failures++; console.log('PHONE TOP PILL', JSON.stringify(top)); }
+    await page.locator('#your-day').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(950);
+    const day1 = await page.evaluate(() => { const cards = [...document.querySelectorAll('[data-day-card]')]; return { n: cards.length, filled: cards.filter((c) => c.classList.contains('is-filled')).length, nums: cards.map((c) => ((c.querySelector('[data-day-num]') || {}).textContent || '').trim()), tags: cards.map((c) => c.querySelectorAll('.example-tag').length), bars: cards.map((c) => { const i = c.querySelector('.day-card__bar i'); return i ? getComputedStyle(i).transform : ''; }), inkSolid: cards.map((c) => { const k = c.querySelector('.day-card__ink'); const cs = k ? getComputedStyle(k) : null; return cs ? (cs.backdropFilter || 'none') : 'missing'; }) }; });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(200);
+    await page.locator('#your-day').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const day2 = await page.evaluate(() => ({ filled: [...document.querySelectorAll('[data-day-card]')].filter((c) => c.classList.contains('is-filled')).length, nums: [...document.querySelectorAll('[data-day-num]')].map((n) => n.textContent.trim()) }));
+    const dayOk = day1.n === 3 && day1.filled === 3 && JSON.stringify(day1.nums) === JSON.stringify(['1 h 40 min', '5 h 00 min', '1 h 48 min']) && day1.tags.every((n) => n >= 1) && day1.bars.every((t) => /matrix\(1, 0, 0, 1|matrix\(0?\.9|scaleX\(1\)/.test(t) || t === 'none') && day1.inkSolid.every((b) => b === 'none') && day2.filled === 3 && JSON.stringify(day2.nums) === JSON.stringify(day1.nums);
+    results.design.day = { day1, day2 };
+    if (!dayOk) { results.failures++; console.log('DAY STRIP', JSON.stringify(results.design.day)); }
+    await page.evaluate(() => { const h = document.getElementById('overview-title'); if (h) h.scrollIntoView({ block: 'center' }); });
+    await page.waitForTimeout(700);
+    const settle1 = await page.evaluate(() => { const h = document.getElementById('overview-title'); const r = h ? h.getBoundingClientRect() : null; return { present: !!h, settled: !!h && h.classList.contains('is-settled'), opacity: h ? getComputedStyle(h).opacity : '', inView: !!r && r.top < innerHeight && r.bottom > 0 }; });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(180);
+    await page.evaluate(() => { const h = document.getElementById('overview-title'); if (h) h.scrollIntoView({ block: 'center' }); });
+    await page.waitForTimeout(320);
+    const settle2 = await page.evaluate(() => { const h = document.getElementById('overview-title'); return { settled: !!h && h.classList.contains('is-settled'), opacity: h ? getComputedStyle(h).opacity : '' }; });
+    if (!(settle1.present && settle1.settled && settle1.opacity === '1' && settle2.settled && settle2.opacity === '1')) { results.failures++; console.log('HEADING SETTLE', JSON.stringify({ settle1, settle2 })); }
+    await page.evaluate(() => window.scrollTo(0, 1100));
+    await page.waitForTimeout(180);
+    const pill = await page.evaluate(() => { const b = document.querySelector('[data-back-top]'); const r = b ? b.getBoundingClientRect() : null; const cs = b ? getComputedStyle(b) : null; return { hidden: b ? b.hidden : null, visible: !!r && !b.hidden && r.width > 0 && r.height >= 44 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1, text: b ? b.textContent.replace(/\s+/g, ' ').trim() : '', glass: !!b && b.classList.contains('glass'), pos: cs ? cs.position : '' }; });
+    if (!(pill.hidden === false && pill.visible && pill.text.includes('Back to top') && pill.glass && pill.pos === 'fixed')) { results.failures++; console.log('BACK TOP PILL', JSON.stringify(pill)); }
+    await page.screenshot({ path: `${OUT}/home-backtop-390.png` });
+    results.screenshots.push(`${OUT}/home-backtop-390.png`);
+    // Theme switch in the mobile sheet, remember across reload, back to dark.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(160);
+    await page.click('.menu-toggle');
+    await page.waitForTimeout(240);
+    const mt0 = await page.evaluate(() => { const b = document.querySelector('.mobile-nav [data-theme-toggle]'); const r = b ? b.getBoundingClientRect() : null; const lab = b ? b.querySelector('[data-theme-label]') : null; return { label: lab ? lab.textContent.trim() : '', visible: !!r && r.width > 0 && r.height >= 47.5 && r.bottom <= innerHeight + 1, fits: r ? r.left >= -1 && r.right <= innerWidth + 1 : false }; });
+    await page.click('.mobile-nav [data-theme-toggle]');
+    await page.waitForTimeout(200);
+    const mt1 = await page.evaluate(() => ({ theme: document.documentElement.getAttribute('data-theme'), stored: (() => { try { return localStorage.getItem('pulse-theme'); } catch (e) { return null; } })() }));
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(150);
+    await page.screenshot({ path: `${OUT}/home-light-390.png` });
+    results.screenshots.push(`${OUT}/home-light-390.png`);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(220);
+    const mt2 = await page.evaluate(() => { const b = document.querySelector('.mobile-nav [data-theme-toggle]'); const lab = b ? b.querySelector('[data-theme-label]') : null; return { theme: document.documentElement.getAttribute('data-theme'), stored: (() => { try { return localStorage.getItem('pulse-theme'); } catch (e) { return null; } })(), menuLabel: lab ? lab.textContent.trim() : '' }; });
+    await page.click('.menu-toggle');
+    await page.waitForTimeout(200);
+    await page.click('.mobile-nav [data-theme-toggle]');
+    await page.waitForTimeout(160);
+    const mt3 = await page.evaluate(() => ({ theme: document.documentElement.getAttribute('data-theme'), stored: (() => { try { return localStorage.getItem('pulse-theme'); } catch (e) { return null; } })() }));
+    results.design.themeMobile = { mt0, mt1, mt2, mt3 };
+    if (!(mt0.label === 'Switch to light' && mt0.visible && mt0.fits && mt1.theme === 'light' && mt1.stored === 'light' && mt2.theme === 'light' && mt2.menuLabel === 'Switch to dark' && mt2.stored === 'light' && mt3.theme === null && mt3.stored === 'dark')) { results.failures++; console.log('THEME MOBILE', JSON.stringify(results.design.themeMobile)); }
+    await page.keyboard.press('Escape');
+    // Long page progress bar + back-to-top + solid tutorial shell.
+    await page.goto(BASE + '/tutorial', { waitUntil: 'load' });
+    await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await page.waitForTimeout(240);
+    const pr0 = await page.evaluate(() => { const bar = document.querySelector('[data-read-progress] span'); const shell = document.querySelector('.tut-shell'); const cs = shell ? getComputedStyle(shell) : null; const card = document.querySelector('#step-1 .tut-art-card.glass'); const ccs = card ? getComputedStyle(card) : null; return { progress: !!bar, tf: bar ? bar.style.transform : '', shellGlass: shell ? shell.classList.contains('glass') : true, shellBlur: cs ? (cs.backdropFilter || 'none') : 'missing', artBlur: ccs ? (ccs.backdropFilter || 'none') : 'missing' }; });
+    await page.evaluate(() => window.scrollTo(0, 1300));
+    await page.waitForTimeout(200);
+    const pr1 = await page.evaluate(() => { const bar = document.querySelector('[data-read-progress] span'); const bt = document.querySelector('[data-back-top]'); return { tf: bar ? bar.style.transform : '', btHidden: bt ? bt.hidden : null, btVisible: !!bt && !bt.hidden && bt.getBoundingClientRect().width > 0 }; });
+    results.design.scroll = { pr0, pr1 };
+    const scOk = pr0.progress && /scaleX\(0/.test(pr0.tf) && !pr0.shellGlass && pr0.shellBlur === 'none' && /blur\(/.test(pr0.artBlur) && /scaleX\(0\.\d+/.test(pr1.tf) && !/scaleX\(0\.0000\)/.test(pr1.tf) && pr1.btHidden === false && pr1.btVisible;
+    if (!scOk) { results.failures++; console.log('READ PROGRESS', JSON.stringify(results.design.scroll)); }
+    // Status dot beats at the real poll interval from status.json, with the word live beside it.
+    await page.goto(BASE + '/status', { waitUntil: 'load' });
+    await page.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await page.waitForTimeout(500);
+    const stEn = await page.evaluate(async () => {
+      const data = await (await fetch('/status.json', { cache: 'no-store' })).json();
+      const root = document.querySelector('[data-status-root]'); const dot = document.querySelector('.status-dot--beat'); const beat = document.querySelector('[data-status-beat]'); const live = document.querySelector('.status-live');
+      const pseudo = dot ? getComputedStyle(dot, '::after') : null;
+      return { poll: data.pollIntervalSeconds, interval: root ? getComputedStyle(root).getPropertyValue('--beat-interval').trim() : '', beatText: beat ? beat.textContent.trim() : '', pollAttr: beat ? beat.getAttribute('data-poll-seconds') : '', liveText: live ? live.textContent.trim() : '', animName: pseudo ? pseudo.animationName : '', animDur: pseudo ? pseudo.animationDuration : '', dotLabel: (document.querySelector('[data-status="statusLabel"]') || {}).textContent || '' };
+    });
+    await page.goto(BASE + '/de/status', { waitUntil: 'load' });
+    await page.waitForTimeout(500);
+    const stDe = await page.evaluate(async () => {
+      const data = await (await fetch('/status.json', { cache: 'no-store' })).json();
+      const root = document.querySelector('[data-status-root]'); const beat = document.querySelector('[data-status-beat]'); const live = document.querySelector('.status-live');
+      return { poll: data.pollIntervalSeconds, interval: root ? getComputedStyle(root).getPropertyValue('--beat-interval').trim() : '', beatText: beat ? beat.textContent.trim() : '', liveText: live ? live.textContent.trim() : '' };
+    });
+    results.design.status = { en: stEn, de: stDe };
+    const statusOk = stEn.poll === 10 && stEn.interval === stEn.poll + 's' && stEn.beatText === 'every ' + stEn.poll + ' s' && stEn.pollAttr === String(stEn.poll) && stEn.liveText === 'live' && stEn.animName === 'statusBeat' && stEn.animDur === stEn.poll + 's' && /live/i.test(stEn.dotLabel) && stDe.poll === 10 && stDe.interval === '10s' && stDe.beatText === 'alle 10 s' && stDe.liveText === 'live';
+    if (!statusOk) { results.failures++; console.log('STATUS BEAT', JSON.stringify(results.design.status)); }
+    // Real 404 response + glass map of the four main pages.
+    const nfRes = await fetch(BASE + '/this-card-is-not-in-the-deck', { redirect: 'manual' });
+    const nfHtml = await nfRes.text();
+    const nfOk = nfRes.status === 404 && /notfound__card glass/.test(nfHtml) && /data-nf-map/.test(nfHtml) && (nfHtml.match(/class="nf-map__tile"/g) || []).length === 4;
+    if (!nfOk) { results.failures++; console.log('404 RESPONSE', nfRes.status, nfHtml.length); }
+  }
+
+  // Reduced motion: still hero (no tilt, pulse line shown still), still day bar, still status dot.
+  {
+    const rctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    const rp = await rctx.newPage();
+    await rp.goto(BASE + '/', { waitUntil: 'load' });
+    await rp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await rp.waitForTimeout(220);
+    const sb = await rp.locator('[data-hero-stage]').boundingBox();
+    if (sb) { await rp.mouse.move(sb.x + sb.width * 0.7, sb.y + sb.height * 0.3); await rp.waitForTimeout(160); }
+    const rmHome = await rp.evaluate(() => {
+      const hub = document.querySelector('[data-hero-hub]'); const line = document.querySelector('.hero-pulse__line'); const lcs = line ? getComputedStyle(line) : null; const bar = document.querySelector('.day-card__bar i'); const bcs = bar ? getComputedStyle(bar) : null;
+      return { hx: hub ? hub.style.getPropertyValue('--hx') : '', hubTransform: hub ? getComputedStyle(hub).transform : '', lineAnim: lcs ? lcs.animationName : '', lineOpacity: lcs ? lcs.opacity : '', lineTransform: lcs ? lcs.transform : '', barTransform: bcs ? bcs.transform : '', barTransition: bcs ? bcs.transitionDuration : '', settledAll: [...document.querySelectorAll('[data-settle]')].every((h) => h.classList.contains('is-settled')) };
+    });
+    await rp.screenshot({ path: `${OUT}/reduced-motion-home-1280.png` });
+    results.screenshots.push(`${OUT}/reduced-motion-home-1280.png`);
+    await rp.setViewportSize({ width: 390, height: 844 });
+    await rp.goto(BASE + '/status', { waitUntil: 'load' });
+    await rp.waitForTimeout(500);
+    const rmStatus = await rp.evaluate(() => { const dot = document.querySelector('.status-dot--beat'); const pseudo = dot ? getComputedStyle(dot, '::after') : null; const beat = document.querySelector('[data-status-beat]'); return { anim: pseudo ? pseudo.animationName : '', display: pseudo ? pseudo.display : '', live: (document.querySelector('.status-live') || {}).textContent || '', beat: beat ? beat.textContent.trim() : '' }; });
+    await rp.screenshot({ path: `${OUT}/reduced-motion-status-390.png` });
+    results.screenshots.push(`${OUT}/reduced-motion-status-390.png`);
+    await rp.goto(BASE + '/', { waitUntil: 'load' });
+    await rp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await rp.waitForTimeout(220);
+    await rp.screenshot({ path: `${OUT}/reduced-motion-home-390.png` });
+    results.screenshots.push(`${OUT}/reduced-motion-home-390.png`);
+    results.design.reducedMotion = { home: rmHome, status: rmStatus };
+    const rmOk = rmHome.hx === '' && (rmHome.hubTransform === 'none' || rmHome.hubTransform === 'matrix(1, 0, 0, 1, 0, 0)') && rmHome.lineAnim === 'none' && rmHome.lineOpacity === '1' && (rmHome.lineTransform === 'none' || rmHome.lineTransform === 'matrix(1, 0, 0, 1, 0, 0)') && /matrix\(1, 0, 0, 1/.test(rmHome.barTransform) && rmHome.barTransition === '0s' && rmHome.settledAll && rmStatus.anim === 'none' && rmStatus.live === 'live' && rmStatus.beat === 'every 10 s';
+    if (!rmOk) { results.failures++; console.log('REDUCED MOTION', JSON.stringify(results.design.reducedMotion)); }
+    await rctx.close();
+  }
+
+  // Reduced transparency + more contrast: glass switches to solid.
+  {
+    const tctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    const tp = await tctx.newPage();
+    let cdp = null;
+    try { cdp = await tctx.newCDPSession(tp); } catch { /* noop */ }
+    if (cdp) { try { await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }, { name: 'prefers-contrast', value: 'more' }] }); } catch { /* noop */ } }
+    await tp.goto(BASE + '/', { waitUntil: 'load' });
+    await tp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+    await tp.waitForTimeout(260);
+    let rt = await tp.evaluate(() => {
+      const pick = (sel) => { const el = document.querySelector(sel); if (!el) return 'missing'; const cs = getComputedStyle(el); return cs.backdropFilter || cs.webkitBackdropFilter || 'none'; };
+      const stage = document.querySelector('[data-hero-stage]');
+      return { reducedTransparency: matchMedia('(prefers-reduced-transparency: reduce)').matches, moreContrast: matchMedia('(prefers-contrast: more)').matches, stageBlur: pick('[data-hero-stage]'), cardBlur: pick('.overview-card'), headerBlur: pick('.site-header'), stageBg: stage ? getComputedStyle(stage).backgroundColor : '', headerBg: getComputedStyle(document.querySelector('.site-header')).backgroundColor };
+    });
+    if (!rt.moreContrast) { try { await tp.emulateMedia({ contrast: 'more' }); } catch { /* noop */ } await tp.reload({ waitUntil: 'load' }); await tp.waitForTimeout(200); rt = await tp.evaluate(() => { const pick = (sel) => { const el = document.querySelector(sel); if (!el) return 'missing'; const cs = getComputedStyle(el); return cs.backdropFilter || cs.webkitBackdropFilter || 'none'; }; const stage = document.querySelector('[data-hero-stage]'); return { reducedTransparency: matchMedia('(prefers-reduced-transparency: reduce)').matches, moreContrast: matchMedia('(prefers-contrast: more)').matches, stageBlur: pick('[data-hero-stage]'), cardBlur: pick('.overview-card'), headerBlur: pick('.site-header'), stageBg: stage ? getComputedStyle(stage).backgroundImage + ' / ' + getComputedStyle(stage).backgroundColor : '', headerBg: getComputedStyle(document.querySelector('.site-header')).backgroundColor }; }); }
+    await tp.screenshot({ path: `${OUT}/reduced-transparency-home-390.png` });
+    results.screenshots.push(`${OUT}/reduced-transparency-home-390.png`);
+    results.design.reducedTransparency = rt;
+    const solid = (v) => v === 'none';
+    const rtOk = !(rt.reducedTransparency || rt.moreContrast) || ((rt.stageBlur === 'none' || solid(rt.stageBlur)) && (rt.cardBlur === 'none' || solid(rt.cardBlur)) && (rt.headerBlur === 'none' || solid(rt.headerBlur)));
+    if (!rtOk) { results.failures++; console.log('REDUCED TRANSPARENCY', JSON.stringify(rt)); }
+    await tctx.close();
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -509,8 +900,8 @@ try {
               present: true, frames,
               labels: [...sec.querySelectorAll('.game-pic__label')].map((x) => x.textContent.trim()),
               line: ((sec.querySelector('[data-pictures-line]') || {}).textContent || '').trim(),
-              note: /Pictures come from Roblox\.|Bilder kommen von Roblox\./.test(txt),
-              example: /drawn example, not a copied screenshot|gezeichnetes Beispiel, kein kopierter Screenshot/.test(txt) && sec.querySelectorAll('.example-tag').length >= 1,
+              note: /loads no Roblox-hosted picture, thumbnail or icon|kein von Roblox gehostetes Bild, Thumbnail oder Icon/.test(txt),
+              example: /drawn by us and marked example data|von uns gezeichnet und als Beispieldaten markiert/.test(txt) && sec.querySelectorAll('.example-tag').length >= 1,
               fits: !!br && br.left >= -1 && br.right <= vw + 1,
               over: sec.scrollWidth > sec.clientWidth + 1,
               imgs: sec.querySelectorAll('img').length,
@@ -549,7 +940,7 @@ try {
       });
       const row = { route, width, ...g };
       results.game.push(row);
-      const iconOk = g.icon && g.icon.alt === 'Game icon: Crossroads.' && g.icon.count === 1 && g.icon.src === '/assets/img/game-crossroads.webp' && g.icon.naturalSquare && g.icon.square && g.icon.fits && g.icon.notStretched && (width === 1280 ? (g.icon.w === 512 && g.icon.h === 512) : (g.icon.w > 300 && g.icon.w <= width));
+      const iconOk = g.icon && g.icon.alt === 'Sample game tile: Crossroads, drawn by us as example data.' && g.icon.count === 1 && g.icon.src === '/assets/img/game-crossroads.webp' && g.icon.naturalSquare && g.icon.square && g.icon.fits && g.icon.notStretched && (width === 1280 ? (g.icon.w === 512 && g.icon.h === 512) : (g.icon.w > 300 && g.icon.w <= width));
       if (g.vw !== width) { results.failures++; console.log('GAME VIEWPORT', width, route, g.vw); }
       if (g.scrollWidth > g.vw + 1) { results.failures++; console.log('GAME OVERFLOW', width, route, g.scrollWidth, g.vw); }
       if (!iconOk) { results.failures++; console.log('GAME ICON', width, route, JSON.stringify(g.icon)); }
@@ -562,8 +953,8 @@ try {
       if (!searchOk) { results.failures++; console.log('GAME SEARCH BLOCK', width, route, JSON.stringify(so)); }
       if (g.chartsHref !== (de ? '/de/charts' : '/charts')) { results.failures++; console.log('GAME CHARTS LINK', width, route, g.chartsHref); }
       const pExp = de
-        ? { labels: ['Crossroads, Bild 1 von 7', 'Crossroads, Bild 2 von 7', 'Crossroads, Bild 3 von 7'], line: '3 von 7 Bildern werden gezeigt', label: 'Beispielbild' }
-        : { labels: ['Crossroads, picture 1 of 7', 'Crossroads, picture 2 of 7', 'Crossroads, picture 3 of 7'], line: 'Showing 3 of 7 pictures', label: 'Example picture' };
+        ? { labels: ['Beispielkachel 1 von 7: Crossroads, gezeichnete Beispieldaten', 'Beispielkachel 2 von 7: Crossroads, gezeichnete Beispieldaten', 'Beispielkachel 3 von 7: Crossroads, gezeichnete Beispieldaten'], line: '3 von 7 Beispielkacheln werden gezeigt', label: 'Beispielkachel' }
+        : { labels: ['Sample tile 1 of 7: Crossroads, drawn example data', 'Sample tile 2 of 7: Crossroads, drawn example data', 'Sample tile 3 of 7: Crossroads, drawn example data'], line: 'Showing 3 of 7 sample tiles', label: 'Sample tile' };
       const sExp = de
         ? { rows: ['Server 3 · 12 von 20 Spielern · 42 fps · 58 ms Ping', 'Server 1 · 9 von 20 Spielern · 51 fps · 44 ms Ping', 'Server 5 · 3 von 20 Spielern · 60 fps · 31 ms Ping'], head: 'Vollste zuerst · Stand 14:22 · 3 Server', ping: 'Ping ist die Verzögerung zum Server. Niedriger ist besser.', singleHead: 'Vollste zuerst · Stand 14:22 · 1 Server', singleNote: 'Ein Server: keine Seitenblätterung.', emptyMsg: 'Gerade keine öffentlichen Server.' }
         : { rows: ['Server 3 · 12 of 20 players · 42 fps · 58 ms ping', 'Server 1 · 9 of 20 players · 51 fps · 44 ms ping', 'Server 5 · 3 of 20 players · 60 fps · 31 ms ping'], head: 'Fullest first · as of 14:22 · 3 servers', ping: 'Ping is the delay to the server. Lower is better.', singleHead: 'Fullest first · as of 14:22 · 1 server', singleNote: 'One server: no pager.', emptyMsg: 'No public servers right now.' };
@@ -727,8 +1118,8 @@ try {
     }
   }
 
-  // Main pages in both languages at 390 px for the v3.7.0 visual review.
-  const MAIN_SHOTS = [['/', 'home'], ['/tutorial', 'tutorial'], ['/de/tutorial', 'de-tutorial'], ['/features', 'features'], ['/setup', 'setup'], ['/commands', 'commands'], ['/game', 'game'], ['/charts', 'charts'], ['/pacts', 'pacts'], ['/compare', 'compare'], ['/status', 'status'], ['/hub', 'hub'], ['/profile', 'profile'], ['/glass', 'glass'], ['/de/', 'de-home'], ['/de/features', 'de-features'], ['/de/setup', 'de-setup'], ['/de/commands', 'de-commands'], ['/de/game', 'de-game'], ['/de/charts', 'de-charts'], ['/de/pacts', 'de-pacts'], ['/de/compare', 'de-compare'], ['/de/status', 'de-status'], ['/de/hub', 'de-hub'], ['/de/profile', 'de-profile'], ['/de/glass', 'de-glass']];
+  // Main pages in both languages at 390 px for the visual review.
+  const MAIN_SHOTS = [['/', 'home'], ['/tutorial', 'tutorial'], ['/de/tutorial', 'de-tutorial'], ['/features', 'features'], ['/setup', 'setup'], ['/commands', 'commands'], ['/game', 'game'], ['/charts', 'charts'], ['/pacts', 'pacts'], ['/compare', 'compare'], ['/status', 'status'], ['/hub', 'hub'], ['/profile', 'profile'], ['/glass', 'glass'], ['/404.html', '404'], ['/de/', 'de-home'], ['/de/features', 'de-features'], ['/de/setup', 'de-setup'], ['/de/commands', 'de-commands'], ['/de/game', 'de-game'], ['/de/charts', 'de-charts'], ['/de/pacts', 'de-pacts'], ['/de/compare', 'de-compare'], ['/de/status', 'de-status'], ['/de/hub', 'de-hub'], ['/de/profile', 'de-profile'], ['/de/glass', 'de-glass']];
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [route, slug] of MAIN_SHOTS) {
     await page.goto(BASE + route, { waitUntil: 'load' });

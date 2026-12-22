@@ -13,7 +13,7 @@
   "botTests": 839,
   "botSlotsUsed": 44,
   "botSlotsMax": 45,
-  "siteVersion": "4.0.0",
+  "siteVersion": "4.1.0",
   "indexNowKey": "pulse7a3f9c2e5b1d",
   "imprint": {
     "toBeAdded": true,
@@ -25,5 +25,5 @@
     "email": "mamoses788@gmail.com",
     "responsibility": ""
   },
-  "version": "4.0.0"
+  "version": "4.1.0"
 }

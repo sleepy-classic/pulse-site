@@ -9,8 +9,8 @@
    ========================================================================== */
 
 :root{
-  --lgx-blur:blur(30px) saturate(190%) brightness(1.09);
-  --lgx-blur-soft:blur(18px) saturate(170%) brightness(1.06);
+  --lgx-blur:blur(12px) saturate(190%) brightness(1.09);
+  --lgx-blur-soft:blur(12px) saturate(170%) brightness(1.06);
   --lgx-tint:rgba(24,15,12,.38);
   --lgx-tint-soft:rgba(22,14,12,.30);
   --lgx-edge-bright:rgba(255,248,240,.62);
@@ -27,15 +27,15 @@
     radial-gradient(220px 150px at var(--spec-x,24%) var(--spec-y,0%),rgba(255,248,240,.20) 0%,rgba(255,248,240,.06) 30%,rgba(255,248,240,0) 64%),
     linear-gradient(180deg,rgba(255,248,240,.13) 0%,rgba(255,248,240,.03) 22%,rgba(255,248,240,0) 52%),
     var(--lgx-tint-soft);
-  --lg-blur:blur(30px) saturate(190%) brightness(1.09);
+  --lg-blur:blur(12px) saturate(190%) brightness(1.09);
   --lg-tint:rgba(24,15,12,.38);
   --r-panel:20px;
 }
 @media (max-width:720px){
   :root{
-    --lgx-blur:blur(20px) saturate(175%) brightness(1.07);
-    --lgx-blur-soft:blur(14px) saturate(160%) brightness(1.04);
-    --lg-blur:blur(20px) saturate(175%) brightness(1.07);
+    --lgx-blur:blur(12px) saturate(175%) brightness(1.07);
+    --lgx-blur-soft:blur(12px) saturate(160%) brightness(1.04);
+    --lg-blur:blur(12px) saturate(175%) brightness(1.07);
   }
 }
 

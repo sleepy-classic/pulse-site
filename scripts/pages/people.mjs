@@ -160,7 +160,7 @@ function bannerMarkup(lang) {
 
 function thumbZone(lang, cls = '') {
   const de = lang === 'de';
-  return `<div class="pc-thumb-zone${cls ? ' ' + cls : ''}">${inviteButton(de ? 'PULSE zu deinem Server hinzufügen' : 'Add PULSE to your server', 'btn btn--primary lg lg-glow pc-invite-btn')}</div>`;
+  return `<div class="pc-thumb-zone${cls ? ' ' + cls : ''}">${inviteButton(de ? 'PULSE hinzufügen' : 'Add PULSE', 'btn btn--primary lg lg-glow pc-invite-btn')}</div>`;
 }
 
 /* ---------------------------------------------------------------- */

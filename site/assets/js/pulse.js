@@ -169,6 +169,7 @@
   /* Pointer glow on glass controls: desktop pointer only, at most 12% alpha. */
   if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     on(document, 'pointermove', function (e) {
+      if (reduced() || saveData) return;
       if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
       var target = e.target && e.target.closest ? e.target.closest('.lg-glow') : null;
       if (!target) return;
@@ -476,7 +477,8 @@
   }
 
   /* Tutorial stepper: one step at a time, progress line, Back/Next buttons, arrow keys, deep links #step-N.
-     Without JavaScript all eight steps stay readable and the buttons stay hidden. */
+     Dialog without a modal lock: Skip is always visible, Escape closes the tour, focus moves into each
+     step and returns to the page at the end. Without JavaScript all eight steps stay readable. */
   $all('[data-tutorial]').forEach(function (root) {
     var steps = $all('[data-tut-step]', root);
     if (!steps.length) return;
@@ -484,9 +486,12 @@
     var controls = $('[data-tut-controls]', root);
     var count = $('[data-tut-count]', root);
     var segs = $all('[data-tut-seg]', root);
+    var skip = $('[data-tut-skip]', root);
+    var closedMsg = document.querySelector('[data-tut-closed]');
     var total = steps.length;
     var de = document.body && document.body.getAttribute('data-lang') === 'de';
     var cur = 0;
+    var opener = document.activeElement;
     function fromHash() {
       var m = (location.hash || '').match(/^#step-(\d+)$/);
       if (!m) return null;
@@ -523,22 +528,257 @@
         try { el.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { el.scrollIntoView(false); }
       }
     }
+    function closeTour() {
+      if (root.hidden) return;
+      root.hidden = true;
+      if (closedMsg) closedMsg.hidden = false;
+      var target = document.querySelector('[data-tut-return]') || document.querySelector('h1') || opener;
+      if (target && target.focus) { try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }
+    }
     var h0 = fromHash();
     if (h0 !== null) cur = h0;
-    paint(false);
+    paint(true);
     root.classList.add('is-stepper');
     if (controls) controls.hidden = false;
+    if (skip) on(skip, 'click', function (e) {
+      e.preventDefault();
+      if (closedMsg) { root.hidden = true; closedMsg.hidden = false; var t = document.querySelector('[data-tut-return]') || document.querySelector('h1'); if (t && t.focus) { try { t.focus({ preventScroll: true }); } catch (err) { t.focus(); } } }
+      else closeTour();
+    });
     on(back, 'click', function () { if (cur > 0) go(cur - 1, true); });
     on(next, 'click', function () { if (cur < total - 1) go(cur + 1, true); });
     on(root, 'keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
       if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeTour(); return; }
       if (e.key === 'ArrowRight') { e.preventDefault(); if (cur < total - 1) go(cur + 1, true); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); if (cur > 0) go(cur - 1, true); }
     });
+    on(document, 'keydown', function (e) {
+      if (e.key !== 'Escape' || root.hidden) return;
+      var a = document.activeElement;
+      if (a && root.contains(a)) { e.preventDefault(); closeTour(); }
+    });
     on(window, 'hashchange', function () {
       var h = fromHash();
-      if (h !== null && h !== cur) { cur = h; paint(false); }
+      if (h !== null && h !== cur) { cur = h; paint(true); }
     });
   });
+})();
+
+/* ==========================================================================
+   Site 4.1.0 design pass: theme switch, hero stage tilt, day strip fill,
+   tutorial demo, compare slider, heading settle, progress bar and back-to-top.
+   No network calls except the status.json reader in demos.js. Transform and
+   opacity only; reduced motion and save-data stay still.
+   ========================================================================== */
+(function () {
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function on(el, ev, fn, opts) { if (el) el.addEventListener(ev, fn, opts); }
+  var root = document.documentElement;
+  var reduceQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var isReduced = function () { return !!(reduceQ && reduceQ.matches); };
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var de = (document.body && document.body.getAttribute('data-lang') === 'de') || root.lang === 'de';
+
+  /* 1. Dark / light switch. Defaults to dark, remembers the choice in localStorage. */
+  var THEME_KEY = 'pulse-theme';
+  function currentTheme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function paintTheme() {
+    var light = currentTheme() === 'light';
+    $all('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', light ? 'true' : 'false');
+      btn.setAttribute('aria-label', light ? (de ? 'Zum dunklen Design wechseln' : 'Switch to dark theme') : (de ? 'Zum hellen Design wechseln' : 'Switch to light theme'));
+      var lab = $('[data-theme-label]', btn);
+      if (lab) lab.textContent = light ? (de ? 'Dunkel einschalten' : 'Switch to dark') : (de ? 'Hell einschalten' : 'Switch to light');
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', light ? '#f4e9df' : '#080605');
+  }
+  $all('[data-theme-toggle]').forEach(function (btn) {
+    on(btn, 'click', function () {
+      var next = currentTheme() === 'light' ? 'dark' : 'light';
+      if (next === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      paintTheme();
+    });
+  });
+  paintTheme();
+
+  /* 2. Live glass hero stage: sample HUB tilts to the pointer on desktop; on phones only
+     when device-tilt permission is already granted (never asks). */
+  $all('[data-hero-stage]').forEach(function (stage) {
+    var hub = $('[data-hero-hub]', stage);
+    if (!hub || isReduced() || saveData) return;
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (fine) {
+      var raf = 0, px = 0, py = 0;
+      function applyTilt() {
+        raf = 0;
+        var r = stage.getBoundingClientRect();
+        var nx = Math.max(-1, Math.min(1, ((px - r.left) / Math.max(1, r.width) - 0.5) * 2));
+        var ny = Math.max(-1, Math.min(1, ((py - r.top) / Math.max(1, r.height) - 0.5) * 2));
+        hub.style.setProperty('--hx', (-ny * 7).toFixed(2) + 'deg');
+        hub.style.setProperty('--hy', (nx * 9).toFixed(2) + 'deg');
+      }
+      on(stage, 'pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        px = e.clientX; py = e.clientY; hub.classList.add('is-tilting');
+        if (!raf) raf = window.requestAnimationFrame(applyTilt);
+      }, { passive: true });
+      function resetTilt() {
+        if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+        hub.classList.remove('is-tilting');
+        hub.style.removeProperty('--hx'); hub.style.removeProperty('--hy');
+      }
+      on(stage, 'pointerleave', resetTilt);
+      on(stage, 'pointercancel', resetTilt);
+    } else if (window.DeviceOrientationEvent) {
+      var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      var startOrient = function () {
+        on(window, 'deviceorientation', function (e) {
+          if (typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
+          var gy = Math.max(-1, Math.min(1, e.gamma / 30));
+          var bx = Math.max(-1, Math.min(1, (e.beta - 45) / 35));
+          hub.style.setProperty('--hy', (gy * 8).toFixed(2) + 'deg');
+          hub.style.setProperty('--hx', (-bx * 6).toFixed(2) + 'deg');
+        }, { passive: true });
+      };
+      if (coarse && navigator.permissions && navigator.permissions.query) {
+        try {
+          navigator.permissions.query({ name: 'accelerometer' }).then(function (p) {
+            if (p && p.state === 'granted') startOrient();
+          }).catch(function () { /* no permission state: stay still, never ask */ });
+        } catch (e) { /* stay still, never ask */ }
+      }
+    }
+  });
+
+  /* 3. How PULSE sees your day: three example cards fill once when they scroll into view. */
+  function fmtMin(m) { var n = Math.max(0, Math.round(m)); return Math.floor(n / 60) + ' h ' + ('0' + (n % 60)).slice(-2) + ' min'; }
+  $all('[data-day-card]').forEach(function (card) {
+    var num = $('[data-day-num]', card);
+    if (!num) return;
+    var to = parseInt(num.getAttribute('data-to') || '0', 10);
+    if (!(to > 0)) return;
+    var done = false;
+    function fill() {
+      if (done) return;
+      done = true;
+      card.classList.add('is-filled');
+      if (isReduced() || saveData) { num.textContent = fmtMin(to); return; }
+      var start = 0, dur = 700, t0 = 0;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        num.textContent = fmtMin(start + (to - start) * eased);
+        if (p < 1) window.requestAnimationFrame(step); else num.textContent = fmtMin(to);
+      }
+      window.requestAnimationFrame(step);
+    }
+    if ('IntersectionObserver' in window && !isReduced() && !saveData) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { fill(); io.unobserve(card); } });
+      }, { threshold: 0.35 });
+      io.observe(card);
+    } else { fill(); }
+  });
+
+  /* 4. Tutorial step 6 demo: Start, Stop, Rate, Done in any order, one Reset demo, never calls the bot. */
+  $all('[data-tut-demo]').forEach(function (demo) {
+    var out = $('[data-demo-out]', demo);
+    var reset = $('[data-demo-reset]', demo);
+    var btns = $all('[data-demo-btn]', demo);
+    if (!out || !btns.length) return;
+    var intro = out.textContent;
+    var lines = de ? {
+      start: 'Gestartet um 19:42. Zählt.',
+      stop: 'Gestoppt. 28 min gezählt.',
+      rate: 'Mit 4 von 5 bewertet. Auf dieser Beispielkarte gespeichert.',
+      done: 'Fertig. Karte geschlossen. Nichts wurde an den Bot gesendet.'
+    } : {
+      start: 'Started at 19:42. Counting.',
+      stop: 'Stopped. 28 min counted.',
+      rate: 'Rated 4 of 5. Saved on this example card.',
+      done: 'Done. Card closed. Nothing was sent to the bot.'
+    };
+    var order = [];
+    function render() {
+      out.textContent = order.length ? order.map(function (k) { return lines[k]; }).join('\n') : intro;
+      demo.setAttribute('data-demo-state', order.join(','));
+    }
+    btns.forEach(function (b) {
+      on(b, 'click', function () {
+        var k = b.getAttribute('data-demo-btn');
+        if (!k || !lines[k]) return;
+        if (order.indexOf(k) < 0) order.push(k);
+        b.setAttribute('aria-pressed', 'true');
+        render();
+      });
+    });
+    if (reset) on(reset, 'click', function () {
+      order = [];
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      render();
+    });
+    render();
+  });
+
+  /* 5. Compare slider: drag or arrow keys move the divider; text alternative stays below. */
+  $all('[data-cmp-slider]').forEach(function (shell) {
+    var range = $('[data-cmp-range]', shell);
+    if (!range) return;
+    function sync() {
+      var v = Math.max(0, Math.min(100, parseInt(range.value, 10) || 0));
+      shell.style.setProperty('--split', v + '%');
+      range.setAttribute('aria-valuetext', de ? ('Regler bei ' + v + ' Prozent') : ('Divider at ' + v + ' percent'));
+    }
+    on(range, 'input', sync);
+    on(range, 'change', sync);
+    sync();
+  });
+
+  /* 6. Section headings settle once when they enter view; never re-run on scroll back. */
+  var settleEls = $all('main h2[id]').filter(function (h) { return !/^step-/.test(h.id) && !h.closest('.tut-step'); });
+  if (settleEls.length) {
+    settleEls.forEach(function (h) { h.setAttribute('data-settle', ''); });
+    if (isReduced() || saveData || !('IntersectionObserver' in window)) {
+      settleEls.forEach(function (h) { h.classList.add('is-settled'); });
+    } else {
+      root.classList.add('settle-armed');
+      var settleIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('is-settled');
+          settleIO.unobserve(en.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+      settleEls.forEach(function (h) { settleIO.observe(h); });
+    }
+  }
+
+  /* 7. Thin progress bar on long pages and back-to-top pill on phones. */
+  var progressBar = $('[data-read-progress] span');
+  var backTop = $('[data-back-top]');
+  var scrollRaf = 0;
+  function paintScroll() {
+    scrollRaf = 0;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (progressBar) {
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var p = Math.max(0, Math.min(1, y / max));
+      progressBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+    if (backTop) {
+      var phone = window.matchMedia ? window.matchMedia('(max-width: 719px)').matches : true;
+      backTop.hidden = !(phone && y > 600);
+    }
+  }
+  if (progressBar || backTop) {
+    on(window, 'scroll', function () { if (!scrollRaf) scrollRaf = window.requestAnimationFrame(paintScroll); }, { passive: true });
+    on(window, 'resize', function () { if (!scrollRaf) scrollRaf = window.requestAnimationFrame(paintScroll); }, { passive: true });
+    paintScroll();
+  }
 })();

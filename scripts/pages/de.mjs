@@ -36,7 +36,7 @@ function deHome() {
       <p class="hero-sub">PULSE macht aus den öffentlichen Spielsitzungen eines Roblox-Spielers eine private Discord-Karte.</p>
       <div class="hero-cta-row">
         <div class="btn-row hero-actions">
-          ${inviteButton('PULSE zu Discord hinzufügen', 'btn btn--primary btn--lg')}
+          ${inviteButton('Zu Discord hinzufügen', 'btn btn--primary btn--lg')}
           <a class="btn btn--primary btn--lg" href="/de/hub">PULSE HUB öffnen <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <p class="hero-proof trust-note trust-note--hero"><span class="hero-proof__line">Kostenlos · ${BOT_FACTS.commands} Live-Befehle · ${BOT_FACTS.tests} Tests</span><span class="sr-only">Kostenlos · Freiwillig · Nur Lesen · Nur deine eigenen Zahlen.</span></p>
@@ -209,7 +209,7 @@ ${germanBlock('de')}
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">›</span><span class="tag">Jetzt live</span></div>
         <h3>KI fragen</h3>
         <p>Frag in klarer Sprache nach deinen eigenen verfolgten Fakten. Wenn jede KI ausfällt, kommt trotzdem eine einfache Datenantwort.</p>
-        <a class="feature-tile__link" href="/discover#ask">Sechs Beispielantworten lesen <span class="arr" aria-hidden="true">→</span></a>
+        <a class="feature-tile__link" href="/discover#ask">Sechs Antworten lesen <span class="arr" aria-hidden="true">→</span></a>
       </article>
       <article class="feature-tile holo lg-tilt lg-glow">
         <div class="feature-tile__top"><span class="glyph glyph--clay" aria-hidden="true">↑↑</span><span class="tag">Jetzt live</span></div>
@@ -351,7 +351,7 @@ ${germanBlock('de')}
       <div class="section-head__more"><p class="lead">Vom Einladen bis zur ersten gezählten Sitzung. Die Rechte bleiben klein, und kein privilegiertes Intent ist nötig.</p><a class="link-arrow" href="/de/setup">Zur Einrichtung <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="steps reveal-group">
-      <article class="step"><span class="step__geom step__geom--circle" aria-hidden="true"></span><span class="step__num">01</span><h3>PULSE zu deinem Server hinzufügen</h3><p>Die Einladung fragt nur nach Kanäle sehen, Nachrichten senden und Embeds senden (Rechte 19456). Kein Administrator, kein Server verwalten, kein Kick. Kein Message-Content-Intent.</p>${linkArrow('/de/setup#invite', 'Einzelheiten zur Einladung')}</article>
+      <article class="step"><span class="step__geom step__geom--circle" aria-hidden="true"></span><span class="step__num">01</span><h3>PULSE zu deinem Server hinzufügen</h3><p>Die Einladung fragt nur nach Kanäle sehen, Nachrichten senden und Embeds senden (Rechte 19456). Kein Administrator, kein Server verwalten, kein Kick. Kein Message-Content-Intent.</p>${linkArrow('/de/setup#invite', 'Einladung ansehen')}</article>
       <article class="step"><span class="step__geom step__geom--square" aria-hidden="true"></span><span class="step__num">02</span><h3>Öffne /help und /today</h3><p>Öffentliche Roblox-Karten gehen ohne Cookie. Jedes Mitglied kann sein eigenes Konto-Cookie in einem privaten Ablauf für die Spielzeit hinterlegen; es ist im Ruhezustand verschlüsselt und wird nie ausgedruckt.</p>${deChips(['/help', '/today'])}</article>
       <article class="step"><span class="step__geom step__geom--tri" aria-hidden="true"></span><span class="step__num">03</span><h3>Beende eine Sitzung mit 2+ Minuten</h3><p>Dann starte /week, /timeline oder /pulse. Eine offene Sitzung bleibt „Noch nicht gezählt“, bis sie endet. Lücken werden nie mit Schätzungen gefüllt.</p>${linkArrow('/playground#timeline', 'Beispiel-Zeitachse ansehen')}</article>
     </div>
@@ -444,7 +444,7 @@ const DE_SHOTS = [
     text: 'Die /pulse-Hauptkarte basiert auf der Pulse-Core-Engine. Sie zeigt deinen Pulse Score von 100, das Bandwort, heute bisher, deine aktuelle Serie und den Zielfortschritt, wenn ein Ziel gesetzt ist. Alles sitzt in einem gemeinsamen Glass-Container mit blauem Akzent, gezeichnetem Glyph-Kopf und schlichtem „Nur Lesen.“-Fuß.',
     points: [`${BOT_FACTS.slotsUsed} Slash-Befehle sind in Bot ${BOT_FACTS.version} live.`, 'Pulse-Score-Gewichte: Zeit 50, Beständigkeit 30, Vielfalt 20.', 'Private Karte. „Nur Spielgewohnheiten. Kein Gesundheitsrat.“'],
     images: [['/assets/img/card-pulse.webp', 'Beispielhafte Pulse-Glass-2-Karte /pulse mit Score 77, 1h 40m heute und 12 Tagen Serie. Beispieldaten.']],
-    links: [['/de/score', 'Zum Score-Rechner'], ['/#card-demo', 'Karten auf der Startseite wechseln']],
+    links: [['/de/score', 'Zum Score-Rechner'], ['/#card-demo', 'Karten wechseln']],
   },
   {
     id: 'timeline-heatmap', glyph: '≡', tag: 'Zeitachse + Heatmap · jetzt live',
@@ -460,7 +460,7 @@ const DE_SHOTS = [
     text: '/radar ist live in 2.1.0 mit vier Ansichten: trendend, kommend, bewertet und Stichwort. Es vergleicht öffentliche Roblox-Daten mit deiner gespielten Liste, und jeder Vorschlag trägt eine Begründung und eine Methodenzeile, damit ein Vorschlag kein Rätsel bleibt.',
     points: ['Radar liest öffentliche Roblox-Daten; kein Cookie nötig.', 'Jeder Vorschlag nennt die Übereinstimmung in einer Methodenzeile.', 'Bis zu 5 Spiele pro Seite mit 10 Minuten Cache.'],
     images: [['/assets/img/card-radar.webp', 'Beispielkarte /radar, live in 2.1.0, mit drei Beispielvorschlägen, Begründungen und Methodenzeile. Beispieldaten.']],
-    links: [['/discover#radar', 'Methode ansehen'], ['/de/commands', '/radar im Befehls-Explorer']],
+    links: [['/discover#radar', 'Methode ansehen'], ['/de/commands', 'Radar-Befehl öffnen']],
   },
   {
     id: 'ask-profile', glyph: '›', tag: 'KI fragen + Profil · live in 2.1.0',
@@ -468,7 +468,7 @@ const DE_SHOTS = [
     text: '/ask ist ein privater KI-Chat, der nur aus deinen verfolgten Fakten antwortet. Er versucht NVIDIA, dann Gemini, dann einen kostenlosen öffentlichen Endpunkt und fällt auf eine einfache Datenantwort zurück. /profile ist jetzt dein PULSE-Profil: eine Heldenkarte mit Banner, Bio, Lieblingsspiel, Levelbalken, Abzeichen und Meilensteinen, ein Bearbeiten-Formular und ein 720-px-Teilenbild. /collection sortiert deine gespielten Spiele in selbst gemachte Kategorien.',
     points: ['KI-Anfragen enthalten nie das Cookie, Tokens, Dateipfade oder andere Mitglieder.', 'Gleiche Fragen werden 10 Minuten zwischengespeichert.', 'Teilen ist standardmäßig privat; drei Schalter liegen in /settings, und die Teilen-Bilder enthalten kein Cookie und keine E-Mail.'],
     images: [['/assets/img/card-ask.webp', 'Beispielkarte /ask mit Beispielfrage und klarer Beispielantwort. Beispieldaten.'], ['/assets/img/card-profile.webp', 'Beispielhafte PULSE-Profil-Heldenkarte mit ExamplePlayer, Level 18, Top 3 Spielen und Abzeichen. Beispieldaten.']],
-    links: [['/discover#ask', 'Sechs Beispielantworten lesen'], ['/de/profile', 'Profilseite öffnen']],
+    links: [['/discover#ask', 'Sechs Antworten lesen'], ['/de/profile', 'Profilseite öffnen']],
   },
 ];
 
@@ -486,7 +486,7 @@ ${pageHero({
     eyebrow: 'Funktionen', title: 'Jede Roblox-Statistik. Ein lebendiges Puls-System.',
     lead: `PULSE macht aus Nur-Lese-Roblox-Daten wenige Karten, die du auf dem Handy in Sekunden liest. Bot ${CONFIG.botVersion} bringt den Spielpakt, eine Karte für zwei Personen, die nur Flags teilt, dazu ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Befehlsplätzen und ${BOT_FACTS.tests} Tests. Alles hier ist live in Bot ${CONFIG.botVersion}: Profil, Freunde, neun Verlaufsansichten, /mydata, der Spielpakt, die PULSE-Welt, die Chart-Regale, Bilder und Server auf /game, die Spielsuche bei ähnlichem Namen und alle ${BOT_FACTS.commands} Befehle.`,
     crumbs: crumbs([['Start', '/de/'], ['Funktionen', '/de/features']]),
-    extra: `<div class="page-hero__actions">${inviteButton('PULSE zu deinem Server hinzufügen', 'btn btn--primary')}${linkArrow('/de/commands', `Alle ${BOT_FACTS.commands} Befehle durchsuchen`)}</div>${trustNote('de')}<div class="tag-row"><span class="tag">Live-Version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} Befehle</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen</span><span class="tag tag--ghost">${BOT_FACTS.tests} Tests</span><span class="tag tag--ghost">Pulse Glass 2</span></div>`,
+    extra: `<div class="page-hero__actions">${inviteButton('PULSE hinzufügen', 'btn btn--primary')}${linkArrow('/de/commands', `Alle ${BOT_FACTS.commands} Befehle durchsuchen`)}</div>${trustNote('de')}<div class="tag-row"><span class="tag">Live-Version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} Befehle</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen</span><span class="tag tag--ghost">${BOT_FACTS.tests} Tests</span><span class="tag tag--ghost">Pulse Glass 2</span></div>`,
   })}
 <section class="section section--tight" aria-labelledby="de-steps-title">
   <div class="wrap">
@@ -1014,7 +1014,7 @@ ${pageHero({
       <h2 id="invite-title">Füge PULSE mit drei kleinen Rechten hinzu.</h2>
       <p>Der Knopf öffnet Discords eigene Einladungsseite für PULSE. Er fragt nach Recht 19456: Kanäle sehen (1024), Nachrichten senden (2048) und Embeds senden (16384). Mehr braucht PULSE nicht, um Roblox-Daten zu lesen und Karten in deinem Server zu posten.</p>
       <div class="invite-cta-row">
-        ${inviteButton('PULSE zu Discord hinzufügen', 'btn btn--primary')}
+        ${inviteButton('Zu Discord hinzufügen', 'btn btn--primary')}
         ${inviteAskBlock('de')}
       </div>
       ${trustNote('de')}
@@ -1047,7 +1047,7 @@ ${pageHero({
             <li>Kein Message-Content-Intent und kein Chat-Mitlesen.</li>
             <li>Kein Roblox-Passwortfeld, nirgends.</li>
           </ul>
-          <div class="btn-row"><a class="btn btn--ghost btn--sm" href="#invite">Einzelheiten zur Einladung <span class="arr" aria-hidden="true">↑</span></a></div>
+          <div class="btn-row"><a class="btn btn--ghost btn--sm" href="#invite">Einladung ansehen <span class="arr" aria-hidden="true">↑</span></a></div>
         </div>
         <div class="setup-step__media"><img src="/assets/img/card-pulse.webp" alt="Beispielhafte Pulse-Glass-2-Karte /pulse mit Score 77, 1h 40m heute und 12 Tagen Serie. Beispieldaten." width="390" height="520" loading="lazy" decoding="async"><span class="tag tag--ghost">Beispielkarte · Beispieldaten</span></div>
       </article>

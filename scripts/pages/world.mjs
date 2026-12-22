@@ -708,8 +708,8 @@ export function gamePage(lang = 'en') {
 <section class="page-hero page-hero--mesh game-hero" aria-labelledby="game-title">
   <div class="wrap page-hero__inner game-hero__grid">
     <figure class="game-icon-wrap" data-game-icon>
-      <img class="game-icon" src="/assets/img/game-crossroads.webp" alt="Game icon: Crossroads." width="512" height="512" fetchpriority="high" decoding="async">
-      <figcaption class="small muted"><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span> 512 × 512 icon. ${de ? 'Keine Live-Daten von Roblox.' : 'Not live Roblox data.'}</figcaption>
+      <img class="game-icon" src="/assets/img/game-crossroads.webp" alt="Sample game tile: Crossroads, drawn by us as example data." width="512" height="512" fetchpriority="high" decoding="async">
+      <figcaption class="small muted"><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span> 512 × 512 ${de ? 'gezeichnete Beispielkachel' : 'drawn sample tile'}. ${de ? 'Keine Live-Daten von Roblox.' : 'Not live Roblox data.'}</figcaption>
     </figure>
     <div class="game-hero__copy">
       ${crumbs([[de ? 'Start' : 'Home', base + '/'], [de ? 'Spiel' : 'Game', base + '/game']])}
@@ -765,23 +765,23 @@ export function gamePage(lang = 'en') {
 <section class="section section--tight world-section" id="pictures" aria-labelledby="pictures-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'BILDER · VON ROBLOX' : 'PICTURES · FROM ROBLOX'}</span><h2 id="pictures-title">${de ? 'Bilder' : 'Pictures'}</h2></div>
-      <div class="section-head__more"><p class="lead">${de ? 'Die /game-Karte zeigt Bilder eines Spiels in einem Glasrahmen. Jedes Bild hat einen eigenen Alt-Text.' : 'The /game card shows pictures of a game in a glass frame. Each picture has its own alt text.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'BEISPIELKACHELN · VON UNS GEZEICHNET' : 'SAMPLE TILES · DRAWN BY US'}</span><h2 id="pictures-title" data-settle>${de ? 'Beispielkacheln' : 'Sample tiles'}</h2></div>
+      <div class="section-head__more"><p class="lead">${de ? 'Die /game-Karte in Discord kann Bilder eines Spiels zeigen. Hier ist jede Kachel eine eigene gezeichnete Beispielkachel, als Beispieldaten markiert. Kein von Roblox gehostetes Bild, Thumbnail oder Icon liegt auf dieser Seite.' : 'The /game card in Discord can show pictures of a game. Here every tile is our own drawn sample tile, marked example data. No Roblox-hosted picture, thumbnail or icon sits on this site.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
     </div>
-    <div class="game-pictures" data-game-pictures role="group" aria-label="${de ? 'Glas-Bilderrahmen mit Beispielbildern' : 'Glass picture frame with example pictures'}">
-      <div class="game-pictures__head"><b>${de ? 'Glas-Bilderrahmen' : 'Glass picture frame'}</b><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+    <div class="game-pictures" data-game-pictures role="group" aria-label="${de ? 'Beispielkacheln, von uns gezeichnet' : 'Sample tiles drawn by us'}">
+      <div class="game-pictures__head"><b>${de ? 'Eigene gezeichnete Beispielkacheln' : 'Our own drawn sample tiles'}</b><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
       <div class="game-pictures__grid">
         ${GAME_PICTURES.items.map((p, i) => `<figure class="game-pic" data-picture="${p.id}">
-          <div class="game-pic__frame" role="img" aria-label="${de ? `Crossroads, Bild ${i + 1} von ${GAME_PICTURES.total}` : `Crossroads, picture ${i + 1} of ${GAME_PICTURES.total}`}">
+          <div class="game-pic__frame" role="img" aria-label="${de ? `Beispielkachel ${i + 1} von ${GAME_PICTURES.total}: Crossroads, gezeichnete Beispieldaten` : `Sample tile ${i + 1} of ${GAME_PICTURES.total}: Crossroads, drawn example data`}">
             ${examplePictureArt(p.variant)}
-            <span class="game-pic__label">${de ? 'Beispielbild' : 'Example picture'}</span>
+            <span class="game-pic__label">${de ? 'Beispielkachel' : 'Sample tile'}</span>
           </div>
-          <figcaption class="game-pic__cap"><span class="tiny-label">${de ? 'Beispielbild' : 'Example picture'}</span><span>${de ? `Bild ${i + 1} von ${GAME_PICTURES.total}` : `Picture ${i + 1} of ${GAME_PICTURES.total}`}</span></figcaption>
+          <figcaption class="game-pic__cap"><span class="tiny-label">${de ? 'Beispielkachel' : 'Sample tile'}</span><span>${de ? `Kachel ${i + 1} von ${GAME_PICTURES.total}` : `Tile ${i + 1} of ${GAME_PICTURES.total}`} · <span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></span></figcaption>
         </figure>`).join('\n        ')}
       </div>
       <div class="game-pictures__foot">
-        <p class="game-pictures__count" data-pictures-line>${de ? `${GAME_PICTURES.shown} von ${GAME_PICTURES.total} Bildern werden gezeigt` : `Showing ${GAME_PICTURES.shown} of ${GAME_PICTURES.total} pictures`}</p>
-        <p class="small muted">${de ? 'Bilder kommen von Roblox. Jedes Bild hier ist ein gezeichnetes Beispiel, kein kopierter Screenshot.' : 'Pictures come from Roblox. Every picture here is a drawn example, not a copied screenshot.'}</p>
+        <p class="game-pictures__count" data-pictures-line>${de ? `${GAME_PICTURES.shown} von ${GAME_PICTURES.total} Beispielkacheln werden gezeigt` : `Showing ${GAME_PICTURES.shown} of ${GAME_PICTURES.total} sample tiles`}</p>
+        <p class="small muted">${de ? 'Jede Kachel hier ist von uns gezeichnet und als Beispieldaten markiert. Die Seite lädt kein von Roblox gehostetes Bild, Thumbnail oder Icon.' : 'Every tile here is drawn by us and marked example data. The site loads no Roblox-hosted picture, thumbnail or icon.'}</p>
       </div>
     </div>
   </div>
@@ -1012,7 +1012,7 @@ export function chartsPage(lang = 'en') {
     <h1 class="page-title" id="charts-title">${de ? 'Die fünf Chart-Regale, die PULSE liest.' : 'The five chart shelves PULSE reads.'}</h1>
     <p class="lead">${de ? 'Bot 2.22.0 lässt das Radar Roblox\' eigene Charts lesen. Hier stehen die fünf globalen Regale, gebaut aus festen Beispieldaten.' : 'Bot 2.22.0 makes the radar read Roblox\'s own charts. Here are the five global shelves, built from fixed example data.'}</p>
     <div class="tag-row"><span class="example-tag">${esc(labels.example)}</span><span class="tag tag--ghost">${de ? 'Global, nicht persönlich' : 'Global, not personal'}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace("v", "")}</span></div>
-    <div class="btn-row charts-actions"><a class="btn btn--primary btn--lg" href="${base}/game">${de ? 'Zur Spielseite' : 'Open the game page'} <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--ghost btn--lg" href="${base}/commands#cmd-charts">${de ? 'Befehl /charts ansehen' : 'Open the /charts command'} <span class="arr" aria-hidden="true">→</span></a></div>
+    <div class="btn-row charts-actions"><a class="btn btn--primary btn--lg" href="${base}/game">${de ? 'Zur Spielseite' : 'Open the game page'} <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--ghost btn--lg" href="${base}/commands#cmd-charts">${de ? 'Charts öffnen' : 'Open /charts'} <span class="arr" aria-hidden="true">→</span></a></div>
     ${trustNote(lang)}
     <div class="page-hero__pulse" aria-hidden="true"><span></span></div>
   </div>

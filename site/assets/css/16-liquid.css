@@ -9,8 +9,8 @@
    ========================================================================== */
 
 :root{
-  --lgx-blur:blur(22px) saturate(170%) brightness(1.07);
-  --lgx-blur-soft:blur(13px) saturate(155%) brightness(1.05);
+  --lgx-blur:blur(12px) saturate(170%) brightness(1.07);
+  --lgx-blur-soft:blur(12px) saturate(155%) brightness(1.05);
   --lgx-tint:rgba(24,15,12,.40);
   --lgx-tint-soft:rgba(22,14,12,.34);
   --lgx-edge-bright:rgba(255,246,236,.50);
@@ -33,7 +33,7 @@
     linear-gradient(180deg,rgba(255,246,236,.12) 0%,rgba(255,246,236,.03) 22%,rgba(255,246,236,0) 52%),
     var(--lgx-tint-soft);
   /* Shared liquid-glass aliases for older glass demo classes */
-  --lg-blur:blur(22px) saturate(170%) brightness(1.07);
+  --lg-blur:blur(12px) saturate(170%) brightness(1.07);
   --lg-tint:rgba(24,15,12,.40);
   --lg-glow:rgba(255,77,61,.18);
 }
@@ -120,8 +120,8 @@
   border:1px solid rgba(255,246,236,.24);
   border-top-color:var(--lgx-edge-bright);
   border-bottom-color:var(--lgx-edge-dark);
-  -webkit-backdrop-filter:blur(24px) saturate(170%) brightness(1.05);
-  backdrop-filter:blur(24px) saturate(170%) brightness(1.05);
+  -webkit-backdrop-filter:blur(12px) saturate(170%) brightness(1.05);
+  backdrop-filter:blur(12px) saturate(170%) brightness(1.05);
   box-shadow:var(--lgx-inset),var(--lgx-shadow-layers);
 }
 .device-tabs{
@@ -297,10 +297,10 @@
 
 /* ---------- Smaller phones: lighter blur, no heavy layer on nested cards ---------- */
 @media (max-width:700px){
-  :root{--lgx-blur:blur(15px) saturate(160%) brightness(1.06);--lgx-blur-soft:blur(9px) saturate(150%) brightness(1.04);--lgx-tint:rgba(24,15,12,.42);--lgx-tint-soft:rgba(22,14,12,.36)}
-  .site-header.lg-blur,.site-header{-webkit-backdrop-filter:blur(16px) saturate(165%) brightness(1.05);backdrop-filter:blur(16px) saturate(165%) brightness(1.05)}
-  .site-footer{-webkit-backdrop-filter:blur(14px) saturate(150%) brightness(1.04);backdrop-filter:blur(14px) saturate(150%) brightness(1.04)}
-  .mobile-nav{-webkit-backdrop-filter:blur(18px) saturate(165%) brightness(1.05);backdrop-filter:blur(18px) saturate(165%) brightness(1.05)}
+  :root{--lgx-blur:blur(12px) saturate(160%) brightness(1.06);--lgx-blur-soft:blur(9px) saturate(150%) brightness(1.04);--lgx-tint:rgba(24,15,12,.42);--lgx-tint-soft:rgba(22,14,12,.36)}
+  .site-header.lg-blur,.site-header{-webkit-backdrop-filter:blur(12px) saturate(165%) brightness(1.05);backdrop-filter:blur(12px) saturate(165%) brightness(1.05)}
+  .site-footer{-webkit-backdrop-filter:blur(12px) saturate(150%) brightness(1.04);backdrop-filter:blur(12px) saturate(150%) brightness(1.04)}
+  .mobile-nav{-webkit-backdrop-filter:blur(12px) saturate(165%) brightness(1.05);backdrop-filter:blur(12px) saturate(165%) brightness(1.05)}
   :is(.device-wrap,.charts-row,.what-changed__item,.world-facts > div,.game-facts > div,.game-id__row,.hub-block,.hub-status,.hub-game,.pc-num,.pc-friend,.pc-switch-row,.pc-table-wrap,.world-steps li,.world-quest,.world-friendlist li,.world-result,.world-status-row,.world-creator__jump,.world-duo,.game-card__title,.device .g-card,.device .panel,.device .info-card,.hub-phone .info-card,.hub-phone .world-card,.hub-phone .hub-block){-webkit-backdrop-filter:blur(8px) saturate(145%) brightness(1.04);backdrop-filter:blur(8px) saturate(145%) brightness(1.04)}
   :is(.btn,.menu-toggle,.beat-toggle,.copy-btn,.lang-switch,.tab,.filter-chip,.option-pill,.hub-jump,.hub-dock__btn,.world-ghostbtn,.pc-leave-btn,.pc-invite-btn,.jump-nav a,.mini-toc a,.quiz-opt,.g-btn,input,select,textarea,.search-box,.world-searchbox){-webkit-backdrop-filter:blur(8px) saturate(150%) brightness(1.04);backdrop-filter:blur(8px) saturate(150%) brightness(1.04)}
 }

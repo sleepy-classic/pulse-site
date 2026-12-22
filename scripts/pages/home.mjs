@@ -89,6 +89,15 @@ const T = {
     overviewEyebrow: 'Overview', overviewTitle: 'Every page, one tap away.',
     overviewLead: `All ${PAGES.filter((p) => !p.noindex).length + DE_PAGES.length} live pages in English and German sit in this one grid. Nothing is more than one tap away.`,
     overviewHome: 'Home', overviewTutorial: 'Tutorial',
+    dayEyebrow: 'How PULSE sees your day', dayTitle: 'Your day, your week, your records.',
+    dayLead: 'Three small example cards fill as you scroll: what counted today, how the week is going and your best session. Fixed example data, not a real account.',
+    dayExample: 'Example data',
+    dayCards: [
+      { k: 'Today', to: 100, line: 'Counted play today, after your first finished session.' },
+      { k: 'Week', to: 300, line: 'Five active days and a top game, in one small card.' },
+      { k: 'Records', to: 108, line: 'Your longest single session and your best day.' },
+    ],
+    dayAria: 'Example cards: today 1 h 40 min, this week 5 h 00 min, longest session 1 h 48 min. Example data.',
     demoEyebrow: 'Example data · five cards', demoTitle: 'Five private cards, one pulse.',
     demoLead: 'Switch the tabs and watch one example card at a time. Fixed example data, not a real account.',
     beatTitle: 'A tracker keeps time. So the page beats.',
@@ -112,6 +121,15 @@ const T = {
     overviewEyebrow: 'Übersicht', overviewTitle: 'Jede Seite, ein Tipp.',
     overviewLead: `Alle ${DE_PAGES.length} deutschen und ${PAGES.filter((p) => !p.noindex).length} englischen Seiten stehen in diesem einen Raster. Nichts ist weiter als einen Tipp entfernt.`,
     overviewHome: 'Start', overviewTutorial: 'Tutorial',
+    dayEyebrow: 'Wie PULSE deinen Tag sieht', dayTitle: 'Dein Tag, deine Woche, deine Bestwerte.',
+    dayLead: 'Drei kleine Beispielkarten füllen sich beim Scrollen: was heute gezählt wurde, wie die Woche läuft und deine beste Sitzung. Feste Beispieldaten, kein echtes Konto.',
+    dayExample: 'Beispieldaten',
+    dayCards: [
+      { k: 'Heute', to: 100, line: 'Gezählte Spielzeit heute, nach deiner ersten beendeten Sitzung.' },
+      { k: 'Woche', to: 300, line: 'Fünf aktive Tage und ein Top-Spiel, in einer kleinen Karte.' },
+      { k: 'Bestwerte', to: 108, line: 'Deine längste einzelne Sitzung und dein bester Tag.' },
+    ],
+    dayAria: 'Beispielkarten: heute 1 h 40 min, diese Woche 5 h 00 min, längste Sitzung 1 h 48 min. Beispieldaten.',
     demoEyebrow: 'Beispieldaten · fünf Karten', demoTitle: 'Fünf private Karten, ein Puls.',
     demoLead: 'Wechsle die Tabs und sieh dir jeweils eine Beispielkarte an. Feste Beispieldaten, kein echtes Konto.',
     beatTitle: 'Ein Tracker hält die Zeit. Also schlägt die Seite.',
@@ -131,6 +149,35 @@ function deHref(href) {
   if (href === '/tutorial') return '/de/tutorial';
   if (href === '/#overview') return '/de/#overview';
   return href;
+}
+
+function fmtMinutes(m) {
+  const min = Math.max(0, Math.round(m));
+  return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
+}
+
+function dayStrip(lang) {
+  const de = lang === 'de';
+  const t = T[de ? 'de' : 'en'];
+  const cards = t.dayCards.map((c, i) => `<article class="day-card glass lg-glow" data-day-card="${i}">
+        <div class="day-card__ink">
+          <div class="day-card__top"><span class="day-card__k">${esc(c.k)}</span><span class="example-tag">${esc(t.dayExample)}</span></div>
+          <b class="day-card__num" data-day-num data-to="${c.to}" data-fill="${Math.min(100, Math.round(c.to / 3))}">${esc(fmtMinutes(c.to))}</b>
+          <p class="day-card__line">${esc(c.line)}</p>
+          <span class="day-card__bar" aria-hidden="true" style="--fill:${Math.min(100, Math.round(c.to / 3))}%"><i data-day-bar></i></span>
+        </div>
+      </article>`).join('\n      ');
+  return `<section class="section section--tight" id="your-day" aria-labelledby="day-title" data-day-strip>
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">${esc(t.dayEyebrow)}</span><h2 id="day-title" data-settle>${esc(t.dayTitle)}</h2></div>
+      <div class="section-head__more"><p class="lead">${esc(t.dayLead)}</p><span class="example-tag">${esc(t.dayExample)}</span></div>
+    </div>
+    <div class="day-strip" role="group" aria-label="${att(t.dayAria)}">
+      ${cards}
+    </div>
+  </div>
+</section>`;
 }
 
 function overviewSection(lang) {
@@ -161,7 +208,7 @@ function overviewSection(lang) {
   return `<section class="section section--tight overview-section" id="overview" aria-labelledby="overview-title" data-overview>
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">${esc(t.overviewEyebrow)}</span><h2 id="overview-title">${esc(t.overviewTitle)}</h2></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">${esc(t.overviewEyebrow)}</span><h2 id="overview-title" data-settle>${esc(t.overviewTitle)}</h2></div>
       <div class="section-head__more"><p class="lead">${esc(t.overviewLead)}</p><span class="tag tag--ghost">${de ? 'Deutsch & Englisch' : 'English & Deutsch'}</span></div>
     </div>
     <nav class="overview-grid reveal-group" aria-label="${de ? 'Seitenübersicht' : 'Page overview'}">
@@ -188,7 +235,7 @@ export function homePage(lang = 'en') {
       <p class="hero-sub">${esc(t.sub)}</p>
       <div class="hero-cta-row">
         <div class="btn-row hero-actions">
-          ${inviteButton(de ? 'PULSE zu Discord hinzufügen' : 'Add PULSE to Discord', 'btn btn--primary btn--lg')}
+          ${inviteButton(de ? 'Zu Discord hinzufügen' : 'Add PULSE to Discord', 'btn btn--primary btn--lg')}
           <a class="btn btn--primary btn--lg" href="${base}/hub">${esc(t.hub)} <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <p class="hero-proof trust-note trust-note--hero"><span class="hero-proof__line">${esc(t.heroProof)}</span><span class="sr-only">${de ? 'Kostenlos · Freiwillig · Nur Lesen · Nur deine eigenen Zahlen.' : 'Free · Opt-in · Read-only · Your own numbers only.'}</span></p>
@@ -200,16 +247,30 @@ export function homePage(lang = 'en') {
         ${beatToggle(lang)}
       </div>
     </div>
-    <figure class="hero-heart" data-heart-anchor>
-      ${heroStill()}
+    <figure class="hero-stage glass lg-glow" data-hero-stage>
+      <div class="hero-hub" data-hero-hub>
+        <div class="hero-hub__top"><span class="mono">/hub · ${de ? 'Beispiel' : 'sample'}</span><span class="hero-hub__tag example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+        <p class="hero-hub__hi">${de ? 'Guten Abend, ExamplePlayer' : 'Good evening, ExamplePlayer'}</p>
+        <p class="hero-hub__sub">${de ? 'Bereit zum Spielen · Ortszeit 19:42' : 'Ready to play · local time 19:42'}</p>
+        <div class="hero-hub__stats">
+          <div class="hero-hub__stat"><span>${de ? 'Heute' : 'Today'}</span><b>1 h 40 min</b></div>
+          <div class="hero-hub__stat"><span>${de ? 'Serie' : 'Streak'}</span><b>${de ? '12 Tage' : '12 days'}</b></div>
+          <div class="hero-hub__stat"><span>${de ? 'Woche' : 'Week'}</span><b>5 h 00 min</b></div>
+        </div>
+        <div class="hero-hub__foot"><span class="hero-hub__dot" aria-hidden="true"></span><span class="hero-hub__sub">${de ? 'Nur Lesen · nur deine Zahlen' : 'Read-only · your own numbers'}</span></div>
+      </div>
+      <div class="hero-pulse" aria-hidden="true">
+        <svg viewBox="0 0 480 90" preserveAspectRatio="none" focusable="false"><path class="hero-pulse__line" d="M0 62 H120 l14 -22 l16 40 l18 -58 l20 52 l16 -12 H360 l12 -14 l12 28 l14 -14 H480"/></svg>
+      </div>
+      <figcaption class="sr-only">${de ? 'Beispiel-HUB-Karte mit Beispieldaten: heute 1 h 40 min, Serie 12 Tage, Woche 5 h 00 min.' : 'Sample HUB card with example data: today 1 h 40 min, streak 12 days, week 5 h 00 min.'}</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="section section--tight what-changed-section" id="what-changed" aria-labelledby="what-changed-title">
   <div class="wrap">
-    <div class="what-changed glass">
-      <div class="what-changed__head"><span class="eyebrow">${esc(t.changedEyebrow)}</span><h2 id="what-changed-title">${esc(t.changedTitle)}</h2></div>
+    <div class="what-changed">
+      <div class="what-changed__head"><span class="eyebrow">${esc(t.changedEyebrow)}</span><h2 id="what-changed-title" data-settle>${esc(t.changedTitle)}</h2></div>
       <div class="what-changed__grid">
         ${changed.map((c, i) => `<article class="what-changed__item"><span class="what-changed__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${esc(c.cardTitle)}</h3><p>${esc(c.cardText)}</p><a class="link-arrow" href="${att(c.href)}">${de ? 'Mehr lesen' : 'Read more'} <span class="arr" aria-hidden="true">→</span></a></article>`).join('\n        ')}
       </div>
@@ -217,11 +278,13 @@ export function homePage(lang = 'en') {
   </div>
 </section>
 
+${dayStrip(lang)}
+
 ${overviewSection(lang)}
 
 <section class="section section--tight" id="demo" aria-labelledby="demo-title">
   <div class="wrap section-head section-head--split">
-    <div class="stack"><span class="eyebrow">${esc(t.demoEyebrow)}</span><h2 id="demo-title">${esc(t.demoTitle)}</h2></div>
+    <div class="stack"><span class="eyebrow">${esc(t.demoEyebrow)}</span><h2 id="demo-title" data-settle>${esc(t.demoTitle)}</h2></div>
     <div class="section-head__more"><p class="lead">${esc(t.demoLead)}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
   </div>
   <div class="wrap hero-demo">${cardStack(lang)}</div>
@@ -230,7 +293,7 @@ ${overviewSection(lang)}
 <section class="section section--tight beat-section" id="heartbeat" aria-labelledby="beat-title">
   <div class="wrap beat-explain">
     <div class="stack">
-      <h2 id="beat-title">${esc(t.beatTitle)}</h2>
+      <h2 id="beat-title" data-settle>${esc(t.beatTitle)}</h2>
       <p class="lead">${esc(t.beatLead)}</p>
     </div>
     <dl class="beat-register">
@@ -242,7 +305,7 @@ ${overviewSection(lang)}
 <section class="section section--tight" id="promise" aria-labelledby="promise-title">
   <div class="wrap">
     <div class="section-head section-head--split reveal-group" style="margin-bottom:20px">
-      <div class="stack" style="gap:8px"><span class="eyebrow">${esc(t.promiseEyebrow)}</span><h2 id="promise-title">${esc(t.promiseTitle)}</h2></div>
+      <div class="stack" style="gap:8px"><span class="eyebrow">${esc(t.promiseEyebrow)}</span><h2 id="promise-title" data-settle>${esc(t.promiseTitle)}</h2></div>
       <div class="section-head__more"><p class="small muted" style="max-width:46ch">${esc(t.promiseLead)}</p><a class="link-arrow" href="${de ? '/de/datenschutz' : '/privacy'}">${esc(t.promiseLink)} <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="promise-strip reveal">
@@ -260,7 +323,7 @@ ${germanBlock(lang)}
 <section class="section section--mesh" id="home-faq" aria-labelledby="home-faq-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">${esc(t.faqEyebrow)}</span><h2 id="home-faq-title">${esc(t.faqTitle)}</h2></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">${esc(t.faqEyebrow)}</span><h2 id="home-faq-title" data-settle>${esc(t.faqTitle)}</h2></div>
       <div class="section-head__more"><a class="btn btn--ghost btn--sm" href="${base}/faq">${esc(t.faqMore)} <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="faq-list reveal-group">

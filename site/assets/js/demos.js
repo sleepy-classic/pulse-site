@@ -315,6 +315,15 @@
         $all('[data-status="' + key + '"]', statusRoot).forEach(function (el) { el.textContent = data[key]; });
       });
       if (typeof data.botState === 'string') statusRoot.setAttribute('data-bot-state', data.botState);
+      var poll = Number(data.pollIntervalSeconds);
+      if (isFinite(poll) && poll > 0) {
+        statusRoot.style.setProperty('--beat-interval', poll + 's');
+        var isDe = document.documentElement.lang === 'de' || (document.body && document.body.getAttribute('data-lang') === 'de');
+        $all('[data-status-beat]', statusRoot).forEach(function (el) {
+          el.setAttribute('data-poll-seconds', String(poll));
+          el.textContent = isDe ? ('alle ' + poll + ' s') : ('every ' + poll + ' s');
+        });
+      }
     }).catch(function () { /* silent fallback: server-rendered text stays */ });
   }
 })();

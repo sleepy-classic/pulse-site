@@ -1,14 +1,23 @@
 # PULSE website
 
-Public static website for PULSE, the read-only Roblox tracking Discord bot. Site version **4.0.0** is a full redesign: more liquid glass, a simpler organization and a step-by-step tutorial. It has 77 built pages (40 English incl. 404, 37 German), 76 sitemap URLs, 77 OG images, a five-item top nav plus one Add to Discord button, a three-group footer, one overview grid on the home page, one Next step row at the bottom of every page, and no runtime dependencies.
+Public static website for PULSE, the read-only Roblox tracking Discord bot. Site version **4.1.0** is a design pass on top of the 4.0.0 redesign: readable smooth glass, a calmer tutorial, a compare slider, a live glass hero stage, a day strip, a theme switch and a 404 map. It has 77 built pages (40 English incl. 404, 37 German), 76 sitemap URLs, 77 OG images, a five-item top nav plus one Add to Discord button, a three-group footer, one overview grid on the home page, one Next step row and one Next page card at the bottom of every page, and no runtime dependencies.
 
 - Production: <https://pulse-li3x7n.freebuff.site>
 - Preview: <https://pulse-li3x7n-preview.freebuff.site>
 - Host: Freebuff Sites (site ID in `site-id.txt`)
 
-Current facts on the site: bot **2.28.0** (read from the bot repo), **44 of 45 command slots used** (**44 live commands**), **839 tests**, share PNGs **112 KB** and **183 KB**, **24 achievements**, **26 profile milestones**, site version **v4.0.0**. Bot facts did not change for 4.0.0. `site.config.json` is the single facts file; `scripts/data.mjs` exposes `factsDrift()` and throws at import, and `scripts/check.mjs` fails when site version or command count drift from it.
+Current facts on the site: bot **2.28.0** (read from the bot repo), **44 of 45 command slots used** (**44 live commands**), **839 tests**, share PNGs **112 KB** and **183 KB**, **24 achievements**, **26 profile milestones**, site version **v4.1.0**. Bot facts did not change for 4.1.0. `site.config.json` is the single facts file; `scripts/data.mjs` exposes `factsDrift()` and throws at import, and `scripts/check.mjs` fails when site version or command count drift from it.
 
-## What site 4.0.0 changes
+## What site 4.1.0 changes
+
+- **Glass rules (readable smooth glass):** `site/assets/css/20-design.css` is loaded last. One glass layer per stack; glass only on bars, buttons, pills, sheets, cards and the hero stage, with text blocks and long lists on solid ink (`.tut-shell`, `.what-changed`, `.tut-deeplinks`, `.day-card__ink`, `.tut-demo`, `.cmp-alt`, `.next-page__ink`). Blur is 12 px main / 8 px soft (10 px / 6 px on phones), never more than 12 px anywhere; the sticky header gets a solid edge and the smallest blur (6 px). Every glass label token passes 4.5:1 against the brightest backdrop (checked in the build with real WCAG numbers), dark `rgba(24,15,12,.62)` and light `rgba(255,250,245,.74)` have their own tints, `prefers-reduced-transparency` and `prefers-contrast: more` switch glass to solid, only transform and opacity move (no filter is ever animated), and the phone scroll budget includes the glass routes `/compare`, `/de/compare` and `/status`.
+- **Tutorial rules:** Skip is always visible, Escape closes the tour (dialog role, name, no modal lock); focus moves to the step heading on each step and returns to the page heading at the end; buttons are 44 px or more, Back sits left of Next; step 6 has a Start, Stop, Rate, Done demo (keyboard reachable, no sound, one Reset demo, never calls the bot); step 8 ends with the real invite action (Open the bot + Copy invite link); every example card says Example data.
+- **Roblox marks:** every footer says "Not affiliated with Roblox or Discord." / "Nicht mit Roblox oder Discord verbunden."; the `/game` picture block is folded into our own drawn sample tiles labelled as example data, with no Roblox-hosted thumbnails, icons or logo files; the build check fails on a Roblox CDN host or Roblox logo asset, and "Now on Roblox" is not used.
+- **Microcopy:** button labels are verb plus thing, sentence case, under 24 characters, no ending punctuation; no please, oops or invalid in page text or JS; red only for delete or leave and green only for the one live word (new controls stay neutral or accent); new numbers read as people say them (1 h 40 min).
+- **Build list:** live glass hero stage with a sample HUB card tilting to the pointer (device tilt only when permission is already granted, never asked) and one aqua pulse line drawing in once; "How PULSE sees your day" three-card strip filling on scroll once; step 6 demo; compare slider with drag, arrow keys and a text alternative below; one accent per page from aqua / violet / slate / amber with a drawn glyph and a word; pointer edge glow off on touch and reduced motion; section headings settle once; thin progress bar on tutorial, features and changelog plus a back-to-top pill on phones; Status dot beating at the real 10 s poll interval read from `status.json` with the word live beside it and still under reduced motion; dark/light switch that keeps the glass look and remembers the choice (default dark); Next page card on every page; glass 404 with a map of Home, Tutorial, Features and Status.
+- **Version:** site 4.1.0 in config, packages, footer, changelog (EN + DE), `status.json` (+ `pollIntervalSeconds: 10`) and README.
+
+## What site 4.0.0 changed
 
 - **Organization:** top nav has five plain items in both languages (Home, Tutorial, Features, Safety, Status / Start, Tutorial, Funktionen, Sicherheit, Status) plus one "Add to Discord" button. The 390 px menu is one clean sheet. The footer has three short groups (Use it, Trust, About / Nutzen, Vertrauen, Über) with one line each, at most five links per group and a Tutorial card. Every page uses the same skeleton (one H1, one short lead, cards in one grid, a Next step row of three links before the footer).
 - **Overview grid:** the home page lists every live page as one card (one drawn glyph, one line, one link): 39 English cards and 37 German cards, with Tutorial highlighted. Hero link: "New here? Start the tutorial" / "Neu hier? Starte das Tutorial".
@@ -40,13 +49,13 @@ Accessibility (`/accessibility`), what PULSE never does (`/what-pulse-never-does
 ## Bot 2.28.0 facts kept
 
 - Bot 2.28.0 adds the play pact: a two-person card. Both people press join, and the card shows only flags: "You both played on 3 days this week." and, when both turned game sharing on, "You both played {game}." It never shows play time, one person's numbers or a leaderboard. Either side can leave and the card deletes for both. One side is not tracking: "One side is not tracking, so this card waits." 44 of 45 command slots, 839 tests.
-- `/game` and `/de/game` keep the Pictures block, the Servers block and the close-name game search block. `/charts` and `/de/charts` keep the five Roblox chart shelves. The nine world pages keep fixed example data labelled on every mock.
+- `/game` and `/de/game` keep the picture row as our own drawn sample tiles (Example data, no Roblox-hosted picture or icon), the Servers block and the close-name game search block. `/charts` and `/de/charts` keep the five Roblox chart shelves. The nine world pages keep fixed example data labelled on every mock.
 - Trust pages, legal text, the honesty line ("PULSE cannot see your Roblox password, inventory, Robux, trades or private messages.") and the read-only promise stay in both languages.
 
 ## Design and motion rules
 
-- One shared glass recipe in `site/assets/css/16-liquid.css`; `site/assets/css/19-redesign.css` is the 4.0.0 override layer loaded last (tokens, refraction ring, header/footer/nav, overview grid, next step, tutorial, mobile sheet, still frame).
-- Motion only on transform and opacity. No animated layout, size, colour or filter property. One `will-change` pair on the hero sweep only. While scrolling, blur pauses (existing rule) so phones keep 60 fps.
+- One shared glass recipe in `site/assets/css/16-liquid.css`; `site/assets/css/19-redesign.css` is the 4.0.0 layer; `site/assets/css/20-design.css` is the 4.1.0 override layer loaded last (readable glass tokens, light theme, accent set, hero stage, day strip, demo, compare slider, 404 map, progress bar, back-to-top, status beat, next page card).
+- Motion only on transform and opacity. No animated layout, size, colour or filter property. Blur is capped at 12 px everywhere. While scrolling, blur pauses (existing rule) so phones keep 60 fps.
 - Live background: WebGL shader in `site/assets/js/scene.js` adds slower rose/teal drifting colour fields and a soft caustic shimmer on top of the haze, parallax, beam, ECG and glass heart. Pauses when the tab is hidden. `prefers-reduced-motion` and save-data swap to the still WebP (`bg-still.webp`).
 - No trackers, no external fonts, no ad networks, no ad elements, no emoji in pages, CSS or JS. Two local WOFF2 fonts, preloaded, `font-display: optional`.
 
@@ -54,8 +63,8 @@ Accessibility (`/accessibility`), what PULSE never does (`/what-pulse-never-does
 
 ```sh
 npm run build          # dist/: 77 pages, CSS concat, assets, robots, sitemap (per-page lastmod), IndexNow key file, status.json, weight report
-node scripts/check.mjs # static checks: facts, nav, footer, next step, overview, tutorial, redirects, glass CSS, motion, EN/DE parity, legal, OG, sitemap, robots, status, IndexNow
-npm run check:world    # Playwright: all 76 routes at 390, 1280 and 320 px; redirects, menu sheet, overview, tutorial stepper, no-JS, OG fetches, /game, /charts, /pacts, phone reality, scroll frame budget, font-delay CLS
+node scripts/check.mjs # static checks: facts, nav, footer, next step, next page, overview, tutorial, redirects, 4.1 glass rules + contrast numbers, Roblox CDN check, microcopy, hero/day/compare/status/theme, EN/DE parity, legal, OG, sitemap, robots, status, IndexNow
+npm run check:world    # Playwright: all 76 routes at 390, 1280 and 320 px; redirects, menu sheet, overview, tutorial stepper + demo + Escape/Skip focus return, no-JS, hero tilt, day strip, compare slider drag/keys, theme switch, status beat, 404 map, reduced motion + reduced transparency, phone reality, scroll frame budget, font-delay CLS; screenshots to screenshots/v410/
 node scripts/indexnow.mjs --dry-run
 ```
 
@@ -76,14 +85,15 @@ scripts/pages/tutorial.mjs /tutorial and /de/tutorial: eight steps, drawn exampl
 scripts/pages/…            Core, info, playground, social, people, trust, listing, world, pacts, glass and German builders
 scripts/og.mjs             OG card template
 scripts/indexnow.mjs       IndexNow submit after deploy: changed routes only, one line output, exit 0 on failure, --dry-run
-scripts/check.mjs          Static checks for 4.0.0
-scripts/check-world.mjs    Playwright checks; screenshots and audit.json go to screenshots/v400/
+scripts/check.mjs          Static checks for 4.1.0
+scripts/check-world.mjs    Playwright checks; screenshots and audit.json go to screenshots/v410/
 tools/site-worker.js       Production Worker: clean URLs, 404, 301 moved-URL map, security headers
-site/assets/css/19-redesign.css  Site 4.0.0 override layer
-site/assets/js/pulse.js    Nav, reveal, beat, pointer specular + edge refraction angle, scroll hero angle, card tabs, commands, tutorial stepper
+site/assets/css/19-redesign.css  Site 4.0.0 layer
+site/assets/css/20-design.css    Site 4.1.0 design pass layer (readable glass, light theme, accents, hero stage, demo, compare slider, 404 map, progress, status beat, next page)
+site/assets/js/pulse.js    Nav, reveal, beat, pointer specular + edge angle, card tabs, commands, tutorial stepper (Skip, Escape, focus return), theme switch, hero tilt, day strip, demo, compare slider, heading settle, progress + back-to-top
 site/assets/js/scene.js    Live WebGL scene with drifting colour fields and caustic shimmer
 ```
 
 ## Screenshots
 
-`screenshots/v400/` holds the 4.0.0 review set: all routes at 390, 1280 and 320 px in the `check-world` audit, main pages in English and German at 390 px, tutorial steps at 390 and 320 px, the mobile menu sheet, the no-JavaScript tutorial fallback, and `audit.json` with the scroll frame-time passes and budgets.
+`screenshots/v410/` holds the 4.1.0 review set: all routes at 390, 1280 and 320 px in the `check-world` audit, changed pages at 390 and 320 px in English and German, 1280 px hero and compare slider shots, light theme, reduced motion, reduced transparency, tutorial steps and demo, the mobile menu sheet, the no-JavaScript tutorial fallback, and `audit.json` with the scroll frame-time passes, glass areas and budgets.

@@ -16,6 +16,19 @@ const COPY = {
     ofWord: 'of',
     back: 'Back',
     next: 'Next',
+    skip: 'Skip tutorial',
+    closed: 'Tutorial closed. Reload the page to start it again.',
+    demoTitle: 'Try the four buttons',
+    demoIntro: 'Example card. Press Start, Stop, Rate or Done in any order.',
+    demoReset: 'Reset demo',
+    demoNote: 'This demo only changes this card. It never calls the bot.',
+    demoBtns: [['start', 'Start'], ['stop', 'Stop'], ['rate', 'Rate'], ['done', 'Done']],
+    finishTitle: 'Ready for your own HUB?',
+    finishNote: 'Open the bot or copy the invite link. This is the real action.',
+    finishOpen: 'Open the bot',
+    finishCopy: 'Copy invite link',
+    finishCopied: 'Copied',
+    finishFailed: 'Select and copy',
     tip: 'Tip',
     buttonsOnly: 'Buttons only. No swipe needed. Every step has a deep link, like /tutorial#step-3.',
     example: 'Example data',
@@ -81,6 +94,19 @@ const COPY = {
     ofWord: 'von',
     back: 'Zurück',
     next: 'Weiter',
+    skip: 'Tutorial überspringen',
+    closed: 'Tutorial geschlossen. Lade die Seite neu, um es neu zu starten.',
+    demoTitle: 'Probiere die vier Knöpfe',
+    demoIntro: 'Beispielkarte. Drücke Start, Stopp, Bewerten oder Fertig in beliebiger Reihenfolge.',
+    demoReset: 'Demo zurücksetzen',
+    demoNote: 'Diese Demo ändert nur diese Karte. Sie ruft nie den Bot auf.',
+    demoBtns: [['start', 'Start'], ['stop', 'Stopp'], ['rate', 'Bewerten'], ['done', 'Fertig']],
+    finishTitle: 'Bereit für deinen eigenen HUB?',
+    finishNote: 'Öffne den Bot oder kopiere den Einladungslink. Das ist die echte Aktion.',
+    finishOpen: 'Bot öffnen',
+    finishCopy: 'Einladungslink kopieren',
+    finishCopied: 'Kopiert',
+    finishFailed: 'Auswählen und kopieren',
     tip: 'Tipp',
     buttonsOnly: 'Nur Knöpfe. Kein Wischen nötig. Jeder Schritt hat einen Deep-Link, wie /de/tutorial#step-3.',
     example: 'Beispieldaten',
@@ -139,6 +165,24 @@ const COPY = {
   },
 };
 
+function demoHtml(t) {
+  return `<div class="tut-demo" data-tut-demo>
+            <div class="tut-demo__head"><b>${esc(t.demoTitle)}</b><span class="example-tag">${esc(t.example)}</span></div>
+            <div class="tut-demo__btns">${t.demoBtns.map(([id, label]) => `<button type="button" class="tut-demo__btn" data-demo-btn="${id}" aria-pressed="false">${esc(label)}</button>`).join('')}</div>
+            <div class="tut-demo__card"><p class="tut-demo__out" data-demo-out role="status" aria-live="polite">${esc(t.demoIntro)}</p></div>
+            <button type="button" class="tut-demo__reset" data-demo-reset>${esc(t.demoReset)}</button>
+            <p class="tut-finish__note">${esc(t.demoNote)}</p>
+          </div>`;
+}
+
+function finishHtml(t) {
+  return `<div class="tut-finish" data-tut-finish>
+            <b>${esc(t.finishTitle)}</b>
+            <p class="tut-finish__note">${esc(t.finishNote)}</p>
+            <div class="tut-finish__row">${inviteButton(t.finishOpen, 'btn btn--primary btn--sm')}<button type="button" class="btn btn--ghost btn--sm" data-copy="${att(CONFIG.inviteUrl)}" data-label="${att(t.finishCopy)}" data-copied="${att(t.finishCopied)}" data-failed="${att(t.finishFailed)}">${esc(t.finishCopy)}</button></div>
+          </div>`;
+}
+
 export function tutorialPage(lang = 'en') {
   const de = lang === 'de';
   const t = COPY[de ? 'de' : 'en'];
@@ -155,7 +199,7 @@ export function tutorialPage(lang = 'en') {
           <p class="tut-step__text">${esc(s.text)}</p>
           <p class="tut-tip"><b>${esc(t.tip)}</b> ${esc(s.tip)}</p>
         </div>
-        <div class="tut-step__art" role="group" aria-label="${att(de ? 'Gezeichnetes Beispiel' : 'Drawn example')} ${n}">${s.art}</div>
+        <div class="tut-step__art" role="group" aria-label="${att(de ? 'Gezeichnetes Beispiel' : 'Drawn example')} ${n}">${s.art}${n === 6 ? demoHtml(t) : ''}${n === 8 ? finishHtml(t) : ''}</div>
       </article>`;
   }).join('\n      ');
 
@@ -168,12 +212,13 @@ ${pageHero({
     lead: t.lead,
     crumbs: crumbs([[de ? 'Start' : 'Home', base + '/'], [t.crumb, base + '/tutorial']]),
     extra,
+    titleAttrs: 'data-tut-return tabindex="-1"',
   })}
 
 <section class="section section--tight tut-section" id="walk" aria-labelledby="walk-title">
   <div class="wrap">
     <h2 id="walk-title" class="sr-only">${esc(de ? 'Geführter Rundgang' : 'Guided walk')}</h2>
-    <div class="tut-shell glass lg-glow" data-tutorial>
+    <div class="tut-shell lg-glow" data-tutorial role="dialog" aria-modal="false" aria-labelledby="walk-title">
       <div class="tut-top">
         <div class="tut-progress">
           <span class="tut-progress__label" data-tut-count aria-live="polite">${esc(t.stepWord)} 1 ${esc(t.ofWord)} ${total}</span>
@@ -181,8 +226,9 @@ ${pageHero({
             ${Array.from({ length: total }, (_, i) => `<li data-tut-seg="${i + 1}"></li>`).join('')}
           </ol>
         </div>
-        <p class="tut-hint">${esc(t.buttonsOnly)}</p>
+        <a class="tut-skip" href="#tut-end" data-tut-skip>${esc(t.skip)}</a>
       </div>
+      <p class="tut-hint">${esc(t.buttonsOnly)}</p>
       <div class="tut-steps">
       ${stepsHtml}
       </div>
@@ -192,8 +238,9 @@ ${pageHero({
       </div>
       <noscript><p class="tut-noscript">${esc(t.noscript)}</p></noscript>
     </div>
-    <div class="tut-next-row">
-      ${inviteButton(de ? 'PULSE zu Discord hinzufügen' : 'Add PULSE to Discord', 'btn btn--primary btn--lg')}
+    <p class="tut-closed" data-tut-closed hidden role="status">${esc(t.closed)}</p>
+    <div class="tut-next-row" id="tut-end" tabindex="-1">
+      ${inviteButton(de ? 'Zu Discord hinzufügen' : 'Add PULSE to Discord', 'btn btn--primary btn--lg')}
       <a class="btn btn--ghost btn--lg" href="${base}/hub">${de ? 'HUB öffnen' : 'Open the HUB'} <span class="arr" aria-hidden="true">→</span></a>
       <a class="link-arrow" href="${base}/setup">${de ? 'Einrichtung öffnen' : 'Open the setup guide'} <span class="arr" aria-hidden="true">→</span></a>
     </div>

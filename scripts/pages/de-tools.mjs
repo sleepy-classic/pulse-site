@@ -190,7 +190,7 @@ function quizDe() {
   <p class="small muted" id="quiz-note" style="margin-bottom:10px">PULSE ordnet Spieler nie per Quiz ein. Das ist ein leichter Zeitvertreib: Deine Antworten wählen einen von vier Beispiel-Spielstilen, und das Ergebnis sagt, was PULSE wirklich wissen müsste.</p>
   <p class="quiz-error" id="quiz-error" role="alert" hidden></p>
   <div class="quiz-actions">
-    <button type="submit" class="btn btn--primary">Meinen Beispieltyp zeigen <span class="arr" aria-hidden="true">→</span></button>
+    <button type="submit" class="btn btn--primary">Beispieltyp zeigen <span class="arr" aria-hidden="true">→</span></button>
     <button type="reset" class="btn btn--ghost" id="quiz-reset">Quiz zurücksetzen</button>
   </div>
   <div class="quiz-result" id="quiz-result" aria-live="polite" hidden>

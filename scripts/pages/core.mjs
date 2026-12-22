@@ -21,7 +21,7 @@ const SHOTS = [
     text: 'The /pulse hero card is built on the Pulse Core engine. It shows your Pulse Score out of 100, the band word, today so far, your current streak and goal progress when a goal is set. Everything sits in one shared glass container with a blue accent, a drawn glyph header and a plain “Read only.” footer.',
     points: [`${BOT_FACTS.commands} live commands in bot ${CONFIG.botVersion}, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used.`, 'Pulse Score weights: time 50, consistency 30, variety 20.', 'Private card. “Play habits only. Not health advice.”'],
     images: [['/assets/img/card-pulse.webp', 'Example Pulse Glass 2 /pulse card showing score 77, 1h 40m today and a 12-day streak. Example data.']],
-    links: [['/score', 'Try the score calculator'], ['/#card-demo', 'Switch cards on the home page']],
+    links: [['/score', 'Try the score tool'], ['/#card-demo', 'Switch cards']],
   },
   {
     id: 'timeline-heatmap', glyph: '≡', tag: 'Timeline + heatmap · live now',
@@ -37,7 +37,7 @@ const SHOTS = [
     text: '/radar is live in 2.1.0 with four views: trending, upcoming, rated and keyword. It compares public Roblox data with your own played list, and every pick carries a reason line and a method line so a suggestion never feels like a black box.',
     points: ['Radar reads public Roblox data; no cookie is needed.', 'Every pick names the match in a method line.', 'Up to 5 games per page with a 10-minute cache.'],
     images: [['/assets/img/card-radar.webp', 'Example /radar card, live in 2.1.0, with three sample picks, reason lines and a method line. Example data.']],
-    links: [['/discover#radar', 'See the radar method'], ['/commands', 'Open /radar in the command explorer']],
+    links: [['/discover#radar', 'See the radar method'], ['/commands', 'Open the /radar command']],
   },
   {
     id: 'ask-profile', glyph: '›', tag: 'Ask + profile · live in 2.1.0',
@@ -45,7 +45,7 @@ const SHOTS = [
     text: '/ask is a private AI chat that answers only from your tracked facts. It tries NVIDIA, then Gemini, then a free public endpoint, and falls back to a plain data answer when nothing answers. /profile is one card with your real Roblox headshot (420 × 420) and full-body avatar, a banner from level, streak and best hour, a badge strip of up to six glyphs plus “+N more”, seven numbers and a 60 character tagline. Share makes two PNGs only when pressed. /collection sorts your played games into categories you make.',
     points: ['AI requests never include the cookie, tokens, file paths or other members.', 'Identical questions are cached for 10 minutes.', 'Sharing is private by default; three switches live in /settings, and the Share PNGs carry no cookie or email.'],
     images: [['/assets/img/card-ask.webp', 'Example /ask card with a sample question and plain-English sample answer. Example data.'], ['/assets/img/card-profile.webp', 'Example PULSE profile card showing ExamplePlayer, drawn headshot, badges, numbers and tagline. Example data.']],
-    links: [['/discover#ask', 'Read six example answers'], ['/profile', 'Open the profile page']],
+    links: [['/discover#ask', 'Read six answers'], ['/profile', 'Open the profile page']],
   },
 ];
 
@@ -75,7 +75,7 @@ ${pageHero({
     eyebrow: 'Features', title: 'Every Roblox stat. One living pulse system.',
     lead: `PULSE turns read-only Roblox data into a small set of cards you can read on a phone in seconds. Bot ${CONFIG.botVersion} adds the play pact, a two-person card that shares flags only, plus ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used and ${BOT_FACTS.tests} tests. Everything here is live in bot ${CONFIG.botVersion}: profile, friends, nine history views, /mydata, the play pact, the PULSE world pages, the chart shelves, pictures and servers on /game, close-name game search and all ${BOT_FACTS.commands} commands.`,
     crumbs: crumbs([['Home', '/'], ['Features', '/features']]),
-    extra: `<div class="page-hero__actions">${inviteButton('Add PULSE to your server', 'btn btn--primary')}${linkArrow('/commands', `Search all ${BOT_FACTS.commands} commands`)}</div>${trustNote('en')}<div class="tag-row"><span class="tag">Live version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} commands</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Five card states</span></div>`,
+    extra: `<div class="page-hero__actions">${inviteButton('Add PULSE', 'btn btn--primary')}${linkArrow('/commands', `Search all ${BOT_FACTS.commands} commands`)}</div>${trustNote('en')}<div class="tag-row"><span class="tag">Live version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} commands</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Five card states</span></div>`,
   })}
 <section class="section section--tight" aria-labelledby="steps-title">
   <div class="wrap">
@@ -296,7 +296,7 @@ export function commandExplorer(lang = 'en') {
       <span class="glyph" aria-hidden="true">›</span>
       <h3>${de ? 'Kein Live-Befehl passt dazu.' : 'No live command matches that.'}</h3>
       <p>${de ? `Versuche ein kürzeres Wort wie „goal“, „heat“ oder „ask“, oder leere die Filter. Alle ${BOT_FACTS.commands} Live-Befehle aus Bot ${CONFIG.botVersion} sind durchsuchbar.` : `Try a shorter word like “goal”, “heat” or “ask”, or clear the filters. All ${BOT_FACTS.commands} live commands from bot ${CONFIG.botVersion} are searchable.`}</p>
-      <button type="button" class="btn btn--primary btn--sm" id="command-empty-reset">${de ? 'Suche und Filter leeren' : 'Clear search and filters'}</button>
+      <button type="button" class="btn btn--primary btn--sm" id="command-empty-reset">${de ? 'Suche und Filter leeren' : 'Clear search'}</button>
     </div>
   </div>`;
 }

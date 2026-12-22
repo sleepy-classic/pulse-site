@@ -131,7 +131,7 @@ ${pageHero({
       <h2 id="listing-install-title">${L('Add PULSE with permissions 19456.', 'PULSE mit den Rechten 19456 hinzufügen.')}</h2>
       <p>${L('The Add button opens Discord’s own invite screen for PULSE, the same install link the listing uses. It asks for permission 19456: View Channels (1024), Send Messages (2048) and Embed Links (16384). That is all PULSE needs to read public Roblox data and post cards in one channel. No Administrator, no Manage Server, no Kick and no Message Content intent.', 'Der Knopf öffnet Discords eigenen Einladungsbildschirm für PULSE, denselben Einladungslink wie in der Listung. Er fragt nach Recht 19456: Kanäle sehen (1024), Nachrichten senden (2048) und Embeds senden (16384). Mehr braucht PULSE nicht, um öffentliche Roblox-Daten zu lesen und Karten in einem Kanal zu posten. Kein Administrator, kein Server verwalten, kein Kick und keine Nachrichteninhalts-Absicht.')}</p>
       <div class="invite-cta-row">
-        ${inviteButton(L('Add PULSE to Discord', 'PULSE zu Discord hinzufügen'), 'btn btn--primary')}
+        ${inviteButton(L('Add PULSE to Discord', 'Zu Discord hinzufügen'), 'btn btn--primary')}
         ${inviteAskBlock(lang)}
       </div>
       ${trustNote(lang)}
@@ -148,7 +148,7 @@ ${pageHero({
       <div class="method-line mt-16"><b>${L('Scopes:', 'Scopes:')}</b><span>bot + applications.commands · ${L('the invite URL lives only in', 'die Einladungs-URL steht nur in')} <code>site.config.json</code>.</span></div>
       <div class="btn-row mt-16">
         <a class="btn btn--ghost btn--sm" href="${privacyHref}">${L('Privacy', 'Datenschutz')} <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost btn--sm" href="${termsHref}">${L('Terms', 'AGB')} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--sm" href="${termsHref}">${L('Read terms', 'AGB lesen')} <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn--ghost btn--sm" href="${supportHref}">${L('Support FAQ', 'Hilfe-FAQ')} <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <p class="small muted mt-12">${L(`Listing link paths: privacy /privacy, terms /terms, support /faq. The bot registers ${BOT_FACTS.slotsUsed} slash commands and speaks English and German.`, `Listungs-Linkpfade: Datenschutz /privacy, AGB /terms, Hilfe /faq. Der Bot registriert ${BOT_FACTS.slotsUsed} Slash-Befehle und spricht Englisch und Deutsch.`)}</p>

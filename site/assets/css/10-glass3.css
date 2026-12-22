@@ -6,7 +6,7 @@
      top-down white gradient fading at 55%, inset bevel, 1px specular rim, lift shadow,
      pointer glow at max 12%. Tint for surfaces over motion: 78% opaque. */
   --lg-tint:rgba(255,255,255,.055);
-  --lg-blur:blur(18px) saturate(180%) brightness(1.1);
+  --lg-blur:blur(12px) saturate(180%) brightness(1.1);
   --lg-gradient:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 55%);
   --lg-bevel:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(20,13,10,.5),inset 0 0 0 1px rgba(255,255,255,.04);
   --lg-rim:linear-gradient(135deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.14) 26%,rgba(255,255,255,0) 52%);
@@ -108,7 +108,7 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
   box-shadow:var(--lg-bevel),var(--depth-rest);
   overflow:hidden;
 }
-@supports ((-webkit-backdrop-filter:blur(18px)) or (backdrop-filter:blur(18px))){
+@supports ((-webkit-backdrop-filter:blur(12px)) or (backdrop-filter:blur(12px))){
   .lg-blur,.lg-refract{
     background:var(--lg-gradient),var(--lg-tint);
     -webkit-backdrop-filter:var(--lg-blur);
@@ -152,7 +152,7 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(20,13,10,.28),var(--depth-rest);
   transition:transform var(--dur-press) var(--ease-press);
 }
-@supports ((-webkit-backdrop-filter:blur(18px)) or (backdrop-filter:blur(18px))){
+@supports ((-webkit-backdrop-filter:blur(12px)) or (backdrop-filter:blur(12px))){
   .btn--primary{background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(252,159,142,.86) 0%,rgba(243,89,61,.84) 52%,rgba(228,52,19,.9) 100%)}
 }
 @media (hover:hover){
@@ -204,7 +204,7 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
   radial-gradient(45% 50% at 20% 25%,rgba(230,83,42,.34) 0%,transparent 64%),
   radial-gradient(40% 45% at 82% 30%,rgba(228,52,19,.3) 0%,transparent 66%),
   radial-gradient(55% 50% at 60% 95%,rgba(211,74,34,.24) 0%,transparent 70%)}
-.live-bg__shape{width:46vmax;height:44vmax;border-radius:46% 54% 58% 42%/48% 44% 56% 52%;filter:blur(56px);opacity:.55}
+.live-bg__shape{width:46vmax;height:44vmax;border-radius:46% 54% 58% 42%/48% 44% 56% 52%;filter:blur(12px);opacity:.55}
 .live-bg__shape--a{left:-14vmax;top:-10vmax;animation-name:lbA;transform:translate3d(0,0,0) scale(1);background:radial-gradient(circle at 38% 36%,rgba(243,89,61,.62) 0%,rgba(230,83,42,.3) 44%,transparent 70%)}
 .live-bg__shape--b{right:-16vmax;top:6vmax;animation-name:lbB;animation-direction:alternate-reverse;transform:translate3d(0,0,0) scale(1.06);background:radial-gradient(circle at 60% 40%,rgba(230,83,42,.58) 0%,rgba(228,52,19,.24) 46%,transparent 72%)}
 .live-bg__grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:96px 96px;opacity:.02}
@@ -225,7 +225,7 @@ dialog.invite-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none
 .px-scene--iso{position:relative;display:grid;place-items:center;min-height:230px;padding:8px;isolation:isolate}
 .px-iso__fig{position:relative;z-index:1;width:100%;display:grid;place-items:center;min-width:0}
 .px-iso__grid{position:absolute;inset:-22px;z-index:0;border-radius:24px;pointer-events:none;background-image:linear-gradient(rgba(249,147,128,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(249,147,128,.08) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000000 0%,transparent 78%);mask-image:radial-gradient(70% 70% at 50% 50%,#000000 0%,transparent 78%)}
-.px-iso__halo{position:absolute;left:11%;right:11%;top:14%;bottom:14%;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(243,89,61,.24) 0%,transparent 72%);filter:blur(18px)}
+.px-iso__halo{position:absolute;left:11%;right:11%;top:14%;bottom:14%;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(243,89,61,.24) 0%,transparent 72%);filter:blur(12px)}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
     .px-layer{animation:pxDrift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
