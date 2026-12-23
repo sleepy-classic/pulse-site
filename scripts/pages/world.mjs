@@ -390,8 +390,9 @@ ${worldFooter(lang)}
 /* ---------------------------------------------------------------- */
 /* PULSE IN YOUR DMS (/dm and /de/dm) — site 4.6.0, bot 2.38.0        */
 /* ---------------------------------------------------------------- */
-/* Rules 2161-2170: 25 read commands work on a person's own account */
-/* (bot DM, group DMs, any server); 19 write commands stay server-  */
+/* Rules 2161-2170: 26 read commands work on a person's own account */
+/* (bot DM, group DMs, any server); /forget works in the bot DM;    */
+/* the other 17 write commands stay server-only.                    */
 /* only; answers stay inside the person's own permissions; no page  */
 /* claims a command works where it does not.                         */
 const DM_GROUPS = [
@@ -418,10 +419,10 @@ const DM_GROUPS = [
   },
   {
     id: 'help', glyph: 'arc',
-    enTitle: 'Ask, recap and help', deTitle: 'Fragen, Rückblick und Hilfe',
-    enLead: 'Ask a question, get your recap, open the help hub, try the demo and open your HUB.',
-    deLead: 'Stell eine Frage, hol dir deinen Rückblick, öffne den Hilfe-Hub, probier die Demo und öffne deinen HUB.',
-    names: ['ask', 'recap', 'help', 'demo', 'hub'],
+    enTitle: 'Ask, privacy and help', deTitle: 'Fragen, Datenschutz und Hilfe',
+    enLead: 'Ask a question, get your recap, open the privacy card and help hub, try the demo and open your HUB.',
+    deLead: 'Stell eine Frage, hol dir deinen Rückblick, öffne die Datenschutz-Karte und den Hilfe-Hub, probier die Demo und öffne deinen HUB.',
+    names: ['ask', 'recap', 'help', 'privacy', 'demo', 'hub'],
   },
 ];
 const DM_GROUP_NAMES = DM_GROUPS.flatMap((g) => g.names);
@@ -436,12 +437,13 @@ export function dmPage(lang = 'en') {
   const base = de ? '/de' : '';
   const reads = COMMANDS.filter((c) => c.dm === 'read');
   const writes = COMMANDS.filter((c) => c.dm === 'write');
-  if (reads.length !== BOT_FACTS.readCommands || writes.length !== BOT_FACTS.writeCommands) {
-    throw new Error(`DM page counts: ${reads.length} read + ${writes.length} write`);
+  const botDmWrites = COMMANDS.filter((c) => c.dm === 'bot-dm');
+  if (reads.length !== DM_READ_COMMANDS.length || writes.length !== BOT_FACTS.writeCommands || botDmWrites.length !== 1) {
+    throw new Error(`DM page counts: ${reads.length} read + ${botDmWrites.length} bot-DM write + ${writes.length} write`);
   }
   const plainLine = de
-    ? `Bot ${CONFIG.botVersion} lässt ${BOT_FACTS.readCommands} Lese-Befehle auf deinem eigenen Discord-Konto laufen: in der Bot-DM, in Gruppen-DMs und in jedem Server. Kein Server, kein Admin, keine Einladung.`
-    : `Bot ${CONFIG.botVersion} lets ${BOT_FACTS.readCommands} read commands work on your own Discord account: in the bot DM, in group DMs and in any server. No server, no admin, no invite.`;
+    ? `Bot ${CONFIG.botVersion} lässt 27 Befehle ohne Server laufen: 26 Lese-Befehle auf deinem eigenen Discord-Konto in der Bot-DM, in Gruppen-DMs und in jedem Server, dazu /forget in der Bot-DM. Kein Server, kein Admin, keine Einladung.`
+    : `Bot ${CONFIG.botVersion} lets 27 commands work without a server: 26 read commands on your own Discord account in the bot DM, in group DMs and in any server, plus /forget in the bot DM. No server, no admin, no invite.`;
   const groupHtml = DM_GROUPS.map((g) => {
     const list = g.names.map((name) => {
       const c = DM_BY_NAME.get(name);
@@ -458,12 +460,14 @@ export function dmPage(lang = 'en') {
   }).join('\n      ');
   const ruleItems = de ? [
     ['Lese-Befehle gehen beide Wege.', 'Im Server und auf deinem eigenen Konto: Bot-DM, Gruppen-DM und jeder Server.'],
-    ['Schreib-Befehle bleiben nur im Server.', `Die ${BOT_FACTS.writeCommands} Schreib- und Team-Befehle brauchen einen Server. Ohne Server antworten sie mit einer kurzen Zeile mit dem Einladungslink und ändern nichts.`],
+    ['Ein Schreib-Befehl funktioniert in der Bot-DM.', '/forget löscht nur deine eigenen Daten nach einem Bestätigungsknopf. Andere Klicker, auch der Server-Inhaber, werden abgelehnt.'],
+    ['Die anderen Schreib-Befehle bleiben nur im Server.', `Die anderen ${BOT_FACTS.writeCommands} Schreib- und Team-Befehle brauchen einen Server. Ohne Server antworten sie mit einer kurzen Zeile mit dem Einladungslink und ändern nichts.`],
     ['Antworten bleiben in deinen Rechten.', 'PULSE zeigt nur, was du sehen darfst, und nie die Daten einer anderen Person.'],
     ['Keine falsche Behauptung.', 'Kein Befehl wird als dort verfügbar gezeigt, wo er nicht funktioniert.'],
   ] : [
     ['Read commands go both ways.', 'In a server and on your own account: bot DM, group DM and any server.'],
-    ['Write commands stay server-only.', `The ${BOT_FACTS.writeCommands} write and staff commands need a server. With no server they answer one short line with the invite link and change nothing.`],
+    ['One write works in the bot DM.', '/forget deletes only your own data after one confirm press. Any other clicker, including the server owner, is refused.'],
+    ['The other write commands stay server-only.', `The other ${BOT_FACTS.writeCommands} write and staff commands need a server. With no server they answer one short line with the invite link and change nothing.`],
     ['Answers stay inside your permissions.', 'PULSE shows only what you are allowed to see, and never another person’s data.'],
     ['No false claims.', 'No command is ever shown as working somewhere it does not.'],
   ];
@@ -473,20 +477,21 @@ ${worldHero(lang, 'dm', {
     crumb: de ? 'PULSE in deinen DMs' : 'PULSE in your DMs',
     title: de ? 'PULSE in deinen DMs. Kein Server. Kein Admin.' : 'PULSE in your DMs. No server. No admin.',
     lead: esc(plainLine),
-    tag: de ? `${BOT_FACTS.readCommands} Lese-Befehle` : `${BOT_FACTS.readCommands} read commands`,
+    tag: de ? '27 Befehle ohne Server' : '27 commands without a server',
   })}
 
 <section class="section world-section" id="dm-what" aria-labelledby="dm-what-title">
   <div class="wrap">
-    ${worldSectionHead(de, de ? `Was ohne Server funktioniert · Bot ${CONFIG.botVersion}` : `What works without a server · bot ${CONFIG.botVersion}`, de ? 'Lesen geht überall. Schreiben bleibt im Server.' : 'Reading works anywhere. Writing stays in a server.', de ? `Diese ${BOT_FACTS.readCommands} Lese-Befehle sind für dein eigenes Discord-Konto freigeschaltet.` : `These ${BOT_FACTS.readCommands} read commands are open on your own Discord account.`)}
+    ${worldSectionHead(de, de ? `Was ohne Server funktioniert · Bot ${CONFIG.botVersion}` : `What works without a server · bot ${CONFIG.botVersion}`, de ? 'Lesen geht überall. /forget geht in der Bot-DM.' : 'Reading works anywhere. /forget works in the bot DM.', de ? '26 Lese-Befehle sind für dein eigenes Discord-Konto freigeschaltet, dazu /forget in der Bot-DM.' : '26 read commands are open on your own Discord account, plus /forget in the bot DM.')}
     <div class="grid grid--3 dm-what-grid">
-      <article class="info-card"><span class="eyebrow">${de ? 'Dein Konto' : 'Your account'}</span><h3>${de ? 'Kein Server, kein Admin.' : 'No server, no admin.'}</h3><p>${de ? `Die ${BOT_FACTS.readCommands} Lese-Befehle laufen auf deinem eigenen Discord-Konto: in der Bot-DM, in Gruppen-DMs und in jedem Server. Keine Einladung, keine Admin-Rechte.` : `The ${BOT_FACTS.readCommands} read commands work on your own Discord account: in the bot DM, in group DMs and in any server. No invite, no admin rights.`}</p></article>
+      <article class="info-card"><span class="eyebrow">${de ? 'Dein Konto' : 'Your account'}</span><h3>${de ? 'Kein Server, kein Admin.' : 'No server, no admin.'}</h3><p>${de ? '26 Lese-Befehle laufen auf deinem eigenen Discord-Konto: in der Bot-DM, in Gruppen-DMs und in jedem Server. /forget läuft in der Bot-DM. Keine Einladung, keine Admin-Rechte.' : '26 read commands work on your own Discord account: in the bot DM, in group DMs and in any server. /forget works in the bot DM. No invite, no admin rights.'}</p></article>
       <article class="info-card"><span class="eyebrow">${de ? 'Private Antwort' : 'Private answer'}</span><h3>${de ? 'Nur du siehst die Karte.' : 'Only you see the card.'}</h3><p>${de ? 'Antworten sind privat. Nur du siehst die Karte, und Antworten bleiben in deinen eigenen Rechten.' : 'Answers are private. Only you see the card, and every answer stays inside your own permissions.'}</p></article>
       <article class="info-card"><span class="eyebrow">${de ? 'Sprache' : 'Language'}</span><h3>${de ? 'Deine gespeicherte Sprache.' : 'Your saved language.'}</h3><p>${de ? 'PULSE antwortet in deiner gespeicherten Sprache, sonst auf Englisch. Die Server-Sprache zählt nie.' : 'PULSE answers in your saved language, else in English. The server language never decides.'}</p></article>
     </div>
     <div class="note-card dm-write-line mt-16" data-dm-write-line>
       <div class="tag-row"><span class="tag tag--ghost">${de ? 'Nur im Server' : 'Server only'}</span><span class="tag tag--ghost">${BOT_FACTS.writeCommands} ${de ? 'Schreib- und Team-Befehle' : 'write and staff commands'}</span></div>
       <p class="mt-8"><b>${de ? `Die ${BOT_FACTS.writeCommands} Schreib- und Team-Befehle brauchen einen Server.` : `The ${BOT_FACTS.writeCommands} write and staff commands need a server.`}</b> ${de ? 'Ohne Server antworten sie mit einer kurzen Zeile mit dem Einladungslink und ändern nichts.' : 'With no server they answer one short line with the invite link and change nothing.'}</p>
+      <p class="mt-8" data-dm-bot-write><b>${de ? 'Ein Schreib-Befehl funktioniert in der Bot-DM: /forget.' : 'One write command works in the bot DM: /forget.'}</b> ${de ? 'Er löscht nur deine eigenen Daten nach einem Bestätigungsknopf und lehnt jeden anderen Klicker ab, auch den Server-Inhaber.' : 'It deletes only your own data after one confirm press and refuses any other clicker, including the server owner.'}</p>
     </div>
   </div>
 </section>
@@ -510,7 +515,7 @@ ${worldHero(lang, 'dm', {
           <ul class="clean-list clean-list--arrow">
             <li>${de ? '<code>/today</code> zeigt die gezählte Spielzeit von heute.' : '<code>/today</code> shows counted play today.'}</li>
             <li>${de ? 'In /help findest du eine Konto-Zeile mit demselben Nutzerlink.' : '/help adds an account line with the same user link.'}</li>
-            <li>${de ? `Auf <a href="${base}/commands">/commands</a> trägt jeder Lese-Befehl die Marke „Funktioniert in deinen DMs“.` : `On <a href="${base}/commands">/commands</a> every read command carries the mark “Works in your DMs”.`}</li>
+            <li>${de ? `Auf <a href="${base}/commands">/commands</a> trägt jeder Lese-Befehl die Marke „Funktioniert in deinen DMs“ und /forget trägt „Funktioniert in der Bot-DM“.` : `On <a href="${base}/commands">/commands</a> every read command carries the mark “Works in your DMs” and /forget carries “Works in the bot DM”.`}</li>
           </ul>
         </article>
       </div>
@@ -527,11 +532,11 @@ ${worldHero(lang, 'dm', {
 
 <section class="section world-section" id="dm-commands" aria-labelledby="dm-commands-title">
   <div class="wrap">
-    ${worldSectionHead(de, de ? `${BOT_FACTS.readCommands} Lese-Befehle` : `${BOT_FACTS.readCommands} read commands`, de ? 'Alle Lese-Befehle in einfachen Worten.' : 'All read commands in plain words.', de ? 'Vier Gruppen. Jeder Befehl hier funktioniert in deinen DMs, in Gruppen-DMs und in jedem Server.' : 'Four groups. Every command here works in your DMs, in group DMs and in any server.')}
+    ${worldSectionHead(de, de ? `${BOT_FACTS.readCommands} Befehle ohne Server: 26 Lese-Befehle und /forget` : `${BOT_FACTS.readCommands} commands without a server: 26 read commands and /forget`, de ? 'Alle Lese-Befehle in einfachen Worten.' : 'All read commands in plain words.', de ? 'Vier Gruppen. Jeder Befehl hier funktioniert in deinen DMs, in Gruppen-DMs und in jedem Server.' : 'Four groups. Every command here works in your DMs, in group DMs and in any server.')}
     <div class="dm-groups">
       ${groupHtml}
     </div>
-    <p class="small muted mt-16">${de ? `Diese Seite zeigt ${reads.length} Lese-Befehle. Die ${writes.length} Schreib- und Team-Befehle brauchen einen Server; auf <a href="${base}/commands">/commands</a> tragen sie die Marke „Nur im Server“.` : `This page lists ${reads.length} read commands. The ${writes.length} write and staff commands need a server; on <a href="${base}/commands">/commands</a> they carry the mark “Server only”.`}</p>
+    <p class="small muted mt-16">${de ? `Diese Seite zeigt ${reads.length} Lese-Befehle. Ein Schreib-Befehl funktioniert in der Bot-DM: /forget löscht nur deine eigenen Daten nach einem Bestätigungsknopf. Die anderen ${writes.length} Schreib- und Team-Befehle brauchen einen Server; auf <a href="${base}/commands">/commands</a> tragen sie die Marke „Nur im Server“.` : `This page lists ${reads.length} read commands. One write command works in the bot DM: /forget deletes only your own data after one confirm press. The other ${writes.length} write and staff commands need a server; on <a href="${base}/commands">/commands</a> they carry the mark “Server only”.`}</p>
   </div>
 </section>
 

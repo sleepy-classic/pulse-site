@@ -16,7 +16,7 @@ const RUNS = Number(process.env.PERF_RUNS || 3);
 const BUDGET = { lcp: 2500, inp: 200, cls: 0.1, task: 50, frame: 50 };
 const ONLY = (process.env.PERF_ONLY || '').split(',').map((s) => s.trim()).filter(Boolean);
 const ALL = process.env.PERF_ALL === '1';
-const SPEED_GATE_TARGETS = ['/', '/dm', '/friends', '/commands'];
+const SPEED_GATE_TARGETS = ['/', '/dm', '/friends', '/commands', '/privacy'];
 
 const routes = [
   ...PAGES.filter((p) => !p.noindex).map((p) => p.path),

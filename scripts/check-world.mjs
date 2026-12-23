@@ -27,6 +27,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { PAGES, DE_PAGES, CONFIG } from './data.mjs';
+import { RETENTION } from './retention.mjs';
 import { runContrastAudit } from './contrast-audit.mjs';
 
 const PORT = Number(process.env.WORLD_PORT || 4181);
@@ -60,7 +61,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -1378,7 +1379,7 @@ try {
         waiting: (waiting.text || '').includes(de ? 'Eine Seite verfolgt gerade nicht, deshalb wartet diese Karte.' : 'One side is not tracking, so this card waits.'),
         buttons: p.btns.length === 2 && p.btns.every((b) => b.tag === 'span' && b.h >= 40 && (de ? ['Aktualisieren', 'Verlassen'] : ['Refresh', 'Leave']).includes(b.text)),
         flags: (p.flags || '').includes(de ? 'Deshalb teilt PULSE nur Flags.' : 'so PULSE shares flags only.'),
-        stored: (p.stored || '').includes(de ? 'zwei Nutzer-IDs, die zwei Daten und die Flags' : 'two user ids, the two dates and the flags') && (p.stored || '').includes('/delete-my-data'),
+        stored: (p.stored || '').includes(de ? 'zwei Nutzer-IDs, die zwei Daten und die Flags' : 'two user ids, the two dates and the flags') && (p.stored || '').includes('/forget'),
         noImg: p.imgs === 0,
         example: p.examples >= 3,
         glass: p.cards.every((c) => /blur\(\d+px\)/.test(c.blur) || (p.still && c.blur === 'none')),
@@ -1971,7 +1972,8 @@ try {
             hero: hero ? hero.textContent.trim() : '',
             link: link ? link.getAttribute('href') : '',
             steps: steps.length, groups: groups.length, cmds: cmds.length,
-            writeLine: !!(writeLine && writeLine.getBoundingClientRect().height > 20 && /19/.test(writeLine.textContent)),
+            writeLine: !!(writeLine && writeLine.getBoundingClientRect().height > 20 && /17/.test(writeLine.textContent)),
+            botLine: (() => { const el = document.querySelector('#dm-what [data-dm-bot-write]'); return !!(el && el.getBoundingClientRect().height > 20 && /forget/.test(el.textContent)); })(),
             card: !!card, phones: document.querySelectorAll('#dm-how .tc-phone').length,
             cardW: cardRect ? Math.round(cardRect.width) : 0,
             cardBg: cardStyle ? cardStyle.backgroundColor : '',
@@ -1983,7 +1985,7 @@ try {
           };
         });
         const needHero = lang === 'de' ? 'PULSE in deinen DMs' : 'PULSE in your DMs';
-        const okNormal = info.hero.includes(needHero) && info.link === 'https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=applications.commands&integration_type=1' && info.steps === 2 && info.groups === 4 && info.cmds === 25 && info.writeLine && info.card && info.phones === 1 && info.cardW <= 390 && info.cardW >= 300 && info.cardBg !== '' && info.cardBg !== 'rgba(0, 0, 0, 0)' && info.cardBorder !== '' && info.glyphs >= 1 && info.headGlyphs === info.heads && info.heads >= 4 && info.imgs === 0 && info.sw <= info.vw + 1;
+        const okNormal = info.hero.includes(needHero) && info.link === 'https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=applications.commands&integration_type=1' && info.steps === 2 && info.groups === 4 && info.cmds === 26 && info.writeLine && info.botLine && info.card && info.phones === 1 && info.cardW <= 390 && info.cardW >= 300 && info.cardBg !== '' && info.cardBg !== 'rgba(0, 0, 0, 0)' && info.cardBorder !== '' && info.glyphs >= 1 && info.headGlyphs === info.heads && info.heads >= 4 && info.imgs === 0 && info.sw <= info.vw + 1;
         await wp.evaluate(() => { document.querySelectorAll('*').forEach((el) => { if (/(fixed|sticky)/.test(getComputedStyle(el).position)) el.style.setProperty('visibility', 'hidden', 'important'); }); });
         const secFile = `${OUT460}/v460-dm-${lang}-390-${theme}.png`;
         const cardFile = `${OUT460}/v460-dm-card-${lang}-390-${theme}.png`;
@@ -2027,13 +2029,15 @@ try {
           const cards = [...document.querySelectorAll('article.command-card')];
           const readText = lg === 'de' ? 'Funktioniert in deinen DMs' : 'Works in your DMs';
           const writeText = lg === 'de' ? 'Nur im Server' : 'Server only';
+          const botText = lg === 'de' ? 'Funktioniert in der Bot-DM' : 'Works in the bot DM';
           const read = cards.filter((c) => c.querySelector('[data-dm-mark="read"]') && c.textContent.includes(readText));
+          const botDm = cards.filter((c) => c.querySelector('[data-dm-mark="bot-dm"]') && c.textContent.includes(botText));
           const write = cards.filter((c) => c.querySelector('[data-dm-mark="write"]') && c.textContent.includes(writeText));
-          const badClaims = cards.filter((c) => c.getAttribute('data-dm') !== 'read' && c.textContent.includes(readText));
+          const badClaims = cards.filter((c) => (c.querySelector('[data-dm-mark="read"]') || c.querySelector('[data-dm-mark="bot-dm"]')) && c.getAttribute('data-dm') !== 'read' && c.getAttribute('data-dm') !== 'bot-dm');
           const block = document.querySelector('[data-dm-block]');
-          return { cards: cards.length, read: read.length, write: write.length, badClaims: badClaims.length, block: !!(block && block.getBoundingClientRect().height > 40), sw: document.documentElement.scrollWidth, vw: innerWidth };
+          return { cards: cards.length, read: read.length, botDm: botDm.length, write: write.length, badClaims: badClaims.length, block: !!(block && block.getBoundingClientRect().height > 40), sw: document.documentElement.scrollWidth, vw: innerWidth };
         }, lang);
-        const ok = marks.cards === 44 && marks.read === 25 && marks.write === 19 && marks.badClaims === 0 && marks.block && marks.sw <= marks.vw + 1;
+        const ok = marks.cards === 44 && marks.read === 26 && marks.botDm === 1 && marks.write === 17 && marks.badClaims === 0 && marks.block && marks.sw <= marks.vw + 1;
         results.dm.push({ route, lang, theme, marks, ok });
         if (!ok) {
           results.failures++;
@@ -2048,6 +2052,49 @@ try {
       }
       await wctx.close();
     }
+  }
+
+  // ---------- Site 4.7.0: legal pages at 390 and 1280 px, EN + DE, dark ----------
+  {
+    const OUT470 = 'screenshots/v470';
+    mkdirSync(OUT470, { recursive: true });
+    const shotCss = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}';
+    const legalRoutes = [['/privacy', 'privacy', 'en'], ['/de/datenschutz', 'de-datenschutz', 'de'], ['/imprint', 'imprint', 'en']];
+    for (const width of [390, 1280]) {
+      const lctx = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, deviceScaleFactor: 1 });
+      const lp = await lctx.newPage();
+      for (const [route, slug, lang] of legalRoutes) {
+        await lp.goto(BASE + route, { waitUntil: 'load' });
+        await lp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+        await lp.addStyleTag({ content: shotCss });
+        await lp.waitForTimeout(160);
+        const info = await lp.evaluate(() => {
+          const rows = [...document.querySelectorAll('[data-retention-row]')];
+          const vals = {};
+          for (const r of rows) { const td = r.querySelector('[data-retention-value]'); if (td) vals[td.getAttribute('data-retention-value')] = td.textContent.trim(); }
+          const pending = document.querySelector('[data-imprint-pending="true"]');
+          const real = document.querySelector('[data-imprint-real="true"]');
+          const main = document.querySelector('main');
+          const text = main ? main.textContent : '';
+          const h1 = document.querySelector('h1');
+          return { rows: rows.length, vals, pending: !!(pending && pending.getBoundingClientRect().height > 30), pendingText: pending ? pending.textContent.trim().slice(0, 260) : '', real: !!real, email: text.includes('mamoses788@gmail.com'), tax: /USt-IdNr\.|VAT identification number:|Umsatzsteuer-Identifikationsnummer:/.test(text), h1: h1 ? h1.textContent.trim() : '', sw: document.documentElement.scrollWidth, vw: innerWidth };
+        });
+        const file = `${OUT470}/v470-${slug}-${width}.png`;
+        await lp.screenshot({ path: file });
+        results.screenshots.push(file);
+        const exp = lang === 'de'
+          ? { rawSessionMonths: `${RETENTION.rawSessionMonths} Monate`, rawPlayDays: `${RETENTION.rawPlayDays} Tage`, usageDays: `${RETENTION.usageDays} Tage`, tombstoneHours: `${RETENTION.tombstoneHours} Stunden`, exportHours: `${RETENTION.exportHours} Stunde` }
+          : { rawSessionMonths: `${RETENTION.rawSessionMonths} months`, rawPlayDays: `${RETENTION.rawPlayDays} days`, usageDays: `${RETENTION.usageDays} days`, tombstoneHours: `${RETENTION.tombstoneHours} hours`, exportHours: `${RETENTION.exportHours} hour` };
+        const isImprint = slug === 'imprint';
+        const ok = info.sw <= info.vw + 1 && info.email && info.h1.length > 0 && (isImprint
+          ? (info.pending && !info.real && /not yet filled in/i.test(info.pendingText) && !info.tax && info.rows === 0)
+          : (info.rows === 5 && Object.entries(exp).every(([k, v]) => info.vals[k] === v)));
+        results.legal470.push({ route, slug, lang, width, ...info, ok, file });
+        if (!ok) { results.failures++; console.log('LEGAL 470', route, width, JSON.stringify(info)); }
+      }
+      await lctx.close();
+    }
+    console.log(`legal 470: ${results.legal470.filter((x) => x.ok).length}/${results.legal470.length} checks at 390 and 1280 px, screenshots in ${OUT470}`);
   }
 
   // ---------- Site 4.3.1: phone readability, 390 px contrast audit on every heading, red label and secondary text ----------

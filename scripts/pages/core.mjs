@@ -89,7 +89,7 @@ ${pageHero({
     <div class="grid grid--3 reveal-group">
       <article class="info-card"><span class="glyph glyph--clay glyph--sm" aria-hidden="true">◊</span><h3 class="mt-12">Two people, both press join</h3><p>A play pact is one card for two people who both use PULSE. Both press join first. The card then shows only flags: on how many days this week you both played, and which game you both played when both turned game sharing on.</p></article>
       <article class="info-card"><h3>Never play time, never a leaderboard</h3><p>No play time, no one person's numbers, no leaderboard. Either side can leave, and the card deletes for both. When one side is not tracking, the card says one side is not tracking, so this card waits.</p></article>
-      <article class="info-card"><h3>Why only flags</h3><p>Roblox does not allow one person's play data to be shown to another person, so PULSE shares flags only. A pact stores two user ids, the two dates and the flags; leave or /delete-my-data removes it.</p></article>
+      <article class="info-card"><h3>Why only flags</h3><p>Roblox does not allow one person's play data to be shown to another person, so PULSE shares flags only. A pact stores two user ids, the two dates and the flags; leave or /forget in a DM removes it.</p></article>
     </div>
     <div class="btn-row mt-16">${linkArrow('/pacts', 'Open the play pact')}</div>
   </div>
@@ -273,13 +273,18 @@ export function commandCard(c, lang = 'en') {
   const search = [c.name, catLabel, c.access, access, line, note, visibility, c.catLabel, c.line, c.note, ...c.options.map((o) => o.name + ' ' + o.text), ...optTexts].join(' ').toLowerCase();
   const privateCard = /Always private|Immer privat/.test(visibility);
   const copyOpts = de ? { copied: 'Kopiert', failed: 'Auswählen und kopieren' } : {};
-  const dmRead = c.dm === 'read';
-  return `<article class="command-card" data-command="${esc(c.name)}" data-cat="${esc(c.cat)}" data-dm="${esc(c.dm)}" data-search="${att(search)}" aria-labelledby="cmd-${esc(c.name)}">
+  const dmMode = c.dm;
+  const dmMark = dmMode === 'read'
+    ? `<span class="tag tag--dm" data-dm-mark="read">${de ? 'Funktioniert in deinen DMs' : 'Works in your DMs'}</span>`
+    : dmMode === 'bot-dm'
+      ? `<span class="tag tag--dm" data-dm-mark="bot-dm">${de ? 'Funktioniert in der Bot-DM' : 'Works in the bot DM'}</span>`
+      : `<span class="tag tag--ghost" data-dm-mark="write">${de ? 'Nur im Server' : 'Server only'}</span>`;
+  return `<article class="command-card" data-command="${esc(c.name)}" data-cat="${esc(c.cat)}" data-dm="${esc(dmMode)}" data-search="${att(search)}" aria-labelledby="cmd-${esc(c.name)}">
   <div class="command-card__head">
     <span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span>
     <h2 class="command-card__name" id="cmd-${esc(c.name)}">/${esc(c.name)}</h2>
     <span class="tag tag--ghost">${esc(catLabel)}</span>
-    <span class="tag${dmRead ? ' tag--dm' : ' tag--ghost'}" data-dm-mark="${esc(c.dm)}">${dmRead ? (de ? 'Funktioniert in deinen DMs' : 'Works in your DMs') : (de ? 'Nur im Server' : 'Server only')}</span>
+    ${dmMark}
     <span class="tag${privateCard ? ' tag--solid' : ''}">${privateCard ? (de ? 'Private Karte' : 'Private card') : (de ? 'Server-Karte' : 'Server card')}</span>
     <span class="tag${/Owner only|Nur Inhaber/.test(access) ? ' tag--preview' : ''}">${esc(access)}</span>
   </div>
@@ -290,17 +295,18 @@ export function commandCard(c, lang = 'en') {
 </article>`;
 }
 
-/* Site 4.6.0: the DM block that sits above the command explorer.     */
-/* Read commands carry a Works in your DMs mark; write commands carry  */
-/* a Server only mark. Rules 2161-2170.                                */
+/* Site 4.7.0: the DM block that sits above the command explorer.     */
+/* Read commands carry Works in your DMs, /forget carries Works in the  */
+/* bot DM, and the other write commands carry Server only. Rules      */
+/* 2161-2170: no page claims a command works where the bot says no.    */
 export function dmBlock(lang = 'en') {
   const de = lang === 'de';
   const base = de ? '/de' : '';
   return `<div class="wrap">
     <div class="note-card dm-block" data-dm-block>
-      <div class="tag-row"><span class="tag tag--dm">${de ? 'Funktioniert in deinen DMs' : 'Works in your DMs'}</span><span class="tag tag--ghost">${BOT_FACTS.readCommands} ${de ? 'Lese-Befehle' : 'read commands'}</span><span class="tag tag--ghost">${BOT_FACTS.writeCommands} ${de ? 'nur im Server' : 'server only'}</span></div>
+      <div class="tag-row"><span class="tag tag--dm">${de ? 'Funktioniert in deinen DMs' : 'Works in your DMs'}</span><span class="tag tag--ghost">${BOT_FACTS.readCommands} ${de ? 'Befehle ohne Server' : 'commands without a server'}</span><span class="tag tag--ghost">${BOT_FACTS.writeCommands} ${de ? 'nur im Server' : 'server only'}</span></div>
       <h2 class="mt-8">${de ? 'PULSE in deinen DMs' : 'PULSE in your DMs'}</h2>
-      <p>${de ? `${BOT_FACTS.readCommands} Lese-Befehle funktionieren auf deinem eigenen Discord-Konto, in der Bot-DM, in Gruppen-DMs und in jedem Server, ohne Admin und ohne Einladung. Antworten sind privat, in deiner gespeicherten Sprache, sonst Englisch. Die ${BOT_FACTS.writeCommands} Schreib- und Team-Befehle bleiben nur im Server: Ohne Server antworten sie mit einer kurzen Zeile mit dem Einladungslink und ändern nichts.` : `${BOT_FACTS.readCommands} read commands work on your own Discord account, in the bot DM, in group DMs and in any server, with no admin and no invite. They answer privately, in your saved language, else English. The ${BOT_FACTS.writeCommands} write and staff commands stay server-only: with no server they answer one short line with the invite link and change nothing.`}</p>
+      <p>${de ? `27 Befehle funktionieren ohne Server: 26 Lese-Befehle auf deinem eigenen Discord-Konto, in der Bot-DM, in Gruppen-DMs und in jedem Server, ohne Admin und ohne Einladung. Ein Schreib-Befehl funktioniert in der Bot-DM: /forget löscht nur deine eigenen Daten nach einem Bestätigungsknopf. Antworten sind privat, in deiner gespeicherten Sprache, sonst Englisch. Die anderen ${BOT_FACTS.writeCommands} Schreib- und Team-Befehle brauchen einen Server: Ohne Server antworten sie mit einer kurzen Zeile mit dem Einladungslink und ändern nichts.` : `27 commands work without a server: 26 read commands on your own Discord account, in the bot DM, in group DMs and in any server, with no admin and no invite. One write command works in the bot DM: /forget deletes only your own data after one confirm press. Answers are private, in your saved language, else English. The other ${BOT_FACTS.writeCommands} write and staff commands need a server: without one they answer one short line with the invite link and change nothing.`}</p>
       <p>${linkArrow(base + '/dm', de ? 'So geht es in zwei Schritten' : 'Two steps to start')}</p>
     </div>
   </div>`;
@@ -358,9 +364,9 @@ function commandsPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Command explorer', title: 'Find the command you need.',
-    lead: `${COMMANDS.length} live slash commands in bot ${CONFIG.botVersion}, including the German command list for all ${BOT_FACTS.commands} commands, /game with a fixed visit line, /privacy, /demo with example data, /foryou and the full /profile card. Search by name, option or job. Filter by group. Copy any example in one tap.`,
+    lead: `${COMMANDS.length} live slash commands in bot ${CONFIG.botVersion}, including the German command list for all ${BOT_FACTS.commands} commands, /game with a fixed visit line, the privacy card /privacy, /forget, /demo with example data, /foryou and the full /profile card. Search by name, option or job. Filter by group. Copy any example in one tap.`,
     crumbs: crumbs([['Home', '/'], ['Commands', '/commands']]),
-    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values. Read commands are marked “Works in your DMs”; write commands are marked “Server only”.</p>`,
+    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values. Read commands are marked “Works in your DMs”; /forget is marked “Works in the bot DM”; the other write commands are marked “Server only”.</p>`,
   })}
 <section class="section section--tight" id="dm-block" aria-label="PULSE in your DMs">
   ${dmBlock('en')}

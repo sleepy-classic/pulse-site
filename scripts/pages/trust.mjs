@@ -4,31 +4,12 @@
 import { CONFIG, SITE_VERSION, DE_PAGES, BOT_FACTS } from '../data.mjs';
 import { esc, layout, pageMeta, pageHero, crumbs, chips, linkArrow, trustNote, ctaSection, EN_CHROME, DE_CHROME } from '../ui.mjs';
 import { gActions } from '../cards3.mjs';
+import { imprintPage, privacyPage, imprintGuardErrors, dePrivacy, deImprint } from './legal.mjs';
+export { imprintPage, privacyPage, imprintGuardErrors, dePrivacy, deImprint };
 
-const UPDATED = '2026-12-22';
+const UPDATED = '2026-12-23';
 const metaFor = (key, de) => (de ? DE_PAGES.find((p) => p.key === key) : pageMeta(key));
 const EMAIL = CONFIG.imprint.email;
-
-function imprintBlock(lang) {
-  const de = lang === 'de';
-  const im = CONFIG.imprint;
-  const missing = im.toBeAdded || !im.name || !im.street || !im.postalCode || !im.city || !im.country || !im.responsibility;
-  if (missing) {
-    return `<div class="note-card" id="operator-details"><span class="example-tag">${de ? 'Noch offen' : 'Pending'}</span>
-      <b>Operator details to be added before public listing</b>
-      <p>${de
-        ? 'Betreibername, Anschrift und Verantwortlichkeitszeile werden vor der öffentlichen Listung ergänzt. Sie stehen als ein einziger Block <code>imprint</code> in <code>site.config.json</code> und werden hier automatisch eingesetzt. Bis dahin gilt nur die unten stehende Kontaktadresse.'
-        : 'Operator name, postal address and the responsibility line are added before public listing. They live as one single <code>imprint</code> block in <code>site.config.json</code> and fill this block automatically. Until then, only the contact address below applies.'}</p>
-      <p><b>${de ? 'Kontakt' : 'Contact'}:</b> <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></p>
-    </div>`;
-  }
-  return `<div class="info-card" id="operator-details">
-    <h2>${de ? 'Betreiberangaben' : 'Operator details'}</h2>
-    <p><b>${esc(im.name)}</b><br>${esc(im.street)}<br>${esc(im.postalCode)} ${esc(im.city)}<br>${esc(im.country)}</p>
-    <p><b>${de ? 'E-Mail' : 'Email'}:</b> <a href="mailto:${esc(im.email)}">${esc(im.email)}</a></p>
-    <p>${esc(im.responsibility)}</p>
-  </div>`;
-}
 
 /* ---------------------------------------------------------------- */
 /* DEMO COMMAND (/commands/demo and /de/commands/demo)               */
@@ -119,206 +100,6 @@ ${ctaSection(lang)}
 }
 
 /* ---------------------------------------------------------------- */
-/* IMPRINT / IMPRESSUM                                               */
-/* ---------------------------------------------------------------- */
-export function imprintPage(lang = 'en') {
-  const de = lang === 'de';
-  const meta = metaFor('imprint', de);
-  const t = de ? {
-    eyebrow: 'Impressum', title: 'Wer hinter PULSE steht.',
-    lead: 'PULSE ist ein privater, werbefreier Nur-Lese-Roblox-Tracker für Discord. Diese Seite nennt den Betreiber, den Kontakt und die Verantwortlichkeit – in klaren Worten.',
-    crumbs: [['Start', '/de/'], ['Impressum', '/de/impressum']],
-    contactH: 'Kontakt',
-    contactP: 'Fragen zu PULSE, zu gespeicherten Daten oder zu diesen Seiten gehen an:',
-    anbieterH: 'Anbieter',
-    anbieterP: 'PULSE wird als privates Projekt ohne Werbung und ohne Verkäufe betrieben. Es gibt kein Abo und keinen bezahlten Tarif.',
-    respH: 'Verantwortlich für den Inhalt',
-    respP: 'Die Verantwortlichkeitszeile steht im selben Betreiberblock wie Name und Anschrift und wird vor der öffentlichen Listung ergänzt.',
-    osH: 'Streitbeilegung',
-    osP: 'Die EU-Plattform zur Online-Streitbeilegung wurde am 20. Juli 2025 abgeschafft. Ein Link dorthin steht hier bewusst nicht.',
-    note: 'Alle Kartenbeispiele auf dieser Website nutzen Beispieldaten.',
-  } : {
-    eyebrow: 'Imprint', title: 'Who stands behind PULSE.',
-    lead: 'PULSE is a private, ad-free, read-only Roblox tracker for Discord. This page names the operator, the contact and the responsibility line – in plain words.',
-    crumbs: [['Home', '/'], ['Imprint', '/imprint']],
-    contactH: 'Contact',
-    contactP: 'Questions about PULSE, stored data or these pages go to:',
-    anbieterH: 'Provider',
-    anbieterP: 'PULSE runs as a private project with no ads and no sales. There is no subscription and no paid tier.',
-    respH: 'Responsible for the content',
-    respP: 'The responsibility line sits in the same operator block as name and address and is added before public listing.',
-    osH: 'Dispute resolution',
-    osP: 'The EU online dispute resolution platform was abolished on 20 July 2025. This page deliberately links to neither it nor any other platform.',
-    note: 'All card examples on this website use example data.',
-  };
-  const body = `
-${pageHero({
-    eyebrow: t.eyebrow, title: t.title, lead: t.lead, crumbs: crumbs(t.crumbs),
-    extra: `<div class="tag-row"><span class="tag">${de ? 'Impressum' : 'Imprint'}</span><span class="tag tag--ghost">${esc(SITE_VERSION)}</span></div>`,
-  })}
-<section class="section section--tight" aria-label="${de ? 'Betreiberangaben' : 'Operator details'}">
-  <div class="wrap wrap--narrow">
-    <div class="stack" style="gap:14px">
-      ${imprintBlock(lang)}
-      <div class="info-card">
-        <h2>${esc(t.contactH)}</h2>
-        <p>${esc(t.contactP)} <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></p>
-      </div>
-      <div class="info-card">
-        <h2>${esc(t.anbieterH)}</h2>
-        <p>${esc(t.anbieterP)}</p>
-      </div>
-      <div class="info-card">
-        <h2>${esc(t.respH)}</h2>
-        <p>${esc(t.respP)}</p>
-      </div>
-      <div class="info-card">
-        <h2>${esc(t.osH)}</h2>
-        <p>${esc(t.osP)}</p>
-      </div>
-      ${trustNote(lang)}
-      <p class="small muted">${esc(t.note)}</p>
-    </div>
-  </div>
-</section>
-${ctaSection(lang)}
-`;
-  return layout(meta, { body, lang, chrome: de ? DE_CHROME : EN_CHROME, activeKey: 'imprint' });
-}
-
-/* ---------------------------------------------------------------- */
-/* PRIVACY POLICY / DATENSCHUTZ (replaces the old short page)        */
-/* ---------------------------------------------------------------- */
-const PRIVACY_ROWS = {
-  en: [
-    ['Roblox user id', 'Member record in the PULSE database', 'Until you delete it or unlink', 'You and the bot; never shown to other members'],
-    ['Username', 'Member record', 'Until you delete it', 'You; friends only when you turn sharing on'],
-    ['Display name', 'Member record', 'Until you delete it', 'You; friends only when you turn sharing on'],
-    ['Plan, streak and goal numbers it recorded', 'Your tracking record and counted sessions', 'Raw sessions up to 12 months; summaries until you delete', 'You only; boards show numbers only if you opt in'],
-    ['Saved tracking cookie', 'Encrypted vault (AES-256-GCM), separate from other data', 'Until /mydata removes it', 'Nobody can read it; never shown, logged or exported'],
-    ['Alert settings', 'Member record', 'Until you change or delete them', 'You and the bot'],
-    ['Language', 'Member record', 'Until you change it or delete it', 'You and the bot'],
-  ],
-  de: [
-    ['Roblox-Benutzer-ID', 'Mitgliedsdatensatz in der PULSE-Datenbank', 'Bis du sie löschst oder trennst', 'Du und der Bot; nie für andere Mitglieder sichtbar'],
-    ['Benutzername', 'Mitgliedsdatensatz', 'Bis du ihn löschst', 'Du; Freunde nur, wenn du Teilen einschaltest'],
-    ['Anzeigename', 'Mitgliedsdatensatz', 'Bis du ihn löschst', 'Du; Freunde nur, wenn du Teilen einschaltest'],
-    ['Plan-, Serien- und Zielzahlen, die PULSE aufgezeichnet hat', 'Dein Verfolgungsdatensatz und gezählte Sitzungen', 'Rohe Sitzungen bis 12 Monate; Zusammenfassungen bis du löschst', 'Nur du; Boards zeigen Zahlen nur mit deiner Zustimmung'],
-    ['Gespeichertes Tracking-Cookie', 'Verschlüsselter Tresor (AES-256-GCM), getrennt von anderen Daten', 'Bis /mydata es entfernt', 'Niemand kann es lesen; nie gezeigt, protokolliert oder exportiert'],
-    ['Alarm-Einstellungen', 'Mitgliedsdatensatz', 'Bis du sie änderst oder löschst', 'Du und der Bot'],
-    ['Sprache', 'Mitgliedsdatensatz', 'Bis du sie änderst oder löschst', 'Du und der Bot'],
-  ],
-};
-
-export function privacyPage(lang = 'en') {
-  const de = lang === 'de';
-  const meta = metaFor('privacy', de);
-  const rows = PRIVACY_ROWS[lang] || PRIVACY_ROWS.en;
-  const t = de ? {
-    eyebrow: 'Datenschutz', title: 'Was PULSE speichert. Und was nie.',
-    lead: 'Diese Seite listet jedes gespeicherte Feld, wo es liegt, wie lange, wer es sieht und wie du es löschst. Kurz: PULSE liest nur und speichert nur, was es für deine eigenen Karten braucht.',
-    crumbs: [['Start', '/de/'], ['Datenschutz', '/de/datenschutz']],
-    hFields: 'Gespeicherte Felder',
-    th: ['Feld', 'Wo es liegt', 'Wie lange', 'Wer es sieht'],
-    nothingElse: 'Nichts anderes. Keine E-Mail-Adresse, keine Zahlungsdaten, keine Kontakte, keine Nachrichteninhalte, kein Standort, keine Werbe-ID.',
-    hNever: 'Was PULSE nie sehen kann',
-    neverLead: 'PULSE kann nie sehen:',
-    never: ['Dein Roblox-Passwort', 'Dein Inventar', 'Deinen Robux-Kontostand', 'Deinen Handelsverlauf', 'Deine privaten Nachrichten'],
-    neverAfter: 'PULSE fragt nie nach einem Passwort, hat kein Passwortfeld und kann keine Spielaktion ausführen: kein Kaufen, Handeln, Beitreten, Senden oder Freundschaften hinzufügen.',
-    hSee: 'Wer was sieht',
-    see: 'Du siehst alle deine Daten mit /mydata. Öffentliche Karten nutzen nur öffentliche Roblox-Daten. Von dir gespeicherte Zahlen sehen andere nur, wenn du das Teilen in /settings einschaltest; Freunde sehen Boards mit einem Wert und einem Zeitfenster, nie deine Live-Aktivität. Der wöchentliche Inhaber-Hinweis nennt keine Namen.',
-    hCookie: 'Das Tracking-Cookie',
-    cookie: 'Das Cookie ist optional und liegt verschlüsselt mit AES-256-GCM in einem eigenen Tresor. Es wird nur für den festen Präsenz-Abruf gesendet, nie angezeigt, nie protokolliert, nie exportiert – auch nicht in Fehlermeldungen. /mydata entfernt es jederzeit; alle anderen Karten funktionieren ohne.',
-    hDelete: 'So löschst du alles',
-    delete: ['/mydata listet deine gespeicherten Daten auf.', '/mydata remove-cookie löscht das Tracking-Cookie.', '/mydata export gibt pulse-data.json nur an dich aus.', '/mydata delete löscht alle deine Daten. Danach beginnt PULSE bei null.', 'PULSE vom Server entfernen stoppt jede neue Erfassung.'],
-    hSite: 'Diese Website',
-    site: 'Diese Website ist statisch. Sie setzt keine Cookies, lädt keine externen Schriften, keine Tracker und keine Analysedienste und hat kein Login. Alle Kartenbeispiele sind Beispieldaten. Der Hoster kann technische Zugriffsprotokolle für Sicherheit und Betrieb führen; PULSE wertet sie nicht für Tracking aus.',
-    hAi: 'KI-Antworten',
-    ai: '/ask sendet nur kompakte, verfolgte Fakten an den KI-Anbieter: nie das Cookie, Tokens, Dateipfade oder Daten anderer Mitglieder. Ohne KI fällt die Antwort auf Klartextdaten zurück.',
-    hRights: 'Deine Rechte und Kontakt',
-    rights: 'Auskunft, Export, Berichtigung und Löschung erledigst du selbst mit /mydata. Für alles andere schreib an',
-    promise: 'Das Nur-Lese-Versprechen: PULSE kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Nachrichten und fügt keine Freunde hinzu.',
-    note: 'Beispieldaten: Alle Kartenbeispiele auf dieser Website nutzen Beispieldaten.',
-  } : {
-    eyebrow: 'Privacy policy', title: 'What PULSE stores. And what it never sees.',
-    lead: 'This page lists every stored field, where it lives, how long it stays, who can see it and how to delete it. In short: PULSE only reads, and stores only what your own cards need.',
-    crumbs: [['Home', '/'], ['Privacy', '/privacy']],
-    hFields: 'Stored fields',
-    th: ['Field', 'Where it lives', 'How long', 'Who can see it'],
-    nothingElse: 'Nothing else. No email address, no payment data, no contacts, no message content, no location, no advertising id.',
-    hNever: 'What PULSE can never see',
-    neverLead: 'PULSE can never see:',
-    never: ['No password', 'No inventory', 'No Robux balance', 'No trade history', 'No private messages'],
-    neverAfter: 'PULSE never asks for a password, has no password field and can make no game action: no buying, trading, joining, sending or adding friends.',
-    hSee: 'Who can see what',
-    see: 'You see all your data with /mydata. Public cards use public Roblox data only. Numbers PULSE records for you are visible to others only if you turn sharing on in /settings; friends see boards with one metric and one window, never your live activity. The weekly owner note names no member.',
-    hCookie: 'The tracking cookie',
-    cookie: 'The cookie is optional and encrypted at rest with AES-256-GCM in its own vault. It is sent only for the fixed presence read and is never shown, logged or exported, not even in errors. /mydata removes it at any time; every other card works without it.',
-    hDelete: 'How to delete it',
-    delete: ['/mydata lists your stored data.', '/mydata remove-cookie removes the tracking cookie.', '/mydata export gives pulse-data.json to you only.', '/mydata delete deletes all your data. After that PULSE starts from zero.', 'Removing PULSE from your server stops all new collection.'],
-    hSite: 'This website',
-    site: 'This website is static. It sets no cookies, loads no external fonts, no trackers and no analytics, and has no login. Every card example is example data. The host can keep technical access logs for security and operation; PULSE does not use them for tracking.',
-    hAi: 'AI answers',
-    ai: '/ask sends compact tracked facts only to the AI provider: never the cookie, tokens, file paths or other members’ data. Without AI, the answer falls back to plain data.',
-    hRights: 'Your rights and contact',
-    rights: 'Access, export, correction and deletion are in your hands with /mydata. For anything else, write to',
-    promise: 'The read-only promise: PULSE never buys, trades, joins games, sends messages or adds friends.',
-    note: 'Example data: every card example on this website uses example data.',
-  };
-  const body = `
-${pageHero({
-    eyebrow: t.eyebrow, title: t.title, lead: t.lead, crumbs: crumbs(t.crumbs),
-    extra: `<div class="tag-row"><span class="tag">${de ? 'Stand' : 'Updated'} ${UPDATED}</span><span class="tag tag--ghost">${esc(SITE_VERSION)}</span></div>`,
-  })}
-<section class="section section--tight anchor-section" id="stored" aria-labelledby="stored-h">
-  <div class="wrap wrap--narrow">
-    <h2 id="stored-h">${esc(t.hFields)}</h2>
-    <div class="pc-table-wrap mt-12">
-      <table class="pc-table">
-        <caption class="sr-only">${esc(t.hFields)}</caption>
-        <thead><tr>${t.th.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-        <tbody>${rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
-      </table>
-    </div>
-    <p class="mt-12"><b>${esc(t.nothingElse)}</b></p>
-    <p class="small muted mt-8">${esc(t.note)}</p>
-  </div>
-</section>
-<section class="section section--tight anchor-section" id="promise" aria-labelledby="never-h">
-  <div class="wrap wrap--narrow">
-    <div class="info-card">
-      <span class="eyebrow">${de ? 'Klare Grenzen' : 'Clear limits'}</span>
-      <h2 id="never-h" class="mt-8">${esc(t.hNever)}</h2>
-      <p class="mt-8"><b>${esc(t.neverLead)}</b></p>
-      <ul class="clean-list clean-list--x">${t.never.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p class="mt-12">${esc(t.neverAfter)}</p>
-      <p class="mt-8">${esc(t.promise)}</p>
-      <div class="mt-12">${linkArrow('/what-pulse-never-does', de ? 'Die sechs Versprechen' : 'The six promises')}</div>
-    </div>
-  </div>
-</section>
-<section class="section section--tight anchor-section" id="see" aria-labelledby="see-h">
-  <div class="wrap wrap--narrow">
-    <div class="two-col">
-      <div class="info-card"><h2 id="see-h">${esc(t.hSee)}</h2><p>${esc(t.see)}</p></div>
-      <div class="info-card" id="cookie"><h2>${esc(t.hCookie)}</h2><p>${esc(t.cookie)}</p></div>
-    </div>
-    <div class="two-col mt-12">
-      <div class="info-card" id="delete"><h2>${esc(t.hDelete)}</h2><ul class="clean-list clean-list--arrow">${t.delete.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="info-card"><h2>${esc(t.hSite)}</h2><p>${esc(t.site)}</p><h3 class="mt-12">${esc(t.hAi)}</h3><p>${esc(t.ai)}</p></div>
-    </div>
-    <div class="info-card mt-12" id="rights"><h2>${esc(t.hRights)}</h2><p>${esc(t.rights)} <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p><div class="mt-8">${linkArrow(de ? '/de/my-data' : '/my-data', de ? 'Meine Daten' : 'My data')}</div></div>
-    ${trustNote(lang)}
-  </div>
-</section>
-${ctaSection(lang)}
-`;
-  return layout(meta, { body, lang, chrome: de ? DE_CHROME : EN_CHROME, activeKey: 'privacy' });
-}
-
-export function dePrivacy() { return privacyPage('de'); }
-
-/* ---------------------------------------------------------------- */
 /* TERMS / AGB                                                       */
 /* ---------------------------------------------------------------- */
 export function termsPage(lang = 'en') {
@@ -333,8 +114,8 @@ export function termsPage(lang = 'en') {
       ['Keine Gewähr', 'PULSE wird „wie besehen“ bereitgestellt. Karten können ausfallen oder sich verzögern, und Zahlen hängen von Roblox und deinem eigenen Cookie ab. Pulse Score und Karten sind Spielgewohnheiten, kein Gesundheitsrat.'],
       ['Faire Nutzung', 'Du bist mindestens 16 Jahre alt, nutzt ein eigenes Konto und versuchst nicht, PULSE zu missbrauchen, zu stören oder umzubauen. Kein Spam, keine Belästigung. Bei Missbrauch kann der Zugang begrenzt werden.'],
       ['So hörst du auf', 'Entferne PULSE aus deinem Server oder schalte Alarme mit /alerts off aus. Eine DM kommt nur, wenn du sie angefordert hast.'],
-      ['So löschst du deine Daten', '/mydata zeigt, was gespeichert ist, entfernt das Cookie, exportiert pulse-data.json oder löscht alles. Details stehen in der Datenschutzerklärung.'],
-      ['Spielpakt-Daten', 'Ein Spielpakt speichert zwei Nutzer-IDs, die zwei Daten und die Flags. Verlassen oder /delete-my-data entfernt ihn.'],
+      ['So löschst du deine Daten', '/forget in einer DM löscht nur deine eigenen Daten nach einem Bestätigungsknopf; /mydata zeigt, was gespeichert ist, entfernt das Cookie und exportiert pulse-data.json. Details stehen in der Datenschutzerklärung.'],
+      ['Spielpakt-Daten', 'Ein Spielpakt speichert zwei Nutzer-IDs, die zwei Daten und die Flags. Verlassen oder /forget in einer DM entfernt ihn.'],
       ['Änderungen', 'Wir aktualisieren diese Seite, wenn sich PULSE ändert. Es gilt die Fassung, die hier steht.'],
     ],
     links: [['Datenschutz', '/de/datenschutz'], ['Impressum', '/de/impressum'], ['Was PULSE nie tut', '/what-pulse-never-does']],
@@ -348,8 +129,8 @@ export function termsPage(lang = 'en') {
       ['No warranty', 'PULSE is provided “as is”. Cards can fail or arrive late, and numbers depend on Roblox and on your own cookie. Pulse Score and cards describe play habits and are not health advice.'],
       ['Fair use', 'You are at least 16, use your own account, and do not abuse, disrupt or try to break PULSE. No spam, no harassment. Access can be limited if someone abuses it.'],
       ['How to stop', 'Remove PULSE from your server or turn alerts off with /alerts off. PULSE sends no DM unless you asked for it.'],
-      ['How to delete data', '/mydata lists what is stored, removes your cookie, exports pulse-data.json or deletes everything. The privacy policy has the full list.'],
-      ['Play pact data', 'A play pact stores two user ids, the two dates and the flags. Leave, or run /delete-my-data, and PULSE removes it.'],
+      ['How to delete data', '/forget in a DM deletes only your own data after one confirm button; /mydata lists what is stored, removes your cookie and exports pulse-data.json. The privacy policy has the full list.'],
+      ['Play pact data', 'A play pact stores two user ids, the two dates and the flags. Leave, or run /forget in a DM, and PULSE removes it.'],
       ['Changes', 'We update this page when PULSE changes. The version shown here applies.'],
     ],
     links: [['Privacy policy', '/privacy'], ['Imprint', '/imprint'], ['What PULSE never does', '/what-pulse-never-does'], ['Accessibility', '/accessibility']],
@@ -471,5 +252,4 @@ ${ctaSection('en')}
 }
 
 export const deDemo = () => demoPage('de');
-export const deImprint = () => imprintPage('de');
 export const deTerms = () => termsPage('de');
