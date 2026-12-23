@@ -393,6 +393,7 @@ export function footer({ lang = 'en', chrome = EN_CHROME, activeKey = 'index' } 
     <div class="footer-bottom">
       <p>${esc(chrome.footerCopy)} ${esc(chrome.footerNote)}</p>
       <p class="footer-affiliate">${esc(chrome.notAffiliated || EN_CHROME.notAffiliated)}</p>
+      <p class="footer-charts"><a href="${de ? '/de/charts' : '/charts'}" data-footer-charts>Charts</a></p>
       <p>${esc(chrome.langSelf)} · <a href="${otherHref}" hreflang="${de ? 'en' : 'de'}" lang="${de ? 'en' : 'de'}">${esc(chrome.langOther)}</a></p>
     </div>
   </div>

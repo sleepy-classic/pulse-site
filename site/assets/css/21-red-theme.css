@@ -403,6 +403,7 @@ html:not([data-theme="light"]) .hero-tutorial__mark{color:var(--palette-text)!im
 .tc-you-gap{display:block;margin-top:2px;font-size:.7rem;font-weight:600;line-height:1.32;color:var(--palette-text-2)!important;overflow-wrap:anywhere}
 .tc-row--you b{color:var(--palette-text)!important}
 .world-board-stage{display:grid;justify-items:center;gap:8px;min-width:0}
+.charts-actions{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:10px}
 .world-board-rules li,.world-why .clean-list li{overflow-wrap:anywhere}
 .world-why .clean-list{margin-top:8px}
 @media (max-width:420px){

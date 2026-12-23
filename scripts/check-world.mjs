@@ -61,7 +61,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], v481: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -1049,6 +1049,10 @@ try {
       const exampleTags = document.querySelectorAll('.example-tag').length;
       const exampleText = /Example data|Beispieldaten/.test(document.body.textContent || '');
       const trustLine = /Free · Opt-in · Read-only · Your own numbers only\.|Kostenlos · Freiwillig · Nur Lesen · Nur deine eigenen Zahlen\./.test(document.body.textContent || '');
+      const main = document.querySelector('main');
+      const mainText = main ? (main.textContent || '') : '';
+      const mainTags = main ? main.querySelectorAll('.example-tag').length : 0;
+      const mainExampleText = /Example data|Beispieldaten/i.test(mainText);
       const small = [];
       for (const el of document.querySelectorAll('main .hub-jump, main .hub-dock__btn, main .world-ghostbtn, main .world-searchbox, main .btn, main button, main summary')) {
         const r = el.getBoundingClientRect();
@@ -1063,14 +1067,15 @@ try {
         const r = phone.getBoundingClientRect();
         phoneBox = { w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), left: Math.round(r.left), fits: r.left >= -1 && r.right <= window.innerWidth + 1 };
       }
-      return { heroWords, exampleTags, exampleText, trustLine, small, phoneBox };
+      return { heroWords, exampleTags, exampleText, trustLine, mainTags, mainExampleText, small, phoneBox };
     });
     const row = { route, width: 390, ...m };
     results.firstScreen.push({ route, heroWords: m.heroWords });
-    results.worldLabels.push({ route, exampleTags: m.exampleTags, exampleText: m.exampleText, trustLine: m.trustLine });
+    results.worldLabels.push({ route, exampleTags: m.exampleTags, exampleText: m.exampleText, trustLine: m.trustLine, mainTags: m.mainTags, mainExampleText: m.mainExampleText });
     for (const t of m.small) results.taps.push({ route, ...t });
     if (m.heroWords > 55 || m.heroWords < 10) { results.failures++; console.log('FIRST SCREEN', route, m.heroWords, 'words'); }
-    if (m.exampleTags < 2 || !m.exampleText || !m.trustLine) { results.failures++; console.log('LABEL/TRUST', route, JSON.stringify({ tags: m.exampleTags, ex: m.exampleText, trust: m.trustLine })); }
+    const chartsRoute = route === '/charts' || route === '/de/charts';
+    if (chartsRoute ? (m.mainTags !== 0 || m.mainExampleText || !m.trustLine) : (m.exampleTags < 2 || !m.exampleText || !m.trustLine)) { results.failures++; console.log('LABEL/TRUST', route, JSON.stringify({ tags: m.exampleTags, ex: m.exampleText, mainTags: m.mainTags, mainEx: m.mainExampleText, trust: m.trustLine })); }
     if (m.small.length) { results.failures++; console.log('TAP', route, JSON.stringify(m.small)); }
     if (m.phoneBox && !m.phoneBox.fits) { results.failures++; console.log('HUB PHONE BOX', route, JSON.stringify(m.phoneBox)); }
     if (m.phoneBox) results.hubPhone = { ...(results.hubPhone || {}), [route]: m.phoneBox };
@@ -1256,9 +1261,8 @@ try {
 
 
 
-  // /charts and /de/charts dedicated checks at 390 px and 1280 px.
-  const CHART_NAMES = { en: ['Up and coming', 'Top revisited', 'Fun with friends', 'Top playing now', 'Top trending'], de: ['Im Kommen', 'Top wiederbesucht', 'Spaß mit Freunden', 'Top jetzt gespielt', 'Top im Trend'] };
-  const CHART_SORTED = { en: ['Rising games this week', 'Most players back this week', 'Most played together this week', 'Most players now', 'Fastest rising players now'], de: ['Aufsteiger diese Woche', 'Meiste Rückkehrer diese Woche', 'Meist gemeinsam gespielt diese Woche', 'Meiste Spieler gerade jetzt', 'Schnellste Aufsteiger gerade jetzt'] };
+  // /charts and /de/charts dedicated checks at 390 px and 1280 px: five shelves, plain facts, no example rows, no fake data.
+  const CHART_NAMES = { en: ['Top trending', 'Up and coming', 'Top playing now', 'Top revisited', 'Fun with friends'], de: ['Top im Trend', 'Im Kommen', 'Top jetzt gespielt', 'Top wiederbesucht', 'Spaß mit Freunden'] };
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: HEIGHTS[width] });
     for (const route of ['/charts', '/de/charts']) {
@@ -1271,70 +1275,66 @@ try {
       const c = await page.evaluate(() => {
         const vw = window.innerWidth;
         const deEl = document.documentElement;
-        const h1 = document.querySelector('main h1');
+        const main = document.querySelector('main');
+        const h1 = main ? main.querySelector('h1') : null;
         const h1cs = h1 ? getComputedStyle(h1) : null;
         const h1r = h1 ? h1.getBoundingClientRect() : null;
         const shelves = [...document.querySelectorAll('[data-shelf]')].map((s) => ({
           id: s.getAttribute('data-shelf'),
           name: (() => { const h = s.querySelector('h2'); if (!h) return ''; const c2 = h.cloneNode(true); c2.querySelectorAll('.pglyph').forEach((x) => x.remove()); return (c2.textContent || '').trim(); })(),
-          sorted: ((s.querySelector('[data-sorted]') || {}).textContent || '').trim(),
-          rows: [...s.querySelectorAll('.charts-row')].map((r) => ({
-            name: ((r.querySelector('.charts-row__name') || {}).textContent || '').trim(),
-            sponsored: r.getAttribute('data-sponsored') === 'true',
-            tag: ((r.querySelector('[data-sponsored-tag]') || {}).textContent || '').trim(),
-            visits: ((r.querySelector('.charts-visits') || {}).textContent || '').trim(),
-            vote: ((r.querySelector('.charts-votes') || {}).textContent || '').trim(),
-            dt: [...r.querySelectorAll('dt')].map((x) => x.textContent.trim()),
-            over: r.scrollWidth > r.clientWidth + 1,
-            right: Math.round(r.getBoundingClientRect().right),
-          })),
+          means: ((s.querySelector('.charts-sorted') || {}).textContent || '').trim(),
         }));
-        const ex = document.querySelector('[data-charts-example]');
-        const firstShelf = document.querySelector('[data-shelf]');
-        const exR = ex ? ex.getBoundingClientRect() : null;
-        const fsR = firstShelf ? firstShelf.getBoundingClientRect() : null;
-        const note = document.querySelector('[data-charts-note]');
-        const gameLink = (() => { const a = document.querySelector('main a[href="/game"], main a[href="/de/game"]'); return a ? a.getAttribute('href') : ''; })();
+        const facts = document.querySelector('[data-chart-facts]');
+        const privacy = document.querySelector('[data-chart-privacy]');
+        const gameLink = (() => { const a = main && main.querySelector('a[href="/game"], a[href="/de/game"]'); return a ? a.getAttribute('href') : ''; })();
+        const cmdLink = (() => { const a = main && main.querySelector('a[href="/commands#cmd-charts"], a[href="/de/commands#cmd-charts"]'); return a ? a.getAttribute('href') : ''; })();
         const small = [];
-        for (const el of document.querySelectorAll('main a, main button')) {
+        for (const el of (main ? main.querySelectorAll('a, button') : [])) {
           const b = el.getBoundingClientRect();
           if (b.width < 1 || b.height < 1) continue;
           const cs = getComputedStyle(el);
           if (cs.display === 'none' || cs.visibility === 'hidden') continue;
           if (b.height < 44 || b.width < 44) small.push({ tag: el.tagName.toLowerCase(), text: (el.textContent || '').trim().slice(0, 30), w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10 });
         }
+        const footer = document.querySelector('footer.site-footer');
+        const fCharts = footer ? footer.querySelector('[data-footer-charts]') : null;
         return {
           vw, scrollWidth: Math.max(deEl.scrollWidth, document.body.scrollWidth),
           h1: h1 ? { text: (h1.textContent || '').trim(), opacity: h1cs.opacity, visibility: h1cs.visibility, display: h1cs.display, top: Math.round(h1r.top), inView: h1r.top >= 0 && h1r.top < window.innerHeight, fits: h1r.left >= -1 && h1r.right <= vw + 1 } : null,
           shelves,
-          example: ex ? { text: (ex.textContent || '').trim(), gap: exR && fsR ? Math.round(fsR.top - exR.bottom) : null, before: exR && fsR ? exR.top < fsR.top : false } : null,
-          note: note ? note.textContent.trim() : '',
-          gameLink, small,
-          voteCells: [...document.querySelectorAll('.charts-votes')].map((x) => x.textContent.trim()),
-          visitCells: [...document.querySelectorAll('.charts-visits')].map((x) => x.textContent.trim()),
-          labelText: document.body.textContent || '',
+          facts: facts ? facts.textContent.replace(/\s+/g, ' ').trim() : '',
+          privacy: privacy ? privacy.textContent.replace(/\s+/g, ' ').trim() : '',
+          mainText: main ? main.textContent.replace(/\s+/g, ' ').trim() : '',
+          mainHtml: main ? main.innerHTML : '',
+          images: main ? main.querySelectorAll('img').length : 0,
+          exampleTags: main ? main.querySelectorAll('.example-tag').length : 0,
+          chartRows: main ? main.querySelectorAll('.charts-row').length : 0,
+          gameLink, cmdLink, small,
+          footerCharts: fCharts ? { href: fCharts.getAttribute('href'), text: fCharts.textContent.trim(), h: Math.round(fCharts.getBoundingClientRect().height) } : null,
+          footerChartsCount: footer ? footer.querySelectorAll('[data-footer-charts]').length : 0,
         };
       });
-      const names = CHART_NAMES[lang]; const sorted = CHART_SORTED[lang];
-      const spWord = de ? 'Gesponsert' : 'Sponsored';
+      const names = CHART_NAMES[lang];
+      const needFacts = de ? [
+        '5-mal pro Runde', 'einmal alle 10 Minuten', 'nie den Login einer Person', 'als Werbung markiert', 'nie als steigend', 'unter 500 aktuellen Spielern', 'nicht in Radar-Alarmen', 'letzte gute Liste', 'zeigt ihr Alter', 'öffentliche Spieldaten', 'keine Personendaten',
+      ] : [
+        '5 times per round', 'once every 10 minutes', 'never uses a user\'s login', 'marked as ads', 'never counted as rising', 'under 500 current players', 'do not appear in radar alerts', 'keeps the last good list', 'shows its age', 'public game data', 'No player data is used',
+      ];
       const checks = {
         viewport: c.vw === width && c.scrollWidth <= c.vw + 1,
         hero: !!c.h1 && c.h1.opacity === '1' && c.h1.visibility === 'visible' && c.h1.display !== 'none' && c.h1.inView && c.h1.fits && c.h1.text.length > 5,
-        order: c.shelves.length === 5 && c.shelves.every((s, i) => s.name === names[i]),
-        sorted: c.shelves.every((s, i) => /Sorted by:|Sortiert nach:/.test(s.sorted) && s.sorted.includes(sorted[i])),
-        rows: c.shelves.every((s) => s.rows.length >= 5 && s.rows.length <= 8 && s.rows.every((r) => r.name && r.dt.length === 3 && !r.over && r.right <= c.vw + 1)),
-        sponsored: c.shelves.every((s) => s.rows.every((r) => (r.sponsored ? r.tag === spWord : r.tag === ''))),
-        visits: c.visitCells.length === 30 && c.visitCells.every((v) => /\d/.test(v) && new RegExp(de ? 'Besuche' : 'total visits').test(v) && !/minute|Minute|\bmin\b/i.test(v)) && c.visitCells.some((v) => (de ? v.includes('40,3 Mio. Besuche') : v.includes('40.3M total visits'))),
-        votes: c.voteCells.length === 30 && c.voteCells.every((v) => /\d+% (up|dafür)/.test(v) && /(votes|Stimmen)/.test(v)) && !c.voteCells.includes('—'),
-        example: !!c.example && c.example.before && c.example.gap !== null && c.example.gap <= 60 && c.example.gap >= -1 && c.example.text.includes(de ? 'Beispieldaten' : 'Example data'),
-        note: de ? (c.note.includes('global, nicht persönlich') && c.note.includes('nie als verdienter Trend') && c.note.includes('Gesponsert')) : (c.note.includes('global, not personal') && c.note.includes('never counted as earned trending') && c.note.includes('Sponsored')),
+        order: c.shelves.length === 5 && c.shelves.every((s, i) => s.name === names[i] && s.means.length > 20),
+        facts: c.facts.length > 80 && needFacts.every((t) => c.facts.includes(t) || c.mainText.includes(t)),
+        privacy: !!c.privacy && (de ? c.privacy.includes('öffentliche Spieldaten') && c.privacy.includes('keine Personendaten') : c.privacy.includes('public game data') && c.privacy.includes('No player data is used')),
+        noFake: c.images === 0 && c.exampleTags === 0 && c.chartRows === 0 && !/Example data|Beispieldaten|Beispielzeile|Example row|data-chart=|charts-row/i.test(c.mainHtml),
         gameLink: c.gameLink === (de ? '/de/game' : '/game'),
+        cmdLink: c.cmdLink === (de ? '/de/commands#cmd-charts' : '/commands#cmd-charts'),
+        footerCharts: c.footerChartsCount === 1 && !!c.footerCharts && c.footerCharts.href === (de ? '/de/charts' : '/charts') && c.footerCharts.text === 'Charts' && c.footerCharts.h > 0 && c.footerCharts.h < 40,
         taps: c.small.length === 0,
-        noLiveClaim: /no live feed|keinen Live-Feed/i.test(c.labelText),
       };
-      results.charts.push({ route, width, lang, checks, shelves: c.shelves.map((s) => ({ id: s.id, name: s.name, rows: s.rows.length })), small: c.small, h1: c.h1 });
+      results.charts.push({ route, width, lang, checks, shelves: c.shelves.map((s) => ({ id: s.id, name: s.name })), small: c.small, h1: c.h1 });
       for (const [k, v] of Object.entries(checks)) {
-        if (!v) { results.failures++; console.log('CHARTS', k, width, route, JSON.stringify({ h1: c.h1, example: c.example, note: c.note.slice(0, 90), gameLink: c.gameLink, small: c.small })); break; }
+        if (!v) { results.failures++; console.log('CHARTS', k, width, route, JSON.stringify({ h1: c.h1, facts: c.facts.slice(0, 120), privacy: c.privacy.slice(0, 80), gameLink: c.gameLink, cmdLink: c.cmdLink, small: c.small, footerCharts: c.footerCharts })); break; }
       }
       const file = `${OUT}/${slug}-${width}.png`;
       await page.screenshot({ path: file });
@@ -2131,7 +2131,7 @@ try {
         waitCount: document.querySelectorAll('[data-wait-indicator="status"]').length,
         sw: document.documentElement.scrollWidth, vw: innerWidth,
       }));
-      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.39.0' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
+      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.41.0' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
       results.v480.push({ kind: 'status-fast', ...fast, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAST', JSON.stringify(fast)); }
       await p.close();
@@ -2170,7 +2170,7 @@ try {
         oldNumber: document.querySelector('.status-top h2').textContent.trim(),
       }));
       const duration = timed.hidden - timed.shown;
-      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.39.0' && /v4\.8\.0/.test(timed.site) && timed.oldNumber.includes('2.39.0');
+      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.41.0' && /v4\.8\.1/.test(timed.site) && timed.oldNumber.includes('2.41.0');
       results.v480.push({ kind: 'status-min-show', early, waitText: waitText.trim(), duration: Math.round(duration), ...timed, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS MIN SHOW', JSON.stringify({ early, waitText, duration, timed })); }
       await p.close();
@@ -2205,7 +2205,7 @@ try {
           sw: document.documentElement.scrollWidth, vw: innerWidth,
         };
       });
-      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.39.0') && info.sw <= info.vw + 1;
+      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.41.0') && info.sw <= info.vw + 1;
       results.v480.push({ kind: 'status-wait-shot', ...info, ok, file: statusShot });
       if (!ok) { results.failures++; console.log('V480 STATUS WAIT SHOT', JSON.stringify(info)); }
       await p.close();
@@ -2249,7 +2249,7 @@ try {
         duration: Math.round(window.__wait.hidden - window.__wait.shown),
         shown: window.__wait.shown > 0,
       }));
-      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.39.0' && failInfo.h2.includes('2.39.0') && failInfo.clock === 'Checked at build time.';
+      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.41.0' && failInfo.h2.includes('2.41.0') && failInfo.clock === 'Checked at build time.';
       await p.locator('[data-status-retry]').click();
       await p.waitForFunction(() => { const f = document.querySelector('[data-status-fail]'); const c = document.querySelector('[data-status-clock]'); return f && f.hidden && c && /As of just now\./.test(c.textContent); }, null, { timeout: 4000 });
       const retryInfo = await p.evaluate(() => ({
@@ -2259,7 +2259,7 @@ try {
         clock: document.querySelector('[data-status-clock]').textContent.trim(),
         bot: document.querySelector('[data-status="botVersion"]').textContent.trim(),
       }));
-      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.39.0';
+      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.41.0';
       const ok = failOk && retryOk;
       results.v480.push({ kind: 'status-fail-retry', fail: failInfo, retry: retryInfo, failOk, retryOk, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAIL RETRY', JSON.stringify({ failInfo, retryInfo, failOk, retryOk })); }
@@ -2417,6 +2417,94 @@ try {
     await wctx480.close();
     console.log(`waiting 480: ${results.v480.filter((x) => x.ok).length}/${results.v480.length} checks at 390 px, images off text versions ok, screenshots in ${OUT480}`);
   }
+  // ---------- Site 4.8.1: charts pages, updated facts and phone screenshots at 390 px ----------
+  {
+    console.log('Site 4.8.1: charts pages and phone screenshots at 390 px');
+    const OUT481 = 'screenshots/v481';
+    mkdirSync(OUT481, { recursive: true });
+    const shotCss481 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}html.js.settle-armed [data-settle]{opacity:1!important;transform:none!important}';
+    const wctx481 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const p = await wctx481.newPage();
+    const routes481 = [
+      ['/', 'home', 'en', ['New in site v4.8.1.']],
+      ['/charts', 'charts', 'en', ['Top trending', '5 times per round', '10 minutes', '500 current players', 'public game data']],
+      ['/de/charts', 'de-charts', 'de', ['Top im Trend', '5-mal pro Runde', '10 Minuten', '500 aktuellen Spielern', 'öffentliche Spieldaten']],
+      ['/status', 'status', 'en', ['2.41.0', 'v4.8.1', '920', '99']],
+      ['/de/status', 'de-status', 'de', ['2.41.0', 'v4.8.1', '920', '99']],
+      ['/changelog', 'changelog', 'en', ['v2.41.0', 'Site v4.8.1', 'Top trending']],
+      ['/de/changelog', 'de-changelog', 'de', ['v2.41.0', 'Seite v4.8.1', 'Top im Trend']],
+      ['/privacy', 'privacy', 'en', ['2.41.0', 'd7476d6', '99 test files']],
+      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.41.0', 'd7476d6', '99 Testdateien']],
+      ['/roadmap', 'roadmap', 'en', ['2.41.0', '920']],
+      ['/de/roadmap', 'de-roadmap', 'de', ['2.41.0', '920']],
+      ['/faq', 'faq', 'en', ['What is new in PULSE 2.41.0?', '5 times per round']],
+      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.41.0?', '5-mal pro Runde']],
+      ['/commands', 'commands', 'en', ['5 times per round', 'Top trending']],
+      ['/de/commands', 'de-commands', 'de', ['5-mal pro Runde', 'Top im Trend']],
+    ];
+    for (const [route, slug, lang, tokens] of routes481) {
+      await p.goto(BASE + route, { waitUntil: 'load' });
+      await p.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await p.addStyleTag({ content: shotCss481 });
+      await p.waitForTimeout(120);
+      const info = await p.evaluate(() => {
+        const main = document.querySelector('main');
+        const footer = document.querySelector('footer.site-footer');
+        const fCharts = footer ? footer.querySelector('[data-footer-charts]') : null;
+        const fr = fCharts ? fCharts.getBoundingClientRect() : null;
+        return {
+          vw: innerWidth,
+          sw: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+          bodyText: (document.body.textContent || '').replace(/\s+/g, ' ').trim(),
+          footerHref: fCharts ? fCharts.getAttribute('href') : '',
+          footerText: fCharts ? fCharts.textContent.trim() : '',
+          footerH: fr ? Math.round(fr.height) : 0,
+          footerCount: footer ? footer.querySelectorAll('[data-footer-charts]').length : 0,
+          mainNoExample: !!main && !main.querySelector('.example-tag') && !main.querySelector('.charts-row') && !main.querySelector('img') && !/Example data|Beispieldaten|Beispielzeile|Example row/i.test(main.textContent || ''),
+        };
+      });
+      const isCharts = route === '/charts' || route === '/de/charts';
+      const expectedHref = lang === 'de' ? '/de/charts' : '/charts';
+      const ok = info.vw === 390 && info.sw <= info.vw + 1 && info.footerCount === 1 && info.footerHref === expectedHref && info.footerText === 'Charts' && info.footerH > 0 && info.footerH < 40 && !/2\.39\.0|e5b38cb|\b894\b|95 test files|95 Testdateien/.test(info.bodyText) && tokens.every((t) => info.bodyText.includes(t)) && (!isCharts || info.mainNoExample);
+      const file = `${OUT481}/v481-${slug}-390.png`;
+      await p.screenshot({ path: file });
+      results.screenshots.push(file);
+      if (isCharts) {
+        const full = `${OUT481}/${slug === 'charts' ? 'v481-charts-full-390.png' : 'v481-de-charts-full-390.png'}`;
+        await p.screenshot({ path: full, fullPage: true });
+        results.screenshots.push(full);
+      }
+      if (route === '/faq' || route === '/de/faq') {
+        const full = `${OUT481}/v481-${slug}-full-390.png`;
+        await p.screenshot({ path: full, fullPage: true });
+        results.screenshots.push(full);
+      }
+      if (route === '/commands' || route === '/de/commands') {
+        const card = p.locator('#cmd-charts').first();
+        if (await card.count()) {
+          await card.scrollIntoViewIfNeeded();
+          await p.waitForTimeout(60);
+          const cfile = `${OUT481}/v481-${slug === 'commands' ? 'commands-charts' : 'de-commands-charts'}-390.png`;
+          await p.screenshot({ path: cfile });
+          results.screenshots.push(cfile);
+        }
+      }
+      if (route === '/roadmap' || route === '/de/roadmap') {
+        const item = p.locator('.roadmap-item').first();
+        if (await item.count()) {
+          await item.scrollIntoViewIfNeeded();
+          await p.waitForTimeout(60);
+          const rfile = `${OUT481}/v481-${slug === 'roadmap' ? 'roadmap-top' : 'de-roadmap-top'}-390.png`;
+          await p.screenshot({ path: rfile });
+          results.screenshots.push(rfile);
+        }
+      }
+      results.v481.push({ route, slug, lang, ok, footerHref: info.footerHref, footerH: info.footerH, mainNoExample: info.mainNoExample, missing: tokens.filter((t) => !info.bodyText.includes(t)) });
+      if (!ok) { results.failures++; console.log('V481', route, JSON.stringify({ vw: info.vw, sw: info.sw, footerHref: info.footerHref, footerText: info.footerText, footerH: info.footerH, footerCount: info.footerCount, missing: tokens.filter((t) => !info.bodyText.includes(t)), mainNoExample: info.mainNoExample })); }
+    }
+    await wctx481.close();
+    console.log(`charts 481: ${results.v481.filter((x) => x.ok).length}/${results.v481.length} checks at 390 px, screenshots in ${OUT481}`);
+  }
 
   // ---------- Site 4.3.1: phone readability, 390 px contrast audit on every heading, red label and secondary text ----------
   {
@@ -2449,5 +2537,5 @@ const fontCls = results.mobile.fontSwap.map((f) => `${f.route} ${f.cls}`).join('
 const frameSummary = results.scrollPass.map((f) => `${f.route}@${f.width}: avg ${f.avg}ms p95 ${f.p95}ms max ${f.max}ms over25 ${f.over25}`).join('; ');
 const gameSummary = results.game.map((g) => `${g.route}@${g.width}: icon ${g.icon ? g.icon.w + 'x' + g.icon.h + ' alt "' + g.icon.alt + '"' : 'missing'} votes ${g.votes ? 'ok' : 'fail'} pics ${g.pictures && g.pictures.present ? g.pictures.frames.length : 'fail'} servers ${g.servers && g.servers.present ? g.servers.rows.length : 'fail'} taps ${g.small.length ? 'fail' : 'ok'} overflow ${g.scrollWidth > g.vw + 1 ? 'fail' : 'ok'}`).join('; ');
 const chartsSummary = results.charts.map((x) => `${x.route}@${x.width}: ${Object.entries(x.checks).filter(([, v]) => !v).map(([k]) => k).join(',') || 'ok'} rows ${x.shelves.map((s) => s.rows).join('/')}`).join('; ');
-console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; failures ${results.failures}`);
+console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; charts 481 ${results.v481.filter((x) => x.ok).length}/${results.v481.length}; failures ${results.failures}`);
 if (results.failures) process.exit(1);

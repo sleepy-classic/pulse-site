@@ -1104,139 +1104,85 @@ export const WORLD_COMMANDS = COMMANDS;
 /* ---------------------------------------------------------------- */
 /* 9. CHARTS (/charts and /de/charts)                                */
 /* ---------------------------------------------------------------- */
-/* Five Roblox chart shelves the bot reads in 2.22.0. Fixed example data only, labelled on the page.
-   Each row carries players now, a visit count (never a duration), an up vote share from 20 votes up,
-   and a visible Sponsored tag on sponsored rows. Shelves are global, not personal. */
-export const CHART_SHELVES = [
-  {
-    id: 'up-and-coming', name: { en: 'Up and coming', de: 'Im Kommen' }, sorted: { en: 'Rising games this week', de: 'Aufsteiger diese Woche' },
-    rows: [
-      { name: 'Ember Forge', players: 18300, visits: 12400000, votes: 2310, up: 2130, sponsored: false },
-      { name: 'Tidepool Tactics', players: 9700, visits: 3100000, votes: 820, up: 754, sponsored: false },
-      { name: 'Cloud Castles', players: 7400, visits: 2600000, votes: 512, up: 471, sponsored: false },
-      { name: 'Lucky Lanes', players: 6900, visits: 5900000, votes: 1840, up: 1564, sponsored: true },
-      { name: 'Rune Racers', players: 5200, visits: 1400000, votes: 640, up: 576, sponsored: false },
-      { name: 'Moonlight Market', players: 4100, visits: 980120, votes: 390, up: 351, sponsored: false },
-    ],
-  },
-  {
-    id: 'top-revisited', name: { en: 'Top revisited', de: 'Top wiederbesucht' }, sorted: { en: 'Most players back this week', de: 'Meiste Rückkehrer diese Woche' },
-    rows: [
-      { name: 'Harbor Builder', players: 12400, visits: 40312458, votes: 12480, up: 11357, sponsored: false },
-      { name: 'Skyforge Tycoon', players: 8100, visits: 22600000, votes: 8940, up: 8046, sponsored: false },
-      { name: 'Pixel Kitchen', players: 5600, visits: 14200000, votes: 3210, up: 2889, sponsored: false },
-      { name: 'Brimstone Brawl', players: 4900, visits: 9700000, votes: 2480, up: 2232, sponsored: true },
-      { name: 'Cozy Camp', players: 3800, visits: 6300000, votes: 1120, up: 1008, sponsored: false },
-      { name: 'Star Sailors', players: 3100, visits: 8800000, votes: 1760, up: 1602, sponsored: false },
-    ],
-  },
-  {
-    id: 'fun-with-friends', name: { en: 'Fun with friends', de: 'Spaß mit Freunden' }, sorted: { en: 'Most played together this week', de: 'Meist gemeinsam gespielt diese Woche' },
-    rows: [
-      { name: 'Tower Twins', players: 11200, visits: 7500000, votes: 2040, up: 1860, sponsored: false },
-      { name: 'Neon Obby Rush', players: 3200, visits: 18900000, votes: 6820, up: 6002, sponsored: false },
-      { name: 'Party Plaza', players: 8700, visits: 11300000, votes: 4120, up: 3708, sponsored: false },
-      { name: 'Dino Dash', players: 6400, visits: 5100000, votes: 1340, up: 1206, sponsored: true },
-      { name: 'Campfire Quiz', players: 4300, visits: 2200000, votes: 760, up: 684, sponsored: false },
-      { name: 'Skate Squad', players: 3900, visits: 3600000, votes: 1580, up: 1390, sponsored: false },
-    ],
-  },
-  {
-    id: 'top-playing-now', name: { en: 'Top playing now', de: 'Top jetzt gespielt' }, sorted: { en: 'Most players now', de: 'Meiste Spieler gerade jetzt' },
-    rows: [
-      { name: 'Harbor Builder', players: 12400, visits: 40312458, votes: 12480, up: 11357, sponsored: false },
-      { name: 'Skyforge Tycoon', players: 8100, visits: 22600000, votes: 8940, up: 8046, sponsored: false },
-      { name: 'Party Plaza', players: 7200, visits: 11300000, votes: 4120, up: 3708, sponsored: false },
-      { name: 'Dino Dash', players: 6400, visits: 5100000, votes: 1340, up: 1206, sponsored: false },
-      { name: 'Pixel Kitchen', players: 5600, visits: 14200000, votes: 3210, up: 2889, sponsored: true },
-      { name: 'Rune Racers', players: 5200, visits: 1400000, votes: 640, up: 576, sponsored: false },
-    ],
-  },
-  {
-    id: 'top-trending', name: { en: 'Top trending', de: 'Top im Trend' }, sorted: { en: 'Fastest rising players now', de: 'Schnellste Aufsteiger gerade jetzt' },
-    rows: [
-      { name: 'Ember Forge', players: 18300, visits: 12400000, votes: 2310, up: 2130, sponsored: false },
-      { name: 'Tower Twins', players: 11200, visits: 7500000, votes: 2040, up: 1860, sponsored: false },
-      { name: 'Star Sailors', players: 9900, visits: 8800000, votes: 1760, up: 1602, sponsored: true },
-      { name: 'Tidepool Tactics', players: 9700, visits: 3100000, votes: 820, up: 754, sponsored: false },
-      { name: 'Cloud Castles', players: 7400, visits: 2600000, votes: 512, up: 471, sponsored: false },
-      { name: 'Skate Squad', players: 6800, visits: 3600000, votes: 1580, up: 1390, sponsored: false },
-    ],
-  },
+/* Short factual pages about what PULSE watches outside a profile. No fake numbers,
+   no invented charts and no example data. Facts only, in plain words. */
+const CHART_SHELVES = [
+  { id: 'top-trending', name: { en: 'Top trending', de: 'Top im Trend' }, means: { en: 'The fastest rise in daily players this week.', de: 'Der schnellste Anstieg bei täglichen Spielern in dieser Woche.' } },
+  { id: 'up-and-coming', name: { en: 'Up and coming', de: 'Im Kommen' }, means: { en: 'Games rising this week.', de: 'Spiele, die diese Woche steigen.' } },
+  { id: 'top-playing-now', name: { en: 'Top playing now', de: 'Top jetzt gespielt' }, means: { en: 'Games by current players, the most playing right now.', de: 'Spiele nach aktuellen Spielern, die meisten spielen gerade jetzt.' } },
+  { id: 'top-revisited', name: { en: 'Top revisited', de: 'Top wiederbesucht' }, means: { en: 'Games players come back to this week.', de: 'Spiele, zu denen Spieler diese Woche zurückkehren.' } },
+  { id: 'fun-with-friends', name: { en: 'Fun with friends', de: 'Spaß mit Freunden' }, means: { en: 'Games played together with friends this week.', de: 'Spiele, die diese Woche gemeinsam mit Freunden gespielt werden.' } },
 ];
-
-function fmtTenth(value, de) {
-  const s = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, '');
-  return de ? s.replace('.', ',') : s;
-}
-function fmtPlayers(n, de) {
-  if (n >= 1000000) return fmtTenth(n / 1000000, de) + (de ? ' Mio.' : 'M');
-  if (n >= 1000) return fmtTenth(n / 1000, de) + 'K';
-  return de ? n.toLocaleString('de-DE') : n.toLocaleString('en-US');
-}
-function fmtVisits(n, de) {
-  if (n >= 1000000) return `${fmtTenth(n / 1000000, de)}${de ? ' Mio. Besuche' : 'M total visits'}`;
-  return de ? `${n.toLocaleString('de-DE')} Besuche` : `${n.toLocaleString('en-US')} total visits`;
-}
-
-/* Chart row vote line: show the up vote share only from 20 total votes up.
-   Below 20 votes the helper returns an empty string, so no vote text appears at all. */
-export function chartVote(total, upVotes, lang = 'en') {
-  const n = Number(total);
-  if (!Number.isFinite(n) || n < 20) return '';
-  const up = Math.min(Math.max(Number(upVotes) || 0, 0), n);
-  const upShare = Math.round((up / n) * 100);
-  const de = lang === 'de';
-  const fmt = de ? n.toLocaleString('de-DE') : n.toLocaleString('en-US');
-  return `${upShare}% ${de ? 'dafür' : 'up'} · ${fmt} ${de ? 'Stimmen' : 'votes'}`;
-}
 
 export function chartsPage(lang = 'en') {
   const de = lang === 'de';
   const meta = metaFor('charts', de);
   const base = de ? '/de' : '';
-  const labels = de
-    ? { example: 'Beispieldaten', sorted: 'Sortiert nach', players: 'Spieler jetzt', visits: 'Besuche', votes: 'Up-Stimmen', sponsored: 'Gesponsert', row: 'Beispielzeile', shelf: 'Regal' }
-    : { example: 'Example data', sorted: 'Sorted by', players: 'Players now', visits: 'Visits', votes: 'Up votes', sponsored: 'Sponsored', row: 'Example row', shelf: 'Shelf' };
-  const shelfHtml = CHART_SHELVES.map((s, i) => {
-    const rows = s.rows.map((r, j) => {
-      const vote = chartVote(r.votes, r.up, lang);
-      return `<li class="charts-row" data-sponsored="${r.sponsored}" data-votes="${r.votes}" aria-label="${esc(labels.row)} ${j + 1}: ${esc(r.name)}">
-            <div class="charts-row__head">
-              <span class="charts-rank" aria-hidden="true">${String(j + 1).padStart(2, '0')}</span>
-              <span class="charts-row__name">${esc(r.name)}</span>
-              ${r.sponsored ? `<span class="charts-sponsored" data-sponsored-tag>${esc(labels.sponsored)}</span>` : ''}
-            </div>
-            <dl class="charts-row__stats">
-              <div><dt>${esc(labels.players)}</dt><dd>${esc(fmtPlayers(r.players, de))}</dd></div>
-              <div><dt>${esc(labels.visits)}</dt><dd class="charts-visits" data-visit-count="${r.visits}">${esc(fmtVisits(r.visits, de))}</dd></div>
-              <div class="charts-vote-cell"><dt>${esc(labels.votes)}</dt><dd class="charts-votes" data-vote-line="${vote ? r.votes : 'hidden'}">${vote ? esc(vote) : '—'}</dd></div>
-            </dl>
-          </li>`;
-    }).join('\n          ');
-    return `<article class="world-card charts-shelf" id="shelf-${s.id}" data-shelf="${s.id}" aria-labelledby="shelf-title-${s.id}">
+  const t = de ? {
+    crumb: 'Charts',
+    eyebrow: 'CHARTS · WAS PULSE BEOBACHTET',
+    title: 'Charts: was PULSE außerhalb deines Profils beobachtet.',
+    lead: 'PULSE liest fünf öffentliche Roblox-Chart-Regale. Nur Fakten, keine erfundenen Diagramme und keine erfundenen Daten.',
+    tags: ['Öffentliche Spieldaten', `Bot ${CONFIG.botVersion}`],
+    shelvesLabel: 'Die fünf Regale',
+    shelvesTitle: 'Was PULSE von Roblox liest.',
+    shelvesLead: 'Jedes Regal sagt in einem kurzen Satz, was es bedeutet.',
+    meansLabel: 'Bedeutet',
+    factsLabel: 'So fragt PULSE',
+    factsTitle: 'Fünf Fakten, kurz gesagt.',
+    facts: [
+      ['Wie oft PULSE fragt', 'PULSE fragt Roblox 5-mal pro Runde, einmal alle 10 Minuten. Es nutzt nie den Login einer Person.'],
+      ['Werbung', 'Gesponserte Spiele sind als Werbung markiert und zählen nie als steigend.'],
+      ['Radar-Alarme', 'Spiele unter 500 aktuellen Spielern erscheinen nicht in Radar-Alarmen.'],
+      ['Wenn eine Liste ausfällt', 'Die Listen kommen von Roblox und können sich jederzeit ändern. Bei einem Fehler behält PULSE die letzte gute Liste und zeigt ihr Alter.'],
+    ],
+    privacy: 'Diese Listen sind öffentliche Spieldaten. Es werden keine Personendaten genutzt.',
+    gameLink: 'Zur Spielseite',
+    cmdLink: 'Befehl /charts ansehen',
+  } : {
+    crumb: 'Charts',
+    eyebrow: 'CHARTS · WHAT PULSE WATCHES',
+    title: 'Charts: what PULSE watches outside your profile.',
+    lead: 'PULSE reads five public Roblox chart shelves. Plain facts only, with no invented charts and no invented data.',
+    tags: ['Public game data', `Bot ${CONFIG.botVersion}`],
+    shelvesLabel: 'The five shelves',
+    shelvesTitle: 'What PULSE reads from Roblox.',
+    shelvesLead: 'Each shelf says in one short sentence what it means.',
+    meansLabel: 'Means',
+    factsLabel: 'How PULSE asks',
+    factsTitle: 'Five facts, in short.',
+    facts: [
+      ['How often PULSE asks', 'PULSE asks Roblox 5 times per round, once every 10 minutes. It never uses a user\'s login.'],
+      ['Sponsored games', 'Sponsored games are marked as ads and never counted as rising.'],
+      ['Radar alerts', 'Games under 500 current players do not appear in radar alerts.'],
+      ['When a list fails', 'The lists come from Roblox and can change at any time. When they fail, PULSE keeps the last good list and shows its age.'],
+    ],
+    privacy: 'These lists are public game data. No player data is used.',
+    gameLink: 'Open the game page',
+    cmdLink: 'See the /charts command',
+  };
+  const shelfHtml = CHART_SHELVES.map((s, i) => `<article class="world-card charts-shelf" id="shelf-${s.id}" data-shelf="${s.id}" aria-labelledby="shelf-title-${s.id}">
         <header class="charts-shelf__head">
           <span class="charts-shelf__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
           <div class="charts-shelf__title">
             <h2 id="shelf-title-${s.id}">${esc(s.name[lang])}</h2>
-            <p class="charts-sorted" data-sorted="${s.id}"><b>${esc(labels.sorted)}:</b> ${esc(s.sorted[lang])}</p>
+            <p class="charts-sorted"><b>${esc(t.meansLabel)}:</b> ${esc(s.means[lang])}</p>
           </div>
-          <span class="example-tag">${esc(labels.example)}</span>
         </header>
-        <ol class="charts-rows">
-          ${rows}
-        </ol>
-      </article>`;
-  }).join('\n      ');
+      </article>`).join('\n      ');
+  const factHtml = t.facts.map(([h, p], i) => `<div class="info-card" data-chart-fact="${['asks', 'ads', 'threshold', 'failure'][i]}">
+          <h3>${esc(h)}</h3>
+          <p>${esc(p)}</p>
+        </div>`).join('\n        ');
   const body = `
 <section class="page-hero page-hero--mesh charts-hero" aria-labelledby="charts-title">
   <div class="wrap page-hero__inner">
-    ${crumbs([[de ? 'Start' : 'Home', base + '/'], [de ? 'Charts' : 'Charts', base + '/charts']])}
-    <span class="eyebrow">${de ? 'CHARTS · FÜNF ROBLOX-REGALE' : 'CHARTS · FIVE ROBLOX SHELVES'}</span>
-    <h1 class="page-title" id="charts-title">${de ? 'Die fünf Chart-Regale, die PULSE liest.' : 'The five chart shelves PULSE reads.'}</h1>
-    <p class="lead">${de ? 'Bot 2.22.0 lässt das Radar Roblox\' eigene Charts lesen. Hier stehen die fünf globalen Regale, gebaut aus festen Beispieldaten.' : 'Bot 2.22.0 makes the radar read Roblox\'s own charts. Here are the five global shelves, built from fixed example data.'}</p>
-    <div class="tag-row"><span class="example-tag">${esc(labels.example)}</span><span class="tag tag--ghost">${de ? 'Global, nicht persönlich' : 'Global, not personal'}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace("v", "")}</span></div>
-    <div class="btn-row charts-actions"><a class="btn btn--primary btn--lg" href="${base}/game">${de ? 'Zur Spielseite' : 'Open the game page'} <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--ghost btn--lg" href="${base}/commands#cmd-charts">${de ? 'Charts öffnen' : 'Open /charts'} <span class="arr" aria-hidden="true">→</span></a></div>
+    ${crumbs([[de ? 'Start' : 'Home', base + '/'], [t.crumb, base + '/charts']])}
+    <span class="eyebrow">${esc(t.eyebrow)}</span>
+    <h1 class="page-title" id="charts-title">${esc(t.title)}</h1>
+    <p class="lead">${esc(t.lead)}</p>
+    <div class="tag-row"><span class="tag">${esc(t.tags[0])}</span><span class="tag tag--ghost">${esc(t.tags[1])}</span><span class="tag tag--ghost">PULSE ${SITE_VERSION.replace('v', '')}</span></div>
+    <div class="charts-actions">${linkArrow(base + '/game', t.gameLink)} ${linkArrow(base + '/commands#cmd-charts', t.cmdLink)}</div>
     ${trustNote(lang)}
     <div class="page-hero__pulse" aria-hidden="true"><span></span></div>
   </div>
@@ -1244,21 +1190,28 @@ export function chartsPage(lang = 'en') {
 
 <section class="section section--tight charts-section" id="shelves" aria-labelledby="shelves-title">
   <div class="wrap">
-    <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'Die fünf Regale' : 'The five shelves'}</span><h2 id="shelves-title">${de ? 'Was der Bot aus Roblox\' eigenen Charts liest.' : 'What the bot reads from Roblox\'s own charts.'}</h2></div>
-      <div class="section-head__more"><p class="lead">${de ? 'Jedes Regal zeigt sechs Beispielzeilen mit Name, Spielern jetzt, Besuchen als Zahl und Stimmenanteil.' : 'Each shelf shows six example rows with game name, players now, visits as a count and up vote share.'}</p></div>
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.shelvesLabel)}</span>
+      <h2 id="shelves-title">${esc(t.shelvesTitle)}</h2>
+      <p class="lead">${esc(t.shelvesLead)}</p>
     </div>
-    <div class="charts-notes">
-      <p class="charts-global" data-charts-note>${de ? '<b>Global, nicht persönlich.</b> Diese Regale sind global, nicht persönlich: Sie zeigen, was Roblox-Spieler weltweit spielen, nicht dein eigenes Spiel. Gesponserte Zeilen tragen die Marke „Gesponsert“ und zählen nie als verdienter Trend.' : '<b>Global, not personal.</b> These shelves are global, not personal: they show what Roblox players worldwide play, not your own play. Sponsored rows carry a Sponsored tag and are never counted as earned trending.'}</p>
-      <p class="small muted">${de ? 'Die Website hat keinen Live-Feed. Jede Zeile ist Beispieldaten. Stimmenanteil erscheint erst ab 20 Stimmen. Besuche sind eine Zahl, nie Minuten.' : 'The site has no live feed. Every row is example data. Vote share shows only at 20 votes or more. Visits are counts, never minutes.'}</p>
-    </div>
-    <div class="charts-example" data-charts-example><span class="example-tag">${esc(labels.example)}</span> <span class="small muted">${de ? 'Ab hier: feste Beispieldaten, keine Live-Daten von Roblox.' : 'From here on: fixed example data, not live Roblox data.'}</span></div>
     <div class="charts-shelves">
       ${shelfHtml}
     </div>
-    <div class="charts-foot">
-      <p class="small muted">${de ? 'Sechs Beispielzeilen pro Regal, in der Reihenfolge, in der der Bot die fünf Regale liest: Im Kommen, Top wiederbesucht, Spaß mit Freunden, Top jetzt gespielt, Top im Trend.' : 'Six example rows per shelf, in the order the bot reads the five shelves: Up and coming, Top revisited, Fun with friends, Top playing now, Top trending.'}</p>
-      <div class="btn-row"><a class="btn btn--ghost btn--sm" href="${base}/game">${de ? 'Zurück zur Spielseite' : 'Back to the game page'} <span class="arr" aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<section class="section section--tight" id="chart-facts" aria-labelledby="chart-facts-title" data-chart-facts>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.factsLabel)}</span>
+      <h2 id="chart-facts-title">${esc(t.factsTitle)}</h2>
+    </div>
+    <div class="two-col mt-12">
+        ${factHtml}
+    </div>
+    <div class="note-card mt-16" data-chart-privacy>
+      <p>${esc(t.privacy)}</p>
     </div>
   </div>
 </section>

@@ -1,6 +1,6 @@
 /* PULSE site 4.7.0 legal pages: imprint and privacy (EN + DE).
    Imprint keeps an honest placeholder guard; privacy uses the five retention numbers
-   from scripts/retention.mjs, which mirror bot src/retention.js at PULSE 2.39.0. */
+   from scripts/retention.mjs, which mirror bot src/retention.js at PULSE 2.41.0. */
 import { CONFIG, SITE_VERSION, DE_PAGES, BOT_FACTS } from '../data.mjs';
 import { RETENTION } from '../retention.mjs';
 import { esc, layout, pageMeta, pageHero, crumbs, linkArrow, trustNote, ctaSection, EN_CHROME, DE_CHROME } from '../ui.mjs';
@@ -139,7 +139,7 @@ ${ctaSection(lang)}
 }
 
 /* ---------------------------------------------------------------- */
-/* PRIVACY POLICY / DATENSCHUTZ (bot 2.39.0, site 4.7.0)             */
+/* PRIVACY POLICY / DATENSCHUTZ (bot 2.41.0, site 4.8.1)             */
 /* ---------------------------------------------------------------- */
 const R = RETENTION;
 const PRIVACY_ROWS = {
@@ -167,9 +167,9 @@ export function privacyPage(lang = 'en') {
     eyebrow: 'Datenschutz', title: 'Was PULSE speichert. Und was nie.',
     lead: 'Diese Datenschutzerklärung sagt in kurzen Sätzen, wer verantwortlich ist, was PULSE speichert und wie lange, was es nie sieht, auf welcher Rechtsgrundlage es handelt, welche Rechte du hast und wie du mit /forget alles löschst.',
     crumbs: [['Start', '/de/'], ['Datenschutz', '/de/datenschutz']],
-    changedTag: 'Neu in Bot 2.39.0',
-    changedH: 'Was sich in 2.39.0 geändert hat',
-    changedP: 'Seit Bot 2.39.0 ist /privacy eine private Lese-Karte mit genau diesen Fristen, und /forget ersetzt den alten Löschbefehl. Diese Seite gilt für Bot 2.39.0 (Commit e5b38cb, 894 Tests in 95 Testdateien).',
+    changedTag: 'Aktueller Bot 2.41.0',
+    changedH: 'Diese Seite gilt für Bot 2.41.0',
+    changedP: 'Diese Seite gilt für Bot 2.41.0 (Commit d7476d6, 920 Tests in 99 Testdateien). /privacy und /forget bleiben unter diesem Bot live, mit genau diesen Fristen.',
     hController: '1. Wer verantwortlich ist',
     controllerH: 'Verantwortlicher',
     controllerP: `Verantwortlich für PULSE ist der Betreiber dieses privaten Projekts. Die Betreiberangaben im <a href="/de/impressum">Impressum</a> sind noch nicht eingetragen und werden dort klar als offen markiert. Bis dahin erreichst du den Verantwortlichen unter`,
@@ -203,7 +203,7 @@ export function privacyPage(lang = 'en') {
     hDelete: 'So löschst du deine Daten mit /forget',
     deleteTag: 'Ein Bestätigungsknopf',
     deleteSteps: [
-      ['/forget in einer DM senden', 'Schick /forget in einer DM an PULSE. In Bot 2.39.0 ersetzt es den alten Löschbefehl.'],
+      ['/forget in einer DM senden', 'Schick /forget in einer DM an PULSE. /forget bleibt in Bot 2.41.0 live.'],
       ['Einmal bestätigen', 'Die Karte hat einen roten Bestätigungsknopf und Behalten sowie Abbrechen. Andere Personen, auch der Server-Inhaber, können nicht bestätigen.'],
       ['Was entfernt wird', 'PULSE löscht nur deine eigenen Sitzungen, Spielzeilen, Einstellungen, Sprache, Notizen, Roblox-Verknüpfung, Freunde und Protokolle.'],
       ['Was bleibt', 'Nichts Persönliches. Es bleiben nur Sammelzahlen ohne Nutzer-ID und ein 24-Stunden-Einwegschlüssel (Tombstone), damit alte Sicherungen deine Daten nicht zurückbringen. Ein zweiter Druck sagt, dass nichts mehr da ist.'],
@@ -217,9 +217,9 @@ export function privacyPage(lang = 'en') {
     eyebrow: 'Privacy policy', title: 'What PULSE stores. And what it never sees.',
     lead: 'This privacy policy says in short sentences who is responsible, what PULSE stores and for how long, what it never sees, the legal basis for each purpose, your rights and how to delete everything with /forget.',
     crumbs: [['Home', '/'], ['Privacy', '/privacy']],
-    changedTag: 'New in bot 2.39.0',
-    changedH: 'What changed in 2.39.0',
-    changedP: 'Since bot 2.39.0, /privacy is a private read card with exactly these retention times, and /forget replaces the old delete command. This page is current for bot 2.39.0 (commit e5b38cb, 894 tests in 95 test files).',
+    changedTag: 'Current bot 2.41.0',
+    changedH: 'This page is current for bot 2.41.0',
+    changedP: 'This page is current for bot 2.41.0 (commit d7476d6, 920 tests in 99 test files). /privacy and /forget stay live under this bot, with exactly these retention times.',
     hController: '1. Who is responsible',
     controllerH: 'Controller',
     controllerP: `The controller for PULSE is the operator of this private project. The operator details in the <a href="/imprint">imprint</a> are not yet filled in and are clearly marked as pending there. Until then, you can reach the controller at`,
@@ -253,7 +253,7 @@ export function privacyPage(lang = 'en') {
     hDelete: 'How to delete with /forget',
     deleteTag: 'One confirm press',
     deleteSteps: [
-      ['Send /forget in a DM', 'Send /forget in a DM with PULSE. In bot 2.39.0 it replaces the old delete command.'],
+      ['Send /forget in a DM', 'Send /forget in a DM with PULSE. /forget stays live in bot 2.41.0.'],
       ['Press the one confirm button', 'The card has one red confirm button plus keep and cancel. Any other person, including the server owner, cannot confirm.'],
       ['What it removes', 'PULSE deletes only your own sessions, play rows, settings, language, notes, Roblox link, friends and logs.'],
       ['What stays', 'Nothing personal. Only aggregate counts with no user id stay, plus a 24 hour one-way deletion key (tombstone) so old backups cannot bring your data back. A second press says nothing is left.'],
@@ -271,7 +271,7 @@ ${pageHero({
   })}
 <section class="section section--tight" aria-labelledby="changed-h">
   <div class="wrap wrap--narrow">
-    <div class="note-card" data-privacy-changed="2.39.0">
+    <div class="note-card" data-privacy-changed="2.41.0">
       <span class="example-tag">${esc(t.changedTag)}</span>
       <h2 id="changed-h" class="mt-8">${esc(t.changedH)}</h2>
       <p>${esc(t.changedP)}</p>
