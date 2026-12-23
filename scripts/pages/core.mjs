@@ -1,6 +1,6 @@
 import { COMMANDS, COMMAND_CATS, SCORE_BANDS, CONFIG, BOT_FACTS } from '../data.mjs';
 import { esc, att, layout, pageMeta, pageHero, crumbs, inviteButton, inviteAskBlock, chip, chips, linkArrow, trustNote, ctaSection, germanBlock, honestyLine, tutorialLinks } from '../ui.mjs';
-import { gCardRecords, gCardAchievements, gCardGoals, gCardStreak, gCardRadar } from '../cards.mjs';
+import { gCardRecords, gCardAchievements, gCardGoals, gCardStreak, gCardRadar, tcPulse, tcTimeline, tcHeatmap, tcRadar, tcAsk, tcProfile, textCardRing } from '../cards.mjs';
 import { gCardProfileHero, gCardCollection, gCardFriends, gCardMyData, gCardHistory, gCardSwitches } from '../cards2.mjs';
 import { gCardTrend, gCardThreeNumbers } from '../cards3.mjs';
 
@@ -18,41 +18,41 @@ const SHOTS = [
   {
     id: 'pulse-glass', glyph: '●', tag: 'Pulse Glass 2 · live now',
     title: 'One card. Your whole week in focus.',
-    text: 'The /pulse hero card is built on the Pulse Core engine. It shows your Pulse Score out of 100, the band word, today so far, your current streak and goal progress when a goal is set. Everything sits in one shared glass container with a blue accent, a drawn glyph header and a plain “Read only.” footer.',
-    points: [`${BOT_FACTS.commands} live commands in bot ${CONFIG.botVersion}, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used.`, 'Pulse Score weights: time 50, consistency 30, variety 20.', 'Private card. “Play habits only. Not health advice.”'],
-    images: [['/assets/img/card-pulse.webp', 'Example Pulse Glass 2 /pulse card showing score 77, 1h 40m today and a 12-day streak. Example data.']],
+    text: 'The /pulse card is a text card in the shape PULSE sends: a dark panel, a thin red left bar, a small drawn glyph before the heading, label and value rows, and one quiet footer line with the source and the Berlin time. It shows your Pulse Score out of 100, the band word, today so far, your current streak and goal progress when a goal is set, plus a compact records block with a See all records button.',
+    points: [`${BOT_FACTS.commands} live commands in bot ${CONFIG.botVersion}, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used, ${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files.`, 'Pulse Score weights: time 50, consistency 30, variety 20.', 'Private card. “Play habits only. Not health advice.”', 'Compact records block with a See all records button on /today, /stats, /achievements, /goals, /streak and /pulse.'],
+    cards: [tcPulse('en')],
     links: [['/score', 'Try the score tool'], ['/#card-demo', 'Switch cards']],
   },
   {
     id: 'timeline-heatmap', glyph: '≡', tag: 'Timeline + heatmap · live now',
     title: 'Seven days, eight weeks, zero invented minutes.',
-    text: '/timeline shows the last 7 Berlin days as a row of text blocks with total time per day, gaps kept as gaps and quick looks listed separately. /heatmap adds an 8-week grid plus a weekday-by-hour grid, the busiest hour and weekday in words, and a plain “Not enough play time yet” line when data is sparse.',
-    points: ['Quick looks under 2 minutes never count as play time.', 'Open plays stay “Not counted yet”.', 'Phone-first rows fit without wrapping or clipping.'],
-    images: [['/assets/img/card-timeline.webp', 'Example /timeline card showing seven Berlin days with text-block bars and gaps. Example data.'], ['/assets/img/card-heatmap.webp', 'Example /heatmap card with a weekday by hour glyph grid. Example data.']],
+    text: '/timeline shows the last 7 Berlin days as seven rows with total time per day, gaps kept as gaps and quick looks listed separately. /heatmap adds an 8-week grid plus a weekday-by-hour grid, the busiest hour and weekday in words, and a plain “Not enough play time yet” line when data is sparse. Both are drawn here as text cards like the ones PULSE sends.',
+    points: ['Quick looks under 2 minutes never count as play time.', 'Open plays stay “Not counted yet”.', 'Label and value rows keep two inner columns at 390 px, never one and never three.'],
+    cards: [tcTimeline('en'), tcHeatmap('en')],
     links: [['/playground#timeline', 'Try the timeline demo'], ['/playground#heatmap', 'Try the heatmap demo']],
   },
   {
     id: 'radar', glyph: '↑', tag: 'Radar · live in 2.1.0',
     title: 'Radar picks, each with a reason line.',
-    text: '/radar is live in 2.1.0 with four views: trending, upcoming, rated and keyword. It compares public Roblox data with your own played list, and every pick carries a reason line and a method line so a suggestion never feels like a black box.',
+    text: '/radar is live in 2.1.0 with four views: trending, upcoming, rated and keyword. It compares public Roblox data with your own played list, and every pick carries a reason line and a method line so a suggestion never feels like a black box. It is drawn here as a text card with the source and the Berlin time in one quiet footer line.',
     points: ['Radar reads public Roblox data; no cookie is needed.', 'Every pick names the match in a method line.', 'Up to 5 games per page with a 10-minute cache.'],
-    images: [['/assets/img/card-radar.webp', 'Example /radar card, live in 2.1.0, with three sample picks, reason lines and a method line. Example data.']],
+    cards: [tcRadar('en')],
     links: [['/discover#radar', 'See the radar method'], ['/commands', 'Open the /radar command']],
   },
   {
     id: 'ask-profile', glyph: '›', tag: 'Ask + profile · live in 2.1.0',
     title: 'Ask your own facts. Meet your PULSE profile.',
-    text: '/ask is a private AI chat that answers only from your tracked facts. It tries NVIDIA, then Gemini, then a free public endpoint, and falls back to a plain data answer when nothing answers. /profile is one card with your real Roblox headshot (420 × 420) and full-body avatar, a banner from level, streak and best hour, a badge strip of up to six glyphs plus “+N more”, seven numbers and a 60 character tagline. Share makes two PNGs only when pressed. /collection sorts your played games into categories you make.',
+    text: '/ask is a private AI chat that answers only from your tracked facts. It tries NVIDIA, then Gemini, then a free public endpoint, and falls back to a plain data answer when nothing answers. /profile is one card with your real Roblox headshot (420 × 420) and full-body avatar, a banner from level, streak and best hour, a badge strip of up to six glyphs plus “+N more”, seven numbers and a 60 character tagline. Share makes two PNGs only when pressed. /collection sorts your played games into categories you make. Both cards are shown here as text cards like the ones PULSE sends.',
     points: ['AI requests never include the cookie, tokens, file paths or other members.', 'Identical questions are cached for 10 minutes.', 'Sharing is private by default; three switches live in /settings, and the Share PNGs carry no cookie or email.'],
-    images: [['/assets/img/card-ask.webp', 'Example /ask card with a sample question and plain-English sample answer. Example data.'], ['/assets/img/card-profile.webp', 'Example PULSE profile card showing ExamplePlayer, drawn headshot, badges, numbers and tagline. Example data.']],
+    cards: [tcAsk('en'), tcProfile('en')],
     links: [['/discover#ask', 'Read six answers'], ['/profile', 'Open the profile page']],
   },
 ];
 
 const NEW_BLOCKS = [
   {
-    id: 'records', glyph: '↑↑', name: 'records', title: 'Records with dates',
-    text: 'Your personal bests on one board: longest session, best day, best streak and top game. Each record shows the date it was set, so a big number always has a when.',
+    id: 'records', glyph: '↑↑', name: 'records', title: 'Records view with dates',
+    text: '/records is now a view of your best day, days in a row, best week and a 12 month best. Each record shows the date it was set, and a new mark stays marked new for 7 days. A compact records block with a See all records button sits on /today, /stats, /achievements, /goals, /streak and /pulse.',
   },
   {
     id: 'achievements', glyph: '✓', name: 'achievements', title: 'Achievements with real progress',
@@ -73,9 +73,9 @@ function featuresPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Features', title: 'Every Roblox stat. One living pulse system.',
-    lead: `PULSE turns read-only Roblox data into a small set of cards you can read on a phone in seconds. Bot ${CONFIG.botVersion} adds the play pact, a two-person card that shares flags only, plus ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used and ${BOT_FACTS.tests} tests. Everything here is live in bot ${CONFIG.botVersion}: profile, friends, nine history views, /mydata, the play pact, the PULSE world pages, the chart shelves, pictures and servers on /game, close-name game search and all ${BOT_FACTS.commands} commands.`,
+    lead: `PULSE turns read-only Roblox data into small text cards you can read on a phone in seconds. Bot ${CONFIG.botVersion} adds the records view and a compact records block with a See all records button on seven cards, plus ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used and ${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files. Everything here is live in bot ${CONFIG.botVersion}: profile, friends, nine history views, /mydata, the play pact, the PULSE world pages, the chart shelves, pictures and servers on /game, close-name game search and all ${BOT_FACTS.commands} commands.`,
     crumbs: crumbs([['Home', '/'], ['Features', '/features']]),
-    extra: `<div class="page-hero__actions">${inviteButton('Add PULSE', 'btn btn--primary')}${linkArrow('/commands', `Search all ${BOT_FACTS.commands} commands`)}</div>${trustNote('en')}<div class="tag-row"><span class="tag">Live version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} commands</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Five card states</span></div>`,
+    extra: `<div class="page-hero__actions">${inviteButton('Add PULSE', 'btn btn--primary')}${linkArrow('/commands', `Search all ${BOT_FACTS.commands} commands`)}</div>${trustNote('en')}<div class="tag-row"><span class="tag">Live version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} commands</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} files</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Five card states</span></div>`,
   })}
 <section class="section section--tight" aria-labelledby="steps-title">
   <div class="wrap">
@@ -131,12 +131,23 @@ ${pageHero({
           <ul class="shot-points">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
           <div class="btn-row">${s.links.map(([href, label], j) => `<a class="btn ${j === 0 ? 'btn--primary' : 'btn--ghost'} btn--sm" href="${href}">${esc(label)} <span class="arr" aria-hidden="true">→</span></a>`).join('')}</div>
         </div>
-        <div class="shot-frame${s.images.length > 1 ? ' shot-frame--pair' : ''}">
-          ${s.images.map(([src, alt]) => `<img src="${src}" alt="${att(alt)}" width="390" height="520" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async">`).join('')}
+        <div class="shot-frame shot-frame--cards${s.cards.length > 1 ? ' shot-frame--pair' : ''}">
+          ${s.cards.join('')}
         </div>
       </article>`).join('\n      ')}
     </div>
-    <p class="small muted mt-16">All screenshots on this page are local WebP images of the site's own HTML/CSS Pulse Glass 2 mocks, built from fixed example data. They are not screenshots of a real Discord account.</p>
+    <p class="small muted mt-16">All cards on this page are drawn as text in the shape PULSE sends, built from fixed example data. They are not screenshots of a real Discord account. Drawn buttons are not active on this page.</p>
+  </div>
+</section>
+
+<section class="section section--tight" id="cards-390" aria-labelledby="cards-390-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px"><span class="eyebrow">Cards at 390 px</span><h2 id="cards-390-title">What PULSE sends, at phone width.</h2></div>
+      <div class="section-head__more"><p class="lead">Each example below sits in a 390 px phone column and uses the site's own dark red and black style: dark panel, thin red left bar, a small drawn glyph before the heading, label and value rows, and one quiet footer line with the source and the Berlin time. Rows keep two inner columns on a phone, never one and never three. Fixed example data; drawn buttons are not active.</p><span class="example-tag">Example data</span></div>
+    </div>
+    ${textCardRing('en')}
+    <p class="small muted mt-16">${'Eight'} examples: /pulse, /today, /records, /timeline, /heatmap, /radar, /ask and /profile. /records is a view; the other cards are live slash commands in bot ${CONFIG.botVersion}. A new mark stays marked new for 7 days.</p>
   </div>
 </section>
 
@@ -144,7 +155,7 @@ ${pageHero({
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px"><span class="eyebrow">Live in 2.1.0</span><h2 id="progress-title">Records, achievements, goals and streaks.</h2></div>
-      <div class="section-head__more"><p class="lead">Four new private cards in the same Pulse Glass 2 style. Every one is a live command today. The cards below are live HTML with fixed example data.</p><span class="example-tag">Example data</span></div>
+      <div class="section-head__more"><p class="lead">Four private progress cards in the same Pulse Glass 2 style. /records is now a records view: best day, days in a row, best week and a 12 month best, with a new mark marked new for 7 days. The other three sit next to a compact records block with a See all records button on /today, /stats, /achievements, /goals, /streak and /pulse. Every one is a live command today. The cards below are live HTML with fixed example data.</p><span class="example-tag">Example data</span></div>
     </div>
     <div class="grid grid--4 feature-blocks reveal-group">
       ${NEW_BLOCKS.map((b) => `<article class="info-card holo" id="${b.id}">
@@ -219,7 +230,7 @@ ${pageHero({
     <div class="cmd-tile-grid reveal-group">
       ${COMMANDS.map((c) => `<article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><div class="cmd-tile__body"><h3>/${esc(c.name)}</h3><p>${esc(c.line)}</p><div class="cmd-tile__meta"><span class="tag tag--ghost">${esc(c.catLabel)}</span><span class="tag${c.access === 'Owner only' ? ' tag--preview' : ''}">${esc(c.access)}</span></div></div></article>`).join('\n      ')}
     </div>
-    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</span><b>${BOT_FACTS.commands} commands are live.</b><p>PULSE ${CONFIG.botVersion} uses ${BOT_FACTS.slotsUsed} of its ${BOT_FACTS.slotsMax} command slots, still under Discord's 100, including <a href="/commands/demo">/demo</a> with example data, the <a href="/game">/game page</a> and the <a href="/commands#cmd-privacy">/privacy</a> command. The test suite runs ${BOT_FACTS.tests} tests. <a href="/roadmap">See the roadmap</a>.</p></div>
+    <div class="note-card" style="margin-top:32px;max-width:820px"><span class="example-tag">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</span><b>${BOT_FACTS.commands} commands are live.</b><p>PULSE ${CONFIG.botVersion} uses ${BOT_FACTS.slotsUsed} of its ${BOT_FACTS.slotsMax} command slots, still under Discord's 100, including <a href="/commands/demo">/demo</a> with example data, the <a href="/game">/game page</a> and the <a href="/commands#cmd-privacy">/privacy</a> command. The test suite runs ${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files. <a href="/roadmap">See the roadmap</a>.</p></div>
   </div>
 </section>
 
@@ -331,7 +342,7 @@ ${pageHero({
     eyebrow: 'Command explorer', title: 'Find the command you need.',
     lead: `${COMMANDS.length} live slash commands in bot ${CONFIG.botVersion}, including the German command list for all ${BOT_FACTS.commands} commands, /game with a fixed visit line, /privacy, /demo with example data, /foryou and the full /profile card. Search by name, option or job. Filter by group. Copy any example in one tap.`,
     crumbs: crumbs([['Home', '/'], ['Commands', '/commands']]),
-    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values.</p>`,
+    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values.</p>`,
   })}
 <section class="section section--tight" id="explorer" aria-label="Command search">
   ${commandExplorer('en')}

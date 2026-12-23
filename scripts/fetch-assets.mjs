@@ -1,9 +1,9 @@
-/* Fetch missing binary assets (cards, OG images, fonts) from the live site. Run: npm run assets */
+/* Fetch missing binary assets (share images, OG images, fonts) from the live site. Run: npm run assets */
 import { existsSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { ROOT_DIR, SITE_URL, PAGES, DE_PAGES } from './data.mjs';
 
-const CARDS = ['card-pulse', 'card-timeline', 'card-heatmap', 'card-records', 'card-radar', 'card-profile', 'card-ask', 'profile-share-720', 'profile-share-720-de'];
+const CARDS = ['profile-share-720', 'profile-share-720-de'];
 const FONTS = ['familjen-grotesk-latin.woff2', 'anybody-variable-latin.woff2'];
 const STILLS = ['hero-bg.webp', 'bg-still.webp'];
 const REQUIRED = [

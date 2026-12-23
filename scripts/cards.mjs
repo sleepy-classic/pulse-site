@@ -1,5 +1,6 @@
 import { EXAMPLE, TIMELINE, HEATMAP, DAY_SHORT, DAYS_LONG, HOUR_LABEL, EIGHT_WEEKS, RECORDS, RADAR_PICKS, ACHIEVEMENTS, EXAMPLE_ACHIEVEMENTS, EXAMPLE_GOAL, EXAMPLE_STREAK, CONFIG, BOT_FACTS } from './data.mjs';
 import { esc, att } from './ui.mjs';
+import { glyphTag } from './glyphs.mjs';
 import { gCardProfileHero, gCardCollection, gCardFriends, gCardHistory, gCardMyData } from './cards2.mjs';
 import { gActions } from './cards3.mjs';
 
@@ -101,7 +102,7 @@ export function gCardRecords(lang = 'en') {
   <div class="g-window">${de ? 'Fenster: seit Beginn der Aufzeichnung · Beispieldaten' : 'Window: since tracking began · example data'}</div>
   <div class="g-board">${rows}</div>
   ${gActions(lang)}
-  <div class="g-foot"><span>${de ? 'Beispieldaten · Das Datum zeigt, wann jeder Bestwert aufgestellt wurde.' : 'Example data · The date shows when each record was set.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
+  <div class="g-foot"><span>${de ? 'Beispieldaten · Bester Tag, Tage in Folge, beste Woche und ein 12-Monats-Bestwert · eine neue Marke bleibt 7 Tage neu.' : 'Example data · Best day, days in a row, best week and a 12 month best · a new mark stays marked new for 7 days.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
 }
 
@@ -404,4 +405,167 @@ export function heatmapDemo() {
   </div>
 </div>
 <script type="application/json" id="heat-data">${JSON.stringify({ max: HEATMAP.max, peak })}</script>`;
+}
+
+/* ---------------------------------------------------------------- */
+/* Site 4.4.0 text cards: the shape PULSE sends, drawn as text.      */
+/* Dark panel, thin red left bar, drawn glyph before the heading,    */
+/* label and value rows, one quiet footer line with source and the   */
+/* Berlin time. Every value is fixed example data and says so.       */
+/* ---------------------------------------------------------------- */
+const TC_TIME = { iso: '2026-12-22T14:30:00+01:00', en: '22 Dec 2026, 14:30 Berlin', de: '22. Dez 2026, 14:30 Berlin' };
+
+function tcFoot(lang, source) {
+  return `<span>${esc(source)}</span><span aria-hidden="true">·</span><time datetime="${TC_TIME.iso}">${TC_TIME[lang]}</time>`;
+}
+
+export function textCard({ lang = 'en', glyph = 'beat', title, rows = [], note = '', records = null, button = '', source = '' }) {
+  const de = lang === 'de';
+  const src = source || (de ? 'Quelle: gezählte Sitzungen' : 'Source: counted sessions');
+  const rowHtml = rows.map(([k, v]) => `<div class="tc-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('\n      ');
+  const recHtml = records ? `<div class="tc-sub">
+      <div class="tc-subhead">${de ? 'Bestwerte' : 'Records'}</div>
+      ${records.map(([k, v]) => `<div class="tc-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('\n      ')}
+      ${button ? `<span class="tc-btn">${esc(button)}</span>` : ''}
+    </div>` : '';
+  return `<article class="tc" aria-label="${esc(title)} ${de ? 'Beispiel-Textkarte' : 'example text card'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+    <div class="tc-head">
+      <span class="tc-title">${glyphTag(glyph)}<span class="tc-name">${esc(title)}</span></span>
+      <span class="tc-badge">${de ? 'Beispieldaten' : 'Example data'}</span>
+    </div>
+    ${rowHtml ? `<div class="tc-rows">
+      ${rowHtml}
+    </div>` : ''}
+    ${note ? `<div class="tc-note">${esc(note)}</div>` : ''}
+    ${recHtml}
+    <div class="tc-foot">${tcFoot(lang, src)}</div>
+  </article>`;
+}
+
+const TC_REC_BUTTON = 'See all records';
+
+export function tcPulse(lang = 'en') {
+  const de = lang === 'de';
+  return textCard({
+    lang, glyph: 'beat', title: 'PULSE',
+    rows: de ? [
+      ['Pulse Score', '77 / 100'], ['Band', 'Sehr aktive Spielwoche'], ['Heute bisher', '1h 40m'], ['Aktuelle Serie', '12 Tage'], ['Wochenziel', '5h 00m von 8h 00m'],
+    ] : [
+      ['Pulse Score', '77 / 100'], ['Band', 'Very active play week'], ['Today so far', '1h 40m'], ['Current streak', '12 days'], ['Weekly goal', '5h 00m of 8h 00m'],
+    ],
+    records: de ? [['Bester Tag', '3h 10m'], ['Tage in Folge', '18 Tage']] : [['Best day', '3h 10m'], ['Days in a row', '18 days']],
+    button: TC_REC_BUTTON,
+  });
+}
+
+export function tcToday(lang = 'en') {
+  const de = lang === 'de';
+  return textCard({
+    lang, glyph: 'arc', title: 'TODAY',
+    rows: de ? [
+      ['Heute gezählt', '1h 40m'], ['Sitzungen', '2'], ['Kurze Blicke', '1'], ['Top-Spiel', 'Harbor Builder'],
+    ] : [
+      ['Counted today', '1h 40m'], ['Sessions', '2'], ['Quick looks', '1'], ['Top game', 'Harbor Builder'],
+    ],
+    records: de ? [['Bester Tag', '3h 10m'], ['Tage in Folge', '18 Tage']] : [['Best day', '3h 10m'], ['Days in a row', '18 days']],
+    button: TC_REC_BUTTON,
+  });
+}
+
+export function tcRecords(lang = 'en') {
+  const de = lang === 'de';
+  return textCard({
+    lang, glyph: 'peak', title: 'RECORDS',
+    rows: de ? [
+      ['Bester Tag', '3h 10m · 6. Dez 2026'], ['Tage in Folge', '18 Tage · 30. Nov 2026'], ['Beste Woche', '5h 00m · 1.–7. Dez 2026'], ['12-Monats-Bestwert', '3h 10m · 6. Dez 2026'],
+    ] : [
+      ['Best day', '3h 10m · 6 Dec 2026'], ['Days in a row', '18 days · 30 Nov 2026'], ['Best week', '5h 00m · 1–7 Dec 2026'], ['12 month best', '3h 10m · 6 Dec 2026'],
+    ],
+    note: de ? 'Eine neue Marke bleibt 7 Tage lang als neu markiert. Jeder Bestwert zeigt das Datum, an dem er aufgestellt wurde.' : 'A new mark stays marked new for 7 days. Each record shows the date it was set.',
+  });
+}
+
+export function tcTimeline(lang = 'en') {
+  const de = lang === 'de';
+  return textCard({
+    lang, glyph: 'rhythm', title: 'TIMELINE',
+    rows: de ? [
+      ['Montag', '48m'], ['Dienstag', '36m'], ['Mittwoch', '0m · Lücke'], ['Donnerstag', '1h 02m'], ['Freitag', '54m'], ['Samstag', '1h 40m'], ['Sonntag', '0m · Lücke'],
+    ] : [
+      ['Monday', '48m'], ['Tuesday', '36m'], ['Wednesday', '0m · gap'], ['Thursday', '1h 02m'], ['Friday', '54m'], ['Saturday', '1h 40m'], ['Sunday', '0m · gap'],
+    ],
+    note: de ? 'Letzte 7 Berliner Tage. Kurze Blicke bleiben getrennt; 18m offen sind noch nicht gezählt.' : 'Last 7 Berlin days. Quick looks stay separate; 18m open is not counted yet.',
+  });
+}
+
+export function tcHeatmap(lang = 'en') {
+  const de = lang === 'de';
+  return textCard({
+    lang, glyph: 'dusk', title: 'HEATMAP',
+    rows: de ? [
+      ['Fenster', 'letzte 8 Wochen'], ['Aktivste Stunde', '20:00'], ['Aktivster Wochentag', 'Samstag'], ['Aktivster Zeitraum', '54 min'],
+    ] : [
+      ['Window', 'last 8 weeks'], ['Busiest hour', '20:00'], ['Busiest weekday', 'Saturday'], ['Busiest slot', '54 min'],
+    ],
+    note: de ? '25. Okt – 20. Dez 2026. Unter 3 Sitzungen sagt PULSE, dass die Daten noch dünn sind.' : '25 Oct – 20 Dec 2026. Under 3 sessions PULSE says the data is still thin.',
+  });
+}
+
+export function tcRadar(lang = 'en') {
+  const de = lang === 'de';
+  return textCard({
+    lang, glyph: 'radar', title: 'RADAR',
+    rows: de ? [
+      ['Vorschlag 1', 'Tidepool Tactics · neu für dich'], ['Passt zu', 'Harbor Builder · 50m'], ['Vorschlag 2', 'Emberkeep · neu für dich'], ['Passt zu', 'Skyforge Tycoon · gleiche Tags'],
+    ] : [
+      ['Pick 1', 'Tidepool Tactics · new to you'], ['Match', 'Harbor Builder · 50m'], ['Pick 2', 'Emberkeep · new to you'], ['Match', 'Skyforge Tycoon · shared tags'],
+    ],
+    note: de ? 'Methode: öffentliche Roblox-Listen, verglichen mit deinen gespielten Spielen.' : 'Method: public Roblox lists compared with your played games.',
+    source: de ? 'Quelle: öffentliche Roblox-Listen' : 'Source: public Roblox lists',
+  });
+}
+
+export function tcAsk(lang = 'en') {
+  const de = lang === 'de';
+  return textCard({
+    lang, glyph: 'seal', title: 'ASK',
+    rows: de ? [
+      ['Frage', 'Wie sieht meine Woche aus?'], ['Bester Tag', 'Samstag · 1h 40m'], ['Top-Spiel', 'Harbor Builder'], ['Pulse Score', '77 / 100'],
+    ] : [
+      ['Question', 'What does my week look like?'], ['Best day', 'Saturday · 1h 40m'], ['Top game', 'Harbor Builder'], ['Pulse Score', '77 / 100'],
+    ],
+    note: de ? 'Privater Chat. Antworten nur aus deinen verfolgten Fakten; eine einfache Datenantwort, wenn keine KI-Antwort kommt.' : 'Private chat. Answers only from your tracked facts; a plain data answer when no AI reply arrives.',
+    source: de ? 'Quelle: deine verfolgten Fakten' : 'Source: your tracked facts',
+  });
+}
+
+export function tcProfile(lang = 'en') {
+  const de = lang === 'de';
+  return textCard({
+    lang, glyph: 'stamp', title: 'PROFILE',
+    rows: de ? [
+      ['Spieler', 'ExamplePlayer'], ['Level', '18'], ['Top-Spiel', 'Harbor Builder'], ['Pulse Score', '77 / 100'], ['Abzeichen', '3 von 24'],
+    ] : [
+      ['Player', 'ExamplePlayer'], ['Level', '18'], ['Top game', 'Harbor Builder'], ['Pulse Score', '77 / 100'], ['Badges', '3 of 24'],
+    ],
+  });
+}
+
+export const TC_SAMPLES = [
+  { id: 'pulse', path: '/pulse', html: { en: tcPulse('en'), de: tcPulse('de') } },
+  { id: 'today', path: '/today', html: { en: tcToday('en'), de: tcToday('de') } },
+  { id: 'records', path: '/records', html: { en: tcRecords('en'), de: tcRecords('de') } },
+  { id: 'timeline', path: '/timeline', html: { en: tcTimeline('en'), de: tcTimeline('de') } },
+  { id: 'heatmap', path: '/heatmap', html: { en: tcHeatmap('en'), de: tcHeatmap('de') } },
+  { id: 'radar', path: '/radar', html: { en: tcRadar('en'), de: tcRadar('de') } },
+  { id: 'ask', path: '/ask', html: { en: tcAsk('en'), de: tcAsk('de') } },
+  { id: 'profile', path: '/profile', html: { en: tcProfile('en'), de: tcProfile('de') } },
+];
+
+/* Each example at phone width (max 390 px), in the site's own style. */
+export function textCardRing(lang = 'en') {
+  const de = lang === 'de';
+  return `<div class="tc-390-grid" aria-label="${de ? 'Textkarten-Beispiele bei 390 px, alle Beispieldaten' : 'Text card examples at 390 px, all example data'}">
+    ${TC_SAMPLES.map((s) => `<div class="tc-phone" data-tc-sample="${s.id}">${de ? s.html.de : s.html.en}</div>`).join('\n    ')}
+  </div>`;
 }

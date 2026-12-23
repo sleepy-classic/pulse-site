@@ -60,7 +60,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, greyscale: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], greyscale: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -544,7 +544,7 @@ try {
       };
     });
     results.design.hero = hero;
-    const heroOk = hero.stage && hero.glass && hero.hub && hero.pulse && hero.pathStroke === 'rgb(255, 45, 63)' && /-?\d+(\.\d+)?deg/.test(hero.hx) && /-?\d+(\.\d+)?deg/.test(hero.hy) && hero.hubTransform !== 'none' && hero.hubTransform !== '' && /blur\(8px\)/.test(hero.stageBlur) && hero.stageFits && hero.hubFits && hero.lineAnim === 'pulseDraw' && hero.lineIter === '1' && hero.dayCards === 3 && hero.dayTags === 3 && JSON.stringify(hero.dayNums) === JSON.stringify(['1 h 40 min', '5 h 00 min', '1 h 48 min']) && hero.heroTag && hero.stats === 3 && hero.greyGlow;
+    const heroOk = hero.stage && hero.glass && hero.hub && hero.pulse && hero.pathStroke === 'rgb(255, 45, 63)' && /-?\d+(\.\d+)?deg/.test(hero.hx) && /-?\d+(\.\d+)?deg/.test(hero.hy) && hero.hubTransform !== 'none' && hero.hubTransform !== '' && /blur\(8px\)/.test(hero.stageBlur) && hero.stageFits && hero.hubFits && hero.lineAnim === 'pulseDraw' && hero.lineIter === '1' && hero.dayCards === 3 && hero.dayTags === 3 && JSON.stringify(hero.dayNums) === JSON.stringify(['1 h 40 min', '5 h 00 min', '3 h 10 min']) && hero.heroTag && hero.stats === 3 && hero.greyGlow;
     if (!heroOk) { results.failures++; console.log('HERO STAGE', JSON.stringify(hero)); }
     await dp.mouse.move(4, 4);
     await dp.waitForTimeout(480);
@@ -627,7 +627,7 @@ try {
     await page.locator('#your-day').scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
     const day2 = await page.evaluate(() => ({ filled: [...document.querySelectorAll('[data-day-card]')].filter((c) => c.classList.contains('is-filled')).length, nums: [...document.querySelectorAll('[data-day-num]')].map((n) => n.textContent.trim()) }));
-    const dayOk = day1.n === 3 && day1.filled === 3 && JSON.stringify(day1.nums) === JSON.stringify(['1 h 40 min', '5 h 00 min', '1 h 48 min']) && day1.tags.every((n) => n >= 1) && day1.bars.every((t) => /matrix\(1, 0, 0, 1|matrix\(0?\.9|scaleX\(1\)/.test(t) || t === 'none') && day1.inkSolid.every((b) => b === 'none') && day2.filled === 3 && JSON.stringify(day2.nums) === JSON.stringify(day1.nums);
+    const dayOk = day1.n === 3 && day1.filled === 3 && JSON.stringify(day1.nums) === JSON.stringify(['1 h 40 min', '5 h 00 min', '3 h 10 min']) && day1.tags.every((n) => n >= 1) && day1.bars.every((t) => /matrix\(1, 0, 0, 1|matrix\(0?\.9|scaleX\(1\)/.test(t) || t === 'none') && day1.inkSolid.every((b) => b === 'none') && day2.filled === 3 && JSON.stringify(day2.nums) === JSON.stringify(day1.nums);
     results.design.day = { day1, day2 };
     if (!dayOk) { results.failures++; console.log('DAY STRIP', JSON.stringify(results.design.day)); }
     await page.evaluate(() => { const h = document.getElementById('overview-title'); if (h) h.scrollIntoView({ block: 'center' }); });
@@ -1808,6 +1808,36 @@ try {
     await gsctx.close();
   }
 
+  // ---------- Site 4.4.0: text cards at 390 px, two inner columns per row, never one and never three ----------
+  {
+    const tctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    const tcp = await tctx.newPage();
+    for (const [route, slug] of [['/features', 'features'], ['/de/features', 'de-features'], ['/setup', 'setup'], ['/de/setup', 'de-setup']]) {
+      await tcp.goto(BASE + route, { waitUntil: 'load' });
+      await tcp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await tcp.waitForTimeout(160);
+      const info = await tcp.evaluate(() => {
+        const cards = [...document.querySelectorAll('.tc')];
+        const rows = [...document.querySelectorAll('.tc-row')];
+        const rowCols = rows.map((el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter((x) => x && x !== '0px').length);
+        const badRows = rows.filter((el, i) => rowCols[i] !== 2 || el.getBoundingClientRect().width < 80).length;
+        const imgs = cards.filter((c) => c.querySelector('img')).length;
+        const noFoot = cards.filter((c) => { const f = c.querySelector('.tc-foot'); return !f || !/Berlin/.test(f.textContent || '') || !/(Source|Quelle):/.test(f.textContent || ''); }).length;
+        const noGlyph = cards.filter((c) => !c.querySelector('.tc-title .pglyph__svg') || !c.querySelector('.tc-title .pglyph__word')).length;
+        const ring = document.querySelectorAll('#cards-390 .tc-phone .tc').length;
+        const footLines = cards.map((c) => { const f = c.querySelector('.tc-foot'); if (!f) return 0; const fs = getComputedStyle(f); const r = f.getBoundingClientRect(); const lh = parseFloat(fs.lineHeight) || 14; const box = r.height - (parseFloat(fs.paddingTop) || 0) - (parseFloat(fs.borderTopWidth) || 0); return Math.max(1, Math.round(box / lh)); });
+        const darkPanel = cards.filter((c) => getComputedStyle(c).backgroundColor !== 'rgb(10, 5, 6)' || getComputedStyle(c).borderLeftWidth !== '3px').length;
+        return { cards: cards.length, rows: rows.length, badRows, imgs, noFoot, noGlyph, ring, footLines: Math.max(0, ...footLines), darkPanel, sw: document.documentElement.scrollWidth, vw: innerWidth };
+      });
+      const need = slug.includes('features') ? 14 : 3;
+      const ringOk = slug.includes('features') ? info.ring === 8 : true;
+      const pageOk = info.cards >= need && info.rows >= info.cards * 2 && info.badRows === 0 && info.imgs === 0 && info.noFoot === 0 && info.noGlyph === 0 && info.darkPanel === 0 && info.footLines <= 1 && ringOk && info.sw <= info.vw + 1;
+      results.textCards.push({ route, slug, ...info, ok: pageOk });
+      if (!pageOk) { results.failures++; console.log('TEXT CARD 390', slug, JSON.stringify(info)); }
+    }
+    await tctx.close();
+  }
+
   // ---------- Site 4.3.1: phone readability, 390 px contrast audit on every heading, red label and secondary text ----------
   {
     console.log('CONTRAST 431 audit: 77 pages at 390 px, dark and light');
@@ -1839,5 +1869,5 @@ const fontCls = results.mobile.fontSwap.map((f) => `${f.route} ${f.cls}`).join('
 const frameSummary = results.scrollPass.map((f) => `${f.route}@${f.width}: avg ${f.avg}ms p95 ${f.p95}ms max ${f.max}ms over25 ${f.over25}`).join('; ');
 const gameSummary = results.game.map((g) => `${g.route}@${g.width}: icon ${g.icon ? g.icon.w + 'x' + g.icon.h + ' alt "' + g.icon.alt + '"' : 'missing'} votes ${g.votes ? 'ok' : 'fail'} pics ${g.pictures && g.pictures.present ? g.pictures.frames.length : 'fail'} servers ${g.servers && g.servers.present ? g.servers.rows.length : 'fail'} taps ${g.small.length ? 'fail' : 'ok'} overflow ${g.scrollWidth > g.vw + 1 ? 'fail' : 'ok'}`).join('; ');
 const chartsSummary = results.charts.map((x) => `${x.route}@${x.width}: ${Object.entries(x.checks).filter(([, v]) => !v).map(([k]) => k).join(',') || 'ok'} rows ${x.shelves.map((s) => s.rows).join('/')}`).join('; ');
-console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; failures ${results.failures}`);
+console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; failures ${results.failures}`);
 if (results.failures) process.exit(1);

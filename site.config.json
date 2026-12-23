@@ -7,13 +7,13 @@
   "inviteUrl": "https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=bot+applications.commands&permissions=117824",
   "invitePermissions": "117824",
   "inviteScopes": "bot applications.commands",
-  "botVersion": "2.32.0",
-  "botReleaseDate": "2026-12-22",
+  "botVersion": "2.36.0",
+  "botReleaseDate": "2026-12-23",
   "botCommands": 44,
-  "botTests": 876,
+  "botTests": 868,
   "botSlotsUsed": 44,
   "botSlotsMax": 45,
-  "siteVersion": "4.3.1",
+  "siteVersion": "4.4.0",
   "indexNowKey": "pulse7a3f9c2e5b1d",
   "imprint": {
     "toBeAdded": true,
@@ -25,5 +25,6 @@
     "email": "mamoses788@gmail.com",
     "responsibility": ""
   },
-  "version": "4.3.1"
+  "version": "4.4.0",
+  "botTestFiles": 93
 }

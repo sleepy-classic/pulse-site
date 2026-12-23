@@ -83,21 +83,21 @@ const T = {
     sub: 'PULSE tracks one Roblox player\'s play time, streaks and profile as a private Discord card. Read-only, opt-in, your own numbers only.',
     hub: 'Open the PULSE HUB',
     heroTutK: 'New here?', heroTut: 'Start the tutorial',
-    heroProof: `Free · ${BOT_FACTS.commands} live commands · ${BOT_FACTS.tests} tests`,
+    heroProof: `Free · ${BOT_FACTS.commands} live commands · ${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files`,
     beatCaption: 'Example rhythm · resting session · 900 ms per beat',
     changedEyebrow: 'What changed', changedTitle: `New in site ${SITE_VERSION}.`,
     overviewEyebrow: 'Overview', overviewTitle: 'Every page, one tap away.',
     overviewLead: `All ${PAGES.filter((p) => !p.noindex).length + DE_PAGES.length} live pages in English and German sit in this one grid. Nothing is more than one tap away.`,
     overviewHome: 'Home', overviewTutorial: 'Tutorial',
     dayEyebrow: 'How PULSE sees your day', dayTitle: 'Your day, your week, your records.',
-    dayLead: 'Three small example cards fill as you scroll: what counted today, how the week is going and your best session. Fixed example data, not a real account.',
+    dayLead: 'Three small example cards fill as you scroll: what counted today, how the week is going and your records. Fixed example data, not a real account.',
     dayExample: 'Example data',
     dayCards: [
       { k: 'Today', to: 100, line: 'Counted play today, after your first finished session.' },
       { k: 'Week', to: 300, line: 'Five active days and a top game, in one small card.' },
-      { k: 'Records', to: 108, line: 'Your longest single session and your best day.' },
+      { k: 'Records', to: 190, line: 'Best day, days in a row, best week and a 12 month best.' },
     ],
-    dayAria: 'Example cards: today 1 h 40 min, this week 5 h 00 min, longest session 1 h 48 min. Example data.',
+    dayAria: 'Example cards: today 1 h 40 min, this week 5 h 00 min, best day 3 h 10 min. Example data.',
     demoEyebrow: 'Example data · five cards', demoTitle: 'Five private cards, one pulse.',
     demoLead: 'Switch the tabs and watch one example card at a time. Fixed example data, not a real account.',
     beatTitle: 'A tracker keeps time. So the page beats.',
@@ -115,21 +115,21 @@ const T = {
     sub: 'PULSE zeigt die Spielzeit, Serien und das Profil einer Roblox-Spielerin als private Discord-Karte. Nur Lesen, freiwillig, nur deine eigenen Zahlen.',
     hub: 'PULSE HUB öffnen',
     heroTutK: 'Neu hier?', heroTut: 'Starte das Tutorial',
-    heroProof: `Kostenlos · ${BOT_FACTS.commands} Live-Befehle · ${BOT_FACTS.tests} Tests`,
+    heroProof: `Kostenlos · ${BOT_FACTS.commands} Live-Befehle · ${BOT_FACTS.tests} Tests in ${BOT_FACTS.testFiles} Testdateien`,
     beatCaption: 'Beispielrhythmus · ruhende Sitzung · 900 ms pro Schlag',
     changedEyebrow: 'Was neu ist', changedTitle: `Neu in Website ${SITE_VERSION}.`,
     overviewEyebrow: 'Übersicht', overviewTitle: 'Jede Seite, ein Tipp.',
     overviewLead: `Alle ${DE_PAGES.length} deutschen und ${PAGES.filter((p) => !p.noindex).length} englischen Seiten stehen in diesem einen Raster. Nichts ist weiter als einen Tipp entfernt.`,
     overviewHome: 'Start', overviewTutorial: 'Tutorial',
     dayEyebrow: 'Wie PULSE deinen Tag sieht', dayTitle: 'Dein Tag, deine Woche, deine Bestwerte.',
-    dayLead: 'Drei kleine Beispielkarten füllen sich beim Scrollen: was heute gezählt wurde, wie die Woche läuft und deine beste Sitzung. Feste Beispieldaten, kein echtes Konto.',
+    dayLead: 'Drei kleine Beispielkarten füllen sich beim Scrollen: was heute gezählt wurde, wie die Woche läuft und deine Bestwerte. Feste Beispieldaten, kein echtes Konto.',
     dayExample: 'Beispieldaten',
     dayCards: [
       { k: 'Heute', to: 100, line: 'Gezählte Spielzeit heute, nach deiner ersten beendeten Sitzung.' },
       { k: 'Woche', to: 300, line: 'Fünf aktive Tage und ein Top-Spiel, in einer kleinen Karte.' },
-      { k: 'Bestwerte', to: 108, line: 'Deine längste einzelne Sitzung und dein bester Tag.' },
+      { k: 'Bestwerte', to: 190, line: 'Bester Tag, Tage in Folge, beste Woche und ein 12-Monats-Bestwert.' },
     ],
-    dayAria: 'Beispielkarten: heute 1 h 40 min, diese Woche 5 h 00 min, längste Sitzung 1 h 48 min. Beispieldaten.',
+    dayAria: 'Beispielkarten: heute 1 h 40 min, diese Woche 5 h 00 min, bester Tag 3 h 10 min. Beispieldaten.',
     demoEyebrow: 'Beispieldaten · fünf Karten', demoTitle: 'Fünf private Karten, ein Puls.',
     demoLead: 'Wechsle die Tabs und sieh dir jeweils eine Beispielkarte an. Feste Beispieldaten, kein echtes Konto.',
     beatTitle: 'Ein Tracker hält die Zeit. Also schlägt die Seite.',
@@ -145,8 +145,8 @@ const T = {
 };
 
 function deHref(href) {
-  if (href === '/features') return '/de/features';
-  if (href === '/tutorial') return '/de/tutorial';
+  if (href.startsWith('/features')) return '/de/features' + href.slice('/features'.length);
+  if (href.startsWith('/tutorial')) return '/de/tutorial' + href.slice('/tutorial'.length);
   if (href === '/#overview') return '/de/#overview';
   return href;
 }

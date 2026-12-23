@@ -26,6 +26,7 @@ export function factsDrift({ config = CONFIG, commands = COMMANDS, siteVersion =
   if (siteVersion !== `v${config.siteVersion}`) errors.push(`site version ${siteVersion} does not match config siteVersion ${config.siteVersion}`);
   if (commands.length !== config.botCommands) errors.push(`command registry has ${commands.length} commands, config botCommands is ${config.botCommands}`);
   if (config.botSlotsUsed !== config.botCommands) errors.push(`botSlotsUsed ${config.botSlotsUsed} does not match botCommands ${config.botCommands}`);
+  if (!Number.isInteger(config.botTestFiles) || config.botTestFiles < 1) errors.push(`botTestFiles ${config.botTestFiles} must be a positive whole number`);
   const names = commands.map((c) => c.name);
   if (new Set(names).size !== names.length) errors.push('command registry has duplicate command names');
   return errors;
@@ -69,8 +70,8 @@ export const COMMANDS = [
   },
   {
     name: 'today', glyph: '◊', cat: 'play', catLabel: 'Play', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
-    line: 'Counted play today, sessions, quick looks and your top game.',
-    options: [], example: '/today', note: 'An open session shows "Not counted yet".',
+    line: 'Counted play today, sessions, quick looks and your top game. Shows a compact records block with a See all records button.',
+    options: [], example: '/today', note: 'An open session shows "Not counted yet". The compact records block shows your best day and days in a row.'
   },
   {
     name: 'week', glyph: '≡', cat: 'play', catLabel: 'Play', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
@@ -79,7 +80,7 @@ export const COMMANDS = [
   },
   {
     name: 'pulse', glyph: '●', cat: 'cards', catLabel: 'Pulse Glass 2', access: 'Member', visibility: 'Always private',
-    line: 'Pulse Glass 2 hero card: Pulse Score out of 100, band word, today so far, streak and goal progress. Pick the view with view and drop extra fields with compact.',
+    line: 'Pulse Glass 2 hero card: Pulse Score out of 100, band word, today so far, streak and goal progress. Shows a compact records block with a See all records button. Pick the view with view and drop extra fields with compact.',
     options: [{ name: 'view', text: 'day · 7d · 28d (default: day)' }, { name: 'compact', text: 'true shows the short card with fewer fields' }],
     example: '/pulse view:7d compact:true', note: 'Built on the Pulse Core engine. Play habits only. Not health advice. Every view states its window in words and shows the 7-day and 28-day averages together where it shows an average.',
   },
@@ -95,7 +96,7 @@ export const COMMANDS = [
   },
   {
     name: 'stats', glyph: '↑', cat: 'stats', catLabel: 'Stats', access: 'Member', visibility: 'Public card (owner\'s server or DMs)',
-    line: 'All-time play, level and XP, streak, records, monthly spotlight, habits and goal progress, with 5 views.',
+    line: 'All-time play, level and XP, streak, records, monthly spotlight, habits and goal progress, with 5 views. Shows a compact records block with a See all records button.',
     options: [{ name: 'view', text: 'all · today · yesterday · week · year (default: all)' }],
     example: '/stats view:week', note: 'Week view shows last week and the change; buttons switch views in place.',
   },
@@ -206,46 +207,46 @@ export const COMMANDS = [
 const NEW_COMMANDS = [
   {
     name: 'records', glyph: '↑↑', cat: 'progress', catLabel: 'Progress', access: 'Member', visibility: 'Always private',
-    line: 'Six personal records with dates or a plain line that says what will set each one: longest session, best day, best week and more.',
-    options: [], example: '/records', note: 'Every record shows the date it was set. Records come only from stored counted sessions.',
+    line: 'Records view: your best day, days in a row, best week and a 12 month best, each with the date it was set. A new mark stays marked new for 7 days.',
+    options: [], example: '/records', note: 'Every record shows the date it was set. Records come only from stored counted sessions. /today, /stats, /achievements, /goals, /streak and /pulse show a compact records block with a See all records button that opens this view.',
     de: {
       catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat',
-      line: 'Sechs persönliche Bestwerte mit Datum oder einer klaren Zeile, was sie aufstellt: längste Sitzung, bester Tag, beste Woche und mehr.',
-      note: 'Jeder Bestwert zeigt das Datum, an dem er aufgestellt wurde. Nur gespeicherte gezählte Sitzungen zählen.',
+      line: 'Bestwerte-Ansicht: dein bester Tag, Tage in Folge, die beste Woche und ein 12-Monats-Bestwert, jeder mit dem Datum, an dem er aufgestellt wurde. Eine neue Marke bleibt 7 Tage lang als neu markiert.',
+      note: 'Jeder Bestwert zeigt das Datum, an dem er aufgestellt wurde. Bestwerte kommen nur aus gespeicherten gezählten Sitzungen. /today, /stats, /achievements, /goals, /streak und /pulse zeigen einen kompakten Bestwerte-Block mit dem Knopf „See all records“, der diese Ansicht öffnet.',
     },
   },
   {
     name: 'achievements', glyph: '✓', cat: 'progress', catLabel: 'Progress', access: 'Member', visibility: 'Always private',
-    line: 'Badges earned from real counted sessions, with progress, the full 24-badge catalogue and a sort control.',
+    line: 'Badges earned from real counted sessions, with progress, the full 24-badge catalogue and a sort control. Shows a compact records block with a See all records button.',
     options: [{ name: 'sort', text: 'catalogue · done · progress · locked (default: catalogue)' }],
-    example: '/achievements sort:progress', note: 'Shows progress (3 of 7 in the example) and 24 total. No invented badges.',
+    example: '/achievements sort:progress', note: 'Shows progress (3 of 7 in the example) and 24 total. No invented badges. The compact records block shows your best day and days in a row.',
     de: {
       catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat',
-      line: 'Abzeichen aus echten gezählten Sitzungen, mit Fortschritt, dem ganzen 24er-Katalog und einer Sortierung.',
-      note: 'Zeigt Fortschritt (im Beispiel 3 von 7) und 24 insgesamt. Keine erfundenen Abzeichen.',
+      line: 'Abzeichen aus echten gezählten Sitzungen, mit Fortschritt, dem ganzen 24er-Katalog und einer Sortierung. Zeigt einen kompakten Bestwerte-Block mit dem Knopf „See all records“.',
+      note: 'Zeigt Fortschritt (im Beispiel 3 von 7) und 24 insgesamt. Keine erfundenen Abzeichen. Der kompakte Bestwerte-Block zeigt deinen besten Tag und Tage in Folge.',
       optionsDe: ['catalogue · done · progress · locked (Standard: catalogue)'],
     },
   },
   {
     name: 'goals', glyph: '▲', cat: 'progress', catLabel: 'Progress', access: 'Member', visibility: 'Always private',
-    line: 'Set one weekly goal, one optional daily goal and an optional target for one game, see the time left this week and use Set and Clear buttons. A missed day is never punished.',
+    line: 'Set one weekly goal, one optional daily goal and an optional target for one game, see the time left this week and use Set and Clear buttons. Shows a compact records block with a See all records button. A missed day is never punished.',
     options: [{ name: 'weekly_hours', text: 'weekly target in hours, 1–168 (optional)' }, { name: 'daily_minutes', text: 'daily target in minutes, 1–1440 (optional)' }, { name: 'game', text: 'one game for a per-game target (autocomplete)' }, { name: 'game_hours', text: 'weekly hours target for that game (optional)' }, { name: 'clear_game', text: 'true removes the per-game target' }],
     example: '/goals weekly_hours:8 daily_minutes:60 game:Harbor Builder game_hours:4', note: 'In the example, 2h 10m is left this week. Open plays count only after they finish. clear_game removes only the game target, not your weekly or daily goal.',
     de: {
       catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat',
-      line: 'Setze ein Wochenziel und ein optionales Tagesziel, sieh die restliche Zeit diese Woche und nutze Setzen- und Leeren-Knöpfe. Ein verpasster Tag wird nie getadelt.',
+      line: 'Setze ein Wochenziel und ein optionales Tagesziel, sieh die restliche Zeit diese Woche und nutze Setzen- und Leeren-Knöpfe. Zeigt einen kompakten Bestwerte-Block mit dem Knopf „See all records“. Ein verpasster Tag wird nie getadelt.',
       note: 'Im Beispiel bleiben diese Woche 2h 10m. Offene Sitzungen zählen erst nach dem Ende.',
       optionsDe: ['Wochenziel in Stunden, 1–168 (optional)', 'Tagesziel in Minuten, 1–1440 (optional)'],
     },
   },
   {
     name: 'streak', glyph: '≡', cat: 'progress', catLabel: 'Progress', access: 'Member', visibility: 'Always private',
-    line: 'Days in a row with at least one counted session, shown as a 14-day mark row with current and best streak.',
-    options: [], example: '/streak', note: 'Today counts, and yesterday keeps the streak alive until today ends.',
+    line: 'Days in a row with at least one counted session, shown as a 14-day mark row with current and best streak. Shows a compact records block with a See all records button.',
+    options: [], example: '/streak', note: 'Today counts, and yesterday keeps the streak alive until today ends. The compact records block shows your best day and days in a row.',
     de: {
       catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat',
-      line: 'Tage in Folge mit mindestens einer gezählten Sitzung, als 14-Tage-Reihe mit aktueller und bester Serie.',
-      note: 'Heute zählt, und gestern hält die Serie bis zum Tagesende am Leben.',
+      line: 'Tage in Folge mit mindestens einer gezählten Sitzung, als 14-Tage-Reihe mit aktueller und bester Serie. Zeigt einen kompakten Bestwerte-Block mit dem Knopf „See all records“.',
+      note: 'Heute zählt, und gestern hält die Serie bis zum Tagesende am Leben. Der kompakte Bestwerte-Block zeigt deinen besten Tag und Tage in Folge.',
     },
   },
 ];
@@ -410,12 +411,12 @@ COMMANDS.push(...COMMANDS_222);
 const COMMAND_DE = {
   goals: { catLabel: 'Fortschritt', access: 'Mitglied', visibility: 'Immer privat', line: 'Setze ein Wochenziel, ein optionales Tagesziel und ein optionales Ziel für ein Spiel, sieh die Restzeit dieser Woche und nutze Setzen- und Leeren-Knöpfe. Ein verpasster Tag wird nie bestraft.', note: 'Im Beispiel bleiben 2 Std. 10 Min. diese Woche. Offene Sitzungen zählen erst nach ihrem Ende. clear_game entfernt nur das Spielziel, nicht dein Wochen- oder Tagesziel.', optionsDe: ['Wochenziel in Stunden, 1–168 (optional)', 'Tagesziel in Minuten, 1–1440 (optional)', 'ein Spiel für ein eigenes Ziel (Autovervollständigung)', 'Stunden pro Woche für dieses Spiel (optional)', 'true entfernt das Spielziel'] },
   now: { catLabel: 'Spielen', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Live-Check: spielt gerade mit Zeit im Spiel, offline mit zuletzt online, oder der genaue Grund, warum Roblox nicht geantwortet hat.', note: 'Sagt „Präsenz braucht das Account-Cookie.“, wenn das Cookie fehlt.' },
-  today: { catLabel: 'Spielen', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Gezählte Spielzeit heute, Sitzungen, kurze Blicke und dein Top-Spiel.', note: 'Eine offene Sitzung zeigt „Noch nicht gezählt“.' },
+  today: { catLabel: 'Spielen', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Gezählte Spielzeit heute, Sitzungen, kurze Blicke und dein Top-Spiel. Zeigt einen kompakten Bestwerte-Block mit dem Knopf „See all records“.', note: 'Eine offene Sitzung zeigt „Noch nicht gezählt“. Der kompakte Bestwerte-Block zeigt deinen besten Tag und Tage in Folge.' },
   week: { catLabel: 'Spielen', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Letzte 7 Tage: Summe, Tagesdurchschnitt über 7 und 28 Tage zusammen, Sitzungen, kurze Blicke, aktive Tage und ein Balkendiagramm.', note: 'Ohne Spielzeit zeigt die Karte echte Nullwerte und ein sauberes Null-Diagramm.' },
-  pulse: { catLabel: 'Pulse Glass 2', access: 'Mitglied', visibility: 'Immer privat', line: 'Die Pulse-Glass-2-Hauptkarte: Pulse Score von 100, Bandwort, heute bisher, Serie und Zielfortschritt. Wähle die Ansicht mit view und kürze die Karte mit compact.', note: 'Basiert auf der Pulse-Core-Engine. Nur Spielgewohnheiten. Kein Gesundheitsrat. Jede Ansicht nennt ihr Zeitfenster in Worten und zeigt den Durchschnitt der letzten 7 Tage und der letzten 28 Tage zusammen.', optionsDe: ['day · 7d · 28d (Standard: day)', 'true zeigt die kurze Karte mit weniger Feldern'] },
+  pulse: { catLabel: 'Pulse Glass 2', access: 'Mitglied', visibility: 'Immer privat', line: 'Die Pulse-Glass-2-Hauptkarte: Pulse Score von 100, Bandwort, heute bisher, Serie und Zielfortschritt. Zeigt einen kompakten Bestwerte-Block mit dem Knopf „See all records“. Wähle die Ansicht mit view und kürze die Karte mit compact.', note: 'Basiert auf der Pulse-Core-Engine. Nur Spielgewohnheiten. Kein Gesundheitsrat. Jede Ansicht nennt ihr Zeitfenster in Worten und zeigt den Durchschnitt der letzten 7 Tage und der letzten 28 Tage zusammen.', optionsDe: ['day · 7d · 28d (Standard: day)', 'true zeigt die kurze Karte mit weniger Feldern'] },
   timeline: { catLabel: 'Pulse Glass 2', access: 'Mitglied', visibility: 'Immer privat', line: 'Die letzten 7 Berliner Tage als private Karte mit einem Sitzungsbalken pro Tag; Lücken bleiben Lücken.', note: 'Kurze Blicke stehen getrennt als kleine Zahl, nie als Spielzeit.' },
   heatmap: { catLabel: 'Pulse Glass 2', access: 'Mitglied', visibility: 'Immer privat', line: 'Ein 8-Wochen-Raster nach Wochentag und Stunde auf einer privaten Karte, mit deiner aktivsten Stunde und deinem aktivsten Tag.', note: 'Sagt „Noch zu wenig Spielzeit für ein Muster.“, wenn die Daten dünn sind.' },
-  stats: { catLabel: 'Statistik', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Gesamte Spielzeit, Level und XP, Serie, Bestwerte, Monats-Highlight, Gewohnheiten und Zielfortschritt, mit 5 Ansichten.', note: 'Die Wochenansicht zeigt die letzte Woche und die Veränderung; Knöpfe wechseln die Ansicht.', optionsDe: ['all · today · yesterday · week · year (Standard: all)'] },
+  stats: { catLabel: 'Statistik', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Gesamte Spielzeit, Level und XP, Serie, Bestwerte, Monats-Highlight, Gewohnheiten und Zielfortschritt, mit 5 Ansichten. Zeigt einen kompakten Bestwerte-Block mit dem Knopf „See all records“.', note: 'Die Wochenansicht zeigt die letzte Woche und die Veränderung; Knöpfe wechseln die Ansicht.', optionsDe: ['all · today · yesterday · week · year (Standard: all)'] },
   top: { catLabel: 'Statistik', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Top 5 Spiele nach gezählter Zeit mit Balken aus Text; ein Menü vergleicht zwei Spiele.', note: 'Gleichstände und Nullwerte bleiben Wörter, keine geratenen Balken.' },
   last: { catLabel: 'Statistik', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Dein letzter beendeter Lauf oder kurzer Blick, mit TYP-Feld und optionalem Spielfilter.', note: 'Gezählte Sitzung und kurzer Blick werden in klaren Worten benannt.', optionsDe: ['Spielname (Autovervollständigung, optional)'] },
   trending: { catLabel: 'Entdecken', access: 'Mitglied', visibility: 'Öffentliche Karte (Server des Inhabers oder DMs)', line: 'Top 10 trendende Roblox-Spiele mit aktuellen Spielern, Bewegungspfeilen, NEU-FÜR-DICH- oder GESPIELT-Marken und Neu-Filter.', note: 'Nutzt öffentliche Roblox-Explore-Daten mit einer zufälligen Sitzungs-ID für beide Abrufe.', optionsDe: ['all · new (Standard: all)'] },
@@ -467,11 +468,12 @@ export const BOT_FACTS = {
   tests: CONFIG.botTests,
   slotsUsed: CONFIG.botSlotsUsed,
   slotsMax: CONFIG.botSlotsMax,
+  testFiles: CONFIG.botTestFiles,
 };
 export const WHAT_CHANGED = [
-  { id: 'redblack', href: '/changelog', title: 'Red and black, easy to read', titleDe: 'Rot und Schwarz, gut lesbar', text: `Site ${SITE_VERSION} keeps the red and black palette and makes phone text clear: headings are near-white, red stays a small accent, and no glow or text shadow sits behind letters.`, textDe: `Website ${SITE_VERSION} behält die Palette Rot und Schwarz und macht Text am Handy klar: Überschriften sind fast weiß, Rot bleibt ein kleiner Akzent, und hinter Buchstaben liegt kein Schein und kein Textschatten.` },
-  { id: 'glyphs', href: '/features', title: 'Twelve drawn PULSE glyphs', titleDe: 'Zwölf gezeichnete PULSE-Symbole', text: 'Beat, Gate, Arc, Rhythm, Peak, Stamp, Shelf, Radar, Trio, Dusk, Seal and Break now sit beside every section heading, every stat tile, the day strip, the tutorial steps, the compare labels and empty states. Each one is drawn on a 24 px grid with a 2 px stroke and round ends, and every glyph comes with its word.', textDe: 'Beat, Gate, Arc, Rhythm, Peak, Stamp, Shelf, Radar, Trio, Dusk, Seal und Break stehen jetzt neben jeder Abschnittsüberschrift, jeder Statistik-Kachel, dem Tagesstreifen, den Tutorial-Schritten, den Vergleichsbeschriftungen und leeren Zuständen. Jedes Symbol ist auf einem 24-px-Raster mit 2-px-Strich und runden Enden gezeichnet, und jedes Symbol steht mit seinem Wort.' },
-  { id: 'facts', href: '/changelog', title: 'Facts match bot 2.32.0', titleDe: 'Fakten passen zu Bot 2.32.0', text: `PULSE 2.32.0 keeps only what it needs, deletes everything on request, and an old backup cannot bring a deleted account back. Bot facts are current: 2.32.0, ${BOT_FACTS.commands} live commands, ${BOT_FACTS.tests} tests and ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used.`, textDe: `PULSE 2.32.0 behält nur, was es braucht, löscht alles auf Wunsch, und eine alte Sicherung kann ein gelöschtes Konto nicht zurückbringen. Die Bot-Fakten sind aktuell: 2.32.0, ${BOT_FACTS.commands} Live-Befehle, ${BOT_FACTS.tests} Tests und ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Befehlsplätzen belegt.` },
+  { id: 'records', href: '/features#records-goals', title: 'Records on seven cards', titleDe: 'Bestwerte auf sieben Karten', text: `Bot ${CONFIG.botVersion} adds the records view: /records shows your best day, days in a row, best week and a 12 month best, and a new mark stays marked new for 7 days. /today, /stats, /achievements, /goals, /streak and /pulse show a compact records block with a See all records button.`, textDe: `Bot ${CONFIG.botVersion} bringt die Bestwerte-Ansicht: /records zeigt deinen besten Tag, Tage in Folge, die beste Woche und einen 12-Monats-Bestwert; eine neue Marke bleibt 7 Tage lang als neu markiert. /today, /stats, /achievements, /goals, /streak und /pulse zeigen einen kompakten Bestwerte-Block mit dem Knopf „See all records“.` },
+  { id: 'cards', href: '/features#cards-390', title: 'Cards drawn as text', titleDe: 'Karten als Text gezeichnet', text: 'Picture cards are gone. Every example is now a text card in the shape PULSE sends: dark panel, thin red left bar, a small drawn glyph before the heading, label and value rows, and one footer line with the source and the Berlin time. Rows keep two inner columns at 390 px.', textDe: 'Bildkarten sind weg. Jedes Beispiel ist jetzt eine Textkarte in der Form, die PULSE sendet: dunkle Fläche, dünner roter Balken links, ein kleines gezeichnetes Symbol vor der Überschrift, Zeilen mit Bezeichnung und Wert und eine Fußzeile mit Quelle und Berliner Zeit. Zeilen behalten bei 390 px zwei innere Spalten.' },
+  { id: 'facts', href: '/changelog', title: `Facts match bot ${BOT_FACTS.version}`, titleDe: `Fakten passen zu Bot ${BOT_FACTS.version}`, text: `Bot facts are current: ${BOT_FACTS.version}, ${BOT_FACTS.commands} live commands, ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used, ${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files. No new command was added for the records view.`, textDe: `Die Bot-Fakten sind aktuell: ${BOT_FACTS.version}, ${BOT_FACTS.commands} Live-Befehle, ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Befehlsplätzen belegt, ${BOT_FACTS.tests} Tests in ${BOT_FACTS.testFiles} Testdateien. Für die Bestwerte-Ansicht kam kein neuer Befehl dazu.` },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -595,10 +597,10 @@ export const EIGHT_WEEKS = [
 ];
 
 export const RECORDS = [
-  { label: 'Longest session', labelDe: 'Längste Sitzung', value: '1h 48m', valueDe: '1h 48m', sub: 'Harbor Builder', subDe: 'Harbor Builder', date: '14 Dec 2026', dateDe: '14. Dez 2026' },
   { label: 'Best day', labelDe: 'Bester Tag', value: '3h 10m', valueDe: '3h 10m', sub: 'Saturday', subDe: 'Samstag', date: '6 Dec 2026', dateDe: '6. Dez 2026' },
-  { label: 'Best streak', labelDe: 'Beste Serie', value: '18 days', valueDe: '18 Tage', sub: 'Current: 12 days', subDe: 'Aktuell: 12 Tage', date: '30 Nov 2026', dateDe: '30. Nov 2026' },
-  { label: 'Top game', labelDe: 'Top-Spiel', value: '9h 20m', valueDe: '9h 20m', sub: 'Harbor Builder', subDe: 'Harbor Builder', date: 'Since 1 Nov 2026', dateDe: 'Seit 1. Nov 2026' },
+  { label: 'Days in a row', labelDe: 'Tage in Folge', value: '18 days', valueDe: '18 Tage', sub: 'Current: 12 days', subDe: 'Aktuell: 12 Tage', date: '30 Nov 2026', dateDe: '30. Nov 2026' },
+  { label: 'Best week', labelDe: 'Beste Woche', value: '5h 00m', valueDe: '5h 00m', sub: '5 active days', subDe: '5 aktive Tage', date: '1–7 Dec 2026', dateDe: '1.–7. Dez 2026' },
+  { label: '12 month best', labelDe: '12-Monats-Bestwert', value: '3h 10m', valueDe: '3h 10m', sub: 'Best day, last 12 months', subDe: 'Bester Tag, letzte 12 Monate', date: '6 Dec 2026', dateDe: '6. Dez 2026' },
 ];
 
 /* Fixed example values for the 0.11.0 cards. All example data. */
@@ -748,15 +750,15 @@ export const FAQS = [
   { q: 'Does PULSE join games or send messages for me?', a: 'No. It only reads Roblox data and posts cards or alerts in Discord.' },
   { q: 'Why does my play time show zero?', a: 'Time counts only after a finished session of 2 minutes or more; an open session is shown as "Not counted yet".' },
   { q: 'What is a quick look?', a: 'A visit under 2 minutes is counted separately as a quick look, never as play time.' },
-  { q: 'Is PULSE a public bot today?', a: `PULSE ${CONFIG.botVersion} is live for members of the bot's Discord server with ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slash command slots used (${BOT_FACTS.commands} commands) and ${BOT_FACTS.tests} tests. It is not listed as a public bot on bot directories yet.` },
+  { q: 'Is PULSE a public bot today?', a: `PULSE ${CONFIG.botVersion} is live for members of the bot's Discord server with ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slash command slots used (${BOT_FACTS.commands} commands) and ${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files. It is not listed as a public bot on bot directories yet.` },
   { q: 'How do I add PULSE to my server?', a: 'Press Add PULSE. The invite opens Discord with the bot and applications.commands scopes and permissions 117824: View Channel, Send Messages, Embed Links, Attach Files, Read History and Add Reactions. PULSE never asks for Administrator, Manage Server or Kick.' },
   { q: 'Where is my data stored?', a: 'In one local JSON state file with a lock on the bot host. Raw sessions are kept for 12 months (capped at 40,000 rows) and daily totals stay. Member cookies sit in an encrypted vault (AES-256-GCM) and never appear in the state file in clear text.' },
   { q: 'Can I delete my data?', a: 'Yes. /mydata lists every stored item, removes your cookie, exports pulse-data.json privately and deletes all your data. Your three sharing switches live in /settings. The cookie is never included in an export.' },
   { q: 'What are quiet hours?', a: 'Optional cards are held from 23:00 to 08:00 Berlin. Held cards are dropped, never sent late. Hard caps allow one optional card a day and three a week.' },
   { q: 'What is the Pulse Score?', a: 'A 0–100 play-habit score from time (50), consistency (30) and variety (20), using stored counted sessions only.' },
   { q: 'Does PULSE use AI?', a: '/ask and the AI button on /review try NVIDIA, Gemini, then a keyless endpoint, and fall back to a plain data answer if none replies.' },
-  { q: 'What do /records, /achievements, /goals and /streak show?', a: '/records shows personal bests with dates. /achievements shows badge progress and the 24-badge total. /goals shows daily and weekly targets with time left. /streak shows days in a row with a 14-day mark row in the example.' },
-  { q: `What is new in PULSE ${CONFIG.botVersion}?`, a: `Version ${CONFIG.botVersion} keeps only what it needs, deletes everything on request, and an old backup cannot bring a deleted account back. Version 2.31.0 put each play pact card in its own private thread when the server allows threads, and kept it in the channel when the server allows none. Version 2.30.0 asked for six small permissions (117824); version 2.29.0 labelled AI lines as written by AI. ${BOT_FACTS.tests} tests run against the bot, the play pact still shows flags only, and ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slash commands are live.` },
+  { q: 'What do /records, /today, /stats, /achievements, /goals and /streak show?', a: '/records is now a view of your personal records: best day, days in a row, best week and a 12 month best, each with the date it was set. A new mark stays marked new for 7 days. /today, /stats, /achievements, /goals, /streak and /pulse show a compact records block with a See all records button. /achievements also shows badge progress and the 24-badge total, /goals shows daily and weekly targets with time left, and /streak shows days in a row with a 14-day mark row in the example.' },
+  { q: `What is new in PULSE ${CONFIG.botVersion}?`, a: `Version ${CONFIG.botVersion} makes /records a view and adds a compact records block with a See all records button to /today, /stats, /achievements, /goals, /streak and /pulse. The records view shows your best day, days in a row, best week and a 12 month best, and a new mark stays marked new for 7 days. No new command was added: ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots stay used. Version 2.32.0 kept only what it needs and deletes everything on request; 2.31.0 put each play pact card in its own private thread when the server allows threads. ${BOT_FACTS.tests} tests run in ${BOT_FACTS.testFiles} test files, the play pact still shows flags only, and ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slash commands are live.` },
   { q: 'Why does /game show a list of games?', a: 'PULSE first tries your history, then the exact name, then Roblox search. You get up to 5 close games to pick from. Sponsored games are marked.' },
   { q: 'What does the weekly "Your three numbers" message show?', a: 'Every Monday after 09:00 Berlin the bot owner gets one private DM: active members, commands that worked as a share, the top failure by command name and a quiet-hour reading. Each line says "not enough data yet" when there is too little data. It never names a member.' },
   { q: 'Does PULSE keep a log of what I run?', a: 'PULSE keeps a usage log of five events only. It is written so that a failed log never breaks a command. No message text is stored.' },
@@ -776,15 +778,15 @@ export const FAQ_DE = [
   { q: 'Tritt PULSE Spielen bei oder sendet es Nachrichten für mich?', a: 'Nein. Es liest nur Roblox-Daten und postet Karten oder Alarme in Discord.' },
   { q: 'Warum zeigt meine Spielzeit null?', a: 'Zeit zählt erst nach einer beendeten Sitzung von 2 Minuten oder mehr. Eine offene Sitzung steht als „Noch nicht gezählt“ da.' },
   { q: 'Was ist ein kurzer Blick?', a: 'Ein Besuch unter 2 Minuten zählt getrennt als kurzer Blick, nie als Spielzeit.' },
-  { q: 'Ist PULSE heute ein öffentlicher Bot?', a: `PULSE ${CONFIG.botVersion} ist für Mitglieder des Discord-Servers des Bots live, mit ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Slash-Befehlsplätzen (${BOT_FACTS.commands} Befehlen) und ${BOT_FACTS.tests} Tests. Auf Bot-Verzeichnissen ist es noch nicht als öffentlicher Bot gelistet.` },
+  { q: 'Ist PULSE heute ein öffentlicher Bot?', a: `PULSE ${CONFIG.botVersion} ist für Mitglieder des Discord-Servers des Bots live, mit ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Slash-Befehlsplätzen (${BOT_FACTS.commands} Befehlen) und ${BOT_FACTS.tests} Tests in ${BOT_FACTS.testFiles} Testdateien. Auf Bot-Verzeichnissen ist es noch nicht als öffentlicher Bot gelistet.` },
   { q: 'Wie füge ich PULSE zu meinem Server hinzu?', a: 'Drücke auf PULSE hinzufügen. Die Einladung öffnet Discord mit den Berechtigungen bot und applications.commands und den Rechten 117824: Kanal sehen, Nachrichten senden, Embeds senden, Dateien anhängen, Verlauf lesen und Reaktionen hinzufügen. PULSE fragt nie nach Administrator, Server verwalten oder Kick.' },
   { q: 'Wo werden meine Daten gespeichert?', a: 'In einer lokalen JSON-Datei mit Sperre auf dem Bot-Host. Rohe Sitzungen bleiben 12 Monate (höchstens 40.000 Zeilen), Tagessummen bleiben danach erhalten. Mitglieder-Cookies liegen in einem verschlüsselten Tresor (AES-256-GCM) und stehen nie im Klartext in der Zustandsdatei.' },
   { q: 'Kann ich meine Daten löschen?', a: 'Ja. /mydata listet jeden gespeicherten Eintrag, entfernt dein Cookie, exportiert pulse-data.json privat und löscht alle deine Daten. Deine drei Teilen-Schalter liegen in /settings. Das Cookie ist nie in einem Export enthalten.' },
   { q: 'Was sind Ruhezeiten?', a: 'Optionale Karten werden von 23:00 bis 08:00 Berliner Zeit zurückgehalten. Zurückgehaltene Karten werden verworfen, nie später gesendet. Höchstens eine optionale Karte pro Tag und drei pro Woche.' },
   { q: 'Was ist der Pulse Score?', a: 'Ein Wert von 0 bis 100 für Spielgewohnheiten: Zeit (50), Beständigkeit (30) und Vielfalt (20), nur aus gespeicherten gezählten Sitzungen.' },
   { q: 'Nutzt PULSE KI?', a: '/ask und der KI-Knopf auf /review versuchen NVIDIA, dann Gemini, dann einen kostenlosen Endpunkt und fallen auf eine einfache Datenantwort zurück.' },
-  { q: 'Was zeigen /records, /achievements, /goals und /streak?', a: '/records zeigt persönliche Bestwerte mit Datum. /achievements zeigt Abzeichen-Fortschritt und 24 insgesamt. /goals zeigt Tages- und Wochenziele mit restlicher Zeit. /streak zeigt Tage in Folge, im Beispiel als 14-Tage-Reihe.' },
-  { q: `Was ist neu in PULSE ${CONFIG.botVersion}?`, a: `Version ${CONFIG.botVersion} behält nur, was es braucht, löscht alles auf Wunsch, und eine alte Sicherung kann ein gelöschtes Konto nicht zurückbringen. Version 2.31.0 legte jede Spielpakt-Karte in einen eigenen privaten Thread, wenn der Server Threads erlaubt, und ließ sie sonst im Kanal. Version 2.30.0 fragte nach sechs kleinen Berechtigungen (117824); Version 2.29.0 kennzeichnete KI-Zeilen als von KI geschrieben. ${BOT_FACTS.tests} Tests laufen gegen den Bot, der Spielpakt zeigt weiter nur Flags, und ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Slash-Befehlen sind live.` },
+  { q: 'Was zeigen /records, /today, /stats, /achievements, /goals und /streak?', a: '/records ist jetzt eine Ansicht deiner persönlichen Bestwerte: bester Tag, Tage in Folge, beste Woche und ein 12-Monats-Bestwert, jeder mit dem Datum, an dem er aufgestellt wurde. Eine neue Marke bleibt 7 Tage lang als neu markiert. /today, /stats, /achievements, /goals, /streak und /pulse zeigen einen kompakten Bestwerte-Block mit dem Knopf „See all records“. /achievements zeigt außerdem Abzeichen-Fortschritt und 24 insgesamt, /goals zeigt Tages- und Wochenziele mit restlicher Zeit, und /streak zeigt Tage in Folge, im Beispiel als 14-Tage-Reihe.' },
+  { q: `Was ist neu in PULSE ${CONFIG.botVersion}?`, a: `Version ${CONFIG.botVersion} macht /records zu einer Ansicht und ergänzt auf /today, /stats, /achievements, /goals, /streak und /pulse einen kompakten Bestwerte-Block mit dem Knopf „See all records“. Die Bestwerte-Ansicht zeigt deinen besten Tag, Tage in Folge, die beste Woche und einen 12-Monats-Bestwert; eine neue Marke bleibt 7 Tage lang als neu markiert. Es kam kein neuer Befehl dazu: ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen bleiben belegt. Version 2.32.0 behält nur, was es braucht, und löscht alles auf Wunsch; 2.31.0 legte jede Spielpakt-Karte in einen eigenen privaten Thread, wenn der Server Threads erlaubt. ${BOT_FACTS.tests} Tests laufen in ${BOT_FACTS.testFiles} Testdateien, der Spielpakt zeigt weiter nur Flags, und ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Slash-Befehlen sind live.` },
   { q: 'Warum zeigt /game eine Liste von Spielen?', a: 'PULSE versucht zuerst deinen Verlauf, dann den exakten Namen, dann die Roblox-Suche. Du bekommst bis zu 5 ähnliche Spiele zur Auswahl. Gesponserte Spiele sind markiert.' },
   { q: 'Was zeigt die wöchentliche Nachricht „Deine drei Zahlen“?', a: 'Jeden Montag nach 09:00 Berliner Zeit bekommt der Bot-Inhaber eine private DM: aktive Mitglieder, Befehle, die als Anteil funktioniert haben, der häufigste Fehler nach Befehlsnamen und ein Ruhezeit-Wert. Jede Zeile sagt „Noch nicht genug Daten“, wenn zu wenig da ist. Ein Mitgliedername steht nie darin.' },
   { q: 'Führt PULSE ein Protokoll über meine Befehle?', a: 'PULSE führt ein Nutzungsprotokoll mit fünf Ereignissen. Es ist so gebaut, dass ein fehlgeschlagenes Protokoll nie einen Befehl bricht. Nachrichtentexte werden nicht gespeichert.' },
@@ -800,8 +802,12 @@ export const FAQ_DE = [
 /* Changelog, summarised from the real bot CHANGELOG.md                 */
 /* ------------------------------------------------------------------ */
 export const CHANGELOG = [
-  { version: '2.32.0', date: '2026-12-22', title: 'Keeps only what it needs and deletes on request', tag: 'Current live version', items: [
-    'PULSE now keeps only what it needs, deletes everything on request, and an old backup cannot bring a deleted account back. 44 of 45 command slots used, 876 tests.',
+  { version: '2.36.0', date: '2026-12-23', title: 'Records view and a compact records block on seven cards', tag: 'Current live version', items: [
+    '/records is now a view. /today, /stats, /achievements, /goals, /streak and /pulse show a compact records block with a See all records button. The records view shows your best day, days in a row, best week and a 12 month best, each with the date it was set; a new mark stays marked new for 7 days.',
+    `${BOT_FACTS.commands} of ${BOT_FACTS.slotsMax} command slots used, ${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files. No new command was added.`,
+  ] },
+  { version: '2.32.0', date: '2026-12-22', title: 'Keeps only what it needs and deletes on request', items: [
+    'PULSE now keeps only what it needs, deletes everything on request, and an old backup cannot bring a deleted account back. 44 of 45 command slots used, 876 tests at that release.',
   ] },
   { version: '2.31.0', date: '2026-12-22', title: 'Pact cards in private threads, with a channel fallback', items: [
     'A play pact card now sits in its own private thread when the server allows threads. Server staff can read that thread. When the server allows no threads, the card stays in the channel and the reply says so. 44 of 45 command slots used, 866 tests at that release.',
