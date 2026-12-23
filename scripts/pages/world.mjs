@@ -3,7 +3,7 @@
    No images of text, no external assets, no buttons inside a mock except real links to site pages. */
 import { PAGES, DE_PAGES, COMMANDS, SITE_VERSION, CONFIG, BOT_FACTS, DM_READ_COMMANDS } from '../data.mjs';
 import { layout, pageHero, crumbs, ctaSection, esc, att, linkArrow, trustNote, honestyLine, EN_CHROME, DE_CHROME, tutorialLinks } from '../ui.mjs';
-import { tcWeeklyBoard, tcDmCard } from '../cards.mjs';
+import { tcWeeklyBoard, tcDmCard, tcPlainNames } from '../cards.mjs';
 import { glyphTag } from '../glyphs.mjs';
 
 const metaFor = (key, de) => (de ? DE_PAGES.find((p) => p.key === key) : PAGES.find((p) => p.slug === key));
@@ -1139,6 +1139,16 @@ export function chartsPage(lang = 'en') {
       ['Wenn ein Regal ausfällt', 'Wenn ein Regal ausfällt, bleibt die letzte gute Liste mit ihrem Alter. Nach drei fehlgeschlagenen Runden in Folge zeigt das Radar einen pausierten Zustand.'],
       ['Beweger und Zahlen', 'Das Board zeigt die Spielerzahlen aus den Charts. Eine Spielseite kann eine Live-Zahl von Roblox zeigen, und beide können sich unterscheiden. Der Block „Movers this hour“ zeigt bis zu 3 Steiger und 3 Faller mit vorzeichenbehafteten Zahlen, oder er sagt, dass das letzte Lesen zu alt ist, und zeigt nichts. /status zeigt eine Radar-Wechselzeile mit gewonnenen und verlorenen Spielen pro Regal.'],
     ],
+    plainLabel: 'Klare Spielnamen',
+    plainTitle: 'Klare Spielnamen auf Karten und Alarmen.',
+    plainLead: 'Roblox-Namen tragen manchmal ein Klammer-Tag oder eine Emoji-Gruppe. PULSE zeigt den klaren Spielnamen und hält den Rest aus dem Titel heraus.',
+    plainRules: [
+      ['Klarer Name im Titel', 'Karten und Alarme zeigen den klaren Spielnamen. Ein Klammer-Tag oder eine Emoji-Gruppe rückt in eine kleine zweite Zeile, in der Reihenfolge, in der es erschien, nie in den Titel.'],
+      ['Lange Titel enden an einem Wort', 'Ein Titel mit 50 oder mehr Zeichen wird an einer Wortgrenze gekürzt, nie mitten in einem Wort oder einem Emoji.'],
+      ['Eine Umbenennung ist dasselbe Spiel', 'Wenn ein Spiel sich umbenennt und dieselbe ID behält, behandelt PULSE es als dasselbe Spiel: Der Kernname bleibt, es ist nie ein Alarm und erscheint nie als neues Spiel. Eine Zeile Umbenennungsverlauf bleibt erhalten.'],
+      ['Suche, /game, /settings watch und die Auswahl', 'Suche, /game, /settings watch und die Auswahl in den Einstellungen passen auf den rohen Namen und den klaren Namen, und Vorschläge füllen den klaren Namen ein.'],
+      ['Der Sprung-Alarm sagt: schon gelistet', 'Der Sprung-Alarm sagt jetzt, dass das Spiel schon gelistet war und von X auf Y Spieler gestiegen ist, und sagt nie „neu“.'],
+    ],
     privacy: 'Diese Listen sind öffentliche Spieldaten. Es werden keine Personendaten genutzt.',
     gameLink: 'Zur Spielseite',
     cmdLink: 'Befehl /charts ansehen',
@@ -1162,6 +1172,16 @@ export function chartsPage(lang = 'en') {
       ['New and back on the list', 'New on the radar means a game that was not on any list in the last 24 hours. The 24-hour seen set stays, so a game that returns after a gap is tagged "back on the list", not "new". After a whole week with no new above-floor multi-shelf game, the owner gets one single DM.'],
       ['When a shelf fails', 'When a shelf fails, the last good list stays with its age. After three failed rounds in a row, the radar shows a paused state.'],
       ['Movers and numbers', 'The board shows chart player numbers. A game page may show a live count from Roblox, and the two can differ. The Movers this hour block shows up to 3 risers and 3 fallers with signed numbers, or says the previous read is too old and shows nothing. /status shows one radar churn line with per-shelf gained and lost.'],
+    ],
+    plainLabel: 'Plain game names',
+    plainTitle: 'Plain game names on cards and alerts.',
+    plainLead: 'Roblox names sometimes carry a bracket tag or an emoji group. PULSE shows the clean game name and keeps the rest out of the title.',
+    plainRules: [
+      ['Clean name in the title', 'Cards and alerts show the clean game name. A bracket tag or emoji group moves to a small second line, in the order it appeared, never inside the title.'],
+      ['Long titles stop at a word', 'A title of 50 or more characters is cut at a word edge, never in the middle of a word or an emoji.'],
+      ['A rename is the same game', 'When a game renames itself and keeps the same id, PULSE treats it as the same game: the core name stays, it is never an alert and never shows up as a new game. One line of rename history is kept.'],
+      ['Search, /game, /settings watch and the picker', 'Search, /game, /settings watch and the settings picker all match both the raw name and the clean name, and suggestions fill in the clean name.'],
+      ['The jump alert says it was listed', 'The jump alert now says the game was already listed and rose from X to Y players, and never says "new".'],
     ],
     privacy: 'These lists are public game data. No player data is used.',
     gameLink: 'Open the game page',
@@ -1203,6 +1223,25 @@ export function chartsPage(lang = 'en') {
     </div>
     <div class="charts-shelves">
       ${shelfHtml}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="plain-names" aria-labelledby="plain-names-title" data-plain-names>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.plainLabel)}</span>
+      <h2 id="plain-names-title">${esc(t.plainTitle)}</h2>
+      <p class="lead">${esc(t.plainLead)}</p>
+    </div>
+    <div class="two-col mt-12">
+      ${t.plainRules.map(([h, p], i) => `<div class="info-card" data-plain-rule="${['tag', 'cut', 'rename', 'match', 'jump'][i]}">
+        <h3>${esc(h)}</h3>
+        <p>${esc(p)}</p>
+      </div>`).join('\n      ')}
+    </div>
+    <div class="world-board-stage mt-16">
+      ${tcPlainNames(lang)}
     </div>
   </div>
 </section>

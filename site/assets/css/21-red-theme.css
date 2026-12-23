@@ -455,3 +455,13 @@ html:not([data-theme="light"]) .hero-tutorial__mark{color:var(--palette-text)!im
 @keyframes waitPulse{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes gspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.status-wait__dot,.g-spin{animation:none}}
+
+/* ---------- Site 4.8.4: plain game names example card ---------- */
+.tc-plain-rows{display:grid;gap:8px;min-width:0}
+.tc-plain-item{display:grid;gap:4px;min-width:0;padding:9px 10px;border:1px solid color-mix(in srgb,var(--palette-red-deep) 55%,transparent);border-radius:10px;background:var(--palette-ink)!important}
+.tc-plain-case{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;min-width:0;font-size:.68rem;font-weight:700;letter-spacing:.04em;line-height:1.35;color:var(--palette-text-2)!important}
+.tc-plain-case code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.7rem;font-weight:600;letter-spacing:0;color:var(--palette-text-2)!important;overflow-wrap:anywhere}
+.tc-plain-name{display:block;min-width:0;font-family:var(--font-display);font-size:1rem;font-weight:700;line-height:1.2;color:var(--palette-text)!important;overflow-wrap:anywhere}
+.tc-plain-tag{display:block;margin-top:0;font-family:var(--font-body);font-size:.68rem;font-weight:700;letter-spacing:.04em;color:var(--palette-text-2)!important;overflow-wrap:anywhere}
+.tc-plain-note,.tc-plain-history{margin:0;font-size:.74rem;line-height:1.45;color:var(--palette-text-2)!important;overflow-wrap:anywhere}
+.tc-plain-history{padding-top:4px;border-top:1px solid color-mix(in srgb,var(--palette-grey) 34%,transparent)}

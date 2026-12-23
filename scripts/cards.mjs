@@ -657,6 +657,37 @@ export function tcDmCard(lang = 'en') {
   });
 }
 
+/* Site 4.8.4: plain game names, as one labelled example text card.     */
+/* Dark red card, drawn glyph, no image and no emoji. The bracket tag   */
+/* sits on its own small line below the clean title, never in the title. */
+export function tcPlainNames(lang = 'en') {
+  const de = lang === 'de';
+  const cases = de ? [
+    { id: 'tag', label: 'Fall 1 · Klammer-Tag', raw: '[UPDATE] Tower Defense Simulator', name: 'Tower Defense Simulator', tag: '[UPDATE]', note: 'Klarer Name im Titel. Das Klammer-Tag steht klein in einer eigenen Zeile.' },
+    { id: 'rename', label: 'Fall 2 · Umbenennung, gleiche ID', raw: '[UPDATE] Harbor Builders', name: 'Harbor Builder', tag: '[UPDATE]', note: 'Dasselbe Spiel, gleiche ID. Der Kernname bleibt; nie ein Alarm, nie neu.', history: 'Umbenennungsverlauf: Harbor Builder → [UPDATE] Harbor Builders · gleiche Spiel-ID' },
+  ] : [
+    { id: 'tag', label: 'Case 1 · bracket tag', raw: '[UPDATE] Tower Defense Simulator', name: 'Tower Defense Simulator', tag: '[UPDATE]', note: 'Clean name in the title. The bracket tag sits small on its own line.' },
+    { id: 'rename', label: 'Case 2 · rename, same id', raw: '[UPDATE] Harbor Builders', name: 'Harbor Builder', tag: '[UPDATE]', note: 'Same game, same id. Core name stays; never an alert, never new.', history: 'Rename history: Harbor Builder → [UPDATE] Harbor Builders · same game id' },
+  ];
+  const body = cases.map((c) => `<div class="tc-plain-item" data-plain-case="${c.id}">
+      <div class="tc-plain-case"><span>${esc(c.label)}</span><code>${esc(c.raw)}</code></div>
+      <div class="tc-plain-name">${esc(c.name)}</div>
+      <small class="tc-plain-tag">${esc(c.tag)}</small>
+      <p class="tc-plain-note">${esc(c.note)}</p>
+      ${c.history ? `<p class="tc-plain-history">${esc(c.history)}</p>` : ''}
+    </div>`).join('\n    ');
+  return `<article class="tc tc-plain" data-plain-example aria-label="${de ? 'Beispiel-Textkarte für klare Spielnamen' : 'Plain game names example text card'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+    <div class="tc-head">
+      <span class="tc-title">${glyphTag('radar')}<span class="tc-name">${de ? 'KLARE SPIELNAMEN' : 'PLAIN GAME NAMES'}</span></span>
+      <span class="tc-badge">${de ? 'Beispieldaten' : 'Example data'}</span>
+    </div>
+    <div class="tc-plain-rows">
+    ${body}
+    </div>
+    <div class="tc-foot"><span>${de ? 'Beispieldaten · Gezeichnete Karte, nicht klickbar' : 'Example data · Drawn card, not clickable'}</span><span aria-hidden="true">·</span><time datetime="2026-12-23T14:30:00+01:00">${de ? '23.12.2026, 14:30 Berlin' : '23 Dec 2026, 14:30 Berlin'}</time></div>
+  </article>`;
+}
+
 export const TC_SAMPLES = [
   { id: 'pulse', path: '/pulse', html: { en: tcPulse('en'), de: tcPulse('de') } },
   { id: 'today', path: '/today', html: { en: tcToday('en'), de: tcToday('de') } },
