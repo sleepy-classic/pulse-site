@@ -61,7 +61,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], v481: [], v482: [], v483: [], v484: [], v491: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], v481: [], v482: [], v483: [], v484: [], v492: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -2153,7 +2153,7 @@ try {
         waitCount: document.querySelectorAll('[data-wait-indicator="status"]').length,
         sw: document.documentElement.scrollWidth, vw: innerWidth,
       }));
-      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.45.2' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
+      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.45.3' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
       results.v480.push({ kind: 'status-fast', ...fast, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAST', JSON.stringify(fast)); }
       await p.close();
@@ -2192,7 +2192,7 @@ try {
         oldNumber: document.querySelector('.status-top h2').textContent.trim(),
       }));
       const duration = timed.hidden - timed.shown;
-      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.45.2' && /v4\.9\.1/.test(timed.site) && timed.oldNumber.includes('2.45.2');
+      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.45.3' && /v4\.9\.2/.test(timed.site) && timed.oldNumber.includes('2.45.3');
       results.v480.push({ kind: 'status-min-show', early, waitText: waitText.trim(), duration: Math.round(duration), ...timed, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS MIN SHOW', JSON.stringify({ early, waitText, duration, timed })); }
       await p.close();
@@ -2227,7 +2227,7 @@ try {
           sw: document.documentElement.scrollWidth, vw: innerWidth,
         };
       });
-      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.45.2') && info.sw <= info.vw + 1;
+      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.45.3') && info.sw <= info.vw + 1;
       results.v480.push({ kind: 'status-wait-shot', ...info, ok, file: statusShot });
       if (!ok) { results.failures++; console.log('V480 STATUS WAIT SHOT', JSON.stringify(info)); }
       await p.close();
@@ -2271,7 +2271,7 @@ try {
         duration: Math.round(window.__wait.hidden - window.__wait.shown),
         shown: window.__wait.shown > 0,
       }));
-      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.45.2' && failInfo.h2.includes('2.45.2') && failInfo.clock === 'Checked at build time.';
+      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.45.3' && failInfo.h2.includes('2.45.3') && failInfo.clock === 'Checked at build time.';
       await p.locator('[data-status-retry]').click();
       await p.waitForFunction(() => { const f = document.querySelector('[data-status-fail]'); const c = document.querySelector('[data-status-clock]'); return f && f.hidden && c && /As of just now\./.test(c.textContent); }, null, { timeout: 4000 });
       const retryInfo = await p.evaluate(() => ({
@@ -2281,7 +2281,7 @@ try {
         clock: document.querySelector('[data-status-clock]').textContent.trim(),
         bot: document.querySelector('[data-status="botVersion"]').textContent.trim(),
       }));
-      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.45.2';
+      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.45.3';
       const ok = failOk && retryOk;
       results.v480.push({ kind: 'status-fail-retry', fail: failInfo, retry: retryInfo, failOk, retryOk, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAIL RETRY', JSON.stringify({ failInfo, retryInfo, failOk, retryOk })); }
@@ -2439,40 +2439,40 @@ try {
     await wctx480.close();
     console.log(`waiting 480: ${results.v480.filter((x) => x.ok).length}/${results.v480.length} checks at 390 px, images off text versions ok, screenshots in ${OUT480}`);
   }
-  // ---------- Site 4.9.1: long-lived boards, card limits, footer read time and phone screenshots at 390 px ----------
+  // ---------- Site 4.9.2: board waits, folded card, long-lived boards and phone screenshots at 390 px ----------
   {
-    console.log('Site 4.9.1: long-lived boards, card limits, footer read time and phone screenshots at 390 px');
-    const OUT491 = 'screenshots/v491';
-    mkdirSync(OUT491, { recursive: true });
-    const shotCss491 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}html.js.settle-armed [data-settle]{opacity:1!important;transform:none!important}';
-    const wctx491 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-    const p = await wctx491.newPage();
-    const chartCtx491 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-    await chartCtx491.addInitScript(() => { const fixed = (1798038360 + 240) * 1000; Date.now = () => fixed; });
-    const chartP = await chartCtx491.newPage();
-    const routes491 = [
-      ['/', 'home', 'en', ['New in site v4.9.1.', 'A board that outlives the hour', 'Bot facts up to date', '2.45.2', '1021', '107', '0.4 s', '152 KB']],
-      ['/charts', 'charts', 'en', ['How a card stays inside its limits', 'Discord counts all the words of a card together and caps it', 'counts each card before it sends it', 'keeps the first lines', 'ends with one line that says how many lines were left out', 'cut at a word break and never mid-word', 'more than 25 lines', 'a board never takes more than that even if the room is left', 'bottom of the card, in the footer, not in the body', 'A board that outlives the hour', 'The board is edited only when something really changed. If nothing changed, PULSE sends nothing.', 'posts a new board once and keeps the old one if it is older than 14 days', 'one line per boot', '200 command creates', 'skips the whole set when the day is spent', 'The old commands keep working.', `PULSE is read only on the owner's Roblox account.`, 'One round takes about 0.4 s and about 152 KB.', 'read 4 min ago · 5 of 5 lists', 'Stale after 20 minutes', '3 of 5 lists read', 'A missing point is a break', 'no data', 'Plain game names', '2.45.2']],
-      ['/de/charts', 'de-charts', 'de', ['Wie eine Karte in ihren Grenzen bleibt', 'Discord zählt alle Wörter einer Karte zusammen und setzt eine Grenze', 'zählt PULSE jede Karte, bevor sie sie sendet', 'behält sie die ersten Zeilen', 'endet mit einer Zeile, die sagt, wie viele Zeilen weggelassen wurden', 'Wortgrenze gekürzt und nie mitten im Wort', 'mehr als 25 Zeilen', 'ein Board nimmt nie mehr als das auf, selbst wenn noch Platz ist', 'unten auf der Karte, in der Fußzeile, nicht im Karteninhalt', 'Ein Board, das die Stunde überlebt', 'Das Board wird nur bearbeitet, wenn sich wirklich etwas geändert hat. Wenn sich nichts geändert hat, sendet PULSE nichts.', 'postet PULSE einmal ein neues Board und behält das alte, wenn es älter als 14 Tage ist', 'eine Zeile pro Start', '200 Befehls-Erstellungen', 'lässt den ganzen Satz aus, wenn der Tag verbraucht ist', 'Die alten Befehle funktionieren weiter.', 'PULSE liest nur auf dem Roblox-Konto des Betreibers.', 'Eine Runde dauert etwa 0,4 s und braucht etwa 152 KB.', 'vor 4 Min. gelesen · 5 von 5 Listen', 'Veraltet nach 20 Minuten', '3 von 5 Listen gelesen', 'Ein fehlender Punkt ist ein Bruch', 'keine Daten', 'Klare Spielnamen', '2.45.2']],
-      ['/status', 'status', 'en', ['2.45.2', 'v4.9.1', '1021', '107']],
-      ['/de/status', 'de-status', 'de', ['2.45.2', 'v4.9.1', '1021', '107']],
-      ['/changelog', 'changelog', 'en', ['v2.45.2', 'Site v4.9.1', 'Long-lived boards: edits only on change, one new board and a boot command budget', 'v2.45.1', 'Card limits: text counting, trim line and read time in the footer', 'v2.45.0', 'Freshness line: read time, stale word and breaks']],
-      ['/de/changelog', 'de-changelog', 'de', ['v2.45.2', 'Seite v4.9.1', 'Langlebige Boards: Bearbeiten nur bei Änderung, einmal ein neues Board und ein Befehlsbudget beim Start', 'v2.45.1', 'Kartengrenzen: Text zählen, Kürzungszeile und Lesezeit in der Fußzeile', 'v2.45.0', 'Frische-Zeile: Lesezeit, veraltet-Wort und Brüche']],
-      ['/privacy', 'privacy', 'en', ['2.45.2', '1f1fc8f', '1021 tests in 107 test files']],
-      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.45.2', '1f1fc8f', '1021 Tests in 107 Testdateien']],
-      ['/roadmap', 'roadmap', 'en', ['2.45.2 · Long-lived boards', 'Done. 44 of 45 slots used, 1021 tests in 107 test files, 12 glyphs.', 'All rows fold-out', 'A short "all rows" fold-out on the radar card instead of a long tail.', '2.45.1']],
-      ['/de/roadmap', 'de-roadmap', 'de', ['2.45.2 · Langlebige Boards', 'Erledigt. 44 von 45 Plätzen belegt, 1021 Tests in 107 Testdateien, 12 Symbole.', 'Alle Zeilen zum Aufklappen', 'Ein kurzes Aufklapp-Feld „Alle Zeilen“ auf der Radar-Karte statt eines langen Schwanzes.', '2.45.1']],
-      ['/faq', 'faq', 'en', ['What is new in PULSE 2.45.2?', 'Why does a board sometimes get a new message?', 'A board is edited only when something really changed. If nothing changed, PULSE sends nothing.', 'older than 14 days', '1021 tests in 107 test files', `read only on the owner's Roblox account`, 'How does PULSE show game names on cards and alerts?']],
-      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.45.2?', 'Warum bekommt ein Board manchmal eine neue Nachricht?', 'Ein Board wird nur bearbeitet, wenn sich wirklich etwas geändert hat. Wenn sich nichts geändert hat, sendet PULSE nichts.', 'älter als 14 Tage', '1021 Tests in 107 Testdateien', 'nur auf dem Roblox-Konto des Betreibers', 'Wie zeigt PULSE Spielnamen auf Karten und Alarmen?']],
+    console.log('Site 4.9.2: board waits and folded card docs sections, long-lived boards and phone screenshots at 390 px');
+    const OUT492 = 'screenshots/v492';
+    mkdirSync(OUT492, { recursive: true });
+    const shotCss492 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}html.js.settle-armed [data-settle]{opacity:1!important;transform:none!important}';
+    const wctx492 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const p = await wctx492.newPage();
+    const chartCtx492 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    await chartCtx492.addInitScript(() => { const fixed = (1798038360 + 240) * 1000; Date.now = () => fixed; });
+    const chartP = await chartCtx492.newPage();
+    const routes492 = [
+      ['/', 'home', 'en', ['New in site v4.9.2.', 'Why a board waits and a card that folds', 'Bot facts up to date', '2.45.3', '1050', '109', '0.4 s', '152 KB']],
+      ['/charts', 'charts', 'en', ['How a card stays inside its limits', 'A board that outlives the hour', 'Why a board waits', 'Discord slows edits on messages older than one hour and answers "try again later".', 'PULSE waits once, tries the same board again, and only posts a new board if it is refused twice in the same hour.', 'If it is refused three times, it stays quiet until the hour is over.', 'A card that folds', 'The radar card shows five rows. The rest sit behind a closed "All N rows" line.', 'A long game name is cut at 60 characters.', 'If rows are left out, the card says how many.', 'One round takes about 0.4 s and about 152 KB.', 'read 4 min ago · 5 of 5 lists', '2.45.3']],
+      ['/de/charts', 'de-charts', 'de', ['Wie eine Karte in ihren Grenzen bleibt', 'Ein Board, das die Stunde überlebt', 'Warum ein Board wartet', 'Discord bremst Bearbeitungen an Nachrichten, die älter als eine Stunde sind, und antwortet mit „try again later“.', 'PULSE wartet einmal, versucht dasselbe Board noch einmal und postet nur dann ein neues Board, wenn es in derselben Stunde zweimal abgelehnt wird.', 'Wird es dreimal abgelehnt, bleibt es still, bis die Stunde vorbei ist.', 'Eine Karte, die sich faltet', 'Die Radar-Karte zeigt fünf Zeilen. Der Rest steht hinter einer geschlossenen Zeile „Alle N Zeilen“.', 'Ein langer Spielname wird bei 60 Zeichen gekürzt.', 'Wenn Zeilen weggelassen werden, sagt die Karte, wie viele.', 'Eine Runde dauert etwa 0,4 s und braucht etwa 152 KB.', 'vor 4 Min. gelesen · 5 von 5 Listen', '2.45.3']],
+      ['/status', 'status', 'en', ['2.45.3', 'v4.9.2', '1050', '109']],
+      ['/de/status', 'de-status', 'de', ['2.45.3', 'v4.9.2', '1050', '109']],
+      ['/changelog', 'changelog', 'en', ['v2.45.3', 'Site v4.9.2', 'Board waits and radar card fold-out: a board moves only when it must', 'v2.45.2', 'Long-lived boards: edits only on change, one new board and a boot command budget', 'v2.45.1']],
+      ['/de/changelog', 'de-changelog', 'de', ['v2.45.3', 'Seite v4.9.2', 'Board-Warten und Radar-Karte zum Aufklappen: Ein Board bewegt sich nur, wenn es muss', 'v2.45.2', 'Langlebige Boards: Bearbeiten nur bei Änderung, einmal ein neues Board und ein Befehlsbudget beim Start', 'v2.45.1']],
+      ['/privacy', 'privacy', 'en', ['2.45.3', 'e68776f', '1050 tests in 109 test files']],
+      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.45.3', 'e68776f', '1050 Tests in 109 Testdateien']],
+      ['/roadmap', 'roadmap', 'en', ['2.45.3 · Board waits and radar card fold-out', 'Done. 44 of 45 slots used, 1050 tests in 109 test files, 12 glyphs.', 'Profile card: a small face, folded numbers', 'The profile card shows a small face and its numbers sit folded, so the card stays short at a glance.', '2.45.2 · Long-lived boards']],
+      ['/de/roadmap', 'de-roadmap', 'de', ['2.45.3 · Board-Warten und Radar-Karte zum Aufklappen', 'Erledigt. 44 von 45 Plätzen belegt, 1050 Tests in 109 Testdateien, 12 Symbole.', 'Profilkarte: ein kleines Gesicht, gefaltete Zahlen', '2.45.2 · Langlebige Boards']],
+      ['/faq', 'faq', 'en', ['What is new in PULSE 2.45.3?', 'Why do I not see all games in the radar card?', 'Discord slows edits on messages older than one hour', 'refused twice in the same hour', 'shows five rows', 'All N rows', 'cut at 60 characters', '1050 tests in 109 test files', 'How does PULSE show game names on cards and alerts?']],
+      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.45.3?', 'Warum sehe ich nicht alle Spiele in der Radar-Karte?', 'Discord bremst Bearbeitungen an Nachrichten, die älter als eine Stunde sind', 'zweimal abgelehnt', 'zeigt fünf Zeilen', 'Alle N Zeilen', 'bei 60 Zeichen gekürzt', '1050 Tests in 109 Testdateien', 'Wie zeigt PULSE Spielnamen auf Karten und Alarmen?']],
       ['/commands', 'commands', 'en', ['clean game name', 'watchlist picker', 'quiet radar alerts', '/radar shelves floor', 'back on the list']],
       ['/de/commands', 'de-commands', 'de', ['klaren Spielnamen', 'Auswahl für beobachtete Spiele', 'leisen Radar-Alarmen', '/radar shelves floor', 'back on the list']],
     ];
-    for (const [route, slug, lang, tokens] of routes491) {
+    for (const [route, slug, lang, tokens] of routes492) {
       const isCharts = route === '/charts' || route === '/de/charts';
       const pg = isCharts ? chartP : p;
       await pg.goto(BASE + route, { waitUntil: 'load' });
       await pg.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
-      await pg.addStyleTag({ content: shotCss491 });
+      await pg.addStyleTag({ content: shotCss492 });
       await pg.waitForTimeout(120);
       const info = await pg.evaluate(() => {
         const main = document.querySelector('main');
@@ -2489,7 +2489,7 @@ try {
           if (r.width === 0 || r.height === 0) return false;
           return r.left < -1 || r.right > innerWidth + 1;
         }).map((el) => el.tagName + '.' + el.className + ':' + (el.textContent || '').trim().slice(0, 30));
-        const blockEls = main ? [...main.querySelectorAll('[data-card-limits] p,[data-card-limits] h2,[data-card-limits] h3,[data-card-limits] li,[data-card-limits] a,[data-card-limits] span,[data-board-life] p,[data-board-life] h2,[data-board-life] h3,[data-board-life] li,[data-board-life] a,[data-board-life] span,[data-charts-freshness] p,[data-charts-freshness] h2,[data-charts-freshness] h3,[data-charts-freshness] li')] : [];
+        const blockEls = main ? [...main.querySelectorAll('[data-card-limits] p,[data-card-limits] h2,[data-card-limits] h3,[data-card-limits] li,[data-card-limits] a,[data-card-limits] span,[data-board-life] p,[data-board-life] h2,[data-board-life] h3,[data-board-life] li,[data-board-life] a,[data-board-life] span,[data-board-wait] p,[data-board-wait] h2,[data-board-wait] h3,[data-board-wait] li,[data-board-wait] a,[data-board-wait] span,[data-card-fold] p,[data-card-fold] h2,[data-card-fold] h3,[data-card-fold] li,[data-card-fold] a,[data-card-fold] span,[data-charts-freshness] p,[data-charts-freshness] h2,[data-charts-freshness] h3,[data-charts-freshness] li')] : [];
         const blockClipped = blockEls.filter((el) => {
           const cs = getComputedStyle(el);
           if (el.closest('svg')) return false;
@@ -2513,6 +2513,8 @@ try {
           fresh: (() => { const el = main ? main.querySelector('[data-fresh-line]') : null; if (!el) return null; const cs = getComputedStyle(el); const sw = el.querySelector('[data-fresh-stale]'); const wrap = el.closest('[data-fresh-example]'); const shelf = main.querySelector('[data-shelf="top-trending"]'); return { text: (el.textContent || '').replace(/\s+/g, ' ').trim(), state: el.getAttribute('data-fresh-state') || '', beforeFirst: !!(shelf && (el.compareDocumentPosition(shelf) & Node.DOCUMENT_POSITION_FOLLOWING)), labelOk: /Example data|Beispieldaten/.test(wrap ? wrap.textContent : ''), colorOk: sw ? getComputedStyle(sw).color === cs.color && getComputedStyle(sw).opacity === cs.opacity && getComputedStyle(sw).fontWeight === cs.fontWeight : true, textNoZero: !/\b0\b/.test((el.textContent || '')) }; })(),
           docs: (() => { const sec = main ? main.querySelector('[data-charts-freshness]') : null; if (!sec) return null; const card = sec.querySelector('[data-fresh-example]'); const svg = sec.querySelector('.tc-fresh-break-line') ? sec.querySelector('.tc-fresh-break-line').closest('svg') : null; const text = card ? (card.textContent || '').replace(/\s+/g, ' ') : ''; return { rules: sec.querySelectorAll('[data-fresh-rule]').length, cases: sec.querySelectorAll('[data-fresh-case]').length, breakOk: !!(svg && sec.querySelector('.tc-fresh-break-line').getAttribute('stroke-dasharray') && /no data|keine Daten/i.test(svg.textContent || '') && sec.querySelector('[data-fresh-gap]')), hasStale: /stale|veraltet/.test(text), hasShort: /3 of 5 lists read|3 von 5 Listen gelesen/.test(text), hasMissing: /no data yet|Noch keine Daten/.test(text), noImages: sec.querySelectorAll('img').length === 0 }; })(),
           boardLife: (() => { const sec = main ? main.querySelector('[data-board-life]') : null; if (!sec) return null; const txt = (sec.textContent || '').replace(/\s+/g, ' ').trim(); const nums = [...new Set(txt.match(/\d+/g) || [])].join(','); const ro = sec.querySelector('[data-docs-readonly]'); const rules = [...sec.querySelectorAll('[data-board-rule]')]; const fits = [...sec.querySelectorAll('*')].filter((el) => el.children.length === 0 && (el.textContent || '').trim() && !el.closest('svg')).every((el) => { const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return true; const cs = getComputedStyle(el); const inline = cs.display.startsWith('inline') || cs.display === 'contents'; return r.left >= -1 && r.right <= innerWidth + 1 && (inline || el.scrollWidth <= el.clientWidth + 1); }); return { rules: rules.length, order: rules.map((x) => x.getAttribute('data-board-rule')).join(','), readonly: ro ? (ro.textContent || '').replace(/\s+/g, ' ').trim() : '', nums, imgs: sec.querySelectorAll('img').length, tables: sec.querySelectorAll('table').length, charts: sec.querySelectorAll('[data-chart]').length, emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(txt), readOnlySentence: txt.includes("PULSE is read only on the owner's Roblox account.") || txt.includes('PULSE liest nur auf dem Roblox-Konto des Betreibers.'), changeSentence: txt.includes('The board is edited only when something really changed. If nothing changed, PULSE sends nothing.') || txt.includes('Das Board wird nur bearbeitet, wenn sich wirklich etwas geändert hat. Wenn sich nichts geändert hat, sendet PULSE nichts.'), oldSentence: txt.includes('posts a new board once and keeps the old one if it is older than 14 days.') || txt.includes('postet PULSE einmal ein neues Board und behält das alte, wenn es älter als 14 Tage ist.'), budgetSentence: txt.includes("one line per boot to say how many of the day's 200 command creates it used, and it skips the whole set when the day is spent. The old commands keep working.") || txt.includes('eine Zeile pro Start, wie viele der 200 Befehls-Erstellungen des Tages es genutzt hat, und lässt den ganzen Satz aus, wenn der Tag verbraucht ist. Die alten Befehle funktionieren weiter.'), fits, clipped: [...sec.querySelectorAll('h2,h3,p,a,span,strong,li')].filter((el) => { if (el.closest('svg')) return false; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); if (r.width === 0 || cs.display === 'none') return false; return r.left < -1 || r.right > innerWidth + 1; }).length }; })(),
+          boardWait: (() => { const sec = main ? main.querySelector('[data-board-wait]') : null; if (!sec) return null; const txt = (sec.textContent || '').replace(/\s+/g, ' ').trim(); const nums = [...new Set(txt.match(/\d+/g) || [])].join(','); const rules = [...sec.querySelectorAll('[data-wait-rule]')]; const fits = [...sec.querySelectorAll('*')].filter((el) => el.children.length === 0 && (el.textContent || '').trim() && !el.closest('svg')).every((el) => { const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return true; const cs = getComputedStyle(el); const inline = cs.display.startsWith('inline') || cs.display === 'contents'; return r.left >= -1 && r.right <= innerWidth + 1 && (inline || el.scrollWidth <= el.clientWidth + 1); }); return { rules: rules.length, order: rules.map((x) => x.getAttribute('data-wait-rule')).join(','), nums, imgs: sec.querySelectorAll('img').length, tables: sec.querySelectorAll('table').length, charts: sec.querySelectorAll('[data-chart]').length, emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(txt), slowSentence: txt.includes('Discord slows edits on messages older than one hour and answers "try again later".') || txt.includes('Discord bremst Bearbeitungen an Nachrichten, die älter als eine Stunde sind, und antwortet mit „try again later“.'), retrySentence: txt.includes('PULSE waits once, tries the same board again, and only posts a new board if it is refused twice in the same hour.') || txt.includes('PULSE wartet einmal, versucht dasselbe Board noch einmal und postet nur dann ein neues Board, wenn es in derselben Stunde zweimal abgelehnt wird.'), quietSentence: txt.includes('If it is refused three times, it stays quiet until the hour is over.') || txt.includes('Wird es dreimal abgelehnt, bleibt es still, bis die Stunde vorbei ist.'), fits, clipped: [...sec.querySelectorAll('h2,h3,p,a,span,strong,li')].filter((el) => { if (el.closest('svg')) return false; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); if (r.width === 0 || cs.display === 'none') return false; return r.left < -1 || r.right > innerWidth + 1; }).length }; })(),
+          cardFold: (() => { const sec = main ? main.querySelector('[data-card-fold]') : null; if (!sec) return null; const txt = (sec.textContent || '').replace(/\s+/g, ' ').trim(); const nums = [...new Set(txt.match(/\d+/g) || [])].join(','); const rules = [...sec.querySelectorAll('[data-fold-rule]')]; const fits = [...sec.querySelectorAll('*')].filter((el) => el.children.length === 0 && (el.textContent || '').trim() && !el.closest('svg')).every((el) => { const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return true; const cs = getComputedStyle(el); const inline = cs.display.startsWith('inline') || cs.display === 'contents'; return r.left >= -1 && r.right <= innerWidth + 1 && (inline || el.scrollWidth <= el.clientWidth + 1); }); return { rules: rules.length, order: rules.map((x) => x.getAttribute('data-fold-rule')).join(','), nums, imgs: sec.querySelectorAll('img').length, tables: sec.querySelectorAll('table').length, charts: sec.querySelectorAll('[data-chart]').length, emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(txt), rowsSentence: txt.includes('The radar card shows five rows. The rest sit behind a closed "All N rows" line.') || txt.includes('Die Radar-Karte zeigt fünf Zeilen. Der Rest steht hinter einer geschlossenen Zeile „Alle N Zeilen“.'), nameSentence: txt.includes('A long game name is cut at 60 characters.') || txt.includes('Ein langer Spielname wird bei 60 Zeichen gekürzt.'), countSentence: txt.includes('If rows are left out, the card says how many.') || txt.includes('Wenn Zeilen weggelassen werden, sagt die Karte, wie viele.'), fits, clipped: [...sec.querySelectorAll('h2,h3,p,a,span,strong,li')].filter((el) => { if (el.closest('svg')) return false; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); if (r.width === 0 || cs.display === 'none') return false; return r.left < -1 || r.right > innerWidth + 1; }).length }; })(),
           cardLimits: (() => { const sec = main ? main.querySelector('[data-card-limits]') : null; if (!sec) return null; const txt = (sec.textContent || '').replace(/\s+/g, ' ').trim(); const nums = [...new Set(txt.match(/\d+/g) || [])].join(','); const rt = sec.querySelector('[data-card-readtime]'); const rules = [...sec.querySelectorAll('[data-card-rule]')]; const fits = [...sec.querySelectorAll('*')].filter((el) => el.children.length === 0 && (el.textContent || '').trim() && !el.closest('svg')).every((el) => { const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return true; const cs = getComputedStyle(el); const inline = cs.display.startsWith('inline') || cs.display === 'contents'; return r.left >= -1 && r.right <= innerWidth + 1 && (inline || el.scrollWidth <= el.clientWidth + 1); }); return { rules: rules.length, order: rules.map((x) => x.getAttribute('data-card-rule')).join(','), readtime: rt ? (rt.textContent || '').replace(/\s+/g, ' ').trim() : '', nums, imgs: sec.querySelectorAll('img').length, tables: sec.querySelectorAll('table').length, charts: sec.querySelectorAll('[data-chart]').length, emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(txt), readtimeSentence: /bottom of the card, in the footer, not in the body|unten auf der Karte, in der Fußzeile, nicht im Karteninhalt/.test(txt), fits, clipped: [...sec.querySelectorAll('h2,h3,p,a,span,strong,li')].filter((el) => { if (el.closest('svg')) return false; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); if (r.width === 0 || cs.display === 'none') return false; return r.left < -1 || r.right > innerWidth + 1; }).length }; })(),
         };
       });
@@ -2521,56 +2523,68 @@ try {
       const chartOk = !isCharts || (!!info.fresh && info.fresh.state === 'fresh' && info.fresh.text === freshExpected && info.fresh.beforeFirst && info.fresh.labelOk && info.fresh.colorOk && info.fresh.textNoZero && !!info.docs && info.docs.rules === 4 && info.docs.cases === 4 && info.docs.breakOk && info.docs.hasStale && info.docs.hasShort && info.docs.hasMissing && info.docs.noImages);
       const limitsOk = !isCharts || (!!info.cardLimits && info.cardLimits.rules === 4 && info.cardLimits.order === 'count,trim,name,lines' && info.cardLimits.nums === '25' && info.cardLimits.imgs === 0 && info.cardLimits.tables === 0 && info.cardLimits.charts === 0 && !info.cardLimits.emoji && info.cardLimits.readtimeSentence && info.cardLimits.fits && info.cardLimits.clipped === 0 && /Example data|Beispieldaten/.test(info.cardLimits.readtime) === false);
       const boardOk = !isCharts || (!!info.boardLife && info.boardLife.rules === 3 && info.boardLife.order === 'change,new,budget' && info.boardLife.nums === '14,200' && info.boardLife.imgs === 0 && info.boardLife.tables === 0 && info.boardLife.charts === 0 && !info.boardLife.emoji && info.boardLife.readOnlySentence && info.boardLife.changeSentence && info.boardLife.oldSentence && info.boardLife.budgetSentence && info.boardLife.fits && info.boardLife.clipped === 0 && /Example data|Beispieldaten/.test(info.boardLife.readonly) === false);
+      const waitOk = !isCharts || (!!info.boardWait && info.boardWait.rules === 3 && info.boardWait.order === 'slow,retry,quiet' && info.boardWait.nums === '' && info.boardWait.imgs === 0 && info.boardWait.tables === 0 && info.boardWait.charts === 0 && !info.boardWait.emoji && info.boardWait.slowSentence && info.boardWait.retrySentence && info.boardWait.quietSentence && info.boardWait.fits && info.boardWait.clipped === 0);
+      const foldOk = !isCharts || (!!info.cardFold && info.cardFold.rules === 3 && info.cardFold.order === 'rows,name,count' && info.cardFold.nums === '60' && info.cardFold.imgs === 0 && info.cardFold.tables === 0 && info.cardFold.charts === 0 && !info.cardFold.emoji && info.cardFold.rowsSentence && info.cardFold.nameSentence && info.cardFold.countSentence && info.cardFold.fits && info.cardFold.clipped === 0);
       const clippedOk = info.clippedCount === 0 && info.blockClipped.length === 0;
-      const ok = info.vw === 390 && info.sw <= info.vw + 1 && info.footerCount === 1 && info.footerHref === expectedHref && info.footerText === 'Charts' && info.footerH > 0 && info.footerH < 40 && clippedOk && !/2\.39\.0|e5b38cb|\b894\b|95 test files|95 Testdateien|2\.41\.0|d7476d6|\b920\b|99 test files|99 Testdateien|839b7fb/.test(info.bodyText) && tokens.every((t) => info.bodyText.includes(t)) && (!isCharts || (info.mainNoExample && info.plainRules === 5 && info.plainCases === 2 && !!info.plainTag && info.plainTag.text === '[UPDATE]' && info.plainTag.display === 'block' && info.plainTag.below && info.plainTag.smaller && (lang === 'de' ? info.plainTag.label.includes('Beispieldaten') : info.plainTag.label.includes('Example data')) && chartOk && limitsOk && boardOk));
-      const file = `${OUT491}/v491-${slug}-390.png`;
+      const ok = info.vw === 390 && info.sw <= info.vw + 1 && info.footerCount === 1 && info.footerHref === expectedHref && info.footerText === 'Charts' && info.footerH > 0 && info.footerH < 40 && clippedOk && !/2\.39\.0|e5b38cb|\b894\b|95 test files|95 Testdateien|2\.41\.0|d7476d6|\b920\b|99 test files|99 Testdateien|839b7fb/.test(info.bodyText) && tokens.every((t) => info.bodyText.includes(t)) && (!isCharts || (info.mainNoExample && info.plainRules === 5 && info.plainCases === 2 && !!info.plainTag && info.plainTag.text === '[UPDATE]' && info.plainTag.display === 'block' && info.plainTag.below && info.plainTag.smaller && (lang === 'de' ? info.plainTag.label.includes('Beispieldaten') : info.plainTag.label.includes('Example data')) && chartOk && limitsOk && boardOk && waitOk && foldOk));
+      const file = `${OUT492}/v492-${slug}-390.png`;
       await pg.screenshot({ path: file });
       results.screenshots.push(file);
       if (isCharts) {
-        const full = `${OUT491}/${slug === 'charts' ? 'v491-charts-full-390.png' : 'v491-de-charts-full-390.png'}`;
+        const full = `${OUT492}/${slug === 'charts' ? 'v492-charts-full-390.png' : 'v492-de-charts-full-390.png'}`;
         await pg.screenshot({ path: full, fullPage: true });
         results.screenshots.push(full);
         await pg.locator('[data-card-limits]').scrollIntoViewIfNeeded();
         await pg.waitForTimeout(80);
-        const limitsFile = `${OUT491}/${slug === 'charts' ? 'v491-card-limits-390.png' : 'v491-de-card-limits-390.png'}`;
+        const limitsFile = `${OUT492}/${slug === 'charts' ? 'v492-card-limits-390.png' : 'v492-de-card-limits-390.png'}`;
         await pg.locator('[data-card-limits]').screenshot({ path: limitsFile });
         results.screenshots.push(limitsFile);
         await pg.locator('[data-board-life]').scrollIntoViewIfNeeded();
         await pg.waitForTimeout(80);
-        const boardFile = `${OUT491}/${slug === 'charts' ? 'v491-board-life-390.png' : 'v491-de-board-life-390.png'}`;
+        const boardFile = `${OUT492}/${slug === 'charts' ? 'v492-board-life-390.png' : 'v492-de-board-life-390.png'}`;
         await pg.locator('[data-board-life]').screenshot({ path: boardFile });
         results.screenshots.push(boardFile);
+        await pg.locator('[data-board-wait]').scrollIntoViewIfNeeded();
+        await pg.waitForTimeout(80);
+        const waitFile = `${OUT492}/${slug === 'charts' ? 'v492-board-wait-390.png' : 'v492-de-board-wait-390.png'}`;
+        await pg.locator('[data-board-wait]').screenshot({ path: waitFile });
+        results.screenshots.push(waitFile);
+        await pg.locator('[data-card-fold]').scrollIntoViewIfNeeded();
+        await pg.waitForTimeout(80);
+        const foldFile = `${OUT492}/${slug === 'charts' ? 'v492-card-fold-390.png' : 'v492-de-card-fold-390.png'}`;
+        await pg.locator('[data-card-fold]').screenshot({ path: foldFile });
+        results.screenshots.push(foldFile);
         await pg.locator('.charts-fresh-wrap').scrollIntoViewIfNeeded();
         await pg.waitForTimeout(80);
-        const lineFile = `${OUT491}/${slug === 'charts' ? 'v491-charts-fresh-line-390.png' : 'v491-de-charts-fresh-line-390.png'}`;
+        const lineFile = `${OUT492}/${slug === 'charts' ? 'v492-charts-fresh-line-390.png' : 'v492-de-charts-fresh-line-390.png'}`;
         await pg.locator('.charts-fresh-wrap').screenshot({ path: lineFile });
         results.screenshots.push(lineFile);
       }
       if (route === '/') {
         await pg.locator('#what-changed').scrollIntoViewIfNeeded();
         await pg.waitForTimeout(80);
-        const wfile = `${OUT491}/v491-home-what-changed-390.png`;
+        const wfile = `${OUT492}/v492-home-what-changed-390.png`;
         await pg.screenshot({ path: wfile });
         results.screenshots.push(wfile);
       }
-      results.v491.push({ route, slug, lang, ok, chartOk, limitsOk, boardOk, clippedOk, footerHref: info.footerHref, footerH: info.footerH, mainNoExample: info.mainNoExample, fresh: info.fresh, cardLimits: info.cardLimits, boardLife: info.boardLife, clipped: info.clipped, blockClipped: info.blockClipped, missing: tokens.filter((t) => !info.bodyText.includes(t)) });
-      if (!ok) { results.failures++; console.log('V491', route, JSON.stringify({ vw: info.vw, sw: info.sw, footerHref: info.footerHref, footerText: info.footerText, footerH: info.footerH, footerCount: info.footerCount, missing: tokens.filter((t) => !info.bodyText.includes(t)), clipped: info.clipped, blockClipped: info.blockClipped, mainNoExample: info.mainNoExample, fresh: info.fresh, docs: info.docs, cardLimits: info.cardLimits, boardLife: info.boardLife, chartOk, limitsOk, boardOk, clippedOk })); }
+      results.v492.push({ route, slug, lang, ok, chartOk, limitsOk, boardOk, waitOk, foldOk, clippedOk, footerHref: info.footerHref, footerH: info.footerH, mainNoExample: info.mainNoExample, fresh: info.fresh, cardLimits: info.cardLimits, boardLife: info.boardLife, boardWait: info.boardWait, cardFold: info.cardFold, clipped: info.clipped, blockClipped: info.blockClipped, missing: tokens.filter((t) => !info.bodyText.includes(t)) });
+      if (!ok) { results.failures++; console.log('V492', route, JSON.stringify({ vw: info.vw, sw: info.sw, footerHref: info.footerHref, footerText: info.footerText, footerH: info.footerH, footerCount: info.footerCount, missing: tokens.filter((t) => !info.bodyText.includes(t)), clipped: info.clipped, blockClipped: info.blockClipped, mainNoExample: info.mainNoExample, fresh: info.fresh, docs: info.docs, cardLimits: info.cardLimits, boardLife: info.boardLife, boardWait: info.boardWait, cardFold: info.cardFold, chartOk, limitsOk, boardOk, waitOk, foldOk, clippedOk })); }
     }
-    await chartCtx491.close();
-    await wctx491.close();
-    console.log(`charts 491: ${results.v491.filter((x) => x.ok).length}/${results.v491.length} checks at 390 px, screenshots in ${OUT491}`);
-    console.log(`clipped 491: ${results.v491.filter((x) => x.clippedOk).length}/${results.v491.length} routes with no clipped text at 390 px`);
-    const headerPaths491 = ['/', '/status.json', '/assets/css/pulse.css?v=4.9.1', '/assets/fonts/anybody-variable-latin.woff2?v=4.9.1'];
-    const headerReads491 = [];
-    for (const hp of headerPaths491) {
+    await chartCtx492.close();
+    await wctx492.close();
+    console.log(`charts 492: ${results.v492.filter((x) => x.ok).length}/${results.v492.length} checks at 390 px, screenshots in ${OUT492}`);
+    console.log(`clipped 492: ${results.v492.filter((x) => x.clippedOk).length}/${results.v492.length} routes with no clipped text at 390 px`);
+    const headerPaths492 = ['/', '/status.json', '/assets/css/pulse.css?v=4.9.2', '/assets/fonts/anybody-variable-latin.woff2?v=4.9.2'];
+    const headerReads492 = [];
+    for (const hp of headerPaths492) {
       const r = await fetch(BASE + hp, { cache: 'no-store' });
-      headerReads491.push({ path: hp, status: r.status, cacheControl: r.headers.get('cache-control') || '', etag: r.headers.get('etag') || '' });
+      headerReads492.push({ path: hp, status: r.status, cacheControl: r.headers.get('cache-control') || '', etag: r.headers.get('etag') || '' });
       await r.arrayBuffer().catch(() => {});
     }
-    const headerOk491 = headerReads491.length === 4 && headerReads491.every((r) => r.status === 200) && headerReads491[0].cacheControl === 'public, max-age=0, must-revalidate' && headerReads491[1].cacheControl === 'public, max-age=0, must-revalidate' && !!headerReads491[0].etag && !!headerReads491[1].etag && headerReads491[2].cacheControl === 'public, max-age=31536000' && headerReads491[3].cacheControl === 'public, max-age=31536000' && headerReads491.every((r) => !/immutable|s-maxage|stale-while-revalidate/.test(r.cacheControl));
-    if (!headerOk491) { results.failures++; console.log('V491 HEADER', JSON.stringify(headerReads491)); }
-    results.v491Headers = headerReads491;
-    console.log(`header 491: ${headerReads491.map((x) => x.path + ' ' + x.cacheControl + (x.etag ? ' etag' : '')).join(' | ')}`);
+    const headerOk492 = headerReads492.length === 4 && headerReads492.every((r) => r.status === 200) && headerReads492[0].cacheControl === 'public, max-age=0, must-revalidate' && headerReads492[1].cacheControl === 'public, max-age=0, must-revalidate' && !!headerReads492[0].etag && !!headerReads492[1].etag && headerReads492[2].cacheControl === 'public, max-age=31536000' && headerReads492[3].cacheControl === 'public, max-age=31536000' && headerReads492.every((r) => !/immutable|s-maxage|stale-while-revalidate/.test(r.cacheControl));
+    if (!headerOk492) { results.failures++; console.log('V492 HEADER', JSON.stringify(headerReads492)); }
+    results.v492Headers = headerReads492;
+    console.log(`header 492: ${headerReads492.map((x) => x.path + ' ' + x.cacheControl + (x.etag ? ' etag' : '')).join(' | ')}`);
   }
 
 
@@ -2605,5 +2619,5 @@ const fontCls = results.mobile.fontSwap.map((f) => `${f.route} ${f.cls}`).join('
 const frameSummary = results.scrollPass.map((f) => `${f.route}@${f.width}: avg ${f.avg}ms p95 ${f.p95}ms max ${f.max}ms over25 ${f.over25}`).join('; ');
 const gameSummary = results.game.map((g) => `${g.route}@${g.width}: icon ${g.icon ? g.icon.w + 'x' + g.icon.h + ' alt "' + g.icon.alt + '"' : 'missing'} votes ${g.votes ? 'ok' : 'fail'} pics ${g.pictures && g.pictures.present ? g.pictures.frames.length : 'fail'} servers ${g.servers && g.servers.present ? g.servers.rows.length : 'fail'} taps ${g.small.length ? 'fail' : 'ok'} overflow ${g.scrollWidth > g.vw + 1 ? 'fail' : 'ok'}`).join('; ');
 const chartsSummary = results.charts.map((x) => `${x.route}@${x.width}: ${Object.entries(x.checks).filter(([, v]) => !v).map(([k]) => k).join(',') || 'ok'} rows ${x.shelves.map((s) => s.rows).join('/')}`).join('; ');
-console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; charts 491 ${results.v491.filter((x) => x.ok).length}/${results.v491.length}; failures ${results.failures}`);
+console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; charts 492 ${results.v492.filter((x) => x.ok).length}/${results.v492.length}; failures ${results.failures}`);
 if (results.failures) process.exit(1);

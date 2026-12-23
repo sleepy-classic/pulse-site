@@ -1179,6 +1179,22 @@ export function chartsPage(lang = 'en') {
       ['Ein Befehlsbudget beim Start pro Tag', 'PULSE schreibt eine Zeile pro Start, wie viele der 200 Befehls-Erstellungen des Tages es genutzt hat, und lässt den ganzen Satz aus, wenn der Tag verbraucht ist. Die alten Befehle funktionieren weiter.'],
     ],
     boardReadOnly: 'PULSE liest nur auf dem Roblox-Konto des Betreibers.',
+    waitLabel: 'Board-Warten',
+    waitTitle: 'Warum ein Board wartet',
+    waitLead: 'Ein Board wird nicht bei jedem Fehler verschoben. Discord bremst Bearbeitungen an alten Nachrichten, und PULSE antwortet in einer festen Reihenfolge.',
+    waitRules: [
+      ['Discord bremst alte Bearbeitungen', 'Discord bremst Bearbeitungen an Nachrichten, die älter als eine Stunde sind, und antwortet mit „try again later“.'],
+      ['Einmal warten, dann noch einmal versuchen', 'PULSE wartet einmal, versucht dasselbe Board noch einmal und postet nur dann ein neues Board, wenn es in derselben Stunde zweimal abgelehnt wird.'],
+      ['Nach drei Absagen still', 'Wird es dreimal abgelehnt, bleibt es still, bis die Stunde vorbei ist.'],
+    ],
+    foldLabel: 'Gefaltete Karte',
+    foldTitle: 'Eine Karte, die sich faltet',
+    foldLead: 'Die Radar-Karte bleibt kurz. Nur die ersten Zeilen sind zu sehen, und der Rest ist einen Druck entfernt.',
+    foldRules: [
+      ['Fünf Zeilen, der Rest hinter einer Zeile', 'Die Radar-Karte zeigt fünf Zeilen. Der Rest steht hinter einer geschlossenen Zeile „Alle N Zeilen“.'],
+      ['Ein langer Name endet bei 60 Zeichen', 'Ein langer Spielname wird bei 60 Zeichen gekürzt.'],
+      ['Die Karte sagt, wie viele Zeilen fehlen', 'Wenn Zeilen weggelassen werden, sagt die Karte, wie viele.'],
+    ],
     privacy: 'Diese Listen sind öffentliche Spieldaten. Es werden keine Personendaten genutzt.',
     gameLink: 'Zur Spielseite',
     cmdLink: 'Befehl /charts ansehen',
@@ -1243,6 +1259,22 @@ export function chartsPage(lang = 'en') {
       ['A boot command budget each day', 'PULSE writes one line per boot to say how many of the day\'s 200 command creates it used, and it skips the whole set when the day is spent. The old commands keep working.'],
     ],
     boardReadOnly: 'PULSE is read only on the owner\'s Roblox account.',
+    waitLabel: 'Board waits',
+    waitTitle: 'Why a board waits',
+    waitLead: 'A board is not moved for every error. Discord slows edits on old messages, and PULSE answers in a fixed order.',
+    waitRules: [
+      ['Discord slows old edits', 'Discord slows edits on messages older than one hour and answers "try again later".'],
+      ['One wait, then one more try', 'PULSE waits once, tries the same board again, and only posts a new board if it is refused twice in the same hour.'],
+      ['Quiet after three refusals', 'If it is refused three times, it stays quiet until the hour is over.'],
+    ],
+    foldLabel: 'Folded card',
+    foldTitle: 'A card that folds',
+    foldLead: 'The radar card keeps a short shape. Only the first rows show, and the rest stays one press away.',
+    foldRules: [
+      ['Five rows, the rest behind one line', 'The radar card shows five rows. The rest sit behind a closed "All N rows" line.'],
+      ['A long name stops at 60 characters', 'A long game name is cut at 60 characters.'],
+      ['The card says how many rows are left out', 'If rows are left out, the card says how many.'],
+    ],
     privacy: 'These lists are public game data. No player data is used.',
     gameLink: 'Open the game page',
     cmdLink: 'See the /charts command',
@@ -1344,6 +1376,38 @@ export function chartsPage(lang = 'en') {
     </div>
     <div class="note-card mt-16" data-docs-readonly>
       <p>${esc(t.boardReadOnly)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="board-wait" aria-labelledby="board-wait-title" data-board-wait>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.waitLabel)}</span>
+      <h2 id="board-wait-title">${esc(t.waitTitle)}</h2>
+      <p class="lead">${esc(t.waitLead)}</p>
+    </div>
+    <div class="two-col mt-12">
+      ${t.waitRules.map(([h, p], i) => `<div class="info-card" data-wait-rule="${['slow', 'retry', 'quiet'][i]}">
+        <h3>${esc(h)}</h3>
+        <p>${esc(p)}</p>
+      </div>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="card-fold" aria-labelledby="card-fold-title" data-card-fold>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.foldLabel)}</span>
+      <h2 id="card-fold-title">${esc(t.foldTitle)}</h2>
+      <p class="lead">${esc(t.foldLead)}</p>
+    </div>
+    <div class="two-col mt-12">
+      ${t.foldRules.map(([h, p], i) => `<div class="info-card" data-fold-rule="${['rows', 'name', 'count'][i]}">
+        <h3>${esc(h)}</h3>
+        <p>${esc(p)}</p>
+      </div>`).join('\n      ')}
     </div>
   </div>
 </section>
