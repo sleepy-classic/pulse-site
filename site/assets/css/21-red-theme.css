@@ -395,3 +395,16 @@ html:not([data-theme="light"]) .hero-tutorial__mark{color:var(--palette-text)!im
   .tc-row b{font-size:.81rem}
   .tc-foot{font-size:.64rem}
 }
+
+/* ---------- Site 4.5.0: the weekly friend board ---------- */
+.tc-row--you{margin:0 -8px;padding:7px 8px;border-bottom-color:transparent;border-radius:8px;background:color-mix(in srgb,var(--palette-red) 12%,transparent)}
+.tc-row--you + .tc-row{border-top:1px solid color-mix(in srgb,var(--palette-grey) 34%,transparent)}
+.tc-you{display:inline-block;margin-right:4px;padding:1px 5px;border:1px solid var(--palette-red);border-radius:5px;background:var(--palette-ink);color:var(--palette-text)!important;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;vertical-align:baseline}
+.tc-you-gap{display:block;margin-top:2px;font-size:.7rem;font-weight:600;line-height:1.32;color:var(--palette-text-2)!important;overflow-wrap:anywhere}
+.tc-row--you b{color:var(--palette-text)!important}
+.world-board-stage{display:grid;justify-items:center;gap:8px;min-width:0}
+.world-board-rules li,.world-why .clean-list li{overflow-wrap:anywhere}
+.world-why .clean-list{margin-top:8px}
+@media (max-width:420px){
+  .tc-row--you{margin:0 -6px;padding:6px 6px}
+}

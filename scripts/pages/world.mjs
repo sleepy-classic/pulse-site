@@ -3,6 +3,7 @@
    No images of text, no external assets, no buttons inside a mock except real links to site pages. */
 import { PAGES, DE_PAGES, COMMANDS, SITE_VERSION } from '../data.mjs';
 import { layout, pageHero, crumbs, ctaSection, esc, linkArrow, trustNote, honestyLine, EN_CHROME, DE_CHROME, tutorialLinks } from '../ui.mjs';
+import { tcWeeklyBoard } from '../cards.mjs';
 
 const metaFor = (key, de) => (de ? DE_PAGES.find((p) => p.key === key) : PAGES.find((p) => p.slug === key));
 const chromeFor = (de) => (de ? DE_CHROME : EN_CHROME);
@@ -233,8 +234,8 @@ export function friendsWorldPage(lang = 'en') {
   const meta = metaFor('friends', de);
   const base = de ? '/de' : '';
   const plainLine = de
-    ? 'PULSE zeigt deinem Freund niemals deine Spielzeit. Nur, was du selbst postest.'
-    : 'PULSE never shows your play time to a friend. Only what you post yourself.';
+    ? '/friends öffnet auf einem Board dieser Woche. Nur Freunde, die angenommen haben und Statistiken teilen, erscheinen.'
+    : '/friends opens on a board of this week. Only friends who accepted and allow stats sharing appear.';
   const robloxRule = de
     ? 'Nach den Roblox-Regeln von 2026 braucht jeder Freund ein eigenes Roblox-Konto und eine eigene Einrichtung.'
     : 'Under Roblox’s 2026 rules, each friend needs their own Roblox account and their own setup.';
@@ -267,16 +268,59 @@ ${worldHero(lang, 'friends', {
     crumb: de ? 'Freunde' : 'Friends',
     title: de ? 'Freunde. Party. Ein Abend, der leicht startet.' : 'Friends. Party. One night that starts easy.',
     lead: esc(plainLine),
-    tag: de ? 'Freundescode' : 'Friend code',
+    tag: de ? 'Wochen-Board' : 'Weekly board',
   })}
+
+<section class="section world-section" id="weekly-board" aria-labelledby="weekly-board-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div class="stack" style="gap:10px">
+        <span class="eyebrow">${de ? 'Wöchentliches Freundes-Board · live in 2.37.0' : 'Weekly friend board · live in 2.37.0'}</span>
+        <h2 id="weekly-board-title">${de ? 'Das wöchentliche Freundes-Board' : 'The weekly friend board'}</h2>
+      </div>
+      <div class="section-head__more">
+        <p class="lead">${de ? '/friends öffnet auf einem Board dieser Woche, nicht auf einer Namensliste. Ein Blick zeigt dir, wo du unter deinen Freunden stehst.' : '/friends opens on a board of this week, not a list of names. One look shows where you stand among your friends.'}</p>
+        <span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="stack" style="gap:12px">
+        <ul class="clean-list clean-list--arrow world-board-rules">
+          <li><b>${de ? 'Öffnet auf der Woche.' : 'Opens on the week.'}</b> ${de ? '/friends öffnet auf einem Board dieser Woche, nicht auf einer Namensliste.' : '/friends opens on a board of this week, not a list of names.'}</li>
+          <li><b>${de ? 'Drei Boards.' : 'Three boards.'}</b> ${de ? 'Spielzeit, Sitzungen und längster Tag.' : 'Play time, sessions and longest day.'}</li>
+          <li><b>${de ? 'Du bleibst sichtbar.' : 'You stay in view.'}</b> ${de ? 'Deine eigene Zeile erscheint immer, markiert, mit dem Abstand zur Zeile darüber.' : 'Your own row always shows, marked, with the gap to the row above.'}</li>
+          <li><b>${de ? 'Dein Fenster.' : 'Your window.'}</b> ${de ? 'Bis zu 5 Zeilen über und 5 unter dir, danach kommt das ganze Board.' : 'Up to 5 rows above and 5 below you, then the full board.'}</li>
+          <li><b>${de ? 'Start am Montag.' : 'Monday start.'}</b> ${de ? 'Die Woche beginnt am Montag um 00:00 Berliner Zeit, und die Karte zeigt, wann sie zurückgesetzt wird.' : 'The week starts Monday 00:00 Berlin time, and the card shows the reset time.'}</li>
+          <li><b>${de ? 'Nur echtes Teilen.' : 'Only real sharing.'}</b> ${de ? 'Nur Freunde, die angenommen haben und Statistiken teilen, erscheinen. Blockierte, offene und nicht teilende Freunde hinterlassen keine Zeile und keine Zahl.' : 'Only friends who accepted and allow stats sharing appear. Blocked, pending and non-sharing friends leave no row and no count.'}</li>
+          <li><b>${de ? 'Kurze Zahlen.' : 'Short numbers.'}</b> ${de ? 'Dauern zeigen höchstens zwei Teile; vergangene Zeit wird abgerundet, verbleibende Zeit aufgerundet.' : 'Durations show at most two parts; elapsed time rounds down and remaining time rounds up.'}</li>
+        </ul>
+        <p class="small muted">${de ? 'Die gezeichnete Beispielkarte daneben steht in Handybreite, mit festen Beispieldaten und ohne Screenshot eines echten Discord-Kontos.' : 'The drawn example card next to these lines sits at phone width. It uses fixed example data and is not a screenshot of a real Discord account.'}</p>
+      </div>
+      <div class="stack" style="gap:14px">
+        <div class="world-board-stage">
+          <div class="tc-phone" data-tc-sample="weekly-board">${tcWeeklyBoard(lang)}</div>
+          <p class="small muted">${de ? 'Beispieldaten · Gezeichnete Karte, nicht klickbar.' : 'Example data · Drawn card, not clickable.'}</p>
+        </div>
+        <article class="info-card world-why" id="why-board" aria-labelledby="why-board-title">
+          <h3 id="why-board-title">${de ? 'Warum ein Board, keine Liste' : 'Why a board, not a list'}</h3>
+          <ul class="clean-list clean-list--arrow">
+            <li>${de ? 'Ein Board beantwortet „Liege ich diese Woche vor meinen Freunden?“ auf einen Blick.' : 'A board answers “Am I ahead of my friends this week?” at a glance.'}</li>
+            <li>${de ? 'Ein Board, eine Zahl, eine Woche: Du siehst deinen Platz und den Abstand.' : 'One board, one number, one week: you see your place and the gap.'}</li>
+            <li>${de ? 'Das ganze Board ist einen Druck entfernt. Kein Feed, keine Kommentare, keine Likes.' : 'The full board stays one press away. No feed, no comments, no likes.'}</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="section section--tight world-section" id="friends-rule-title-section" aria-labelledby="friends-rule-title">
   <div class="wrap">
     <div class="two-col">
       <div class="stack" style="gap:12px">
-        <h2 id="friends-rule-title">${de ? 'Erst die Regel, dann die Party.' : 'The rule first, then the party.'}</h2>
+        <h2 id="friends-rule-title">${de ? 'Erst die Regel, dann das Board.' : 'The rule first, then the board.'}</h2>
         <div class="note-card world-roblox-rule"><span class="example-tag">${de ? 'Roblox-Regeln 2026' : 'Roblox 2026 rules'}</span><p><b>${esc(robloxRule)}</b></p><p>${de ? 'PULSE fügt nie Roblox-Freunde hinzu, verknüpft keine Konten für dich und liest nicht den Live-Status eines anderen Kontos. Jede Person richtet ihr eigenes Konto selbst ein.' : 'PULSE never adds Roblox friends, never links accounts for you and never reads another account’s live status. Each person sets up their own account.'}</p></div>
-        <p class="lead">${de ? 'Deine Spielzeit bleibt deine Sache. Ein Freund sieht nur, was du selbst in die Freundesliste oder Party postest: deinen Freundescode, deinen Bereit-Status, deine Stimme bei der Umfrage oder deine Join-me-Einladung.' : 'Your play time stays yours. A friend sees only what you post yourself to the friends list or party: your friend code, your ready state, your poll vote or your join-me invite.'}</p>
+        <p class="lead">${de ? 'Spielzeit erscheint nur auf dem wöchentlichen Freundes-Board und nur für Freunde, die angenommen haben und Statistiken teilen. Ein blockierter, offener oder nicht teilender Freund hinterlässt keine Zeile und keine Zahl. Alles andere bleibt das, was du selbst postest: deinen Freundescode, deinen Bereit-Status, deine Stimme bei der Umfrage oder deine Join-me-Einladung.' : 'Play time appears only on the weekly friend board, and only for friends who accepted and allow stats sharing. A blocked, pending or non-sharing friend leaves no row and no count. Everything else stays what you post yourself: your friend code, your ready state, your poll vote or your join-me invite.'}</p>
         <p>${de ? 'Die älteren privaten Boards und Teilen-Schalter bleiben auf der Seite <a href="' + base + '/boards">Freunde und Boards</a>. Nichts davon ändert sich.' : 'The older private boards and sharing switches stay on the <a href="' + base + '/boards">friends and boards</a> page. None of that changes.'}</p>
       </div>
       <div class="world-card world-party" role="group" aria-label="${de ? 'Beispiel-Partykarte mit Beispieldaten' : 'Example party card with example data'}">

@@ -413,20 +413,29 @@ export function heatmapDemo() {
 /* label and value rows, one quiet footer line with source and the   */
 /* Berlin time. Every value is fixed example data and says so.       */
 /* ---------------------------------------------------------------- */
-const TC_TIME = { iso: '2026-12-22T14:30:00+01:00', en: '22 Dec 2026, 14:30 Berlin', de: '22. Dez 2026, 14:30 Berlin' };
+const TC_TIME = { iso: '2026-12-22T14:30:00+01:00', en: '22 Dec 2026, 14:30 Berlin', de: '22.12.2026, 14:30 Berlin' };
 
 function tcFoot(lang, source) {
   return `<span>${esc(source)}</span><span aria-hidden="true">·</span><time datetime="${TC_TIME.iso}">${TC_TIME[lang]}</time>`;
 }
 
-export function textCard({ lang = 'en', glyph = 'beat', title, rows = [], note = '', records = null, button = '', source = '' }) {
+export function textCard({ lang = 'en', glyph = 'beat', title, rows = [], note = '', records = null, button = '', source = '', sub = null }) {
   const de = lang === 'de';
   const src = source || (de ? 'Quelle: gezählte Sitzungen' : 'Source: counted sessions');
-  const rowHtml = rows.map(([k, v]) => `<div class="tc-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('\n      ');
+  const rowHtml = rows.map((r) => {
+    const [k, v, opt] = r;
+    const you = opt && opt.you;
+    return `<div class="tc-row${you ? ' tc-row--you' : ''}"><span>${you ? `<em class="tc-you">${de ? 'Du' : 'You'}</em> ` : ''}${esc(k)}${you && opt.gap ? `<small class="tc-you-gap">${esc(opt.gap)}</small>` : ''}</span><b>${esc(v)}</b></div>`;
+  }).join('\n      ');
   const recHtml = records ? `<div class="tc-sub">
       <div class="tc-subhead">${de ? 'Bestwerte' : 'Records'}</div>
       ${records.map(([k, v]) => `<div class="tc-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('\n      ')}
       ${button ? `<span class="tc-btn">${esc(button)}</span>` : ''}
+    </div>` : '';
+  const subHtml = sub ? `<div class="tc-sub">
+      <div class="tc-subhead">${esc(sub.heading)}</div>
+      ${sub.rows.map(([k, v]) => `<div class="tc-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('\n      ')}
+      ${sub.button ? `<span class="tc-btn">${esc(sub.button)}</span>` : ''}
     </div>` : '';
   return `<article class="tc" aria-label="${esc(title)} ${de ? 'Beispiel-Textkarte' : 'example text card'}. ${de ? 'Beispieldaten' : 'Example data'}.">
     <div class="tc-head">
@@ -438,6 +447,7 @@ export function textCard({ lang = 'en', glyph = 'beat', title, rows = [], note =
     </div>` : ''}
     ${note ? `<div class="tc-note">${esc(note)}</div>` : ''}
     ${recHtml}
+    ${subHtml}
     <div class="tc-foot">${tcFoot(lang, src)}</div>
   </article>`;
 }
@@ -548,6 +558,59 @@ export function tcProfile(lang = 'en') {
     ] : [
       ['Player', 'ExamplePlayer'], ['Level', '18'], ['Top game', 'Harbor Builder'], ['Pulse Score', '77 / 100'], ['Badges', '3 of 24'],
     ],
+  });
+}
+
+/* Site 4.5.0: the weekly friend board, as one labelled example text card.  */
+/* Dark panel, thin red left bar, drawn glyph, label and value rows, the   */
+/* marked own row with its gap, week start and reset time, one footer.     */
+export function tcWeeklyBoard(lang = 'en') {
+  const de = lang === 'de';
+  const rows = de ? [
+    ['1 · NovaSkies', '8h 20m'],
+    ['2 · Parkour Crow', '7h 05m'],
+    ['3 · Beispiel-Freund A', '6h 10m'],
+    ['4 · MintCurrent', '5h 20m'],
+    ['5 · ExamplePlayer', '4h 15m', { you: true, gap: '1h 05m hinter MintCurrent' }],
+    ['6 · Beispiel-Freund B', '3h 50m'],
+    ['7 · SoftStatic', '3h 20m'],
+    ['8 · Beispiel-Freund C', '2h 45m'],
+    ['9 · LumenFox', '2h 10m'],
+    ['10 · Beispiel-Freund D', '1h 30m'],
+  ] : [
+    ['1 · NovaSkies', '8h 20m'],
+    ['2 · Parkour Crow', '7h 05m'],
+    ['3 · Example friend A', '6h 10m'],
+    ['4 · MintCurrent', '5h 20m'],
+    ['5 · ExamplePlayer', '4h 15m', { you: true, gap: '1h 05m behind MintCurrent' }],
+    ['6 · Example friend B', '3h 50m'],
+    ['7 · SoftStatic', '3h 20m'],
+    ['8 · Example friend C', '2h 45m'],
+    ['9 · LumenFox', '2h 10m'],
+    ['10 · Example friend D', '1h 30m'],
+  ];
+  return textCard({
+    lang, glyph: 'trio', title: de ? 'WÖCHENTLICHES FREUNDES-BOARD' : 'WEEKLY FRIEND BOARD',
+    rows,
+    note: de
+      ? 'Ränge 1–10 von 18 · 4 über und 5 unter dir, danach das ganze Board.'
+      : 'Ranks 1–10 of 18 · 4 above and 5 below you, then the full board.',
+    sub: {
+      heading: de ? 'Diese Woche · Spielzeit' : 'This week · play time',
+      rows: de ? [
+        ['Wochenstart', 'Mo 21.12.2026, 00:00 Berlin'],
+        ['Zurücksetzen', 'Mo 28.12.2026, 00:00 Berlin'],
+        ['Vergangen', '1d 14h'],
+        ['Verbleibend', '5d 10h'],
+      ] : [
+        ['Week starts', 'Mon 21 Dec 2026, 00:00 Berlin'],
+        ['Reset', 'Mon 28 Dec 2026, 00:00 Berlin'],
+        ['Elapsed', '1d 14h'],
+        ['Remaining', '5d 10h'],
+      ],
+      button: de ? 'Ganzes Board' : 'Full board',
+    },
+    source: de ? 'Quelle: geteilte Statistiken' : 'Source: shared stats',
   });
 }
 
