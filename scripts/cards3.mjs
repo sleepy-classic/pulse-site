@@ -39,12 +39,13 @@ export function gCardTrend(lang = 'en') {
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">▦</span>${de ? 'TREND' : 'TREND'}</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? 'SPIELVERLAUF' : 'PLAY TREND'}</div>
   <div class="g-window">${de ? 'Fenster: letzte 28 Tage' : 'Window: last 28 days'}</div>
-  <pre class="g-trend__row" aria-label="${att(ariaRow)}">${esc(TREND_ROW)}</pre>
+  <pre class="g-trend__row" data-chart="trend" aria-label="${att(ariaRow)}">${esc(TREND_ROW)}</pre>
   <div class="g-scale">${esc(de ? SCALE_DE : SCALE_EN)}</div>
   <div class="g-range">${range}</div>
   <div class="g-body">
     <div class="g-line"><span>${de ? 'Durchschnitt pro Tag · letzte 7 Tage' : 'Average per day · last 7 days'}</span><b>43 min</b></div>
     <div class="g-line"><span>${de ? 'Durchschnitt pro Tag · letzte 28 Tage' : 'Average per day · last 28 days'}</span><b>41 min</b></div>
+    <div class="g-line" data-chart-numbers="trend"><span>${de ? 'Kernzahlen · 28 Tage' : 'Key numbers · 28 days'}</span><b>${de ? '18 Spieltage · 7 Nulltage · 3 Lücken · Spitze 7. Dez. 2026' : '18 play days · 7 zero days · 3 gaps · peak 7 Dec 2026'}</b></div>
   </div>
   ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Beide Durchschnitte stehen zusammen.' : 'Example data · Both averages sit together.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>

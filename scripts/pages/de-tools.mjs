@@ -220,8 +220,8 @@ function timelineDemoDe() {
   const sat = TIMELINE_DE[5];
   return `<div class="demo-grid">
   <div>
-    <p class="small muted" style="margin-bottom:8px">Fenster: letzte 7 Tage · Durchschnitt pro Tag: letzte 7 Tage 43 min · letzte 28 Tage 41 min. Beispieldaten.</p>
-    <div class="tl-chart reveal" id="tl-chart" role="group" aria-label="Beispiel-Diagramm der gezählten Spielzeit der letzten 7 Tage. Wähle einen Tag für die Details.">
+    <p class="small muted" style="margin-bottom:8px" data-chart-numbers="timeline-demo">Fenster: letzte 7 Tage · Durchschnitt pro Tag: letzte 7 Tage 43 min · letzte 28 Tage 41 min. Beispieldaten.</p>
+    <div class="tl-chart reveal" id="tl-chart" role="group" data-chart="timeline-demo" aria-label="Beispiel-Diagramm der gezählten Spielzeit der letzten 7 Tage. Wähle einen Tag für die Details.">
     ${buttons}
     </div>
     <p class="small muted mt-8">Tippe auf einen Balken oder nutze die Pfeiltasten. Die Höhen nutzen gezählte Beispielminuten; Mittwoch und Sonntag sind echte Lücken.</p>
@@ -265,6 +265,7 @@ function heatBlockDe(start, end, peak) {
 function heatmapDemoDe() {
   const peak = HEATMAP.peak;
   const maxWeek = Math.max(...EIGHT_WEEKS.map((w) => w.hours));
+  const minWeek = Math.min(...EIGHT_WEEKS.map((w) => w.hours));
   const weeks = EIGHT_WEEKS.map((w) => `<div class="wk" title="${w.week}: ${w.hours.toFixed(1).replace('.', ',')} Beispielstunden, ${w.activeDays} aktive Tage">
       <span class="wk__hrs">${w.hours.toFixed(1).replace('.', ',')}h</span>
       <span class="wk__track" aria-hidden="true"><span class="wk__fill" style="--h:${Math.round((w.hours / maxWeek) * 100)}%"></span></span>
@@ -272,7 +273,7 @@ function heatmapDemoDe() {
     </div>`).join('\n    ');
   return `<div id="heatmap-demo">
   <p class="small muted" style="margin-bottom:8px">Fenster: letzte 8 Wochen · 25. Okt – 20. Dez 2026 · Beispieldaten.</p>
-  <div class="hm-blocks">
+  <div class="hm-blocks" data-chart="heatmap-demo">
     ${heatBlockDe(0, 11, peak)}
     ${heatBlockDe(12, 23, peak)}
   </div>
@@ -283,7 +284,7 @@ function heatmapDemoDe() {
     <span>·</span>
     <span>Jede Zelle ist ein Wochentag und eine Stunde, aufsummiert über 8 Beispielwochen.</span>
   </div>
-  <div class="hm-detail" aria-live="polite">
+  <div class="hm-detail" aria-live="polite" data-chart-numbers="heatmap-demo">
     <span class="hm-detail__slot" id="hm-slot">Samstag · 20:00</span>
     <span class="hm-detail__mins" id="hm-mins">54 min in diesem Feld über 8 Wochen</span>
     <span class="hm-detail__note" id="hm-note">Beispieldaten: 54 Beispielminuten über 8 Wochen. Vollstes Feld: Samstag 20:00 mit 54 min.</span>
@@ -296,9 +297,10 @@ function heatmapDemoDe() {
   </div>
   <div class="mt-16">
     <h3 style="font-size:1.0625rem;margin-bottom:8px">Acht Wochen auf einen Blick</h3>
-    <div class="week-strip" role="img" aria-label="Beispiel-Summen der 8 Wochen: 4,8; 3,2; 5,6; 4,1; 6,2; 3,8; 5,0 und 4,4 Stunden.">
+    <div class="week-strip" role="img" data-chart="week-strip" aria-label="Beispiel-Summen der 8 Wochen: 4,8; 3,2; 5,6; 4,1; 6,2; 3,8; 5,0 und 4,4 Stunden.">
     ${weeks}
     </div>
+    <p class="small muted mt-8" data-chart-numbers="week-strip">Kernzahlen: 8 Wochen · niedrigste ${minWeek.toFixed(1).replace('.', ',')} h · höchste ${maxWeek.toFixed(1).replace('.', ',')} h. Beispieldaten.</p>
   </div>
 </div>
 <script type="application/json" id="heat-data">${JSON.stringify({ max: HEATMAP.max, peak })}</script>`;
@@ -385,7 +387,7 @@ function stateCardsDe() {
   <div class="g-body">
     ${s.lines.map(([k, v]) => `<div class="g-line"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('\n    ')}
   </div>
-  ${s.loading ? '<div class="g-skel" aria-hidden="true"><i></i><i></i><i></i></div>' : ''}
+  ${s.loading ? '<div class="g-wait" data-wait-indicator="card" role="status"><span class="g-spin" aria-hidden="true"></span><span>Ein Lesevorgang läuft.</span></div>' : ''}
   <p class="state-note">${esc(s.note)}</p>
   <div class="g-foot"><span>Beispieldaten · ${esc(s.foot)}</span><b>Nur Lesen.</b></div>
 </article>`).join('\n');

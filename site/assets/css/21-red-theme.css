@@ -437,3 +437,20 @@ html:not([data-theme="light"]) .hero-tutorial__mark{color:var(--palette-text)!im
 .dm-rules li{overflow-wrap:anywhere}
 .dm-block+.cmd-list,.cmd-list{contain:layout style}
 .command-card{contain:layout style}
+
+/* ---------- Site 4.8.0: waiting states and image-free reading ---------- */
+.img-text{margin:6px 0 0;font-size:.875rem;line-height:1.5;color:var(--fg-2)}
+.img-text b{color:var(--fg);font-weight:650}
+.status-fresh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:.875rem;line-height:1.45;color:var(--fg-2)}
+.status-wait{display:inline-flex;align-items:center;gap:7px;color:var(--fg-2)}
+.status-wait[hidden],.status-fail[hidden]{display:none}
+.status-wait__dot{width:8px;height:8px;border-radius:50%;background:var(--accent-bright);animation:waitPulse 1s ease-in-out infinite}
+.status-fail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:12px;background:color-mix(in srgb,var(--palette-red-deep) 18%,transparent);font-size:.875rem;line-height:1.5;color:var(--fg)}
+.status-fail .btn{margin:0}
+.g-wait{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:.875rem;line-height:1.45;color:var(--fg-2)}
+.g-spin{display:inline-block;width:18px;height:18px;flex:none;border:2px solid color-mix(in srgb,var(--fg-2) 35%,transparent);border-top-color:var(--accent-bright);border-radius:50%;animation:gspin .8s linear infinite}
+.g-body .g-line[data-chart-numbers]{align-items:start}
+.g-body .g-line[data-chart-numbers] b{font-size:.8125rem;font-weight:600;line-height:1.4}
+@keyframes waitPulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes gspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.status-wait__dot,.g-spin{animation:none}}

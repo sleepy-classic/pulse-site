@@ -300,30 +300,101 @@
   }
 
   /* ---------------------------------------------------------------- */
-  /* Static status.json check: updates only on success, silent on fail */
+  /* Status refresh: delayed wait, minimum show, 8 s abort, retry     */
+  /* Site 4.8.0 rules: no indicator under 300 ms; once shown, keep it */
+  /* at least 300 ms; old numbers stay; failure names the next step.  */
   /* ---------------------------------------------------------------- */
+  var WAIT_SHOW_MS = 350;
+  var WAIT_MIN_SHOW_MS = 300;
+  var WAIT_ABORT_MS = 8000;
   var statusRoot = $('[data-status-root]');
   if (statusRoot) {
-    fetch('/status.json', { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('status ' + r.status);
-      return r.json();
-    }).then(function (data) {
-      if (!data || typeof data !== 'object') return;
-      var allowed = ['botVersion', 'botStateLabel', 'statusLabel', 'lastRelease', 'cardSystem', 'next', 'note', 'siteVersion'];
-      allowed.forEach(function (key) {
-        if (typeof data[key] !== 'string') return;
-        $all('[data-status="' + key + '"]', statusRoot).forEach(function (el) { el.textContent = data[key]; });
-      });
-      if (typeof data.botState === 'string') statusRoot.setAttribute('data-bot-state', data.botState);
-      var poll = Number(data.pollIntervalSeconds);
-      if (isFinite(poll) && poll > 0) {
-        statusRoot.style.setProperty('--beat-interval', poll + 's');
-        var isDe = document.documentElement.lang === 'de' || (document.body && document.body.getAttribute('data-lang') === 'de');
-        $all('[data-status-beat]', statusRoot).forEach(function (el) {
-          el.setAttribute('data-poll-seconds', String(poll));
-          el.textContent = isDe ? ('alle ' + poll + ' s') : ('every ' + poll + ' s');
-        });
+    var clockEl = $('[data-status-clock]', statusRoot);
+    var waitEl = $('[data-wait-indicator="status"]', statusRoot);
+    var failEl = $('[data-status-fail]', statusRoot);
+    var failText = $('[data-status-fail-text]', statusRoot);
+    var retryBtn = $('[data-status-retry]', statusRoot);
+    var isDe = document.documentElement.lang === 'de' || (document.body && document.body.getAttribute('data-lang') === 'de');
+    var loadedAt = 0;
+    var ticker = 0;
+    var inflight = false;
+    var shownAt = 0;
+    var showTimer = 0;
+    var hideTimer = 0;
+    function paintClock() {
+      if (!clockEl) return;
+      if (!loadedAt) { clockEl.textContent = isDe ? 'Beim Build geprüft.' : 'Checked at build time.'; return; }
+      var mins = Math.floor((Date.now() - loadedAt) / 60000);
+      clockEl.textContent = isDe ? (mins < 1 ? 'Stand: gerade eben.' : 'Stand: vor ' + mins + ' Min.') : (mins < 1 ? 'As of just now.' : 'As of ' + mins + ' min ago.');
+    }
+    function showWait() {
+      showTimer = 0;
+      if (!waitEl || !inflight) return;
+      shownAt = Date.now();
+      waitEl.hidden = false;
+    }
+    function hideWait(done) {
+      if (showTimer) { clearTimeout(showTimer); showTimer = 0; }
+      if (!waitEl || waitEl.hidden) { done(); return; }
+      var left = Math.max(0, WAIT_MIN_SHOW_MS - (Date.now() - shownAt));
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { hideTimer = 0; waitEl.hidden = true; shownAt = 0; done(); }, left);
+    }
+    function setFail(on, timedOut) {
+      if (failEl) failEl.hidden = !on;
+      if (on && failText) {
+        failText.textContent = timedOut
+          ? (isDe ? 'Der Abruf von /status.json hat zu lange gedauert. Die Fakten oben stammen aus dem letzten Build. Prüfe deine Verbindung und drück dann Erneut versuchen.' : 'Reading /status.json took too long. The facts above are from the last build. Check your connection, then press Retry.')
+          : (isDe ? 'Konnte /status.json nicht laden. Die Fakten oben stammen aus dem letzten Build. Prüfe deine Verbindung und drück dann Erneut versuchen.' : 'Could not load /status.json. The facts above are from the last build. Check your connection, then press Retry.');
       }
-    }).catch(function () { /* silent fallback: server-rendered text stays */ });
+      if (retryBtn) retryBtn.disabled = false;
+    }
+    function loadStatus() {
+      if (inflight) return;
+      inflight = true;
+      setFail(false, false);
+      if (showTimer) clearTimeout(showTimer);
+      showTimer = setTimeout(showWait, WAIT_SHOW_MS);
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timedOut = false;
+      var abortTimer = 0;
+      if (ctrl) abortTimer = setTimeout(function () { timedOut = true; ctrl.abort(); }, WAIT_ABORT_MS);
+      var opts = { cache: 'no-store' };
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch('/status.json', opts).then(function (r) {
+        if (!r.ok) throw new Error('status ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        if (abortTimer) clearTimeout(abortTimer);
+        if (!data || typeof data !== 'object') throw new Error('status data');
+        var allowed = ['botVersion', 'botStateLabel', 'statusLabel', 'lastRelease', 'cardSystem', 'next', 'note', 'siteVersion'];
+        allowed.forEach(function (key) {
+          if (typeof data[key] !== 'string') return;
+          $all('[data-status="' + key + '"]', statusRoot).forEach(function (el) { el.textContent = data[key]; });
+        });
+        if (typeof data.botState === 'string') statusRoot.setAttribute('data-bot-state', data.botState);
+        var poll = Number(data.pollIntervalSeconds);
+        if (isFinite(poll) && poll > 0) {
+          statusRoot.style.setProperty('--beat-interval', poll + 's');
+          $all('[data-status-beat]', statusRoot).forEach(function (el) {
+            el.setAttribute('data-poll-seconds', String(poll));
+            el.textContent = isDe ? ('alle ' + poll + ' s') : ('every ' + poll + ' s');
+          });
+        }
+        loadedAt = Date.now();
+        paintClock();
+        if (ticker) clearInterval(ticker);
+        ticker = setInterval(paintClock, 60000);
+        inflight = false;
+        hideWait(function () {});
+      }).catch(function () {
+        if (abortTimer) clearTimeout(abortTimer);
+        inflight = false;
+        hideWait(function () { paintClock(); setFail(true, timedOut); });
+      });
+    }
+    on(retryBtn, 'click', function () { if (retryBtn) retryBtn.disabled = true; loadStatus(); });
+    paintClock();
+    loadStatus();
   }
 })();

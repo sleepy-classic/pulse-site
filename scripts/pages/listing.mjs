@@ -20,41 +20,51 @@ export const LISTING_IMAGES = [
     file: '01-card-in-channel.webp', w: 1280, h: 800, size: '18.0 KB',
     caption: 'A real PULSE card in a Discord channel.',
     alt: {
-      en: 'Example PULSE card in a Discord channel: score 55 / 100, a strong play week, footer Read only. Example data.',
-      de: 'Beispiel-PULSE-Karte in einem Discord-Kanal: Score 55 / 100, eine starke Spielwoche, Fußzeile Read only. Beispieldaten.',
+      en: 'Example PULSE card in a dark Discord channel shows a PULSE score of 55 out of 100 for a strong play week, 1 h 03 m today, a 3 day streak, a daily goal reached at 100 percent and a Read only footer.',
+      de: 'Beispiel-PULSE-Karte in einem dunklen Discord-Kanal zeigt einen PULSE Score von 55 von 100 für eine starke Spielwoche, 1 Std. 03 Min. heute, eine 3-Tage-Serie, ein Tagesziel bei 100 Prozent und die Fußzeile Read only.',
     },
+    text: 'PULSE score 55 / 100, a strong play week. Today so far 1 h 03 m, 3 day streak. Daily goal 1 h 03 m of 1 h 00 m, 100% reached. Footer Read 17:10, Read only, example.',
+    textDe: 'PULSE Score 55 / 100, eine starke Spielwoche. Heute bisher 1 Std. 03 Min., 3-Tage-Serie. Tagesziel 1 Std. 03 Min. von 1 Std. 00 Min., 100 % erreicht. Fußzeile Read 17:10, Read only, example.',
   },
   {
     file: '02-share-card.webp', w: 1200, h: 630, size: '25.2 KB',
     caption: 'The 1200x630 profile share PNG with one hero number.',
     alt: {
-      en: 'The 1200x630 PULSE profile share image with one hero number for ExamplePlayer. Example data.',
-      de: 'Das PULSE-Profil-Teilen-Bild 1200x630 mit einer großen Zahl für ExamplePlayer. Beispieldaten.',
+      en: 'Example PULSE profile share card for Classic shows 4.8 h play time all time, a 3 day streak ending today, the line Evening builder and quick visitor and the footer Your numbers only.',
+      de: 'Beispiel-Profil-Teilen-Karte von PULSE für Classic zeigt 4,8 Std. Spielzeit insgesamt, eine 3-Tage-Serie, die heute endet, die Zeile Evening builder and quick visitor und die Fußzeile Your numbers only.',
     },
+    text: 'PULSE profile · Classic · @krass606 · Evening builder and quick visitor. Play time all time 4.8 h. Streak 3 days, ending today. Footer Your numbers only.',
+    textDe: 'PULSE-Profil · Classic · @krass606 · Evening builder and quick visitor. Spielzeit insgesamt 4,8 Std. Serie 3 Tage, endet heute. Fußzeile Your numbers only.',
   },
   {
     file: '03-welcome.webp', w: 1280, h: 800, size: '19.2 KB',
     caption: 'The welcome message with Try it and Setup.',
     alt: {
-      en: 'Example of the one PULSE welcome message on join, with the primary Try it button and the secondary Setup button. Example data.',
-      de: 'Beispiel der einen PULSE-Willkommenskarte beim Beitritt, mit primärem Knopf Try it und sekundärem Knopf Setup. Beispieldaten.',
+      en: 'Example PULSE welcome message in Discord invites the reader to try /pulse for a private card and says only the server owner can open private cards, with Try it and Setup buttons.',
+      de: 'Beispiel-Willkommensnachricht von PULSE in Discord lädt zum Testen von /pulse für eine private Karte ein, sagt, dass nur der Server-Inhaber private Karten öffnen kann, und zeigt die Knöpfe Try it und Setup.',
     },
+    text: 'Welcome to PULSE. Try /pulse for your private card. Only the owner of this server can open the private cards. Buttons: Try it, Setup.',
+    textDe: 'Willkommen bei PULSE. Teste /pulse für deine private Karte. Nur der Inhaber dieses Servers kann private Karten öffnen. Knöpfe: Try it, Setup.',
   },
   {
     file: '04-command-list.webp', w: 390, h: 1828, size: '94.4 KB',
     caption: '/help command list built from the live specs.',
     alt: {
-      en: 'The /help command list built from the live command specs, shown as a tall example. Example data.',
-      de: 'Die /help-Befehlsliste aus den echten Befehls-Specs, als hohes Beispiel gezeigt. Beispieldaten.',
+      en: 'Example /help card in Discord with six command groups, Member commands, More member commands, Play cards, Discovery, Owner commands and Good to know, each with a command name, options and one plain line.',
+      de: 'Beispiel-/help-Karte in Discord mit sechs Befehlsgruppen, Member commands, More member commands, Play cards, Discovery, Owner commands und Good to know, jede mit Befehlsname, Optionen und einer klaren Zeile.',
     },
+    text: 'Six /help groups: Member commands, More member commands, Play cards, Discovery, Owner commands, Good to know. Each row has a command name, its options and a one line note.',
+    textDe: 'Sechs /help-Gruppen: Member commands, More member commands, Play cards, Discovery, Owner commands, Good to know. Jede Zeile hat einen Befehlsnamen, seine Optionen und eine kurze Zeile.',
   },
   {
     file: '05-privacy-promise.webp', w: 1280, h: 913, size: '47.4 KB',
     caption: 'The privacy promise: read-only Roblox data only.',
     alt: {
-      en: 'Example privacy settings card with rows for the read-only Roblox data promise. Example data.',
-      de: 'Beispielhafte Datenschutz-Einstellungskarte mit Zeilen zum Nur-Lese-Versprechen für Roblox-Daten. Beispieldaten.',
+      en: 'Example PULSE privacy settings card with ten What others can see rows and switches, seven off and three on, buttons for public profile, stats, history, activity, requests, visits, cheers, headshot, streak and tagline, and a Back to data button.',
+      de: 'Beispiel-Datenschutzkarte von PULSE mit zehn Zeilen unter What others can see und Schaltern, sieben aus und drei an, Knöpfen für Public profile, Stats, History, Activity, Requests, Visits, Cheers, Headshot, Streak und Tagline sowie einem Knopf Back to data.',
     },
+    text: 'Public profile off · Show stats off · Show play history off · Show activity status off · Friend requests on · Show visits on · Allow cheers off · Show my headshot on · Show my streak off · Show my tagline off. Back to data button. Footer Read 20:00 · Read only · v2.3.0 · example.',
+    textDe: 'Public profile aus · Show stats aus · Show play history aus · Show activity status aus · Friend requests an · Show visits an · Allow cheers aus · Show my headshot an · Show my streak aus · Show my tagline aus. Knopf Back to data. Fußzeile Read 20:00 · Read only · v2.3.0 · example.',
   },
 ];
 
@@ -73,6 +83,7 @@ export function listingPage(lang = 'en') {
           <span>· WebP · ${img.size}</span>
           <span lang="en">${esc(img.caption)}</span>
         </figcaption>
+        <p class="img-text" data-img-text><b>${L('Text version', 'Textfassung')}:</b> ${esc(de ? img.textDe : img.text)}</p>
       </figure>`).join('\n      ');
   const body = `
 ${pageHero({

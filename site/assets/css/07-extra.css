@@ -91,12 +91,6 @@
 .state-card[data-state="error"]{border-color:color-mix(in srgb, var(--fg-2) 50%, transparent)}
 .state-card[data-state="error"] .g-kicker .g-glyph{color:var(--fg);text-shadow:0 0 16px color-mix(in srgb, var(--fg-2) 80%, transparent)}
 .state-card[data-state="loading"] .g-kicker .g-glyph{animation:none}
-.g-skel{display:grid;gap:6px;margin:10px 0 2px}
-.g-skel i{display:block;height:9px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb, var(--fg-2) 8%, transparent),color-mix(in srgb, var(--fg-2) 30%, transparent),color-mix(in srgb, var(--fg-2) 8%, transparent));background-size:200% 100%}
-.g-skel i:nth-child(1){width:88%}
-.g-skel i:nth-child(2){width:64%}
-.g-skel i:nth-child(3){width:76%}
-@media (prefers-reduced-motion:reduce){.g-skel i{animation:none}.state-card[data-state="loading"] .g-kicker .g-glyph{animation:none}}
 
 /* German pages: tighter header switch on small screens */
 @media (max-width:380px){

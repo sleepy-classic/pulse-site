@@ -95,7 +95,7 @@ ${pageHero({
 
 <section class="section section--tight" aria-labelledby="pact-steps-title">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">${de ? 'Neu hier?' : 'New here?'}</span><h2 id="pact-steps-title">${de ? 'Spielpakt in 60 Sekunden: Schritt 7 im Tutorial.' : 'Play pact in 60 seconds: step 7 of the tutorial.'}</h2></div>
+    <div class="section-head"><span class="eyebrow">${de ? 'Neu hier?' : 'New here?'}</span><h2 id="pact-steps-title">${de ? 'Spielpakt: Schritt 7 im Tutorial.' : 'Play pact: step 7 of the tutorial.'}</h2></div>
     ${tutorialLinks(lang, [2, 3, 7, 8])}
   </div>
 </section>

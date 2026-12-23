@@ -931,8 +931,9 @@ export function gamePage(lang = 'en') {
 <section class="page-hero page-hero--mesh game-hero" aria-labelledby="game-title">
   <div class="wrap page-hero__inner game-hero__grid">
     <figure class="game-icon-wrap" data-game-icon>
-      <img class="game-icon" src="/assets/img/game-crossroads.webp" alt="Sample game tile: Crossroads, drawn by us as example data." width="512" height="512" fetchpriority="high" decoding="async">
+      <img class="game-icon" src="/assets/img/game-crossroads.webp" alt="${de ? 'Gezeichnete Beispielkachel für Crossroads zeigt einen dunklen Waldweg mit einer leuchtenden Laterne an einem Holzpfosten unter Vollmond, markiert als Beispieldaten.' : 'Drawn sample tile for Crossroads shows a dark forest path with a lit lantern on a wooden post under a full moon, marked as example data.'}" width="512" height="512" fetchpriority="high" decoding="async">
       <figcaption class="small muted"><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span> 512 × 512 ${de ? 'gezeichnete Beispielkachel' : 'drawn sample tile'}. ${de ? 'Keine Live-Daten von Roblox.' : 'Not live Roblox data.'}</figcaption>
+      <p class="img-text" data-img-text><b>${de ? 'Textfassung' : 'Text version'}:</b> ${de ? 'ein dunkler Waldweg mit einer leuchtenden Laterne an einem Holzpfosten unter Vollmond.' : 'a dark forest path with a lit lantern on a wooden post under a full moon.'}</p>
     </figure>
     <div class="game-hero__copy">
       ${crumbs([[de ? 'Start' : 'Home', base + '/'], [de ? 'Spiel' : 'Game', base + '/game']])}

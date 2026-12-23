@@ -73,7 +73,7 @@ function featuresPage() {
   const body = `
 ${pageHero({
     eyebrow: 'Features', title: 'Every Roblox stat. One living pulse system.',
-    lead: `PULSE turns read-only Roblox data into small text cards you can read on a phone in seconds. Bot ${CONFIG.botVersion} opens /friends on the weekly friend board: play time, sessions and longest day, with your own marked row and the gap to the row above. The records view stays live, with ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used, ${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files and ${BOT_FACTS.glyphs} glyphs. Everything here is live in bot ${CONFIG.botVersion}: profile, friends, nine history views, /mydata, the play pact, the PULSE world pages, the chart shelves, pictures and servers on /game, close-name game search and all ${BOT_FACTS.commands} commands.`,
+    lead: `PULSE turns read-only Roblox data into small text cards that read clearly on a phone. Bot ${CONFIG.botVersion} opens /friends on the weekly friend board: play time, sessions and longest day, with your own marked row and the gap to the row above. The records view stays live, with ${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} command slots used, ${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files and ${BOT_FACTS.glyphs} glyphs. Everything here is live in bot ${CONFIG.botVersion}: profile, friends, nine history views, /mydata, the play pact, the PULSE world pages, the chart shelves, pictures and servers on /game, close-name game search and all ${BOT_FACTS.commands} commands.`,
     crumbs: crumbs([['Home', '/'], ['Features', '/features']]),
     extra: `<div class="page-hero__actions">${inviteButton('Add PULSE', 'btn btn--primary')}${linkArrow('/commands', `Search all ${BOT_FACTS.commands} commands`)}</div>${trustNote('en')}<div class="tag-row"><span class="tag">Live version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} commands</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} files</span><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--ghost">Five card states</span></div>`,
   })}
@@ -449,13 +449,13 @@ ${pageHero({
       </div>
       <div class="calc-panel" aria-labelledby="live-result-title">
         <div class="tag-row" style="justify-content:space-between;margin-bottom:6px"><h2 id="live-result-title">Live result</h2><span class="tag">Real formula</span></div>
-        <div class="gauge-wrap" aria-hidden="true">
-          <svg viewBox="0 0 120 120" focusable="false">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 120 120" focusable="false" aria-hidden="true" data-chart="score-gauge">
             <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--fg-2)"/><stop offset="55%" stop-color="var(--accent-bright)"/><stop offset="100%" stop-color="var(--accent-deep)"/></linearGradient></defs>
             <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
             <circle class="gauge-fill" id="score-gauge-fill" cx="60" cy="60" r="52" stroke="url(#gaugeGrad)" stroke-dasharray="326.73" stroke-dashoffset="75.15"></circle>
           </svg>
-          <div class="gauge-center"><span class="gauge-num" id="score-num">77</span><span class="gauge-total">/ 100</span></div>
+          <div class="gauge-center" data-chart-numbers="score-gauge"><span class="gauge-num" id="score-num">77</span><span class="gauge-total">/ 100</span></div>
         </div>
         <p class="result-band" id="score-band">Very active play week</p>
         <div class="parts">

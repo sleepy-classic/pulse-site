@@ -59,8 +59,8 @@ export function gCardTimeline(lang = 'en') {
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">≡</span>TIMELINE</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? 'LETZTE 7 BERLINER TAGE' : 'LAST 7 BERLIN DAYS'}</div>
   <div class="g-window">${de ? 'Fenster: letzte 7 Tage ·' : 'Window: last 7 days ·'} <time datetime="2026-12-14">${de ? '14. Dez 2026' : '14 Dec 2026'}</time> – <time datetime="2026-12-20">${de ? '20. Dez 2026' : '20 Dec 2026'}</time></div>
-  <div>${rows}</div>
-  <div class="g-avg">${de ? 'Durchschnitt pro Tag · letzte 7 Tage 43 min · letzte 28 Tage 41 min' : 'Average per day · last 7 days 43 min · last 28 days 41 min'}</div>
+  <div data-chart="timeline">${rows}</div>
+  <div class="g-avg" data-chart-numbers="timeline">${de ? 'Durchschnitt pro Tag · letzte 7 Tage 43 min · letzte 28 Tage 41 min' : 'Average per day · last 7 days 43 min · last 28 days 41 min'}</div>
   ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Kurze Blicke getrennt · 18m offen, noch nicht gezählt.' : 'Example data · Quick looks listed separately · 18m open, not counted yet.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
 </article>`;
@@ -77,12 +77,13 @@ export function gCardHeatmap(lang = 'en') {
   <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">▦</span>HEATMAP</span><span class="tag tag--ghost">${de ? 'Privat' : 'Private'}</span></div>
   <div class="g-name">${de ? '8 WOCHEN · WOCHENTAG × STUNDE' : '8 WEEKS · WEEKDAY × HOUR'}</div>
   <div class="g-window">${de ? 'Fenster: letzte 8 Wochen' : 'Window: last 8 weeks'}</div>
-  <pre class="g-code" aria-label="${de ? 'Beispiel-Heatmap als Zeichenraster aus Blöcken: Wochentage nach Stunden, 24 Zeichen pro Zeile; Beispieldaten' : 'Example heatmap glyph grid from blocks: weekdays by hour, 24 cells per row; example data'}">${esc(lines)}</pre>
+  <pre class="g-code" data-chart="heatmap" aria-label="${de ? 'Beispiel-Heatmap als Zeichenraster aus Blöcken: Wochentage nach Stunden, 24 Zeichen pro Zeile; Beispieldaten' : 'Example heatmap glyph grid from blocks: weekdays by hour, 24 cells per row; example data'}">${esc(lines)}</pre>
   <div class="g-scale">${de ? 'Skala: · null  ░ leicht  ▒ mittel  ▓ hoch  █ Spitze  (leer = Lücke)' : 'Scale: · zero  ░ light  ▒ steady  ▓ high  █ peak  (blank = gap)'}</div>
   <div class="g-range">${de ? 'Letzte 8 Wochen ·' : 'Last 8 weeks ·'} <time datetime="2026-10-25">${de ? '25. Okt 2026' : '25 Oct 2026'}</time> – <time datetime="2026-12-20">${de ? '20. Dez 2026' : '20 Dec 2026'}</time> · ${de ? 'Beispieldaten' : 'example data'}</div>
   <div class="g-body">
     <div class="g-line"><span>${de ? 'Aktivste Stunde' : 'Busiest hour'}</span><b>20:00</b></div>
     <div class="g-line"><span>${de ? 'Aktivster Wochentag' : 'Busiest weekday'}</span><b>${de ? 'Samstag' : 'Saturday'}</b></div>
+    <div class="g-line" data-chart-numbers="heatmap"><span>${de ? 'Vollstes Feld' : 'Peak slot'}</span><b>${de ? `Samstag ${HOUR_LABEL(HEATMAP.peak.h)} · ${HEATMAP.peak.v} Min.` : `Saturday ${HOUR_LABEL(HEATMAP.peak.h)} · ${HEATMAP.peak.v} min`}</b></div>
   </div>
   ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Unter 3 Sitzungen? PULSE sagt es.' : 'Example data · Under 3 sessions? PULSE says so.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
@@ -154,9 +155,10 @@ export function gCardStreak(lang = 'en') {
   <div class="g-window">${de ? 'Fenster: letzte 14 Tage · Beispieldaten' : 'Window: last 14 days · example data'}</div>
   <div class="g-big g-big--mid">${EXAMPLE_STREAK.current}<small> ${de ? 'Tage' : 'days'}</small></div>
   <div class="g-band">${de ? 'Tage in Folge' : 'days in a row'}</div>
-  <div class="g-marks" role="img" aria-label="${de ? '14-Tage-Reihe: 14 von 14 Tagen gezählt. Beispieldaten.' : '14-day mark row: 14 of 14 days counted. Example data.'}">${marks}</div>
+  <div class="g-marks" role="img" data-chart="streak-marks" aria-label="${de ? '14-Tage-Reihe: 14 von 14 Tagen gezählt. Beispieldaten.' : '14-day mark row: 14 of 14 days counted. Example data.'}">${marks}</div>
   <div class="g-body">
     <div class="g-line"><span>${de ? 'Beste Serie' : 'Best streak'}</span><b>${EXAMPLE_STREAK.best} ${de ? 'Tage' : 'days'}</b></div>
+    <div class="g-line" data-chart-numbers="streak-marks"><span>${de ? 'Gezählte Tage' : 'Days counted'}</span><b>${de ? `${EXAMPLE_STREAK.current} von ${EXAMPLE_STREAK.marks.length}` : `${EXAMPLE_STREAK.current} of ${EXAMPLE_STREAK.marks.length}`}</b></div>
   </div>
   ${gActions(lang)}
   <div class="g-foot"><span>${de ? 'Beispieldaten · Heute zählt, solange heute läuft.' : 'Example data · Today counts while it is still today.'}</span><b>${de ? 'Nur Lesen.' : 'Read only.'}</b></div>
@@ -298,7 +300,7 @@ export function stateCards() {
   <div class="g-body">
     ${s.lines.map(([k, v]) => `<div class="g-line"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('\n    ')}
   </div>
-  ${s.loading ? '<div class="g-skel" aria-hidden="true"><i></i><i></i><i></i></div>' : ''}
+  ${s.loading ? '<div class="g-wait" data-wait-indicator="card" role="status"><span class="g-spin" aria-hidden="true"></span><span>One read in progress.</span></div>' : ''}
   <p class="state-note">${esc(s.note)}</p>
   <div class="g-foot"><span>Example data · ${esc(s.foot)}</span><b>Read only.</b></div>
 </article>`).join('\n');
@@ -321,8 +323,8 @@ export function timelineDemo() {
   const sat = TIMELINE[5];
   return `<div class="demo-grid">
   <div>
-    <p class="small muted" style="margin-bottom:8px">Window: last 7 days · average per day: last 7 days 43 min · last 28 days 41 min. Example data.</p>
-    <div class="tl-chart reveal" id="tl-chart" role="group" aria-label="Example counted play chart for the last 7 days. Pick a day to see its detail.">
+    <p class="small muted" style="margin-bottom:8px" data-chart-numbers="timeline-demo">Window: last 7 days · average per day: last 7 days 43 min · last 28 days 41 min. Example data.</p>
+    <div class="tl-chart reveal" id="tl-chart" role="group" data-chart="timeline-demo" aria-label="Example counted play chart for the last 7 days. Pick a day to see its detail.">
     ${buttons}
     </div>
     <p class="small muted mt-8">Tap a bar or use the arrow keys. Heights use sample counted minutes; Wednesday and Sunday are real gaps.</p>
@@ -375,7 +377,7 @@ export function heatmapDemo() {
     </div>`).join('\n    ');
   return `<div id="heatmap-demo">
   <p class="small muted" style="margin-bottom:8px">Window: last 8 weeks · 25 Oct – 20 Dec 2026 · example data.</p>
-  <div class="hm-blocks">
+  <div class="hm-blocks" data-chart="heatmap-demo">
     ${heatBlock(0, 11, peak)}
     ${heatBlock(12, 23, peak)}
   </div>
@@ -386,7 +388,7 @@ export function heatmapDemo() {
     <span>·</span>
     <span>Each cell is one weekday and one hour, added up over 8 sample weeks.</span>
   </div>
-  <div class="hm-detail" aria-live="polite">
+  <div class="hm-detail" aria-live="polite" data-chart-numbers="heatmap-demo">
     <span class="hm-detail__slot" id="hm-slot">Saturday · 20:00</span>
     <span class="hm-detail__mins" id="hm-mins">54 min in this slot over 8 weeks</span>
     <span class="hm-detail__note" id="hm-note">Example data: 54 sample minutes across 8 weeks. Busiest slot: Saturday 20:00 with 54 min.</span>
@@ -399,9 +401,10 @@ export function heatmapDemo() {
   </div>
   <div class="mt-16">
     <h3 style="font-size:1.0625rem;margin-bottom:8px">Eight weeks at a glance</h3>
-    <div class="week-strip" role="img" aria-label="Example 8-week totals: 4.8, 3.2, 5.6, 4.1, 6.2, 3.8, 5.0 and 4.4 hours.">
+    <div class="week-strip" role="img" data-chart="week-strip" aria-label="Example 8-week totals: 4.8, 3.2, 5.6, 4.1, 6.2, 3.8, 5.0 and 4.4 hours.">
     ${weeks}
     </div>
+    <p class="small muted mt-8" data-chart-numbers="week-strip">Key numbers: 8 weeks · lowest ${Math.min(...EIGHT_WEEKS.map((w) => w.hours)).toFixed(1)} h · highest ${maxWeek.toFixed(1)} h. Example data.</p>
   </div>
 </div>
 <script type="application/json" id="heat-data">${JSON.stringify({ max: HEATMAP.max, peak })}</script>`;

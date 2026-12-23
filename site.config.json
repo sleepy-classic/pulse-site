@@ -17,7 +17,7 @@
   "botSlotsMax": 45,
   "botReadCommands": 27,
   "botWriteCommands": 17,
-  "siteVersion": "4.7.0",
+  "siteVersion": "4.8.0",
   "indexNowKey": "pulse7a3f9c2e5b1d",
   "imprint": {
     "toBeAdded": true,
@@ -29,7 +29,7 @@
     "email": "mamoses788@gmail.com",
     "responsibility": ""
   },
-  "version": "4.7.0",
+  "version": "4.8.0",
   "botTestFiles": 95,
   "botGlyphs": 12
 }

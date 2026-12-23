@@ -253,10 +253,10 @@ export function firstMinutePage(lang = 'en') {
   const body = `
 ${pageHero({
   eyebrow: de ? 'Deine erste Minute' : 'Your first minute',
-  title: de ? 'Eine Begrüßung. Zwei Knöpfe. Eine Karte in unter 30 Sekunden.' : 'One welcome. Two buttons. One card in under 30 seconds.',
+  title: de ? 'Eine Begrüßung. Zwei Knöpfe. Eine Karte in drei Schritten.' : 'One welcome. Two buttons. One card in three steps.',
   lead: de
-    ? 'Beim Beitritt postet PULSE genau eine Nachricht mit zwei Knöpfen: Try it und Setup. Sonst wird nichts gepostet. Der Dreischritt-Setup endet in unter 30 Sekunden mit einer echten Karte. Alles Gezeichnete nutzt feste Beispieldaten.'
-    : 'On join PULSE posts one message with two buttons: Try it and Setup. Nothing else is posted. The three step setup ends with a real card in under 30 seconds. Everything drawn here uses fixed example data.',
+    ? 'Beim Beitritt postet PULSE genau eine Nachricht mit zwei Knöpfen: Try it und Setup. Sonst wird nichts gepostet. Der Dreischritt-Setup endet mit einer echten Karte. Alles Gezeichnete nutzt feste Beispieldaten.'
+    : 'On join PULSE posts one message with two buttons: Try it and Setup. Nothing else is posted. The three step setup ends with a real card. Everything drawn here uses fixed example data.',
   crumbs: crumbs([[de ? 'Start' : 'Home', de ? '/de/' : '/'], [de ? 'Deine erste Minute' : 'Your first minute', de ? '/de/first-minute' : '/first-minute']]),
   extra: `<div class="tag-row"><span class="example-tag">${de ? 'Beispieldaten in jeder Demo' : 'Example data in every mock'}</span><span class="tag tag--ghost">${de ? 'Kein Passwort' : 'No password'}</span><span class="tag tag--ghost">${de ? 'Nur Lesen' : 'Read-only'}</span></div>`,
 })}
@@ -294,10 +294,10 @@ ${pageHero({
   <div class="dots-edge dots-edge--top" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? '0:05 · Drei Schritte · unter 30 Sekunden' : '0:05 · Three steps · under 30 seconds'}</span><h2 id="card-h">${de ? 'Drei Schritte. Dann eine echte Karte in unter 30 Sekunden.' : 'Three steps. Then a real card in under 30 seconds.'}</h2></div>
+      <div class="stack" style="gap:10px"><span class="eyebrow">${de ? 'Drei Schritte · eine Karte' : 'Three steps · one card'}</span><h2 id="card-h">${de ? 'Drei Schritte. Dann eine echte Karte.' : 'Three steps. Then a real card.'}</h2></div>
       <div class="section-head__more"><p class="lead">${de
-        ? 'Der Setup-Knopf führt durch drei kurze Schritte: 1) Setup drücken, 2) dein Roblox-Konto im privaten Ablauf verknüpfen (16+), 3) deine erste echte Pulse-Glass-2-Karte erscheint – in unter 30 Sekunden. Jeder Schritt hat genau einen Hauptknopf. Eine offene Sitzung wartet als „Noch nicht gezählt“, und ein Besuch unter 2 Minuten bleibt ein kurzer Blick.'
-        : 'The Setup button leads through three short steps: 1) press Setup, 2) link your Roblox account in the private flow (16+), 3) your first real Pulse Glass 2 card arrives – in under 30 seconds. Each step has one primary button. An open session waits as “Not counted yet”, and a visit under 2 minutes stays a quick look.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
+        ? 'Der Setup-Knopf führt durch drei kurze Schritte: 1) Setup drücken, 2) dein Roblox-Konto im privaten Ablauf verknüpfen (16+), 3) deine erste echte Pulse-Glass-2-Karte erscheint. Jeder Schritt hat genau einen Hauptknopf. Eine offene Sitzung wartet als „Noch nicht gezählt“, und ein Besuch unter 2 Minuten bleibt ein kurzer Blick.'
+        : 'The Setup button leads through three short steps: 1) press Setup, 2) link your Roblox account in the private flow (16+), 3) your first real Pulse Glass 2 card arrives. Each step has one primary button. An open session waits as “Not counted yet”, and a visit under 2 minutes stays a quick look.'}</p><span class="example-tag">${de ? 'Beispieldaten' : 'Example data'}</span></div>
     </div>
     <div class="split-demo">
       <div class="split-demo__card">${gCardFirstMinute(lang)}</div>

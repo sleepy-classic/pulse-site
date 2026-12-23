@@ -61,7 +61,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -1221,7 +1221,7 @@ try {
       });
       const row = { route, width, ...g };
       results.game.push(row);
-      const iconOk = g.icon && g.icon.alt === 'Sample game tile: Crossroads, drawn by us as example data.' && g.icon.count === 1 && g.icon.src === '/assets/img/game-crossroads.webp' && g.icon.naturalSquare && g.icon.square && g.icon.fits && g.icon.notStretched && (width === 1280 ? (g.icon.w === 512 && g.icon.h === 512) : (g.icon.w > 300 && g.icon.w <= width));
+      const iconOk = g.icon && g.icon.alt === (route.startsWith('/de/') ? 'Gezeichnete Beispielkachel für Crossroads zeigt einen dunklen Waldweg mit einer leuchtenden Laterne an einem Holzpfosten unter Vollmond, markiert als Beispieldaten.' : 'Drawn sample tile for Crossroads shows a dark forest path with a lit lantern on a wooden post under a full moon, marked as example data.') && g.icon.count === 1 && g.icon.src === '/assets/img/game-crossroads.webp' && g.icon.naturalSquare && g.icon.square && g.icon.fits && g.icon.notStretched && (width === 1280 ? (g.icon.w === 512 && g.icon.h === 512) : (g.icon.w > 300 && g.icon.w <= width));
       if (g.vw !== width) { results.failures++; console.log('GAME VIEWPORT', width, route, g.vw); }
       if (g.scrollWidth > g.vw + 1) { results.failures++; console.log('GAME OVERFLOW', width, route, g.scrollWidth, g.vw); }
       if (!iconOk) { results.failures++; console.log('GAME ICON', width, route, JSON.stringify(g.icon)); }
@@ -2097,6 +2097,327 @@ try {
     console.log(`legal 470: ${results.legal470.filter((x) => x.ok).length}/${results.legal470.length} checks at 390 and 1280 px, screenshots in ${OUT470}`);
   }
 
+  // ---------- Site 4.8.0: waiting states, alts, text versions, chart numbers at 390 px ----------
+  {
+    console.log('Site 4.8.0: waiting states and image-free reading at 390 px');
+    // Timing mirrors site/assets/js/demos.js: WAIT_SHOW_MS 350, WAIT_MIN_SHOW_MS 300, abort 8000.
+    const OUT480 = 'screenshots/v480';
+    mkdirSync(OUT480, { recursive: true });
+    const shotCss480 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}';
+    const wctx480 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+
+    // Fast path: /status.json answers under 300 ms, so the wait line must never appear.
+    {
+      const p = await wctx480.newPage();
+      await p.addInitScript(() => {
+        window.__wait = { shown: 0, hidden: 0 };
+        document.addEventListener('DOMContentLoaded', () => {
+          const el = document.querySelector('[data-wait-indicator="status"]');
+          if (!el) return;
+          new MutationObserver(() => {
+            if (!el.hidden) { window.__wait.shown = window.__wait.shown || performance.now(); }
+            else if (window.__wait.shown && !window.__wait.hidden) { window.__wait.hidden = performance.now(); }
+          }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+        });
+      });
+      await p.goto(BASE + '/status', { waitUntil: 'load' });
+      await p.waitForTimeout(700);
+      const fast = await p.evaluate(() => ({
+        shown: window.__wait.shown,
+        waitHidden: document.querySelector('[data-wait-indicator="status"]').hidden,
+        failHidden: document.querySelector('[data-status-fail]').hidden,
+        clock: document.querySelector('[data-status-clock]').textContent.trim(),
+        bot: document.querySelector('[data-status="botVersion"]').textContent.trim(),
+        waitCount: document.querySelectorAll('[data-wait-indicator="status"]').length,
+        sw: document.documentElement.scrollWidth, vw: innerWidth,
+      }));
+      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.39.0' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
+      results.v480.push({ kind: 'status-fast', ...fast, ok });
+      if (!ok) { results.failures++; console.log('V480 STATUS FAST', JSON.stringify(fast)); }
+      await p.close();
+    }
+
+    // Delayed answer arrives after the 350 ms delay: the line shows, then stays at least 300 ms.
+    {
+      const p = await wctx480.newPage();
+      await p.addInitScript(() => {
+        window.__wait = { shown: 0, hidden: 0 };
+        document.addEventListener('DOMContentLoaded', () => {
+          const el = document.querySelector('[data-wait-indicator="status"]');
+          if (!el) return;
+          new MutationObserver(() => {
+            if (!el.hidden) { window.__wait.shown = window.__wait.shown || performance.now(); }
+            else if (window.__wait.shown && !window.__wait.hidden) { window.__wait.hidden = performance.now(); }
+          }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+        });
+      });
+      await p.route('**/status.json', async (route) => {
+        await new Promise((r) => setTimeout(r, 520));
+        await route.continue();
+      });
+      await p.goto(BASE + '/status', { waitUntil: 'domcontentloaded' });
+      await p.waitForTimeout(140);
+      const early = await p.evaluate(() => ({ hidden: document.querySelector('[data-wait-indicator="status"]').hidden, shown: window.__wait ? window.__wait.shown : 0 }));
+      await p.waitForFunction(() => { const el = document.querySelector('[data-wait-indicator="status"]'); return el && !el.hidden; }, null, { timeout: 2500 });
+      const waitText = await p.locator('[data-wait-indicator="status"]').textContent();
+      await p.waitForFunction(() => { const el = document.querySelector('[data-wait-indicator="status"]'); return el && el.hidden; }, null, { timeout: 4000 });
+      const timed = await p.evaluate(() => ({
+        shown: window.__wait.shown, hidden: window.__wait.hidden,
+        clock: document.querySelector('[data-status-clock]').textContent.trim(),
+        failHidden: document.querySelector('[data-status-fail]').hidden,
+        bot: document.querySelector('[data-status="botVersion"]').textContent.trim(),
+        site: document.querySelector('[data-status="siteVersion"]').textContent.trim(),
+        oldNumber: document.querySelector('.status-top h2').textContent.trim(),
+      }));
+      const duration = timed.hidden - timed.shown;
+      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.39.0' && /v4\.8\.0/.test(timed.site) && timed.oldNumber.includes('2.39.0');
+      results.v480.push({ kind: 'status-min-show', early, waitText: waitText.trim(), duration: Math.round(duration), ...timed, ok });
+      if (!ok) { results.failures++; console.log('V480 STATUS MIN SHOW', JSON.stringify({ early, waitText, duration, timed })); }
+      await p.close();
+    }
+
+    // Waiting state shot at 390 px: slow answer so the reading line is visible beside the old numbers.
+    {
+      const p = await wctx480.newPage();
+      await p.route('**/status.json', async (route) => {
+        await new Promise((r) => setTimeout(r, 1700));
+        await route.continue();
+      });
+      await p.goto(BASE + '/status', { waitUntil: 'domcontentloaded' });
+      await p.waitForFunction(() => { const el = document.querySelector('[data-wait-indicator="status"]'); return el && !el.hidden; }, null, { timeout: 2500 });
+      await p.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await p.addStyleTag({ content: shotCss480 });
+      await p.evaluate(() => { const el = document.querySelector('.status-fresh'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 420)); });
+      await p.waitForTimeout(60);
+      const statusShot = `${OUT480}/v480-status-waiting-390.png`;
+      await p.screenshot({ path: statusShot });
+      results.screenshots.push(statusShot);
+      const info = await p.evaluate(() => {
+        const fresh = document.querySelector('.status-fresh');
+        const fr = fresh ? fresh.getBoundingClientRect() : null;
+        const wait = document.querySelector('[data-wait-indicator="status"]');
+        return {
+          waitVisible: !!wait && !wait.hidden,
+          waitText: wait ? wait.textContent.trim() : '',
+          h2: document.querySelector('.status-top h2').textContent.trim(),
+          freshVisible: !!fr && fr.top >= 0 && fr.top < innerHeight - 40,
+          freshTop: fr ? Math.round(fr.top) : -1,
+          sw: document.documentElement.scrollWidth, vw: innerWidth,
+        };
+      });
+      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.39.0') && info.sw <= info.vw + 1;
+      results.v480.push({ kind: 'status-wait-shot', ...info, ok, file: statusShot });
+      if (!ok) { results.failures++; console.log('V480 STATUS WAIT SHOT', JSON.stringify(info)); }
+      await p.close();
+    }
+
+    // Failure after the line showed: wait ends, clear message with next step and Retry, old numbers stay, Retry works.
+    {
+      const p = await wctx480.newPage();
+      await p.addInitScript(() => {
+        window.__wait = { shown: 0, hidden: 0 };
+        document.addEventListener('DOMContentLoaded', () => {
+          const el = document.querySelector('[data-wait-indicator="status"]');
+          if (!el) return;
+          new MutationObserver(() => {
+            if (!el.hidden) { window.__wait.shown = window.__wait.shown || performance.now(); }
+            else if (window.__wait.shown && !window.__wait.hidden) { window.__wait.hidden = performance.now(); }
+          }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+        });
+      });
+      let failFirst = true;
+      await p.route('**/status.json', async (route) => {
+        if (failFirst) {
+          failFirst = false;
+          await new Promise((r) => setTimeout(r, 620));
+          await route.abort();
+        } else {
+          await route.continue();
+        }
+      });
+      await p.goto(BASE + '/status', { waitUntil: 'domcontentloaded' });
+      await p.waitForFunction(() => { const f = document.querySelector('[data-status-fail]'); const w = document.querySelector('[data-wait-indicator="status"]'); return f && !f.hidden && w && w.hidden; }, null, { timeout: 4000 });
+      const failInfo = await p.evaluate(() => ({
+        text: document.querySelector('[data-status-fail]').textContent.trim(),
+        retryText: document.querySelector('[data-status-retry]').textContent.trim(),
+        retryDisabled: document.querySelector('[data-status-retry]').disabled,
+        waitHidden: document.querySelector('[data-wait-indicator="status"]').hidden,
+        failHidden: document.querySelector('[data-status-fail]').hidden,
+        clock: document.querySelector('[data-status-clock]').textContent.trim(),
+        bot: document.querySelector('[data-status="botVersion"]').textContent.trim(),
+        h2: document.querySelector('.status-top h2').textContent.trim(),
+        duration: Math.round(window.__wait.hidden - window.__wait.shown),
+        shown: window.__wait.shown > 0,
+      }));
+      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.39.0' && failInfo.h2.includes('2.39.0') && failInfo.clock === 'Checked at build time.';
+      await p.locator('[data-status-retry]').click();
+      await p.waitForFunction(() => { const f = document.querySelector('[data-status-fail]'); const c = document.querySelector('[data-status-clock]'); return f && f.hidden && c && /As of just now\./.test(c.textContent); }, null, { timeout: 4000 });
+      const retryInfo = await p.evaluate(() => ({
+        failHidden: document.querySelector('[data-status-fail]').hidden,
+        waitHidden: document.querySelector('[data-wait-indicator="status"]').hidden,
+        retryDisabled: document.querySelector('[data-status-retry]').disabled,
+        clock: document.querySelector('[data-status-clock]').textContent.trim(),
+        bot: document.querySelector('[data-status="botVersion"]').textContent.trim(),
+      }));
+      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.39.0';
+      const ok = failOk && retryOk;
+      results.v480.push({ kind: 'status-fail-retry', fail: failInfo, retry: retryInfo, failOk, retryOk, ok });
+      if (!ok) { results.failures++; console.log('V480 STATUS FAIL RETRY', JSON.stringify({ failInfo, retryInfo, failOk, retryOk })); }
+      await p.close();
+    }
+
+    // Loading state card at 390 px: one spinner, no skeleton; screenshot of the real section.
+    {
+      const p = await wctx480.newPage();
+      await p.goto(BASE + '/playground#states', { waitUntil: 'load' });
+      await p.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await p.addStyleTag({ content: shotCss480 });
+      const card = p.locator('.state-card[data-state="loading"]');
+      await card.scrollIntoViewIfNeeded();
+      await p.waitForTimeout(80);
+      const loadingShot = `${OUT480}/v480-loading-390.png`;
+      await p.screenshot({ path: loadingShot });
+      results.screenshots.push(loadingShot);
+      const info = await p.evaluate(() => {
+        const lc = document.querySelector('.state-card[data-state="loading"]');
+        const r = lc ? lc.getBoundingClientRect() : null;
+        return {
+          waitIndicators: document.querySelectorAll('[data-wait-indicator]').length,
+          spinners: document.querySelectorAll('.g-spin').length,
+          skel: document.querySelectorAll('.g-skel').length,
+          busy: lc ? lc.getAttribute('aria-busy') : null,
+          text: lc ? lc.textContent.replace(/\s+/g, ' ').trim() : '',
+          visible: !!r && r.top < innerHeight && r.bottom > 0,
+          sw: document.documentElement.scrollWidth, vw: innerWidth,
+        };
+      });
+      const de = await wctx480.newPage();
+      await de.goto(BASE + '/de/playground#states', { waitUntil: 'load' });
+      const deInfo = await de.evaluate(() => {
+        const lc = document.querySelector('.state-card[data-state="loading"]');
+        return { waitIndicators: document.querySelectorAll('[data-wait-indicator]').length, spinners: document.querySelectorAll('.g-spin').length, busy: lc ? lc.getAttribute('aria-busy') : null, text: lc ? lc.textContent.replace(/\s+/g, ' ').trim() : '' };
+      });
+      await de.close();
+      const ok = info.waitIndicators === 1 && info.spinners === 1 && info.skel === 0 && info.busy === 'true' && info.text.includes('One read in progress.') && info.sw <= info.vw + 1 && deInfo.waitIndicators === 1 && deInfo.spinners === 1 && deInfo.busy === 'true' && deInfo.text.includes('Ein Lesevorgang läuft.');
+      results.v480.push({ kind: 'loading-card', ...info, de: deInfo, ok, file: loadingShot });
+      if (!ok) { results.failures++; console.log('V480 LOADING CARD', JSON.stringify({ info, deInfo })); }
+      await p.close();
+    }
+
+    // Chart page at 390 px: trend card shows the key numbers in text beside the chart.
+    {
+      const p = await wctx480.newPage();
+      await p.goto(BASE + '/features', { waitUntil: 'load' });
+      await p.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await p.addStyleTag({ content: shotCss480 });
+      await p.locator('.g-trend').scrollIntoViewIfNeeded();
+      await p.waitForTimeout(80);
+      const chartShot = `${OUT480}/v480-chart-390.png`;
+      await p.screenshot({ path: chartShot });
+      results.screenshots.push(chartShot);
+      const info = await p.evaluate(() => {
+        const key = document.querySelector('.g-trend [data-chart-numbers="trend"]');
+        const box = key ? key.getBoundingClientRect() : null;
+        return {
+          keyText: key ? key.textContent.replace(/\s+/g, ' ').trim() : '',
+          keyVisible: !!box && box.width > 0 && box.height > 0,
+          charts: document.querySelectorAll('[data-chart]').length,
+          chartNums: document.querySelectorAll('[data-chart-numbers]').length,
+          sw: document.documentElement.scrollWidth, vw: innerWidth,
+        };
+      });
+      const ok = info.keyVisible && /18 play days/.test(info.keyText) && /7 zero days/.test(info.keyText) && /3 gaps/.test(info.keyText) && /7 Dec 2026/.test(info.keyText) && info.charts === info.chartNums && info.sw <= info.vw + 1;
+      results.v480.push({ kind: 'chart-390', ...info, ok, file: chartShot });
+      if (!ok) { results.failures++; console.log('V480 CHART 390', JSON.stringify(info)); }
+      await p.close();
+    }
+
+    // Card page at 390 px: share card image, alt and visible text version; screenshot.
+    {
+      const p = await wctx480.newPage();
+      await p.goto(BASE + '/profile#share', { waitUntil: 'load' });
+      await p.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await p.addStyleTag({ content: shotCss480 });
+      await p.locator('#share .sc-wide').first().scrollIntoViewIfNeeded();
+      await p.waitForTimeout(80);
+      const cardShot = `${OUT480}/v480-card-390.png`;
+      await p.screenshot({ path: cardShot });
+      results.screenshots.push(cardShot);
+      const info = await p.evaluate(() => {
+        const figs = [...document.querySelectorAll('#share figure.sc-wide')];
+        return {
+          figures: figs.length,
+          alts: figs.map((f) => (f.querySelector('img') || {}).alt || ''),
+          texts: figs.map((f) => { const t = f.querySelector('[data-img-text]'); if (!t) return ''; const r = t.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? t.textContent.replace(/\s+/g, ' ').trim() : ''; }),
+          sw: document.documentElement.scrollWidth, vw: innerWidth,
+        };
+      });
+      const ok = info.figures === 2 && info.alts.every((a) => a.length > 40 && /Example|Beispiel/.test(a)) && info.texts.every((t) => t.length > 60) && info.texts.some((t) => /PULSE score 77, 42 h 15 m all time/.test(t)) && info.texts.some((t) => /52 of 60/.test(t)) && info.sw <= info.vw + 1;
+      results.v480.push({ kind: 'card-390', ...info, ok, file: cardShot });
+      if (!ok) { results.failures++; console.log('V480 CARD 390', JSON.stringify(info)); }
+      await p.close();
+    }
+
+    // images off: block every content image, the text versions must stay visible on all 8 image pages.
+    {
+      const ictx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+      await ictx.route(/\/assets\/.*\.(?:webp|png|jpe?g|gif|svg|avif)(?:\?|$)/i, (route) => route.abort());
+      const ip = await ictx.newPage();
+      const specs = [['/listing', 5], ['/de/listing', 5], ['/profile', 2], ['/de/profile', 2], ['/share-cards', 2], ['/de/share-cards', 2], ['/game', 1], ['/de/game', 1]];
+      const rows = [];
+      for (const [route, n] of specs) {
+        await ip.goto(BASE + route, { waitUntil: 'load' });
+        await ip.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+        const r = await ip.evaluate((expect) => {
+          const els = [...document.querySelectorAll('[data-img-text]')];
+          const vis = els.filter((el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 20 && getComputedStyle(el).visibility !== 'hidden'; });
+          return { expected: expect, count: els.length, visible: vis.length, minLen: Math.min(...els.map((el) => el.textContent.replace(/\s+/g, ' ').trim().length)), sample: vis[0] ? vis[0].textContent.replace(/\s+/g, ' ').trim().slice(0, 80) : '', sw: document.documentElement.scrollWidth, vw: innerWidth };
+        }, n);
+        rows.push({ route, ...r, ok: r.count === n && r.visible === n && r.minLen > 50 && r.sw <= r.vw + 1 });
+      }
+      await ictx.close();
+      const ok = rows.every((r) => r.ok);
+      results.v480.push({ kind: 'images-off', rows, ok });
+      if (!ok) { results.failures++; console.log('V480 IMAGES OFF', JSON.stringify(rows.filter((r) => !r.ok))); }
+    }
+
+    // Focus ring at 390 px on dark: icon-only heatmap cell shows a solid 2 px ring with 3:1 or better contrast.
+    {
+      const p = await wctx480.newPage();
+      await p.goto(BASE + '/playground', { waitUntil: 'load' });
+      await p.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await p.evaluate(() => { document.documentElement.setAttribute('data-theme', 'dark'); });
+      await p.keyboard.press('Tab');
+      await p.locator('.hm-cell').first().focus();
+      await p.waitForTimeout(80);
+      const f = await p.evaluate(() => {
+        const el = document.querySelector('.hm-cell');
+        const cs = getComputedStyle(el);
+        const buttons = [...document.querySelectorAll('button')];
+        const iconOnly = buttons.filter((b) => !b.textContent.replace(/✓|≡|▦|◊|→|■|▲|●/g, '').trim());
+        return {
+          theme: document.documentElement.getAttribute('data-theme') || 'dark',
+          ink: getComputedStyle(document.documentElement).getPropertyValue('--palette-ink').trim(),
+          outlineStyle: cs.outlineStyle, outlineWidth: parseFloat(cs.outlineWidth), outlineColor: cs.outlineColor,
+          boxShadow: cs.boxShadow, focusVisible: el.matches(':focus-visible'), active: document.activeElement === el,
+          cells: document.querySelectorAll('.hm-cell').length,
+          iconOnly: iconOnly.length, iconUnnamed: iconOnly.filter((b) => !b.getAttribute('aria-label')).length,
+          sw: document.documentElement.scrollWidth, vw: innerWidth,
+        };
+      });
+      const hexRgb = (h) => { const m = /^#([0-9a-f]{6})$/i.exec(String(h || '').trim()); return m ? { r: parseInt(m[1].slice(0, 2), 16), g: parseInt(m[1].slice(2, 4), 16), b: parseInt(m[1].slice(4, 6), 16) } : null; };
+      const ring = parseRgb(f.outlineColor), ink = hexRgb(f.ink);
+      const ratio = ring && ink ? Math.round(contrastRgb(ring, ink) * 100) / 100 : 0;
+      const ok = f.active && f.theme === 'dark' && f.focusVisible && f.outlineStyle === 'solid' && f.outlineWidth >= 2 && ratio >= 3 && f.iconUnnamed === 0 && f.cells === 168 && f.sw <= f.vw + 1;
+      results.v480.push({ kind: 'focus-ring', ...f, contrast: ratio, ok });
+      if (!ok) { results.failures++; console.log('V480 FOCUS RING', JSON.stringify({ ...f, contrast: ratio })); }
+      await p.close();
+    }
+
+    await wctx480.close();
+    console.log(`waiting 480: ${results.v480.filter((x) => x.ok).length}/${results.v480.length} checks at 390 px, images off text versions ok, screenshots in ${OUT480}`);
+  }
+
   // ---------- Site 4.3.1: phone readability, 390 px contrast audit on every heading, red label and secondary text ----------
   {
     console.log('CONTRAST 431 audit: 79 pages at 390 px, dark and light');
@@ -2128,5 +2449,5 @@ const fontCls = results.mobile.fontSwap.map((f) => `${f.route} ${f.cls}`).join('
 const frameSummary = results.scrollPass.map((f) => `${f.route}@${f.width}: avg ${f.avg}ms p95 ${f.p95}ms max ${f.max}ms over25 ${f.over25}`).join('; ');
 const gameSummary = results.game.map((g) => `${g.route}@${g.width}: icon ${g.icon ? g.icon.w + 'x' + g.icon.h + ' alt "' + g.icon.alt + '"' : 'missing'} votes ${g.votes ? 'ok' : 'fail'} pics ${g.pictures && g.pictures.present ? g.pictures.frames.length : 'fail'} servers ${g.servers && g.servers.present ? g.servers.rows.length : 'fail'} taps ${g.small.length ? 'fail' : 'ok'} overflow ${g.scrollWidth > g.vw + 1 ? 'fail' : 'ok'}`).join('; ');
 const chartsSummary = results.charts.map((x) => `${x.route}@${x.width}: ${Object.entries(x.checks).filter(([, v]) => !v).map(([k]) => k).join(',') || 'ok'} rows ${x.shelves.map((s) => s.rows).join('/')}`).join('; ');
-console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; failures ${results.failures}`);
+console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; failures ${results.failures}`);
 if (results.failures) process.exit(1);

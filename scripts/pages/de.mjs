@@ -484,7 +484,7 @@ function deFeatures() {
   const body = `
 ${pageHero({
     eyebrow: 'Funktionen', title: 'Jede Roblox-Statistik. Ein lebendiges Puls-System.',
-    lead: `PULSE macht aus Nur-Lese-Roblox-Daten kleine Textkarten, die du auf dem Handy in Sekunden liest. Bot ${CONFIG.botVersion} öffnet /friends auf dem wöchentlichen Freundes-Board: Spielzeit, Sitzungen und längster Tag, mit deiner markierten eigenen Zeile und dem Abstand zur Zeile darüber. Die Bestwerte-Ansicht bleibt live, dazu ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Befehlsplätzen, ${BOT_FACTS.tests} Tests in ${BOT_FACTS.testFiles} Testdateien und ${BOT_FACTS.glyphs} Symbole. Alles hier ist live in Bot ${CONFIG.botVersion}: Profil, Freunde, neun Verlaufsansichten, /mydata, der Spielpakt, die PULSE-Welt, die Chart-Regale, Bilder und Server auf /game, die Spielsuche bei ähnlichem Namen und alle ${BOT_FACTS.commands} Befehle.`,
+    lead: `PULSE macht aus Nur-Lese-Roblox-Daten kleine Textkarten, die auf dem Handy klar lesbar sind. Bot ${CONFIG.botVersion} öffnet /friends auf dem wöchentlichen Freundes-Board: Spielzeit, Sitzungen und längster Tag, mit deiner markierten eigenen Zeile und dem Abstand zur Zeile darüber. Die Bestwerte-Ansicht bleibt live, dazu ${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Befehlsplätzen, ${BOT_FACTS.tests} Tests in ${BOT_FACTS.testFiles} Testdateien und ${BOT_FACTS.glyphs} Symbole. Alles hier ist live in Bot ${CONFIG.botVersion}: Profil, Freunde, neun Verlaufsansichten, /mydata, der Spielpakt, die PULSE-Welt, die Chart-Regale, Bilder und Server auf /game, die Spielsuche bei ähnlichem Namen und alle ${BOT_FACTS.commands} Befehle.`,
     crumbs: crumbs([['Start', '/de/'], ['Funktionen', '/de/features']]),
     extra: `<div class="page-hero__actions">${inviteButton('PULSE hinzufügen', 'btn btn--primary')}${linkArrow('/de/commands', `Alle ${BOT_FACTS.commands} Befehle durchsuchen`)}</div>${trustNote('de')}<div class="tag-row"><span class="tag">Live-Version ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.commands} Befehle</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen</span><span class="tag tag--ghost">${BOT_FACTS.tests} Tests in ${BOT_FACTS.testFiles} Dateien</span><span class="tag tag--ghost">Pulse Glass 2</span></div>`,
   })}
@@ -767,13 +767,13 @@ ${pageHero({
       </div>
       <div class="calc-panel" aria-labelledby="live-result-title">
         <div class="tag-row" style="justify-content:space-between;margin-bottom:6px"><h2 id="live-result-title">Live-Ergebnis</h2><span class="tag">Echte Formel</span></div>
-        <div class="gauge-wrap" aria-hidden="true">
-          <svg viewBox="0 0 120 120" focusable="false">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 120 120" focusable="false" aria-hidden="true" data-chart="score-gauge">
             <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--fg-2)"/><stop offset="55%" stop-color="var(--accent-bright)"/><stop offset="100%" stop-color="var(--accent-deep)"/></linearGradient></defs>
             <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
             <circle class="gauge-fill" id="score-gauge-fill" cx="60" cy="60" r="52" stroke="url(#gaugeGrad)" stroke-dasharray="326.73" stroke-dashoffset="75.15"></circle>
           </svg>
-          <div class="gauge-center"><span class="gauge-num" id="score-num">77</span><span class="gauge-total">/ 100</span></div>
+          <div class="gauge-center" data-chart-numbers="score-gauge"><span class="gauge-num" id="score-num">77</span><span class="gauge-total">/ 100</span></div>
         </div>
         <p class="result-band" id="score-band">Sehr aktive Spielwoche</p>
         <div class="parts">
@@ -1029,7 +1029,7 @@ function deSetup() {
   const body = `
 ${pageHero({
     eyebrow: 'Einrichtung', title: 'Drei Schritte bis zur ersten gezählten Sitzung.',
-    lead: 'Beim Beitritt postet PULSE eine Nachricht mit zwei Knöpfen: Try it und Setup. Sonst wird beim Beitritt nichts gepostet. Der Dreischritt-Setup endet in unter 30 Sekunden mit einer echten Pulse-Glass-2-Karte. Jeder Schritt nutzt die wenigsten Worte, die Sinn ergeben, und einen Hauptknopf.',
+    lead: 'Beim Beitritt postet PULSE eine Nachricht mit zwei Knöpfen: Try it und Setup. Sonst wird beim Beitritt nichts gepostet. Der Dreischritt-Setup endet mit einer echten Pulse-Glass-2-Karte. Jeder Schritt nutzt die wenigsten Worte, die Sinn ergeben, und einen Hauptknopf.',
     crumbs: crumbs([['Start', '/de/'], ['Einrichtung', '/de/setup']]),
     extra: `<nav class="jump-nav" aria-label="Auf dieser Seite"><a href="#invite">Einladung</a><a href="#steps">Drei Schritte</a><a href="#cookie">Cookie</a><a href="#signin">Anmeldung</a><a href="#first-commands">Erste Befehle</a></nav>`,
   })}
@@ -1067,7 +1067,7 @@ ${pageHero({
 
 <section class="section anchor-section" id="steps" aria-labelledby="steps-title">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:18px"><span class="eyebrow">Der Weg</span><h2 id="steps-title">Drei Schritte zu deiner ersten echten Karte in unter 30 Sekunden.</h2></div>
+    <div class="section-head" style="margin-bottom:18px"><span class="eyebrow">Der Weg</span><h2 id="steps-title">Drei Schritte zu deiner ersten echten Karte.</h2></div>
     <div class="setup-steps">
       <article class="setup-step">
         <div class="setup-step__copy">
@@ -1096,8 +1096,8 @@ ${pageHero({
       <article class="setup-step">
         <div class="setup-step__copy">
           <span class="setup-step__num">Schritt 03</span>
-          <h2>Deine erste echte Karte in unter 30 Sekunden.</h2>
-          <p>Der Dreischritt-Setup endet in unter 30 Sekunden mit einer echten Pulse-Glass-2-Karte. Schritte: Setup drücken, Roblox-Konto im privaten Ablauf verknüpfen (16+), Karte erscheint. Mit Cookie prüft PULSE die Präsenz alle 60 Sekunden. Eine beendete Sitzung von 2 Minuten oder mehr zählt; ein Besuch unter 2 Minuten bleibt ein kurzer Blick, ein offener Lauf zeigt „Noch nicht gezählt“.</p>
+          <h2>Deine erste echte Karte in drei Schritten.</h2>
+          <p>Der Dreischritt-Setup endet mit einer echten Pulse-Glass-2-Karte. Schritte: Setup drücken, Roblox-Konto im privaten Ablauf verknüpfen (16+), Karte erscheint. Mit Cookie prüft PULSE die Präsenz alle 60 Sekunden. Eine beendete Sitzung von 2 Minuten oder mehr zählt; ein Besuch unter 2 Minuten bleibt ein kurzer Blick, ein offener Lauf zeigt „Noch nicht gezählt“.</p>
           <p>Dann starte /pulse mit view oder compact oder /week. /records ist jetzt eine Ansicht, und /today, /stats, /achievements, /goals, /streak und /pulse zeigen einen kompakten Bestwerte-Block mit dem Knopf „See all records“: bester Tag, Tage in Folge, beste Woche, ein 12-Monats-Bestwert und eine neue Marke für 7 Tage. Deine erste gezählte Sitzung erscheint mit den echten Zahlen, auch wenn sie klein sind.</p>
           ${deChips(['/demo', '/today', '/pulse', '/week', '/records'])}
         </div>
