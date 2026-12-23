@@ -1,0 +1,42 @@
+name: Sync site 4.6.0 source
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync460.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and check source parts
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sync /tmp/src
+          base="https://pulse-li3x7n-preview.freebuff.site/assets/_sync"
+          curl -fsSL --retry 3 "$base/SHA256SUMS" -o /tmp/sync/SHA256SUMS
+          cd /tmp/sync
+          for p in $(awk '{print $2}' SHA256SUMS); do curl -fsSL --retry 3 "$base/$p" -o "/tmp/sync/$p"; done
+          sha256sum -c SHA256SUMS
+          cat $(awk '{print $2}' SHA256SUMS) > /tmp/sync460.tgz
+          tar -xzf /tmp/sync460.tgz -C /tmp/src
+      - name: Mirror source into main
+        run: |
+          set -euo pipefail
+          rsync -a --delete --exclude '.git/' --exclude '.github/' --exclude 'screenshots/' /tmp/src/ ./
+          git rm -q --ignore-unmatch .github/workflows/sync460.yml
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "PULSE Bot"
+          git config user.email "pulse-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Site 4.6.0: PULSE in your DMs, speed gate for bot 2.38.0"
+          git push origin HEAD:main
