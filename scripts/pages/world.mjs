@@ -1122,19 +1122,22 @@ export function chartsPage(lang = 'en') {
     crumb: 'Charts',
     eyebrow: 'CHARTS · WAS PULSE BEOBACHTET',
     title: 'Charts: was PULSE außerhalb deines Profils beobachtet.',
-    lead: 'PULSE liest fünf öffentliche Roblox-Chart-Regale. Nur Fakten, keine erfundenen Diagramme und keine erfundenen Daten.',
+    lead: 'PULSE liest fünf öffentliche Roblox-Chart-Regale und macht daraus ein Radar. Nur Fakten, keine Beispielzeilen, keine erfundenen Zahlen und keine Bilder.',
     tags: ['Öffentliche Spieldaten', `Bot ${CONFIG.botVersion}`],
     shelvesLabel: 'Die fünf Regale',
     shelvesTitle: 'Was PULSE von Roblox liest.',
     shelvesLead: 'Jedes Regal sagt in einem kurzen Satz, was es bedeutet.',
     meansLabel: 'Bedeutet',
-    factsLabel: 'So fragt PULSE',
-    factsTitle: 'Fünf Fakten, kurz gesagt.',
+    factsLabel: 'Radar-Fakten',
+    factsTitle: 'Sieben Fakten, kurz gesagt.',
     facts: [
-      ['Wie oft PULSE fragt', 'PULSE fragt Roblox 5-mal pro Runde, einmal alle 10 Minuten. Es nutzt nie den Login einer Person.'],
+      ['Wie oft PULSE liest', 'PULSE liest die fünf Regale einmal beim Start und danach alle 10 Minuten, mit 5 Abfragen pro Runde. Es nutzt nie den Login einer Person.'],
+      ['Zusammengeführte Listen', 'Steht ein Spiel auf mehr als einem Regal, führt PULSE die Zeilen zusammen und markiert es als auf mehreren Listen.'],
       ['Werbung', 'Gesponserte Spiele sind als Werbung markiert und zählen nie als steigend.'],
-      ['Radar-Alarme', 'Spiele unter 500 aktuellen Spielern erscheinen nicht in Radar-Alarmen.'],
-      ['Wenn eine Liste ausfällt', 'Die Listen kommen von Roblox und können sich jederzeit ändern. Bei einem Fehler behält PULSE die letzte gute Liste und zeigt ihr Alter.'],
+      ['Kleine Spiele', 'Spiele unter 500 aktuellen Spielern bleiben aus dem Board und aus Alarmen heraus. Der Betreiber kann diese Zahl ändern.'],
+      ['Neu im Radar', '„Neu im Radar“ bedeutet: Ein Spiel stand in den letzten 24 Stunden auf keiner Liste.'],
+      ['Wenn ein Regal ausfällt', 'Wenn ein Regal ausfällt, bleibt die letzte gute Liste mit ihrem Alter. Nach drei fehlgeschlagenen Runden in Folge zeigt das Radar einen pausierten Zustand.'],
+      ['Spielerzahlen', 'Das Board zeigt die Spielerzahlen aus den Charts. Eine Spielseite kann eine Live-Zahl von Roblox zeigen, und beide können sich unterscheiden.'],
     ],
     privacy: 'Diese Listen sind öffentliche Spieldaten. Es werden keine Personendaten genutzt.',
     gameLink: 'Zur Spielseite',
@@ -1143,19 +1146,22 @@ export function chartsPage(lang = 'en') {
     crumb: 'Charts',
     eyebrow: 'CHARTS · WHAT PULSE WATCHES',
     title: 'Charts: what PULSE watches outside your profile.',
-    lead: 'PULSE reads five public Roblox chart shelves. Plain facts only, with no invented charts and no invented data.',
+    lead: 'PULSE reads five public Roblox chart shelves and turns them into one radar. Plain facts only, with no example rows, no invented numbers and no images.',
     tags: ['Public game data', `Bot ${CONFIG.botVersion}`],
     shelvesLabel: 'The five shelves',
     shelvesTitle: 'What PULSE reads from Roblox.',
     shelvesLead: 'Each shelf says in one short sentence what it means.',
     meansLabel: 'Means',
-    factsLabel: 'How PULSE asks',
-    factsTitle: 'Five facts, in short.',
+    factsLabel: 'Radar facts',
+    factsTitle: 'Seven facts, in short.',
     facts: [
-      ['How often PULSE asks', 'PULSE asks Roblox 5 times per round, once every 10 minutes. It never uses a user\'s login.'],
-      ['Sponsored games', 'Sponsored games are marked as ads and never counted as rising.'],
-      ['Radar alerts', 'Games under 500 current players do not appear in radar alerts.'],
-      ['When a list fails', 'The lists come from Roblox and can change at any time. When they fail, PULSE keeps the last good list and shows its age.'],
+      ['How often PULSE reads', 'PULSE reads the five shelves once at start and then every 10 minutes, with 5 asks per round. It never uses a user\'s login.'],
+      ['Merged lists', 'When a game appears on more than one shelf, PULSE merges the rows and marks it as on several lists.'],
+      ['Ads', 'Sponsored games are marked as ads and never count as rising.'],
+      ['Small games', 'Games under 500 current players stay off the board and out of alerts. The owner can change that number.'],
+      ['New on the radar', 'New on the radar means a game that was not on any list in the last 24 hours.'],
+      ['When a shelf fails', 'When a shelf fails, the last good list stays with its age. After three failed rounds in a row, the radar shows a paused state.'],
+      ['Player numbers', 'The board shows chart player numbers. A game page may show a live count from Roblox, and the two can differ.'],
     ],
     privacy: 'These lists are public game data. No player data is used.',
     gameLink: 'Open the game page',
@@ -1170,7 +1176,7 @@ export function chartsPage(lang = 'en') {
           </div>
         </header>
       </article>`).join('\n      ');
-  const factHtml = t.facts.map(([h, p], i) => `<div class="info-card" data-chart-fact="${['asks', 'ads', 'threshold', 'failure'][i]}">
+  const factHtml = t.facts.map(([h, p], i) => `<div class="info-card" data-chart-fact="${['asks', 'merge', 'ads', 'threshold', 'new', 'failure', 'numbers'][i]}">
           <h3>${esc(h)}</h3>
           <p>${esc(p)}</p>
         </div>`).join('\n        ');
