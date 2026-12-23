@@ -1,0 +1,33 @@
+name: Sync site 4.8.4 source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch source bundle
+        run: |
+          set -euo pipefail
+          page=$(curl -fsSL "https://tmpfiles.org/wTAO4CSfCjdw/sync484.tar.gz")
+          link=$(printf '%s' "$page" | grep -oE 'href="https://tmpfiles.org/dl/[^"]+"' | head -1 | sed 's/^href="//;s/"$//')
+          test -n "$link"
+          curl -fsSL "$link" -o /tmp/sync484.tar.gz
+          echo "398e40822bf7035848c7e915704b0d48eefe689fa2563e81854593e75754b69d  /tmp/sync484.tar.gz" | sha256sum -c -
+      - name: Extract and commit
+        run: |
+          set -euo pipefail
+          tar xzf /tmp/sync484.tar.gz -C .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.github/workflows/sync484.yml'
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Release site 4.8.4 for bot 2.44.0"
+          git push
