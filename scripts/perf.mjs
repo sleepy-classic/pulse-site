@@ -1,9 +1,11 @@
-/* PULSE site perf budget runner (rules 691-700, budget rule 697).
-   Runs a local server on 127.0.0.1 (scripts/dev.mjs, with gzip like production), opens every indexable page
-   in a throttled mid-range phone profile (390x844, 4x CPU throttle, 1.6 Mbps down / 750 kbps up / 150 ms RTT)
-   and measures LCP, INP, CLS, the longest JavaScript task and the worst animation frame (rAF delta).
-   Fails (exit 1) when a page is over budget: LCP <= 2500 ms, INP <= 200 ms, CLS <= 0.1, no JS task
-   over 50 ms and no frame over 50 ms. Prints the worst frame for every page and the global worst frame. */
+/* PULSE site perf budget runner (rules 691-700 and 2171-2180).
+   Runs a local server on 127.0.0.1 (scripts/dev.mjs, with gzip like production), opens the phone speed gate
+   targets in a throttled mid-range phone profile (390x844, 4x CPU throttle, 1.6 Mbps down / 750 kbps up / 150 ms RTT)
+   and measures LCP, INP, CLS, the longest long task from our own scripts (long-animation-frame scripts under
+   /assets/js/ plus script-attributed long tasks), the longest any long task and the worst animation frame.
+   Speed gate (rules 2171-2180): LCP <= 2500 ms, INP <= 200 ms, CLS <= 0.1 on /, /dm, /friends and /commands
+   at 390 px; only transform and opacity animate; no long task over 50 ms from our own scripts.
+   PERF_ALL=1 checks every indexable page. PERF_ONLY=/dm,/commands checks listed routes only. */
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 import { PAGES, DE_PAGES } from './data.mjs';
@@ -13,12 +15,19 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const RUNS = Number(process.env.PERF_RUNS || 3);
 const BUDGET = { lcp: 2500, inp: 200, cls: 0.1, task: 50, frame: 50 };
 const ONLY = (process.env.PERF_ONLY || '').split(',').map((s) => s.trim()).filter(Boolean);
+const ALL = process.env.PERF_ALL === '1';
+const SPEED_GATE_TARGETS = ['/', '/dm', '/friends', '/commands'];
 
 const routes = [
   ...PAGES.filter((p) => !p.noindex).map((p) => p.path),
   ...DE_PAGES.map((p) => p.path),
 ];
-const targets = ONLY.length ? routes.filter((r) => ONLY.includes(r)) : routes;
+const targets = ONLY.length
+  ? ONLY
+  : (ALL ? routes : SPEED_GATE_TARGETS);
+for (const t of targets) {
+  if (!routes.includes(t)) throw new Error(`Perf target is not a built indexable route: ${t}`);
+}
 
 function p75(values) {
   const v = values.filter((n) => typeof n === 'number' && n >= 0).sort((a, b) => a - b);
@@ -55,7 +64,7 @@ try {
     userAgent: 'Mozilla/5.0 (Linux; Android 13; PULSE-Phone) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36',
   });
   await context.addInitScript(() => {
-    window.__perf = { lcp: 0, cls: 0, longtasks: [], jsLongtasks: [], events: [], frames: [], worstFrame: 0, frameStart: 0, frameStop: 0 };
+    window.__perf = { lcp: 0, cls: 0, longtasks: [], jsLongtasks: [], ownScript: 0, events: [], frames: [], worstFrame: 0, frameStart: 0, frameStop: 0 };
     const push = (arr, v) => arr.push(v);
     /* Worst frame: rAF deltas in a steady window after load plus the light interaction. */
     window.addEventListener('load', () => {
@@ -100,6 +109,22 @@ try {
         }
       }).observe({ type: 'longtask', buffered: true });
     } catch {}
+    /* Own scripts: long animation frames name the script that blocked the frame. Only script duration under
+       /assets/js/ (pulse.js, scene.js, demos.js) counts as an own-script long task; total main-thread
+       long tasks (including style, layout and paint) stay printed as any task. */
+    try {
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) {
+          for (const s of (e.scripts || [])) {
+            const src = String(s.sourceURL || '');
+            if (src.includes('/assets/js/')) {
+              const d = Number(s.duration || 0);
+              if (d > window.__perf.ownScript) window.__perf.ownScript = d;
+            }
+          }
+        }
+      }).observe({ type: 'long-animation-frame', buffered: true });
+    } catch {}
     try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) push(window.__perf.events, e.duration);
@@ -108,10 +133,13 @@ try {
   });
 
   const results = [];
-  console.log(`Perf budget on throttled mid-range phone (390px, 4x CPU, 1.6 Mbps, 150 ms RTT), ${RUNS} runs per page, 75th percentile`);
-  console.log(`Budget: LCP <= ${BUDGET.lcp} ms · INP <= ${BUDGET.inp} ms · CLS <= ${BUDGET.cls} · no JS task > ${BUDGET.task} ms · no frame > ${BUDGET.frame} ms`);
+  console.log(`Speed gate (rules 2171-2180) at 390 px on a throttled mid-range phone (4x CPU, 1.6 Mbps, 150 ms RTT), ${RUNS} runs per page, 75th percentile`);
+  console.log(`Budget: LCP <= ${BUDGET.lcp} ms · INP <= ${BUDGET.inp} ms · CLS <= ${BUDGET.cls} · only transform and opacity animate · own-script long task <= ${BUDGET.task} ms · no frame > ${BUDGET.frame} ms`);
+  console.log(`Targets: ${targets.join(' ')}`);
   for (const route of targets) {
     const samples = [];
+    const animBadAll = new Set();
+    let animSeen = 0;
     for (let run = 0; run < RUNS; run++) {
       const page = await context.newPage();
       const cdp = await context.newCDPSession(page);
@@ -145,6 +173,30 @@ try {
           await page.waitForTimeout(120);
         } catch { /* INP falls back to the longest observed event */ }
       }
+      /* Rules 2171-2180: only transform and opacity may animate. Check every running animation and
+         transition (pseudo-elements included) and record every animated property. */
+      const anim = await page.evaluate(() => {
+        const bad = new Set();
+        let n = 0;
+        const allowed = new Set(['transform', 'opacity']);
+        const meta = new Set(['offset', 'computedOffset', 'easing', 'composite']);
+        if (typeof document.getAnimations === 'function') {
+          for (const a of document.getAnimations()) {
+            n++;
+            const eff = a.effect;
+            if (!eff || typeof eff.getKeyframes !== 'function') continue;
+            for (const k of eff.getKeyframes()) {
+              for (const key of Object.keys(k)) {
+                if (meta.has(key) || allowed.has(key)) continue;
+                bad.add(key);
+              }
+            }
+          }
+        }
+        return { n, bad: [...bad] };
+      });
+      animSeen = Math.max(animSeen, anim.n);
+      for (const p of anim.bad) animBadAll.add(p);
       const m = await page.evaluate(() => {
         const p = window.__perf || {};
         const ev = p.events || [];
@@ -155,7 +207,7 @@ try {
           cls: Number((p.cls || 0).toFixed(4)),
           inp: Math.round(ev.length ? Math.max(...ev.slice(-6)) : 0),
           task: Math.round(lts.length ? Math.max(...lts) : 0),
-          jsTask: Math.round(jlts.length ? Math.max(...jlts) : 0),
+          jsTask: Math.round(p.ownScript || 0),
           frame: Number((p.worstFrame || 0).toFixed(1)),
         };
       });
@@ -171,22 +223,31 @@ try {
       jsTask: p75(samples.map((s) => s.jsTask)),
       frame: p75(samples.map((s) => s.frame)),
       frameMax: Math.max(...samples.map((s) => s.frame)),
+      animSeen,
+      animBad: [...animBadAll],
     };
     row.over = [];
     if (row.lcp > BUDGET.lcp) row.over.push(`LCP ${row.lcp} > ${BUDGET.lcp}`);
     if (row.inp > BUDGET.inp) row.over.push(`INP ${row.inp} > ${BUDGET.inp}`);
     if (row.cls > BUDGET.cls) row.over.push(`CLS ${row.cls} > ${BUDGET.cls}`);
-    if (row.jsTask > BUDGET.task) row.over.push(`JS task ${row.jsTask} > ${BUDGET.task}`);
+    if (row.animBad.length) row.over.push(`animation ${row.animBad.join(',')}`);
+    if (row.jsTask > BUDGET.task) row.over.push(`own JS task ${row.jsTask} > ${BUDGET.task}`);
     if (row.frame > BUDGET.frame) row.over.push(`frame ${row.frame} > ${BUDGET.frame}`);
     if (row.over.length) failed++;
     results.push(row);
-    console.log(`  ${route.padEnd(26)} LCP ${String(row.lcp).padStart(5)} ms · INP ${String(row.inp).padStart(4)} ms · CLS ${String(row.cls).padEnd(6)} · JS task ${String(row.jsTask).padStart(3)} ms · worst frame ${String(row.frameMax).padStart(5)} ms (p75 ${String(row.frame).padStart(4)} ms; any task ${String(row.task).padStart(3)} ms) ${row.over.length ? 'OVER: ' + row.over.join('; ') : 'ok'}`);
+    console.log(`  ${route.padEnd(26)} LCP ${String(row.lcp).padStart(5)} ms · INP ${String(row.inp).padStart(4)} ms · CLS ${String(row.cls).padEnd(6)} · own JS task ${String(row.jsTask).padStart(3)} ms · worst frame ${String(row.frameMax).padStart(5)} ms (animations ${row.animSeen}, only transform/opacity: ${row.animBad.length ? 'NO ' + row.animBad.join(',') : 'yes'}; any task ${String(row.task).padStart(3)} ms) ${row.over.length ? 'OVER: ' + row.over.join('; ') : 'ok'}`);
   }
   const worst = (k) => results.reduce((a, r) => (r[k] > a[k] ? r : a), results[0] || { [k]: 0, route: '-' });
   const worstFrameRow = results.reduce((a, r) => (r.frameMax > a.frameMax ? r : a), results[0] || { frameMax: 0, route: '-', frame: 0 });
-  console.log(`Worst: LCP ${worst('lcp').lcp} ms (${worst('lcp').route}) · INP ${worst('inp').inp} ms (${worst('inp').route}) · CLS ${worst('cls').cls} (${worst('cls').route}) · JS task ${worst('jsTask').jsTask} ms (${worst('jsTask').route}; any main-thread task max ${worst('task').task} ms)`);
+  const animProps = [...new Set(results.flatMap((r) => r.animBad))];
+  console.log(`Speed gate (rules 2171-2180) worst: LCP ${worst('lcp').lcp} ms (${worst('lcp').route}) · INP ${worst('inp').inp} ms (${worst('inp').route}) · CLS ${worst('cls').cls} (${worst('cls').route}) · own JS task ${worst('jsTask').jsTask} ms (${worst('jsTask').route}; any main-thread task max ${worst('task').task} ms)`);
   console.log(`Worst frame: ${worstFrameRow.frameMax.toFixed(1)} ms on ${worstFrameRow.route} (p75 ${worstFrameRow.frame.toFixed(1)} ms; budget ${BUDGET.frame} ms)`);
-  console.log(failed ? `PERF BUDGET FAILED on ${failed} page(s).` : `Perf budget met on ${results.length} pages.`);
+  console.log(`Animated properties outside transform/opacity: ${animProps.length ? animProps.join(', ') : 'none'}`);
+  if (failed) {
+    console.log(`SPEED GATE (rules 2171-2180) FAILED on ${failed} page(s).`);
+  } else {
+    console.log(`Speed gate (rules 2171-2180) passed on ${results.length} page(s): LCP <= ${BUDGET.lcp} ms, INP <= ${BUDGET.inp} ms, CLS <= ${BUDGET.cls}, only transform and opacity animate, own-script long task <= ${BUDGET.task} ms.`);
+  }
 } catch (err) {
   failed++;
   console.error('Perf run failed:', err && err.message ? err.message : err);

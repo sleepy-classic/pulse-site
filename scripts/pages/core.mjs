@@ -273,11 +273,13 @@ export function commandCard(c, lang = 'en') {
   const search = [c.name, catLabel, c.access, access, line, note, visibility, c.catLabel, c.line, c.note, ...c.options.map((o) => o.name + ' ' + o.text), ...optTexts].join(' ').toLowerCase();
   const privateCard = /Always private|Immer privat/.test(visibility);
   const copyOpts = de ? { copied: 'Kopiert', failed: 'Auswählen und kopieren' } : {};
-  return `<article class="command-card" data-command="${esc(c.name)}" data-cat="${esc(c.cat)}" data-search="${att(search)}" aria-labelledby="cmd-${esc(c.name)}">
+  const dmRead = c.dm === 'read';
+  return `<article class="command-card" data-command="${esc(c.name)}" data-cat="${esc(c.cat)}" data-dm="${esc(c.dm)}" data-search="${att(search)}" aria-labelledby="cmd-${esc(c.name)}">
   <div class="command-card__head">
     <span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span>
     <h2 class="command-card__name" id="cmd-${esc(c.name)}">/${esc(c.name)}</h2>
     <span class="tag tag--ghost">${esc(catLabel)}</span>
+    <span class="tag${dmRead ? ' tag--dm' : ' tag--ghost'}" data-dm-mark="${esc(c.dm)}">${dmRead ? (de ? 'Funktioniert in deinen DMs' : 'Works in your DMs') : (de ? 'Nur im Server' : 'Server only')}</span>
     <span class="tag${privateCard ? ' tag--solid' : ''}">${privateCard ? (de ? 'Private Karte' : 'Private card') : (de ? 'Server-Karte' : 'Server card')}</span>
     <span class="tag${/Owner only|Nur Inhaber/.test(access) ? ' tag--preview' : ''}">${esc(access)}</span>
   </div>
@@ -286,6 +288,22 @@ export function commandCard(c, lang = 'en') {
   <div class="command-card__example">${chip(c.example, de ? 'Beispiel kopieren' : 'Copy example', copyOpts)}<span class="tiny-label">${de ? 'Kopierbares Beispiel · nur Beispielwerte' : 'Copyable example · example values only'}</span></div>
   <p class="command-card__note"><b>${de ? 'Gut zu wissen:' : 'Good to know:'}</b> ${esc(note)} <span class="muted">· ${esc(visibility)}</span></p>
 </article>`;
+}
+
+/* Site 4.6.0: the DM block that sits above the command explorer.     */
+/* Read commands carry a Works in your DMs mark; write commands carry  */
+/* a Server only mark. Rules 2161-2170.                                */
+export function dmBlock(lang = 'en') {
+  const de = lang === 'de';
+  const base = de ? '/de' : '';
+  return `<div class="wrap">
+    <div class="note-card dm-block" data-dm-block>
+      <div class="tag-row"><span class="tag tag--dm">${de ? 'Funktioniert in deinen DMs' : 'Works in your DMs'}</span><span class="tag tag--ghost">${BOT_FACTS.readCommands} ${de ? 'Lese-Befehle' : 'read commands'}</span><span class="tag tag--ghost">${BOT_FACTS.writeCommands} ${de ? 'nur im Server' : 'server only'}</span></div>
+      <h2 class="mt-8">${de ? 'PULSE in deinen DMs' : 'PULSE in your DMs'}</h2>
+      <p>${de ? `${BOT_FACTS.readCommands} Lese-Befehle funktionieren auf deinem eigenen Discord-Konto, in der Bot-DM, in Gruppen-DMs und in jedem Server, ohne Admin und ohne Einladung. Antworten sind privat, in deiner gespeicherten Sprache, sonst Englisch. Die ${BOT_FACTS.writeCommands} Schreib- und Team-Befehle bleiben nur im Server: Ohne Server antworten sie mit einer kurzen Zeile mit dem Einladungslink und ändern nichts.` : `${BOT_FACTS.readCommands} read commands work on your own Discord account, in the bot DM, in group DMs and in any server, with no admin and no invite. They answer privately, in your saved language, else English. The ${BOT_FACTS.writeCommands} write and staff commands stay server-only: with no server they answer one short line with the invite link and change nothing.`}</p>
+      <p>${linkArrow(base + '/dm', de ? 'So geht es in zwei Schritten' : 'Two steps to start')}</p>
+    </div>
+  </div>`;
 }
 
 export function commandExplorer(lang = 'en') {
@@ -342,8 +360,12 @@ ${pageHero({
     eyebrow: 'Command explorer', title: 'Find the command you need.',
     lead: `${COMMANDS.length} live slash commands in bot ${CONFIG.botVersion}, including the German command list for all ${BOT_FACTS.commands} commands, /game with a fixed visit line, /privacy, /demo with example data, /foryou and the full /profile card. Search by name, option or job. Filter by group. Copy any example in one tap.`,
     crumbs: crumbs([['Home', '/'], ['Commands', '/commands']]),
-    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values.</p>`,
+    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Start searching <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} of ${BOT_FACTS.slotsMax} slots used</span><span class="tag tag--ghost">${BOT_FACTS.tests} tests in ${BOT_FACTS.testFiles} test files</span><span class="tag tag--ghost">0 dead entries</span></span></div><p class="small muted" style="max-width:62ch">Real command names and options come from the bot's command specs. “No options” means there is nothing to fill in. All examples use example values. Read commands are marked “Works in your DMs”; write commands are marked “Server only”.</p>`,
   })}
+<section class="section section--tight" id="dm-block" aria-label="PULSE in your DMs">
+  ${dmBlock('en')}
+</section>
+
 <section class="section section--tight" id="explorer" aria-label="Command search">
   ${commandExplorer('en')}
 </section>

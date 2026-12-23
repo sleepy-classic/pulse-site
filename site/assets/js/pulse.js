@@ -420,21 +420,36 @@
     var statusEl = $('#command-status');
     var listEl = $('#cmd-list');
     var total = cards.length; var cat = 'all';
+    /* Site 4.6.0: cache the search text and category once, keep a last state key and skip the whole
+       pass when nothing changed, and touch only cards whose shown state flips (rules 2171-2180). */
+    var cardData = null;
+    var lastKey = 'all\u0000';
+    function buildCardData() {
+      if (cardData) return;
+      cardData = cards.map(function (card) {
+        return { el: card, cat: card.getAttribute('data-cat'), hay: (card.getAttribute('data-search') || '').toLowerCase(), shown: !card.hidden };
+      });
+    }
     function tpl(name, fallback, map) {
       var text = (listEl && listEl.getAttribute('data-' + name)) || fallback;
       return text.replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; });
     }
     function apply() {
       var q = searchInput.value.trim().toLowerCase();
+      var key = cat + '\u0000' + q;
+      if (key === lastKey) return;
+      lastKey = key;
+      buildCardData();
       var tokens = q.split(/\s+/).filter(Boolean);
       var shown = 0;
-      cards.forEach(function (card) {
-        var hay = (card.getAttribute('data-search') || '').toLowerCase();
-        var matchCat = cat === 'all' || card.getAttribute('data-cat') === cat;
-        var matchQ = tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+      for (var i = 0; i < cardData.length; i++) {
+        var c = cardData[i];
+        var matchCat = cat === 'all' || c.cat === cat;
+        var matchQ = tokens.length === 0 || tokens.every(function (t) { return c.hay.indexOf(t) !== -1; });
         var show = matchCat && matchQ;
-        card.hidden = !show; if (show) shown++;
-      });
+        if (show) shown++;
+        if (c.shown !== show) { c.el.hidden = !show; c.shown = show; }
+      }
       if (countEl) countEl.textContent = shown === total
         ? tpl('total-label', '{total} live commands', { total: total })
         : tpl('some-label', '{shown} of {total} live commands', { shown: shown, total: total });
@@ -456,6 +471,8 @@
       });
     });
     on(clearBtn, 'click', function () { searchInput.value = ''; searchInput.focus(); apply(); });
+    /* The server renders all commands with the full count, so the first apply runs on the first
+       input or filter click, not on load (rules 2171-2180). */
     var emptyReset = $('#command-empty-reset');
     on(emptyReset, 'click', function () {
       searchInput.value = ''; cat = 'all';
@@ -473,7 +490,6 @@
         if (searchInput.value) { searchInput.value = ''; apply(); } else { searchInput.blur(); }
       }
     });
-    apply();
   }
 
   /* Tutorial stepper: one step at a time, progress line, Back/Next buttons, arrow keys, deep links #step-N.

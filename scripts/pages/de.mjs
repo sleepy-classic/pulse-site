@@ -3,7 +3,7 @@ import { esc, att, layout, pageHero, crumbs, inviteButton, inviteAskBlock, chip,
 import { cardStack, gCardRecords, gCardAchievements, gCardGoals, gCardStreak, tcPulse, tcTimeline, tcHeatmap, tcRadar, tcAsk, tcProfile, textCardRing } from '../cards.mjs';
 import { gCardTrend, gCardThreeNumbers } from '../cards3.mjs';
 import { flapBoard, isoSvg, bars7 } from './home.mjs';
-import { commandExplorer, plannedSection } from './core.mjs';
+import { commandExplorer, plannedSection, dmBlock } from './core.mjs';
 import { gCardProfileHero, gCardCollection, gCardFriends, gCardHistory, gCardMyData, gCardSwitches } from '../cards2.mjs';
 
 const metaFor = (key) => DE_PAGES.find((p) => p.key === key);
@@ -684,8 +684,12 @@ ${pageHero({
     eyebrow: 'Befehls-Explorer', title: 'Finde den Befehl, den du brauchst.',
     lead: `${COMMANDS.length} Live-Slash-Befehle in Bot ${CONFIG.botVersion}, darunter die deutsche Befehlsliste für alle ${BOT_FACTS.commands} Befehle, /game mit reparierter Besuchszeile, /privacy, /demo mit Beispieldaten, /foryou und das volle /profile. Suche nach Name, Option oder Aufgabe. Filtere nach Gruppe. Kopiere jedes Beispiel mit einem Tipp.`,
     crumbs: crumbs([['Start', '/de/'], ['Befehle', '/de/commands']]),
-    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Suche starten <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen belegt</span><span class="tag tag--ghost">${BOT_FACTS.tests} Tests in ${BOT_FACTS.testFiles} Dateien</span><span class="tag tag--ghost">0 tote Einträge</span></span></div><p class="small muted" style="max-width:62ch">Echte Befehlsnamen und Optionen kommen aus den Befehlsspezifikationen des Bots. „Keine Optionen“ heißt, es gibt nichts auszufüllen. Alle Beispiele nutzen Beispielwerte.</p>`,
+    extra: `<div class="page-hero__actions"><a class="btn btn--primary" href="#explorer">Suche starten <span class="arr" aria-hidden="true">↓</span></a><span class="tag-row"><span class="tag">${COMMANDS.length} live</span><span class="tag tag--ghost">${BOT_FACTS.slotsUsed} von ${BOT_FACTS.slotsMax} Plätzen belegt</span><span class="tag tag--ghost">${BOT_FACTS.tests} Tests in ${BOT_FACTS.testFiles} Dateien</span><span class="tag tag--ghost">0 tote Einträge</span></span></div><p class="small muted" style="max-width:62ch">Echte Befehlsnamen und Optionen kommen aus den Befehlsspezifikationen des Bots. „Keine Optionen“ heißt, es gibt nichts auszufüllen. Alle Beispiele nutzen Beispielwerte. Lese-Befehle tragen die Marke „Funktioniert in deinen DMs“, Schreib-Befehle die Marke „Nur im Server“.</p>`,
   })}
+<section class="section section--tight" id="dm-block" aria-label="PULSE in deinen DMs">
+  ${dmBlock('de')}
+</section>
+
 <section class="section section--tight" id="explorer" aria-label="Befehlssuche">
   ${commandExplorer('de')}
 </section>
@@ -1083,7 +1087,7 @@ ${pageHero({
         <div class="setup-step__copy">
           <span class="setup-step__num">Schritt 02</span>
           <h2>Try it drücken oder Setup starten.</h2>
-          <p>Try it zeigt /demo: echte Kartenformate mit Beispieldaten, klar beschriftet, bevor du etwas verknüpfst. Setup startet drei kurze Schritte, jeder mit einem Hauptknopf. Der private /help-Hub ergänzt Start, Regeln, Befehle, Spielzeit, Alarme, Datenschutz und Neuigkeiten. Öffentliche Karten gehen ohne Cookie.</p>
+          <p>Try it zeigt /demo: echte Kartenformate mit Beispieldaten, klar beschriftet, bevor du etwas verknüpfst. Setup startet drei kurze Schritte, jeder mit einem Hauptknopf. Der private /help-Hub ergänzt Start, Regeln, Befehle, Spielzeit, Alarme, Datenschutz und Neuigkeiten. Öffentliche Karten gehen ohne Cookie. Nur für deine eigenen DMs nutze den Nutzerlink auf /dm: Füge PULSE zu deinem eigenen Konto hinzu, nur mit dem applications.commands-Bereich, und 25 Lese-Befehle funktionieren in deinen DMs, ohne Server und ohne Admin. Schreib-Befehle brauchen weiter einen Server.</p>
           ${deChips(['/demo', '/help', '/trending'])}
           <p class="small muted">Alle Beispiele hier nutzen Beispielwerte. /profile zeigt deine eigene PULSE-Profilkarte; Teilen ist standardmäßig privat.</p>
         </div>
@@ -1148,7 +1152,7 @@ ${pageHero({
       <div class="section-head__more"><p class="lead">Kopiere einen und füge ihn in Discord ein. Alle Beispiele nutzen Beispielwerte oder keine Optionen.</p>${linkArrow('/de/commands', `Alle ${BOT_FACTS.slotsUsed} Befehle durchsuchen`)}</div>
     </div>
     <div class="cmd-tile-grid reveal-group">
-      <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">›</span><div class="cmd-tile__body"><h3>/help</h3><p>Der private Hilfe-Hub. Starte mit dem Thema Start und öffne dann Befehle. PULSE kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Nachrichten und fügt keine Freunde hinzu.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Hilfe</span><span class="tag tag--solid">Privat</span></div></div></article>
+      <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">›</span><div class="cmd-tile__body"><h3>/help</h3><p>Der private Hilfe-Hub. Starte mit dem Thema Start und öffne dann Befehle. PULSE kauft nie, handelt nie, tritt nie Spielen bei, sendet keine Nachrichten und fügt keine Freunde hinzu. Die Konto-Zeile zeigt den Nutzerlink für deine eigenen DMs: 25 Lese-Befehle funktionieren dort, und die 19 Schreib-Befehle bleiben nur im Server.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Hilfe</span><span class="tag tag--solid">Privat</span></div></div></article>
       <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">◊</span><div class="cmd-tile__body"><h3>/today</h3><p>Gezählte Spielzeit heute, Sitzungen, kurze Blicke und dein Top-Spiel.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Spielen</span><span class="tag">Server-Karte</span></div></div></article>
       <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">↑</span><div class="cmd-tile__body"><h3>/trending</h3><p>Top 10 trendende Roblox-Spiele, öffentliche Daten, geht ohne Cookie.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Entdecken</span><span class="tag">Server-Karte</span></div></div></article>
       <article class="cmd-tile"><span class="glyph glyph--sm" aria-hidden="true">●</span><div class="cmd-tile__body"><h3>/pulse</h3><p>Deine private Pulse-Glass-2-Hauptkarte mit Score, Band, Serie und Ziel.</p><div class="cmd-tile__meta"><span class="tag tag--ghost">Pulse Glass 2</span><span class="tag tag--solid">Privat</span></div></div></article>

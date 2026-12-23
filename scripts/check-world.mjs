@@ -60,7 +60,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], greyscale: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -1941,9 +1941,118 @@ try {
     }
   }
 
+  // ---------- Site 4.6.0: PULSE in your DMs at 390 px, EN + DE, dark + light, normal and 1.4x text ----------
+  {
+    const OUT460 = 'screenshots/v460';
+    mkdirSync(OUT460, { recursive: true });
+    const shotCss = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}';
+    for (const theme of ['dark', 'light']) {
+      const wctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await wctx.addInitScript((th) => { try { if (th === 'light') localStorage.setItem('pulse-theme', 'light'); else localStorage.removeItem('pulse-theme'); } catch { /* noop */ } }, theme);
+      const wp = await wctx.newPage();
+      for (const [route, lang] of [['/dm', 'en'], ['/de/dm', 'de']]) {
+        await wp.goto(BASE + route, { waitUntil: 'load' });
+        await wp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+        await wp.addStyleTag({ content: shotCss });
+        await wp.waitForTimeout(180);
+        const info = await wp.evaluate(() => {
+          const card = document.querySelector('#dm-how .tc-phone[data-tc-sample="dm"] .tc');
+          const steps = document.querySelectorAll('#dm-how .dm-step');
+          const groups = document.querySelectorAll('#dm-commands .dm-group');
+          const cmds = document.querySelectorAll('#dm-commands .dm-cmd');
+          const writeLine = document.querySelector('#dm-what [data-dm-write-line]');
+          const headings = [...document.querySelectorAll('#dm-commands h3, #dm-what h2, #dm-how h2, #dm-commands h2, #dm-rules h2')];
+          const glyphHeadings = headings.filter((h) => h.querySelector('.pglyph__svg')).length;
+          const cardStyle = card ? getComputedStyle(card) : null;
+          const cardRect = card ? card.getBoundingClientRect() : null;
+          const hero = document.querySelector('.page-title');
+          const link = document.querySelector('#dm-step-1 a[href*="integration_type=1"]');
+          return {
+            hero: hero ? hero.textContent.trim() : '',
+            link: link ? link.getAttribute('href') : '',
+            steps: steps.length, groups: groups.length, cmds: cmds.length,
+            writeLine: !!(writeLine && writeLine.getBoundingClientRect().height > 20 && /19/.test(writeLine.textContent)),
+            card: !!card, phones: document.querySelectorAll('#dm-how .tc-phone').length,
+            cardW: cardRect ? Math.round(cardRect.width) : 0,
+            cardBg: cardStyle ? cardStyle.backgroundColor : '',
+            cardBorder: cardStyle ? cardStyle.borderLeftColor : '',
+            glyphs: card ? card.querySelectorAll('.tc-title .pglyph__svg').length : 0,
+            headGlyphs: glyphHeadings, heads: headings.length,
+            imgs: document.querySelectorAll('main img').length,
+            sw: document.documentElement.scrollWidth, vw: innerWidth,
+          };
+        });
+        const needHero = lang === 'de' ? 'PULSE in deinen DMs' : 'PULSE in your DMs';
+        const okNormal = info.hero.includes(needHero) && info.link === 'https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=applications.commands&integration_type=1' && info.steps === 2 && info.groups === 4 && info.cmds === 25 && info.writeLine && info.card && info.phones === 1 && info.cardW <= 390 && info.cardW >= 300 && info.cardBg !== '' && info.cardBg !== 'rgba(0, 0, 0, 0)' && info.cardBorder !== '' && info.glyphs >= 1 && info.headGlyphs === info.heads && info.heads >= 4 && info.imgs === 0 && info.sw <= info.vw + 1;
+        await wp.evaluate(() => { document.querySelectorAll('*').forEach((el) => { if (/(fixed|sticky)/.test(getComputedStyle(el).position)) el.style.setProperty('visibility', 'hidden', 'important'); }); });
+        const secFile = `${OUT460}/v460-dm-${lang}-390-${theme}.png`;
+        const cardFile = `${OUT460}/v460-dm-card-${lang}-390-${theme}.png`;
+        await wp.locator('#dm-how').screenshot({ path: secFile });
+        await wp.locator('#dm-how .tc-phone[data-tc-sample="dm"]').screenshot({ path: cardFile });
+        results.screenshots.push(secFile, cardFile);
+        let big = null;
+        if (theme === 'dark') {
+          const before = await wp.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#dm-commands .dm-cmd__line')).fontSize));
+          await wp.evaluate(() => { document.documentElement.style.fontSize = '140%'; });
+          await wp.waitForTimeout(140);
+          big = await wp.evaluate((beforePx) => {
+            const secs = ['#dm-what', '#dm-how', '#dm-commands', '#dm-rules'].map((s) => document.querySelector(s)).filter(Boolean);
+            const bad = [];
+            for (const sec of secs) for (const el of [sec, ...sec.querySelectorAll('.dm-cmd, .dm-cmd__line, .dm-cmd__name, .dm-group, .dm-step, .tc, .tc-row, .tc-foot, .dm-url code, .tag')]) {
+              const r = el.getBoundingClientRect();
+              if (r.width > 0 && (r.right > innerWidth + 1 || r.left < -1)) bad.push({ cls: String(el.className || el.tagName).slice(0, 30), left: Math.round(r.left), right: Math.round(r.right) });
+            }
+            const after = parseFloat(getComputedStyle(document.querySelector('#dm-commands .dm-cmd__line')).fontSize);
+            return { scaled: +(after / beforePx).toFixed(2), sw: document.documentElement.scrollWidth, vw: innerWidth, over: secs.some((s) => s.scrollWidth > s.clientWidth + 1), bad: bad.slice(0, 6) };
+          }, before);
+          const bigFile = `${OUT460}/v460-dm-${lang}-390-dark-140.png`;
+          await wp.locator('#dm-commands').screenshot({ path: bigFile });
+          results.screenshots.push(bigFile);
+          big.file = bigFile;
+          big.ok = big.sw <= big.vw + 1 && big.scaled >= 1.3 && big.bad.length === 0 && !big.over;
+        }
+        const ok = okNormal && (theme === 'dark' ? !!(big && big.ok) : true);
+        results.dm.push({ route, lang, theme, ...info, big, ok, files: [secFile, cardFile] });
+        if (!ok) {
+          results.failures++;
+          console.log('DM 460', lang, theme, JSON.stringify({ info, okNormal, big }));
+        }
+        if (theme === 'dark') await wp.evaluate(() => { document.documentElement.style.fontSize = ''; });
+      }
+      for (const [route, lang] of [['/commands', 'en'], ['/de/commands', 'de']]) {
+        await wp.goto(BASE + route, { waitUntil: 'load' });
+        await wp.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+        await wp.waitForTimeout(120);
+        const marks = await wp.evaluate((lg) => {
+          const cards = [...document.querySelectorAll('article.command-card')];
+          const readText = lg === 'de' ? 'Funktioniert in deinen DMs' : 'Works in your DMs';
+          const writeText = lg === 'de' ? 'Nur im Server' : 'Server only';
+          const read = cards.filter((c) => c.querySelector('[data-dm-mark="read"]') && c.textContent.includes(readText));
+          const write = cards.filter((c) => c.querySelector('[data-dm-mark="write"]') && c.textContent.includes(writeText));
+          const badClaims = cards.filter((c) => c.getAttribute('data-dm') !== 'read' && c.textContent.includes(readText));
+          const block = document.querySelector('[data-dm-block]');
+          return { cards: cards.length, read: read.length, write: write.length, badClaims: badClaims.length, block: !!(block && block.getBoundingClientRect().height > 40), sw: document.documentElement.scrollWidth, vw: innerWidth };
+        }, lang);
+        const ok = marks.cards === 44 && marks.read === 25 && marks.write === 19 && marks.badClaims === 0 && marks.block && marks.sw <= marks.vw + 1;
+        results.dm.push({ route, lang, theme, marks, ok });
+        if (!ok) {
+          results.failures++;
+          console.log('DM 460 COMMANDS', lang, JSON.stringify(marks));
+        }
+        if (theme === 'dark') {
+          const file = `${OUT460}/v460-commands-dm-${lang}-390-dark.png`;
+          await wp.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
+          await wp.locator('#dm-block').screenshot({ path: file }).catch(() => {});
+          results.screenshots.push(file);
+        }
+      }
+      await wctx.close();
+    }
+  }
+
   // ---------- Site 4.3.1: phone readability, 390 px contrast audit on every heading, red label and secondary text ----------
   {
-    console.log('CONTRAST 431 audit: 77 pages at 390 px, dark and light');
+    console.log('CONTRAST 431 audit: 79 pages at 390 px, dark and light');
     const c = await runContrastAudit({ browser, base: BASE, outDir: OUT, shotPrefix: 'v431', log: (m) => console.log(m) });
     results.contrast431 = c;
     results.phone431 = c.phone431;
@@ -1972,5 +2081,5 @@ const fontCls = results.mobile.fontSwap.map((f) => `${f.route} ${f.cls}`).join('
 const frameSummary = results.scrollPass.map((f) => `${f.route}@${f.width}: avg ${f.avg}ms p95 ${f.p95}ms max ${f.max}ms over25 ${f.over25}`).join('; ');
 const gameSummary = results.game.map((g) => `${g.route}@${g.width}: icon ${g.icon ? g.icon.w + 'x' + g.icon.h + ' alt "' + g.icon.alt + '"' : 'missing'} votes ${g.votes ? 'ok' : 'fail'} pics ${g.pictures && g.pictures.present ? g.pictures.frames.length : 'fail'} servers ${g.servers && g.servers.present ? g.servers.rows.length : 'fail'} taps ${g.small.length ? 'fail' : 'ok'} overflow ${g.scrollWidth > g.vw + 1 ? 'fail' : 'ok'}`).join('; ');
 const chartsSummary = results.charts.map((x) => `${x.route}@${x.width}: ${Object.entries(x.checks).filter(([, v]) => !v).map(([k]) => k).join(',') || 'ok'} rows ${x.shelves.map((s) => s.rows).join('/')}`).join('; ');
-console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; failures ${results.failures}`);
+console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; failures ${results.failures}`);
 if (results.failures) process.exit(1);

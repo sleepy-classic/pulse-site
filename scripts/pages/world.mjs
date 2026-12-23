@@ -1,9 +1,10 @@
 /* PULSE site 3.2.0 — the new PULSE world pages: hub, portal, friends, quests, passport, search, creator.
    All copy is plain English and German. Every mock is real HTML/CSS with fixed example data, labelled on its face.
    No images of text, no external assets, no buttons inside a mock except real links to site pages. */
-import { PAGES, DE_PAGES, COMMANDS, SITE_VERSION } from '../data.mjs';
-import { layout, pageHero, crumbs, ctaSection, esc, linkArrow, trustNote, honestyLine, EN_CHROME, DE_CHROME, tutorialLinks } from '../ui.mjs';
-import { tcWeeklyBoard } from '../cards.mjs';
+import { PAGES, DE_PAGES, COMMANDS, SITE_VERSION, CONFIG, BOT_FACTS, DM_READ_COMMANDS } from '../data.mjs';
+import { layout, pageHero, crumbs, ctaSection, esc, att, linkArrow, trustNote, honestyLine, EN_CHROME, DE_CHROME, tutorialLinks } from '../ui.mjs';
+import { tcWeeklyBoard, tcDmCard } from '../cards.mjs';
+import { glyphTag } from '../glyphs.mjs';
 
 const metaFor = (key, de) => (de ? DE_PAGES.find((p) => p.key === key) : PAGES.find((p) => p.slug === key));
 const chromeFor = (de) => (de ? DE_CHROME : EN_CHROME);
@@ -275,7 +276,7 @@ ${worldHero(lang, 'friends', {
   <div class="wrap">
     <div class="section-head section-head--split">
       <div class="stack" style="gap:10px">
-        <span class="eyebrow">${de ? 'Wöchentliches Freundes-Board · live in 2.37.0' : 'Weekly friend board · live in 2.37.0'}</span>
+        <span class="eyebrow">${de ? 'Wöchentliches Freundes-Board · live' : 'Weekly friend board · live'}</span>
         <h2 id="weekly-board-title">${de ? 'Das wöchentliche Freundes-Board' : 'The weekly friend board'}</h2>
       </div>
       <div class="section-head__more">
@@ -384,6 +385,179 @@ ${worldHero(lang, 'friends', {
 ${worldFooter(lang)}
 `;
   return layout(meta, { body, lang: de ? 'de' : 'en', activeKey: 'friends', chrome: chromeFor(de) });
+}
+
+/* ---------------------------------------------------------------- */
+/* PULSE IN YOUR DMS (/dm and /de/dm) — site 4.6.0, bot 2.38.0        */
+/* ---------------------------------------------------------------- */
+/* Rules 2161-2170: 25 read commands work on a person's own account */
+/* (bot DM, group DMs, any server); 19 write commands stay server-  */
+/* only; answers stay inside the person's own permissions; no page  */
+/* claims a command works where it does not.                         */
+const DM_GROUPS = [
+  {
+    id: 'today', glyph: 'beat',
+    enTitle: 'Today and this week', deTitle: 'Heute und diese Woche',
+    enLead: 'How long you played today, this week and overall, and when you play.',
+    deLead: 'Wie lange du heute, diese Woche und insgesamt gespielt hast und wann du spielst.',
+    names: ['today', 'week', 'now', 'timeline', 'heatmap', 'streak'],
+  },
+  {
+    id: 'progress', glyph: 'peak',
+    enTitle: 'Your progress', deTitle: 'Dein Fortschritt',
+    enLead: 'Your Pulse Score, personal bests, badges, the top list and your history.',
+    deLead: 'Dein Pulse Score, persönliche Bestwerte, Abzeichen, die Top-Liste und dein Verlauf.',
+    names: ['pulse', 'records', 'achievements', 'stats', 'top', 'last', 'history'],
+  },
+  {
+    id: 'games', glyph: 'radar',
+    enTitle: 'Games to find', deTitle: 'Spiele zum Finden',
+    enLead: 'Look up a game, see what trends, read Roblox news and get picks for you.',
+    deLead: 'Suche ein Spiel, sieh was trendet, lies Roblox-News und hol dir Tipps für dich.',
+    names: ['game', 'trending', 'news', 'charts', 'radar', 'foryou', 'whatplay'],
+  },
+  {
+    id: 'help', glyph: 'arc',
+    enTitle: 'Ask, recap and help', deTitle: 'Fragen, Rückblick und Hilfe',
+    enLead: 'Ask a question, get your recap, open the help hub, try the demo and open your HUB.',
+    deLead: 'Stell eine Frage, hol dir deinen Rückblick, öffne den Hilfe-Hub, probier die Demo und öffne deinen HUB.',
+    names: ['ask', 'recap', 'help', 'demo', 'hub'],
+  },
+];
+const DM_GROUP_NAMES = DM_GROUPS.flatMap((g) => g.names);
+if (DM_GROUP_NAMES.length !== DM_READ_COMMANDS.length || new Set(DM_GROUP_NAMES).size !== DM_GROUP_NAMES.length || DM_READ_COMMANDS.some((n) => !DM_GROUP_NAMES.includes(n))) {
+  throw new Error('DM page groups must list every read command exactly once');
+}
+const DM_BY_NAME = new Map(COMMANDS.map((c) => [c.name, c]));
+
+export function dmPage(lang = 'en') {
+  const de = lang === 'de';
+  const meta = metaFor('dm', de);
+  const base = de ? '/de' : '';
+  const reads = COMMANDS.filter((c) => c.dm === 'read');
+  const writes = COMMANDS.filter((c) => c.dm === 'write');
+  if (reads.length !== BOT_FACTS.readCommands || writes.length !== BOT_FACTS.writeCommands) {
+    throw new Error(`DM page counts: ${reads.length} read + ${writes.length} write`);
+  }
+  const plainLine = de
+    ? `Bot ${CONFIG.botVersion} lässt ${BOT_FACTS.readCommands} Lese-Befehle auf deinem eigenen Discord-Konto laufen: in der Bot-DM, in Gruppen-DMs und in jedem Server. Kein Server, kein Admin, keine Einladung.`
+    : `Bot ${CONFIG.botVersion} lets ${BOT_FACTS.readCommands} read commands work on your own Discord account: in the bot DM, in group DMs and in any server. No server, no admin, no invite.`;
+  const groupHtml = DM_GROUPS.map((g) => {
+    const list = g.names.map((name) => {
+      const c = DM_BY_NAME.get(name);
+      const t = de && c.de ? c.de : c;
+      return `<li class="dm-cmd"><span class="dm-cmd__name"><span class="glyph glyph--sm" aria-hidden="true">${esc(c.glyph)}</span><code>/${esc(name)}</code></span><span class="dm-cmd__line">${esc(t.line)}</span></li>`;
+    }).join('\n        ');
+    return `<article class="info-card dm-group" id="dm-${g.id}">
+        <h3 class="dm-group__title">${glyphTag(g.glyph)} ${esc(de ? g.deTitle : g.enTitle)}</h3>
+        <p class="small muted">${esc(de ? g.deLead : g.enLead)}</p>
+        <ul class="dm-cmd-list">
+        ${list}
+        </ul>
+      </article>`;
+  }).join('\n      ');
+  const ruleItems = de ? [
+    ['Lese-Befehle gehen beide Wege.', 'Im Server und auf deinem eigenen Konto: Bot-DM, Gruppen-DM und jeder Server.'],
+    ['Schreib-Befehle bleiben nur im Server.', `Die ${BOT_FACTS.writeCommands} Schreib- und Team-Befehle brauchen einen Server. Ohne Server antworten sie mit einer kurzen Zeile mit dem Einladungslink und ändern nichts.`],
+    ['Antworten bleiben in deinen Rechten.', 'PULSE zeigt nur, was du sehen darfst, und nie die Daten einer anderen Person.'],
+    ['Keine falsche Behauptung.', 'Kein Befehl wird als dort verfügbar gezeigt, wo er nicht funktioniert.'],
+  ] : [
+    ['Read commands go both ways.', 'In a server and on your own account: bot DM, group DM and any server.'],
+    ['Write commands stay server-only.', `The ${BOT_FACTS.writeCommands} write and staff commands need a server. With no server they answer one short line with the invite link and change nothing.`],
+    ['Answers stay inside your permissions.', 'PULSE shows only what you are allowed to see, and never another person’s data.'],
+    ['No false claims.', 'No command is ever shown as working somewhere it does not.'],
+  ];
+  const body = `
+${worldHero(lang, 'dm', {
+    eyebrow: de ? `PULSE IN DEINEN DMS · BOT ${CONFIG.botVersion}` : `PULSE IN YOUR DMS · BOT ${CONFIG.botVersion}`,
+    crumb: de ? 'PULSE in deinen DMs' : 'PULSE in your DMs',
+    title: de ? 'PULSE in deinen DMs. Kein Server. Kein Admin.' : 'PULSE in your DMs. No server. No admin.',
+    lead: esc(plainLine),
+    tag: de ? `${BOT_FACTS.readCommands} Lese-Befehle` : `${BOT_FACTS.readCommands} read commands`,
+  })}
+
+<section class="section world-section" id="dm-what" aria-labelledby="dm-what-title">
+  <div class="wrap">
+    ${worldSectionHead(de, de ? `Was ohne Server funktioniert · Bot ${CONFIG.botVersion}` : `What works without a server · bot ${CONFIG.botVersion}`, de ? 'Lesen geht überall. Schreiben bleibt im Server.' : 'Reading works anywhere. Writing stays in a server.', de ? `Diese ${BOT_FACTS.readCommands} Lese-Befehle sind für dein eigenes Discord-Konto freigeschaltet.` : `These ${BOT_FACTS.readCommands} read commands are open on your own Discord account.`)}
+    <div class="grid grid--3 dm-what-grid">
+      <article class="info-card"><span class="eyebrow">${de ? 'Dein Konto' : 'Your account'}</span><h3>${de ? 'Kein Server, kein Admin.' : 'No server, no admin.'}</h3><p>${de ? `Die ${BOT_FACTS.readCommands} Lese-Befehle laufen auf deinem eigenen Discord-Konto: in der Bot-DM, in Gruppen-DMs und in jedem Server. Keine Einladung, keine Admin-Rechte.` : `The ${BOT_FACTS.readCommands} read commands work on your own Discord account: in the bot DM, in group DMs and in any server. No invite, no admin rights.`}</p></article>
+      <article class="info-card"><span class="eyebrow">${de ? 'Private Antwort' : 'Private answer'}</span><h3>${de ? 'Nur du siehst die Karte.' : 'Only you see the card.'}</h3><p>${de ? 'Antworten sind privat. Nur du siehst die Karte, und Antworten bleiben in deinen eigenen Rechten.' : 'Answers are private. Only you see the card, and every answer stays inside your own permissions.'}</p></article>
+      <article class="info-card"><span class="eyebrow">${de ? 'Sprache' : 'Language'}</span><h3>${de ? 'Deine gespeicherte Sprache.' : 'Your saved language.'}</h3><p>${de ? 'PULSE antwortet in deiner gespeicherten Sprache, sonst auf Englisch. Die Server-Sprache zählt nie.' : 'PULSE answers in your saved language, else in English. The server language never decides.'}</p></article>
+    </div>
+    <div class="note-card dm-write-line mt-16" data-dm-write-line>
+      <div class="tag-row"><span class="tag tag--ghost">${de ? 'Nur im Server' : 'Server only'}</span><span class="tag tag--ghost">${BOT_FACTS.writeCommands} ${de ? 'Schreib- und Team-Befehle' : 'write and staff commands'}</span></div>
+      <p class="mt-8"><b>${de ? `Die ${BOT_FACTS.writeCommands} Schreib- und Team-Befehle brauchen einen Server.` : `The ${BOT_FACTS.writeCommands} write and staff commands need a server.`}</b> ${de ? 'Ohne Server antworten sie mit einer kurzen Zeile mit dem Einladungslink und ändern nichts.' : 'With no server they answer one short line with the invite link and change nothing.'}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section world-section" id="dm-how" aria-labelledby="dm-how-title">
+  <div class="wrap">
+    ${worldSectionHead(de, de ? 'Zwei Schritte' : 'Two steps', de ? 'Klick den Nutzerlink. Tippe dann /today.' : 'Click the user link. Then type /today.', de ? 'Der Nutzerlink ist dieselbe App mit dem Bereich applications.commands und integration_type=1.' : 'The user link is the same app with the applications.commands scope and integration_type=1.')}
+    <div class="two-col dm-how-grid">
+      <div class="stack" style="gap:12px">
+        <article class="info-card dm-step" id="dm-step-1">
+          <span class="dm-step__num" aria-hidden="true">${de ? 'Schritt 1' : 'Step 1'}</span>
+          <h3>${de ? 'Klick den Nutzerlink.' : 'Click the user link.'}</h3>
+          <p>${de ? 'Füge PULSE zu deinem eigenen Discord-Konto hinzu. Der Link nutzt nur den Bereich applications.commands, kein Bot-Recht und keine Admin-Rechte.' : 'Add PULSE to your own Discord account. The link uses the applications.commands scope only: no bot permission and no admin rights.'}</p>
+          <p><a class="btn btn--primary" href="${att(CONFIG.userInviteUrl)}" target="_blank" rel="noopener">${de ? 'Füge PULSE hinzu' : 'Add PULSE'} <span class="arr" aria-hidden="true">↗</span></a></p>
+          <p class="dm-url"><code>${esc(CONFIG.userInviteUrl)}</code></p>
+        </article>
+        <article class="info-card dm-step" id="dm-step-2">
+          <span class="dm-step__num" aria-hidden="true">${de ? 'Schritt 2' : 'Step 2'}</span>
+          <h3>${de ? 'Tippe /today in der DM.' : 'Type /today in the DM.'}</h3>
+          <p>${de ? 'Öffne die PULSE-DM, eine Gruppen-DM oder einen beliebigen Server und tippe /today. PULSE antwortet mit einer privaten Karte.' : 'Open the PULSE DM, a group DM or any server and type /today. PULSE answers with a private card.'}</p>
+          <ul class="clean-list clean-list--arrow">
+            <li>${de ? '<code>/today</code> zeigt die gezählte Spielzeit von heute.' : '<code>/today</code> shows counted play today.'}</li>
+            <li>${de ? 'In /help findest du eine Konto-Zeile mit demselben Nutzerlink.' : '/help adds an account line with the same user link.'}</li>
+            <li>${de ? `Auf <a href="${base}/commands">/commands</a> trägt jeder Lese-Befehl die Marke „Funktioniert in deinen DMs“.` : `On <a href="${base}/commands">/commands</a> every read command carries the mark “Works in your DMs”.`}</li>
+          </ul>
+        </article>
+      </div>
+      <div class="stack" style="gap:14px">
+        <div class="world-board-stage">
+          <div class="tc-phone" data-tc-sample="dm">${tcDmCard(lang)}</div>
+          <p class="small muted">${de ? 'Beispieldaten · Gezeichnete Karte, nicht klickbar.' : 'Example data · Drawn card, not clickable.'}</p>
+        </div>
+        <p class="small muted">${de ? 'Die Karte steht in Handybreite (390 px), mit dunklem Glas, rotem Balken links und festen Beispieldaten.' : 'The card sits at phone width (390 px), with dark glass, a red left bar and fixed example data.'}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section world-section" id="dm-commands" aria-labelledby="dm-commands-title">
+  <div class="wrap">
+    ${worldSectionHead(de, de ? `${BOT_FACTS.readCommands} Lese-Befehle` : `${BOT_FACTS.readCommands} read commands`, de ? 'Alle Lese-Befehle in einfachen Worten.' : 'All read commands in plain words.', de ? 'Vier Gruppen. Jeder Befehl hier funktioniert in deinen DMs, in Gruppen-DMs und in jedem Server.' : 'Four groups. Every command here works in your DMs, in group DMs and in any server.')}
+    <div class="dm-groups">
+      ${groupHtml}
+    </div>
+    <p class="small muted mt-16">${de ? `Diese Seite zeigt ${reads.length} Lese-Befehle. Die ${writes.length} Schreib- und Team-Befehle brauchen einen Server; auf <a href="${base}/commands">/commands</a> tragen sie die Marke „Nur im Server“.` : `This page lists ${reads.length} read commands. The ${writes.length} write and staff commands need a server; on <a href="${base}/commands">/commands</a> they carry the mark “Server only”.`}</p>
+  </div>
+</section>
+
+<section class="section section--tight world-section" id="dm-rules" aria-labelledby="dm-rules-title">
+  <div class="wrap">
+    <div class="two-col">
+      <div class="stack" style="gap:12px">
+        <h2 id="dm-rules-title">${de ? 'Was immer wahr bleibt.' : 'What stays true.'}</h2>
+        <ul class="clean-list clean-list--arrow dm-rules">
+          ${ruleItems.map(([h, p]) => `<li><b>${esc(h)}</b> ${esc(p)}</li>`).join('\n          ')}
+        </ul>
+      </div>
+      <div class="info-card">
+        <span class="eyebrow">${de ? 'Hilfe und Befehle' : 'Help and commands'}</span>
+        <h3>${de ? '/help ergänzt eine Konto-Zeile.' : '/help adds an account line.'}</h3>
+        <p>${de ? 'Der Hilfe-Hub von PULSE funktioniert auch in deiner DM. Die Konto-Zeile zeigt denselben Nutzerlink mit integration_type=1, und das Thema Befehle listet die echten Slash-Befehle.' : 'PULSE’s help hub works in your DM too. The account line shows the same user link with integration_type=1, and the Commands topic lists the real slash commands.'}</p>
+        <div class="tag-row"><span class="tag tag--ghost">Bot ${CONFIG.botVersion}</span><span class="tag tag--ghost">${BOT_FACTS.tests} ${de ? 'Tests in' : 'tests in'} ${BOT_FACTS.testFiles} ${de ? 'Testdateien' : 'test files'}</span></div>
+        <div class="btn-row"><a class="btn btn--ghost btn--sm" href="${base}/tutorial#step-2">${de ? 'Tutorial-Schritt 2' : 'Tutorial step 2'}</a><a class="btn btn--ghost btn--sm" href="${base}/commands">${de ? 'Alle Befehle' : 'All commands'}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+${worldFooter(lang)}
+`;
+  return layout(meta, { body, lang: de ? 'de' : 'en', activeKey: 'dm', chrome: chromeFor(de) });
 }
 
 /* ---------------------------------------------------------------- */

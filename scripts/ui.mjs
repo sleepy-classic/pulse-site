@@ -192,7 +192,7 @@ export const DE_CHROME = {
 };
 
 /* Every page ends with two or three links to the next useful page. One ring, both languages. */
-const NEXT_RING = ['index', 'tutorial', 'setup', 'hub', 'pacts', 'features', 'commands', 'game', 'charts', 'discover', 'playground', 'score', 'profile', 'profile-card', 'boards', 'what-you-share', 'share-cards', 'my-data', 'history', 'friends', 'quests', 'passport', 'search', 'creator', 'portal', 'privacy', 'terms', 'accessibility', 'what-pulse-never-does', 'imprint', 'compare', 'about', 'status', 'roadmap', 'changelog', 'faq', 'commands-demo', 'glass'];
+const NEXT_RING = ['index', 'tutorial', 'setup', 'hub', 'pacts', 'features', 'commands', 'dm', 'game', 'charts', 'discover', 'playground', 'score', 'profile', 'profile-card', 'boards', 'what-you-share', 'share-cards', 'my-data', 'history', 'friends', 'quests', 'passport', 'search', 'creator', 'portal', 'privacy', 'terms', 'accessibility', 'what-pulse-never-does', 'imprint', 'compare', 'about', 'status', 'roadmap', 'changelog', 'faq', 'commands-demo', 'glass'];
 const NEXT_ORDER = ['features', 'tutorial', 'setup', 'hub', 'pacts', 'game', 'commands', 'status'];
 export function nextSteps(activeKey, lang = 'en') {
   const de = lang === 'de';

@@ -614,6 +614,46 @@ export function tcWeeklyBoard(lang = 'en') {
   });
 }
 
+/* Site 4.6.0: a DM reply, as one labelled example text card at 390 px.    */
+/* Dark panel, thin red left bar, drawn glyph before the heading, rows and */
+/* one footer line. Example data only.                                      */
+export function tcDmCard(lang = 'en') {
+  const de = lang === 'de';
+  return textCard({
+    lang, glyph: 'gate', title: de ? 'PULSE · DIREKTNACHRICHT' : 'PULSE · DIRECT MESSAGE',
+    rows: de ? [
+      ['Befehl', '/today'],
+      ['Heute', '1h 40m'],
+      ['Sitzungen', '4'],
+      ['Top-Spiel', 'Harbor Builder'],
+    ] : [
+      ['Command', '/today'],
+      ['Today', '1h 40m'],
+      ['Sessions', '4'],
+      ['Top game', 'Harbor Builder'],
+    ],
+    note: de
+      ? 'Antwort in deiner DM: nur du siehst diese Karte. Kein Server und kein Admin nötig.'
+      : 'Reply in your DM: only you see this card. No server and no admin needed.',
+    sub: {
+      heading: de ? 'Wo es funktioniert' : 'Where it works',
+      rows: de ? [
+        ['Bot-DM', 'Ja'],
+        ['Gruppen-DM', 'Ja'],
+        ['Jeder Server', 'Ja'],
+        ['Sprache', 'Gespeicherte Sprache, sonst Englisch'],
+      ] : [
+        ['Bot DM', 'Yes'],
+        ['Group DM', 'Yes'],
+        ['Any server', 'Yes'],
+        ['Language', 'Saved language, else English'],
+      ],
+      button: de ? 'Befehl /today' : 'Command /today',
+    },
+    source: de ? 'Beispieldaten · Gezeichnete Karte, nicht klickbar' : 'Example data · Drawn card, not clickable',
+  });
+}
+
 export const TC_SAMPLES = [
   { id: 'pulse', path: '/pulse', html: { en: tcPulse('en'), de: tcPulse('de') } },
   { id: 'today', path: '/today', html: { en: tcToday('en'), de: tcToday('de') } },
