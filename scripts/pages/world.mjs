@@ -1133,7 +1133,7 @@ export function chartsPage(lang = 'en') {
     factsLabel: 'Radar-Fakten',
     factsTitle: 'Sieben Fakten, kurz gesagt.',
     facts: [
-      ['Wie oft PULSE liest', 'PULSE liest die fünf Regale einmal beim Start und danach alle 10 Minuten, mit 5 Abfragen pro Runde. Es nutzt nie den Login einer Person. Ein Spiel, das 30 Minuten auf keinem Regal steht, verlässt das Board und wird nie angekündigt. Eine Radar-Logzeile pro Tag um 00:05 Berliner Zeit hält eindeutige, auf mehreren Regalen stehende, verschwundene und neue Spiele fest.'],
+      ['Wie oft PULSE liest', 'PULSE liest die fünf Regale einmal beim Start und danach alle 10 Minuten, mit 5 Abfragen pro Runde. Eine Runde dauert etwa 0,4 s und braucht etwa 152 KB. Es nutzt nie den Login einer Person. Ein Spiel, das 30 Minuten auf keinem Regal steht, verlässt das Board und wird nie angekündigt. Eine Radar-Logzeile pro Tag um 00:05 Berliner Zeit hält eindeutige, auf mehreren Regalen stehende, verschwundene und neue Spiele fest.'],
       ['Zusammengeführte Listen und die Regal-Kopfzeile', 'Steht ein Spiel auf mehr als einem Regal, führt PULSE die Zeilen zusammen und markiert es als auf mehreren Listen. Ein Spiel auf 3 oder mehr Regalen bekommt die stärkste Marke, ein gezeichnetes Symbol ohne Emoji. Die Kopfzeile von /radar shelves (auf Deutsch /entdecken listen) zeigt Lesezeit, zurückgemeldete Regale, Zeilen, eindeutige Spiele und wie viele auf mehreren Listen stehen.'],
       ['Werbung', 'Gesponserte Spiele sind als Werbung markiert und zählen nie als steigend.'],
       ['Alarm-Regel und kleine Spiele', 'Ein Radar-Alarm kommt nur, wenn ein Spiel neu ist (in den letzten 24 Stunden auf keiner Liste), auf oder über der Spielergrenze liegt (Standard 500, der Betreiber kann sie mit /radar shelves floor ändern) und auf zwei oder mehr Regalen steht. Ein Spiel, das schon auf einer Liste steht und seit dem letzten Lesen um mehr als 50% steigt, alarmiert als eigener Typ radar_jump. Höchstens 3 Radar-Alarme pro Server und Stunde und höchstens 1 Sprung. Der Rest wird zurückgehalten und erscheint im Digest als Zahl („and 4 more new games“); ein zurückgehaltener Alarm, der unter der Grenze liegt oder bis zur Digest-Zeit von allen Listen verschwunden ist, wird verworfen.'],
@@ -1155,11 +1155,21 @@ export function chartsPage(lang = 'en') {
     freshTitle: 'Die Frische-Zeile: Lesezeit, veraltet-Wort und Bruch.',
     freshLead: 'Eine kleine Zeile über dem ersten Chart sagt, wann die Daten gelesen wurden. Ein markiertes Beispiel darunter zeigt jeden Zustand.',
     freshRules: [
-      ['Lesezeit, nie Build-Zeit', 'Die Zeile zeigt, wann die Daten gelesen wurden, nie wann die Seite gebaut wurde. Browser berechnen die Wörter im Seitenskript aus den exportierten Epoch-Sekunden und einer ausdrücklichen Zeitzone (Europe/Berlin), nie eine einfache lokale Zeit. Fehlt das exportierte Feld, sagt die Zeile „Noch keine Daten“, nie 0.'],
+      ['Lesezeit, nie Build-Zeit', 'Die Zeile zeigt, wann die Daten gelesen wurden, nie wann die Seite gebaut wurde. Browser berechnen die Wörter im Seitenskript aus den exportierten Epoch-Sekunden und einer ausdrücklichen Zeitzone (Europe/Berlin), nie eine einfache lokale Zeit. Fehlt das exportierte Feld, sagt die Zeile „Noch keine Daten“, nie 0. Die Lesezeit steht jetzt unten auf der Karte, in der Fußzeile, nicht im Karteninhalt.'],
       ['Veraltet nach 20 Minuten', 'Daten, die älter als 20 Minuten sind, ergänzen das Wort „veraltet“ neben der Zeile. 19 Minuten sind frisch; 20 und 21 Minuten zeigen „veraltet“. Es ist ein Wort, nie ein Ausblenden oder eine hellere Farbe.'],
       ['Eine kurze Runde nennt, was zurückkam', 'Wenn ein Regal ausfällt, sagt die Zeile, wie viel zurückkam: „vor 4 Min. gelesen · 3 von 5 Listen gelesen“. Die Zeile behält ihre Lesezeit, der Rest der Charts wird weiter gezeichnet; die letzte gute Liste behält ihr eigenes Alter.'],
       ['Ein fehlender Punkt ist ein Bruch', 'Ein fehlender Punkt in einem Chart ist ein Bruch in der Linie, mit einer gestrichelten Lücke und „keine Daten“, nie ein Null-Balken oder ein Null-Punkt. Eine fehlende Zahl heißt „keine Daten“, verschieden von 0 spielend, und wird nie 0.'],
     ],
+    limitsLabel: 'Kartengrenzen',
+    limitsTitle: 'Wie eine Karte in ihren Grenzen bleibt',
+    limitsLead: 'Discord zählt alle Wörter einer Karte zusammen und setzt eine Grenze. PULSE zählt jede Karte, bevor sie sie sendet, damit eine Karte in Discord nie bricht.',
+    limitsRules: [
+      ['Vor dem Senden gezählt', 'Discord zählt alle Wörter einer Karte zusammen und setzt eine Grenze, deshalb zählt PULSE jede Karte, bevor sie sie sendet.'],
+      ['Zu lang: erste Zeilen, eine Kürzungszeile', 'Ist eine Karte zu lang, behält sie die ersten Zeilen und endet mit einer Zeile, die sagt, wie viele Zeilen weggelassen wurden.'],
+      ['Namen enden an einer Wortgrenze', 'Ein Spielname wird an einer Wortgrenze gekürzt und nie mitten im Wort.'],
+      ['Höchstens 25 Zeilen', 'Eine Karte darf nicht mehr als 25 Zeilen tragen, und ein Board nimmt nie mehr als das auf, selbst wenn noch Platz ist.'],
+    ],
+    limitsRead: 'Die Lesezeit steht jetzt unten auf der Karte, in der Fußzeile, nicht im Karteninhalt.',
     privacy: 'Diese Listen sind öffentliche Spieldaten. Es werden keine Personendaten genutzt.',
     gameLink: 'Zur Spielseite',
     cmdLink: 'Befehl /charts ansehen',
@@ -1178,7 +1188,7 @@ export function chartsPage(lang = 'en') {
     factsLabel: 'Radar facts',
     factsTitle: 'Seven facts, in short.',
     facts: [
-      ['How often PULSE reads', 'PULSE reads the five shelves once at start and then every 10 minutes, with 5 asks per round. It never uses a user\'s login. A game on no shelf for 30 minutes leaves the board and is never announced. One radar log line a day at 00:05 Berlin time records unique, multi-shelf, gone and new counts.'],
+      ['How often PULSE reads', 'PULSE reads the five shelves once at start and then every 10 minutes, with 5 asks per round. One round takes about 0.4 s and about 152 KB. It never uses a user\'s login. A game on no shelf for 30 minutes leaves the board and is never announced. One radar log line a day at 00:05 Berlin time records unique, multi-shelf, gone and new counts.'],
       ['Merged lists and the shelves header', 'When a game appears on more than one shelf, PULSE merges the rows and marks it as on several lists. A game on 3 or more shelves gets the strongest mark, a drawn glyph with no emoji. The /radar shelves header line shows the read time, shelves back, rows, unique games and how many are on several lists.'],
       ['Ads', 'Sponsored games are marked as ads and never count as rising.'],
       ['Alert gate and small games', 'A radar alert fires only when a game is new (on no list in the last 24 hours), at or above the player floor (default 500, which the owner can change with /radar shelves floor) and on two or more shelves. A game already on a list that rises more than 50% since the last read alerts as its own type, radar_jump. At most 3 radar alerts per guild per hour and at most 1 jump. The rest are held and appear in the digest as a count ("and 4 more new games"); a held alert that is under the floor or gone from every list by digest time is dropped.'],
@@ -1200,11 +1210,21 @@ export function chartsPage(lang = 'en') {
     freshTitle: 'The freshness line: read time, stale word and break.',
     freshLead: 'One small line above the first chart says when the data was read. A labelled example below shows every state.',
     freshRules: [
-      ['Read time, never build time', 'The line shows when the data was read, never when the page was built. Browsers compute the words in the page script from the exported epoch seconds and an explicit time zone (Europe/Berlin), never a naive local time. If the exported field is missing, the line says "no data yet", never 0.'],
+      ['Read time, never build time', 'The line shows when the data was read, never when the page was built. Browsers compute the words in the page script from the exported epoch seconds and an explicit time zone (Europe/Berlin), never a naive local time. If the exported field is missing, the line says "no data yet", never 0. The read time now sits at the bottom of the card, in the footer, not in the body.'],
       ['Stale after 20 minutes', 'Data older than 20 minutes adds the word "stale" next to the line. 19 minutes is fresh; 20 and 21 minutes show "stale". It is a word, never a fade or a lighter colour.'],
       ['A short round names what came back', 'When a shelf fails, the line says how much came back: "3 of 5 lists read". The line keeps its read time and the rest of the charts still draw; the last good list keeps its own age.'],
       ['A missing point is a break', 'A missing point in a chart is a break in the line, with a dashed gap marked "no data", never a zero bar or a zero point. A missing count says "no data", distinct from 0 playing, and never becomes 0.'],
     ],
+    limitsLabel: 'Card limits',
+    limitsTitle: 'How a card stays inside its limits',
+    limitsLead: 'Discord counts all the words of a card together and caps it. PULSE counts each card before it sends it, so a card never breaks in Discord.',
+    limitsRules: [
+      ['Counted before it is sent', 'Discord counts all the words of a card together and caps it, so PULSE counts each card before it sends it.'],
+      ['Too long: first lines, one trim line', 'If a card is too long, it keeps the first lines and ends with one line that says how many lines were left out.'],
+      ['Names stop at a word break', 'A game name is cut at a word break and never mid-word.'],
+      ['At most 25 lines', 'A card cannot carry more than 25 lines, and a board never takes more than that even if the room is left.'],
+    ],
+    limitsRead: 'The read time now sits at the bottom of the card, in the footer, not in the body.',
     privacy: 'These lists are public game data. No player data is used.',
     gameLink: 'Open the game page',
     cmdLink: 'See the /charts command',
@@ -1268,6 +1288,25 @@ export function chartsPage(lang = 'en') {
     </div>
     <div class="world-board-stage mt-16">
       ${tcChartsFreshness(lang)}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="card-limits" aria-labelledby="card-limits-title" data-card-limits>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.limitsLabel)}</span>
+      <h2 id="card-limits-title">${esc(t.limitsTitle)}</h2>
+      <p class="lead">${esc(t.limitsLead)}</p>
+    </div>
+    <div class="two-col mt-12">
+      ${t.limitsRules.map(([h, p], i) => `<div class="info-card" data-card-rule="${['count', 'trim', 'name', 'lines'][i]}">
+        <h3>${esc(h)}</h3>
+        <p>${esc(p)}</p>
+      </div>`).join('\n      ')}
+    </div>
+    <div class="note-card mt-16" data-card-readtime>
+      <p>${esc(t.limitsRead)}</p>
     </div>
   </div>
 </section>
