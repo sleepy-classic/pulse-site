@@ -61,7 +61,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], v481: [], v482: [], v483: [], v484: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], v481: [], v482: [], v483: [], v484: [], v485: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -1053,7 +1053,7 @@ try {
       const mainText = main ? (main.textContent || '') : '';
       const mainTags = main ? main.querySelectorAll('.example-tag').length : 0;
       const mainNoPlain = main ? main.cloneNode(true) : null;
-      if (mainNoPlain) mainNoPlain.querySelectorAll('[data-plain-example]').forEach((x) => x.remove());
+      if (mainNoPlain) mainNoPlain.querySelectorAll('[data-plain-example],[data-fresh-example],[data-charts-freshness]').forEach((x) => x.remove());
       const mainExampleText = /Example data|Beispieldaten/i.test(mainNoPlain ? (mainNoPlain.textContent || '') : '');
       const plainEx = main ? main.querySelector('[data-plain-example]') : null;
       const plainExample = !!(plainEx && /Example data|Beispieldaten/.test(plainEx.textContent || '') && plainEx.querySelectorAll('.tc-plain-case').length === 2 && plainEx.querySelectorAll('img').length === 0);
@@ -1320,7 +1320,9 @@ try {
           plainCases: main ? main.querySelectorAll('[data-plain-case]').length : 0,
           plainText: plain ? plain.textContent.replace(/\s+/g, ' ').trim() : '',
           plainTag: (() => { const tag = example ? example.querySelector('.tc-plain-tag') : null; const nm = example ? example.querySelector('.tc-plain-name') : null; if (!example || !tag || !nm) return null; const tr = tag.getBoundingClientRect(), nr = nm.getBoundingClientRect(); return { text: tag.textContent.trim(), display: getComputedStyle(tag).display, below: tr.top >= nr.bottom - 1, smaller: parseFloat(getComputedStyle(tag).fontSize) < parseFloat(getComputedStyle(nm).fontSize), images: example.querySelectorAll('img').length, label: (example.getAttribute('aria-label') || '') + ' ' + example.textContent }; })(),
-          plainExampleClean: (() => { if (!main) return false; const clone = main.cloneNode(true); clone.querySelectorAll('[data-plain-example]').forEach((x) => x.remove()); return !/example-tag|Example data|Beispieldaten/i.test(clone.textContent || '') && !clone.querySelector('.charts-row'); })(),
+          freshLine: (() => { const el = main ? main.querySelector('[data-fresh-line]') : null; if (!el) return null; const cs = getComputedStyle(el); const sw = el.querySelector('[data-fresh-stale]'); const wrap = el.closest('[data-fresh-example]'); const shelf = main.querySelector('[data-shelf="top-trending"]'); return { text: (el.textContent || '').replace(/\s+/g, ' ').trim(), state: el.getAttribute('data-fresh-state') || '', at: el.getAttribute('data-fresh-at') || '', zone: el.getAttribute('data-fresh-zone') || '', lists: el.getAttribute('data-fresh-lists') || '', total: el.getAttribute('data-fresh-total') || '', beforeFirst: !!(shelf && (el.compareDocumentPosition(shelf) & Node.DOCUMENT_POSITION_FOLLOWING)), label: wrap ? (wrap.textContent || '').replace(/\s+/g, ' ').trim() : '', color: cs.color, opacity: cs.opacity, staleWord: sw ? sw.textContent.trim() : '', staleColor: sw ? getComputedStyle(sw).color : '', staleOpacity: sw ? getComputedStyle(sw).opacity : '' }; })(),
+          freshDocs: (() => { const sec = main ? main.querySelector('[data-charts-freshness]') : null; if (!sec) return null; const card = sec.querySelector('[data-fresh-example]'); const gap = sec.querySelector('[data-fresh-gap]'); const dash = sec.querySelector('.tc-fresh-break-line'); const svg = dash ? dash.closest('svg') : null; return { rules: sec.querySelectorAll('[data-fresh-rule]').length, cases: sec.querySelectorAll('[data-fresh-case]').length, breakEl: !!svg, dashed: !!(dash && dash.getAttribute('stroke-dasharray')), gap: !!(gap && /no data|keine Daten/i.test((svg ? svg.textContent : '') + ' ' + (gap.textContent || ''))), texts: card ? (card.textContent || '').replace(/\s+/g, ' ') : '', zeroPoints: svg ? svg.querySelectorAll('circle').length : 0 }; })(),
+          plainExampleClean: (() => { if (!main) return false; const clone = main.cloneNode(true); clone.querySelectorAll('[data-plain-example],[data-fresh-example],[data-charts-freshness]').forEach((x) => x.remove()); return !/example-tag|Example data|Beispieldaten/i.test(clone.textContent || '') && !clone.querySelector('.charts-row'); })(),
           gameLink, cmdLink, small,
           footerCharts: fCharts ? { href: fCharts.getAttribute('href'), text: fCharts.textContent.trim(), h: Math.round(fCharts.getBoundingClientRect().height) } : null,
           footerChartsCount: footer ? footer.querySelectorAll('[data-footer-charts]').length : 0,
@@ -1343,6 +1345,8 @@ try {
         order: c.shelves.length === 5 && c.shelves.every((s, i) => s.name === names[i] && s.means.length > 20),
         facts: c.facts.length > 80 && c.factCount === 7 && needFacts.every((t) => c.facts.includes(t) || c.mainText.includes(t)),
         privacy: !!c.privacy && (de ? c.privacy.includes('öffentliche Spieldaten') && c.privacy.includes('keine Personendaten') : c.privacy.includes('public game data') && c.privacy.includes('No player data is used')),
+        fresh: !!c.freshLine && c.freshLine.at === '1798038360' && c.freshLine.zone === 'Europe/Berlin' && c.freshLine.lists === '5' && c.freshLine.total === '5' && c.freshLine.beforeFirst && (de ? /Beispieldaten/.test(c.freshLine.label) : /Example data/.test(c.freshLine.label)) && (de ? /^vor \d+ Min\. gelesen · 5 von 5 Listen/.test(c.freshLine.text) : /^read \d+ min ago · 5 of 5 lists/.test(c.freshLine.text)) && c.freshLine.state === ((Math.floor(Date.now() / 1000) - 1798038360) >= 1200 ? 'stale' : 'fresh') && (c.freshLine.state !== 'stale' || ((de ? c.freshLine.staleWord === 'veraltet' : c.freshLine.staleWord === 'stale') && c.freshLine.staleColor === c.freshLine.color && c.freshLine.staleOpacity === c.freshLine.opacity)) && !/\b0\b/.test(c.freshLine.text),
+        freshDocs: !!c.freshDocs && c.freshDocs.rules === 4 && c.freshDocs.cases === 4 && c.freshDocs.breakEl && c.freshDocs.dashed === true && c.freshDocs.gap && c.freshDocs.zeroPoints === 0 && (de ? /Beispieldaten/.test(c.freshDocs.texts) : /Example data/.test(c.freshDocs.texts)) && c.freshDocs.texts.includes(de ? 'veraltet' : 'stale') && c.freshDocs.texts.includes(de ? '3 von 5 Listen gelesen' : '3 of 5 lists read') && c.freshDocs.texts.includes(de ? 'Noch keine Daten' : 'no data yet'),
         noFake: c.images === 0 && c.exampleTags === 0 && c.chartRows === 0 && c.plainExampleClean && !/example-tag|data-chart=|charts-row/i.test(c.mainHtml) && !!c.plainTag && c.plainTag.images === 0 && (de ? c.plainTag.label.includes('Beispieldaten') : c.plainTag.label.includes('Example data')),
         plain: c.plainRules === 5 && c.plainCases === 2 && needPlain.every((t) => c.plainText.includes(t)) && !!c.plainTag && c.plainTag.text === '[UPDATE]' && c.plainTag.display === 'block' && c.plainTag.below && c.plainTag.smaller,
         gameLink: c.gameLink === (de ? '/de/game' : '/game'),
@@ -2149,7 +2153,7 @@ try {
         waitCount: document.querySelectorAll('[data-wait-indicator="status"]').length,
         sw: document.documentElement.scrollWidth, vw: innerWidth,
       }));
-      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.44.0' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
+      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.45.0' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
       results.v480.push({ kind: 'status-fast', ...fast, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAST', JSON.stringify(fast)); }
       await p.close();
@@ -2188,7 +2192,7 @@ try {
         oldNumber: document.querySelector('.status-top h2').textContent.trim(),
       }));
       const duration = timed.hidden - timed.shown;
-      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.44.0' && /v4\.8\.4/.test(timed.site) && timed.oldNumber.includes('2.44.0');
+      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.45.0' && /v4\.8\.5/.test(timed.site) && timed.oldNumber.includes('2.45.0');
       results.v480.push({ kind: 'status-min-show', early, waitText: waitText.trim(), duration: Math.round(duration), ...timed, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS MIN SHOW', JSON.stringify({ early, waitText, duration, timed })); }
       await p.close();
@@ -2223,7 +2227,7 @@ try {
           sw: document.documentElement.scrollWidth, vw: innerWidth,
         };
       });
-      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.44.0') && info.sw <= info.vw + 1;
+      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.45.0') && info.sw <= info.vw + 1;
       results.v480.push({ kind: 'status-wait-shot', ...info, ok, file: statusShot });
       if (!ok) { results.failures++; console.log('V480 STATUS WAIT SHOT', JSON.stringify(info)); }
       await p.close();
@@ -2267,7 +2271,7 @@ try {
         duration: Math.round(window.__wait.hidden - window.__wait.shown),
         shown: window.__wait.shown > 0,
       }));
-      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.44.0' && failInfo.h2.includes('2.44.0') && failInfo.clock === 'Checked at build time.';
+      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.45.0' && failInfo.h2.includes('2.45.0') && failInfo.clock === 'Checked at build time.';
       await p.locator('[data-status-retry]').click();
       await p.waitForFunction(() => { const f = document.querySelector('[data-status-fail]'); const c = document.querySelector('[data-status-clock]'); return f && f.hidden && c && /As of just now\./.test(c.textContent); }, null, { timeout: 4000 });
       const retryInfo = await p.evaluate(() => ({
@@ -2277,7 +2281,7 @@ try {
         clock: document.querySelector('[data-status-clock]').textContent.trim(),
         bot: document.querySelector('[data-status="botVersion"]').textContent.trim(),
       }));
-      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.44.0';
+      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.45.0';
       const ok = failOk && retryOk;
       results.v480.push({ kind: 'status-fail-retry', fail: failInfo, retry: retryInfo, failOk, retryOk, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAIL RETRY', JSON.stringify({ failInfo, retryInfo, failOk, retryOk })); }
@@ -2435,37 +2439,42 @@ try {
     await wctx480.close();
     console.log(`waiting 480: ${results.v480.filter((x) => x.ok).length}/${results.v480.length} checks at 390 px, images off text versions ok, screenshots in ${OUT480}`);
   }
-      // ---------- Site 4.8.4: plain game names and phone screenshots at 390 px ----------
+  // ---------- Site 4.8.5: freshness line, headers and phone screenshots at 390 px ----------
   {
-    console.log('Site 4.8.4: plain game names and phone screenshots at 390 px');
-    const OUT484 = 'screenshots/v484';
-    mkdirSync(OUT484, { recursive: true });
-    const shotCss484 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}html.js.settle-armed [data-settle]{opacity:1!important;transform:none!important}';
-    const wctx484 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-    const p = await wctx484.newPage();
-    const routes484 = [
-      ['/', 'home', 'en', ['New in site v4.8.4.', 'Plain game names on cards and alerts', '2.44.0', '966']],
-      ['/charts', 'charts', 'en', ['Top trending', 'once at start', '10 minutes', 'several lists', 'player floor', '/radar shelves floor', 'radar_jump', '3 radar alerts', 'back on the list', 'Movers this hour', 'public game data', 'Plain game names', 'clean game name', 'small second line', '50 or more characters', 'cut at a word edge', 'line of rename history', 'Search, /game, /settings watch and the settings picker', 'rose from X to Y players', 'Example data', '[UPDATE] Tower Defense Simulator', 'Tower Defense Simulator', '[UPDATE] Harbor Builders', 'Harbor Builder', 'same game id']],
-      ['/de/charts', 'de-charts', 'de', ['Top im Trend', 'einmal beim Start', '10 Minuten', 'mehreren Listen', 'Spielergrenze', '/radar shelves floor', 'radar_jump', '3 Radar-Alarme', 'back on the list', 'Movers this hour', 'öffentliche Spieldaten', 'Klare Spielnamen', 'klaren Spielnamen', 'kleine zweite Zeile', '50 oder mehr Zeichen', 'Wortgrenze', 'Zeile Umbenennungsverlauf', 'Suche, /game, /settings watch und die Auswahl in den Einstellungen', 'von X auf Y Spieler', 'Beispieldaten', '[UPDATE] Tower Defense Simulator', 'Tower Defense Simulator', '[UPDATE] Harbor Builders', 'Harbor Builder', 'gleiche Spiel-ID']],
-      ['/status', 'status', 'en', ['2.44.0', 'v4.8.4', '966', '101']],
-      ['/de/status', 'de-status', 'de', ['2.44.0', 'v4.8.4', '966', '101']],
-      ['/changelog', 'changelog', 'en', ['v2.44.0', 'Site v4.8.4', 'Plain game names: clean titles, rename history and honest jump alerts', 'small second line', 'rose from X to Y players']],
-      ['/de/changelog', 'de-changelog', 'de', ['v2.44.0', 'Seite v4.8.4', 'Klare Spielnamen: saubere Titel, Umbenennungsverlauf und ehrliche Sprung-Alarme', 'kleine zweite Zeile', 'von X auf Y Spieler']],
-      ['/privacy', 'privacy', 'en', ['2.44.0', '1bfa340', '101 test files', '966']],
-      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.44.0', '1bfa340', '101 Testdateien', '966']],
-      ['/roadmap', 'roadmap', 'en', ['2.44.0', '966', 'Plain game names: clean titles, rename history and honest jump alerts', 'Radar alerts that do not spam']],
-      ['/de/roadmap', 'de-roadmap', 'de', ['2.44.0', '966', 'Klare Spielnamen: saubere Titel, Umbenennungsverlauf und ehrliche Sprung-Alarme', 'Radar-Alarme, die nicht spammen']],
-      ['/faq', 'faq', 'en', ['What is new in PULSE 2.44.0?', 'How does PULSE show game names on cards and alerts?', 'Why does PULSE not ping for every new game?', 'rose from X to Y players']],
-      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.44.0?', 'Wie zeigt PULSE Spielnamen auf Karten und Alarmen?', 'Warum pingt PULSE nicht bei jedem neuen Spiel?', 'von X auf Y Spieler']],
+    console.log('Site 4.8.5: freshness line, headers and phone screenshots at 390 px');
+    const OUT485 = 'screenshots/v485';
+    mkdirSync(OUT485, { recursive: true });
+    const shotCss485 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}html.js.settle-armed [data-settle]{opacity:1!important;transform:none!important}';
+    const wctx485 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const p = await wctx485.newPage();
+    const chartCtx485 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    await chartCtx485.addInitScript(() => { const fixed = (1798038360 + 240) * 1000; Date.now = () => fixed; });
+    const chartP = await chartCtx485.newPage();
+    const routes485 = [
+      ['/', 'home', 'en', ['New in site v4.8.5.', 'A freshness line on Charts', '2.45.0', '976', 'freshness line']],
+      ['/charts', 'charts', 'en', ['Top trending', 'once at start', '10 minutes', 'several lists', 'player floor', '/radar shelves floor', 'radar_jump', '3 radar alerts', 'back on the list', 'Movers this hour', 'public game data', 'Plain game names', 'clean game name', 'small second line', '50 or more characters', 'cut at a word edge', 'line of rename history', 'Search, /game, /settings watch and the settings picker', 'rose from X to Y players', 'Example data', '[UPDATE] Tower Defense Simulator', 'Tower Defense Simulator', '[UPDATE] Harbor Builders', 'Harbor Builder', 'same game id', 'Freshness line', 'read 4 min ago · 5 of 5 lists', 'Stale after 20 minutes', '3 of 5 lists read', 'A missing point is a break', 'no data yet', 'no data']],
+      ['/de/charts', 'de-charts', 'de', ['Top im Trend', 'einmal beim Start', '10 Minuten', 'mehreren Listen', 'Spielergrenze', '/radar shelves floor', 'radar_jump', '3 Radar-Alarme', 'back on the list', 'Movers this hour', 'öffentliche Spieldaten', 'Klare Spielnamen', 'klaren Spielnamen', 'kleine zweite Zeile', '50 oder mehr Zeichen', 'Wortgrenze', 'Zeile Umbenennungsverlauf', 'Suche, /game, /settings watch und die Auswahl in den Einstellungen', 'von X auf Y Spieler', 'Beispieldaten', '[UPDATE] Tower Defense Simulator', 'Tower Defense Simulator', '[UPDATE] Harbor Builders', 'Harbor Builder', 'gleiche Spiel-ID', 'Frische-Zeile', 'vor 4 Min. gelesen · 5 von 5 Listen', 'Veraltet nach 20 Minuten', '3 von 5 Listen gelesen', 'Ein fehlender Punkt ist ein Bruch', 'Noch keine Daten', 'keine Daten']],
+      ['/status', 'status', 'en', ['2.45.0', 'v4.8.5', '976', '101', '8bc11aa']],
+      ['/de/status', 'de-status', 'de', ['2.45.0', 'v4.8.5', '976', '101', '8bc11aa']],
+      ['/changelog', 'changelog', 'en', ['v2.45.0', 'Site v4.8.5', 'Freshness line: read time, stale word and breaks', 'read 4 min ago · 5 of 5 lists', 'stale', 'no data yet', 'v2.44.0', 'Plain game names: clean titles, rename history and honest jump alerts']],
+      ['/de/changelog', 'de-changelog', 'de', ['v2.45.0', 'Seite v4.8.5', 'Frische-Zeile: Lesezeit, veraltet-Wort und Brüche', 'vor 4 Min. gelesen · 5 von 5 Listen', 'veraltet', 'Noch keine Daten', 'v2.44.0', 'Klare Spielnamen: saubere Titel, Umbenennungsverlauf und ehrliche Sprung-Alarme']],
+      ['/privacy', 'privacy', 'en', ['2.45.0', '8bc11aa', '101 test files', '976']],
+      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.45.0', '8bc11aa', '101 Testdateien', '976']],
+      ['/roadmap', 'roadmap', 'en', ['2.45.0', '976', 'Freshness line: read time, stale word and chart breaks', 'Plain game names: clean titles, rename history and honest jump alerts', 'Radar alerts that do not spam']],
+      ['/de/roadmap', 'de-roadmap', 'de', ['2.45.0', '976', 'Frische-Zeile: Lesezeit, veraltet-Wort und Chart-Brüche', 'Klare Spielnamen: saubere Titel, Umbenennungsverlauf und ehrliche Sprung-Alarme', 'Radar-Alarme, die nicht spammen']],
+      ['/faq', 'faq', 'en', ['What is new in PULSE 2.45.0?', 'freshness line', 'How does PULSE show game names on cards and alerts?', 'Why does PULSE not ping for every new game?', 'rose from X to Y players']],
+      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.45.0?', 'Frische-Zeile', 'Wie zeigt PULSE Spielnamen auf Karten und Alarmen?', 'Warum pingt PULSE nicht bei jedem neuen Spiel?', 'von X auf Y Spieler']],
       ['/commands', 'commands', 'en', ['clean game name', 'watchlist picker', 'quiet radar alerts', '/radar shelves floor', 'back on the list']],
       ['/de/commands', 'de-commands', 'de', ['klaren Spielnamen', 'Auswahl für beobachtete Spiele', 'leisen Radar-Alarmen', '/radar shelves floor', 'back on the list']],
     ];
-    for (const [route, slug, lang, tokens] of routes484) {
-      await p.goto(BASE + route, { waitUntil: 'load' });
-      await p.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
-      await p.addStyleTag({ content: shotCss484 });
-      await p.waitForTimeout(120);
-      const info = await p.evaluate(() => {
+    for (const [route, slug, lang, tokens] of routes485) {
+      const isCharts = route === '/charts' || route === '/de/charts';
+      const pg = isCharts ? chartP : p;
+      await pg.goto(BASE + route, { waitUntil: 'load' });
+      await pg.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await pg.addStyleTag({ content: shotCss485 });
+      await pg.waitForTimeout(120);
+      const info = await pg.evaluate(() => {
         const main = document.querySelector('main');
         const footer = document.querySelector('footer.site-footer');
         const fCharts = footer ? footer.querySelector('[data-footer-charts]') : null;
@@ -2478,80 +2487,74 @@ try {
           footerText: fCharts ? fCharts.textContent.trim() : '',
           footerH: fr ? Math.round(fr.height) : 0,
           footerCount: footer ? footer.querySelectorAll('[data-footer-charts]').length : 0,
-          mainNoExample: (() => { if (!main) return false; const clone = main.cloneNode(true); clone.querySelectorAll('[data-plain-example]').forEach((x) => x.remove()); return !clone.querySelector('.example-tag') && !clone.querySelector('.charts-row') && !main.querySelector('img') && !/Example data|Beispieldaten|example-tag/i.test(clone.textContent || ''); })(),
+          mainNoExample: (() => { if (!main) return false; const clone = main.cloneNode(true); clone.querySelectorAll('[data-plain-example],[data-fresh-example],[data-charts-freshness]').forEach((x) => x.remove()); return !clone.querySelector('.example-tag') && !clone.querySelector('.charts-row') && !main.querySelector('img') && !/Example data|Beispieldaten|example-tag/i.test(clone.textContent || ''); })(),
           plainRules: main ? main.querySelectorAll('[data-plain-rule]').length : 0,
           plainCases: main ? main.querySelectorAll('[data-plain-case]').length : 0,
           plainTag: (() => { const ex = main ? main.querySelector('[data-plain-example]') : null; const tag = ex ? ex.querySelector('.tc-plain-tag') : null; const nm = ex ? ex.querySelector('.tc-plain-name') : null; if (!ex || !tag || !nm) return null; const tr = tag.getBoundingClientRect(), nr = nm.getBoundingClientRect(); return { text: tag.textContent.trim(), display: getComputedStyle(tag).display, below: tr.top >= nr.bottom - 1, smaller: parseFloat(getComputedStyle(tag).fontSize) < parseFloat(getComputedStyle(nm).fontSize), label: (ex.getAttribute('aria-label') || '') + ' ' + ex.textContent }; })(),
+          fresh: (() => { const el = main ? main.querySelector('[data-fresh-line]') : null; if (!el) return null; const cs = getComputedStyle(el); const sw = el.querySelector('[data-fresh-stale]'); const wrap = el.closest('[data-fresh-example]'); const shelf = main.querySelector('[data-shelf="top-trending"]'); return { text: (el.textContent || '').replace(/\s+/g, ' ').trim(), state: el.getAttribute('data-fresh-state') || '', beforeFirst: !!(shelf && (el.compareDocumentPosition(shelf) & Node.DOCUMENT_POSITION_FOLLOWING)), labelOk: /Example data|Beispieldaten/.test(wrap ? wrap.textContent : ''), colorOk: sw ? getComputedStyle(sw).color === cs.color && getComputedStyle(sw).opacity === cs.opacity && getComputedStyle(sw).fontWeight === cs.fontWeight : true, textNoZero: !/\b0\b/.test((el.textContent || '')) }; })(),
+          docs: (() => { const sec = main ? main.querySelector('[data-charts-freshness]') : null; if (!sec) return null; const card = sec.querySelector('[data-fresh-example]'); const svg = sec.querySelector('.tc-fresh-break-line') ? sec.querySelector('.tc-fresh-break-line').closest('svg') : null; const text = card ? (card.textContent || '').replace(/\s+/g, ' ') : ''; return { rules: sec.querySelectorAll('[data-fresh-rule]').length, cases: sec.querySelectorAll('[data-fresh-case]').length, breakOk: !!(svg && sec.querySelector('.tc-fresh-break-line').getAttribute('stroke-dasharray') && /no data|keine Daten/i.test(svg.textContent || '') && sec.querySelector('[data-fresh-gap]')), hasStale: /stale|veraltet/.test(text), hasShort: /3 of 5 lists read|3 von 5 Listen gelesen/.test(text), hasMissing: /no data yet|Noch keine Daten/.test(text), noImages: sec.querySelectorAll('img').length === 0 }; })(),
         };
       });
-      const isCharts = route === '/charts' || route === '/de/charts';
       const expectedHref = lang === 'de' ? '/de/charts' : '/charts';
-      const ok = info.vw === 390 && info.sw <= info.vw + 1 && info.footerCount === 1 && info.footerHref === expectedHref && info.footerText === 'Charts' && info.footerH > 0 && info.footerH < 40 && !/2\.39\.0|e5b38cb|\b894\b|95 test files|95 Testdateien|2\.41\.0|d7476d6|\b920\b|99 test files|99 Testdateien|839b7fb/.test(info.bodyText) && tokens.every((t) => info.bodyText.includes(t)) && (!isCharts || (info.mainNoExample && info.plainRules === 5 && info.plainCases === 2 && !!info.plainTag && info.plainTag.text === '[UPDATE]' && info.plainTag.display === 'block' && info.plainTag.below && info.plainTag.smaller && (lang === 'de' ? info.plainTag.label.includes('Beispieldaten') : info.plainTag.label.includes('Example data'))));
-      const file = `${OUT484}/v484-${slug}-390.png`;
-      await p.screenshot({ path: file });
+      const freshExpected = lang === 'de' ? 'vor 4 Min. gelesen · 5 von 5 Listen' : 'read 4 min ago · 5 of 5 lists';
+      const chartOk = !isCharts || (!!info.fresh && info.fresh.state === 'fresh' && info.fresh.text === freshExpected && info.fresh.beforeFirst && info.fresh.labelOk && info.fresh.colorOk && info.fresh.textNoZero && !!info.docs && info.docs.rules === 4 && info.docs.cases === 4 && info.docs.breakOk && info.docs.hasStale && info.docs.hasShort && info.docs.hasMissing && info.docs.noImages);
+      const ok = info.vw === 390 && info.sw <= info.vw + 1 && info.footerCount === 1 && info.footerHref === expectedHref && info.footerText === 'Charts' && info.footerH > 0 && info.footerH < 40 && !/2\.39\.0|e5b38cb|\b894\b|95 test files|95 Testdateien|2\.41\.0|d7476d6|\b920\b|99 test files|99 Testdateien|839b7fb/.test(info.bodyText) && tokens.every((t) => info.bodyText.includes(t)) && (!isCharts || (info.mainNoExample && info.plainRules === 5 && info.plainCases === 2 && !!info.plainTag && info.plainTag.text === '[UPDATE]' && info.plainTag.display === 'block' && info.plainTag.below && info.plainTag.smaller && (lang === 'de' ? info.plainTag.label.includes('Beispieldaten') : info.plainTag.label.includes('Example data')) && chartOk));
+      const file = `${OUT485}/v485-${slug}-390.png`;
+      await pg.screenshot({ path: file });
       results.screenshots.push(file);
       if (isCharts) {
-        const full = `${OUT484}/${slug === 'charts' ? 'v484-charts-full-390.png' : 'v484-de-charts-full-390.png'}`;
-        await p.screenshot({ path: full, fullPage: true });
+        const full = `${OUT485}/${slug === 'charts' ? 'v485-charts-full-390.png' : 'v485-de-charts-full-390.png'}`;
+        await pg.screenshot({ path: full, fullPage: true });
         results.screenshots.push(full);
-        const sec = p.locator('[data-plain-names]').first();
-        if (await sec.count()) {
-          await sec.scrollIntoViewIfNeeded();
-          await p.waitForTimeout(60);
-          const sfile = `${OUT484}/v484-${slug === 'charts' ? 'charts' : 'de-charts'}-plain-names-390.png`;
-          await p.screenshot({ path: sfile });
-          results.screenshots.push(sfile);
+        await pg.locator('.charts-fresh-wrap').scrollIntoViewIfNeeded();
+        await pg.waitForTimeout(80);
+        const lineFile = `${OUT485}/${slug === 'charts' ? 'v485-charts-fresh-line-390.png' : 'v485-de-charts-fresh-line-390.png'}`;
+        await pg.locator('.charts-fresh-wrap').screenshot({ path: lineFile });
+        results.screenshots.push(lineFile);
+        const box = await pg.locator('.charts-fresh-wrap').boundingBox();
+        if (box) {
+          await pg.evaluate((y) => window.scrollTo(0, Math.max(0, y - 20)), box.y);
+          await pg.waitForTimeout(60);
+          const b2 = await pg.locator('.charts-fresh-wrap').boundingBox();
+          const shelfFile = `${OUT485}/${slug === 'charts' ? 'v485-charts-fresh-line-shelf-390.png' : 'v485-de-charts-fresh-line-shelf-390.png'}`;
+          await pg.screenshot({ path: shelfFile, clip: { x: 0, y: Math.max(0, b2.y - 12), width: 390, height: 280 } });
+          results.screenshots.push(shelfFile);
         }
-        const ex = p.locator('[data-plain-example]').first();
-        if (await ex.count()) {
-          await ex.scrollIntoViewIfNeeded();
-          await p.waitForTimeout(60);
-          const efile = `${OUT484}/v484-${slug === 'charts' ? 'charts' : 'de-charts'}-plain-example-390.png`;
-          await p.screenshot({ path: efile });
-          results.screenshots.push(efile);
-        }
+        await pg.locator('[data-charts-freshness]').scrollIntoViewIfNeeded();
+        await pg.waitForTimeout(80);
+        const secFile = `${OUT485}/${slug === 'charts' ? 'v485-charts-freshness-390.png' : 'v485-de-charts-freshness-390.png'}`;
+        await pg.screenshot({ path: secFile });
+        results.screenshots.push(secFile);
+        const exFile = `${OUT485}/${slug === 'charts' ? 'v485-charts-fresh-example-390.png' : 'v485-de-charts-fresh-example-390.png'}`;
+        await pg.locator('[data-charts-freshness] [data-fresh-example]').screenshot({ path: exFile });
+        results.screenshots.push(exFile);
       }
       if (route === '/') {
-        const wc = p.locator('#what-changed');
-        if (await wc.count()) {
-          await wc.scrollIntoViewIfNeeded();
-          await p.waitForTimeout(60);
-          const wfile = `${OUT484}/v484-home-what-changed-390.png`;
-          await p.screenshot({ path: wfile });
-          results.screenshots.push(wfile);
-        }
+        await pg.locator('#what-changed').scrollIntoViewIfNeeded();
+        await pg.waitForTimeout(80);
+        const wfile = `${OUT485}/v485-home-what-changed-390.png`;
+        await pg.screenshot({ path: wfile });
+        results.screenshots.push(wfile);
       }
-      if (route === '/faq' || route === '/de/faq') {
-        const full = `${OUT484}/v484-${slug}-full-390.png`;
-        await p.screenshot({ path: full, fullPage: true });
-        results.screenshots.push(full);
-      }
-      if (route === '/commands' || route === '/de/commands') {
-        const card = p.locator('#cmd-charts').first();
-        if (await card.count()) {
-          await card.scrollIntoViewIfNeeded();
-          await p.waitForTimeout(60);
-          const cfile = `${OUT484}/v484-${slug === 'commands' ? 'commands-charts' : 'de-commands-charts'}-390.png`;
-          await p.screenshot({ path: cfile });
-          results.screenshots.push(cfile);
-        }
-      }
-      if (route === '/roadmap' || route === '/de/roadmap') {
-        const item = p.locator('.roadmap-item').first();
-        if (await item.count()) {
-          await item.scrollIntoViewIfNeeded();
-          await p.waitForTimeout(60);
-          const rfile = `${OUT484}/v484-${slug === 'roadmap' ? 'roadmap-top' : 'de-roadmap-top'}-390.png`;
-          await p.screenshot({ path: rfile });
-          results.screenshots.push(rfile);
-        }
-      }
-      results.v484.push({ route, slug, lang, ok, footerHref: info.footerHref, footerH: info.footerH, mainNoExample: info.mainNoExample, missing: tokens.filter((t) => !info.bodyText.includes(t)) });
-      if (!ok) { results.failures++; console.log('V484', route, JSON.stringify({ vw: info.vw, sw: info.sw, footerHref: info.footerHref, footerText: info.footerText, footerH: info.footerH, footerCount: info.footerCount, missing: tokens.filter((t) => !info.bodyText.includes(t)), mainNoExample: info.mainNoExample })); }
+      results.v485.push({ route, slug, lang, ok, chartOk, footerHref: info.footerHref, footerH: info.footerH, mainNoExample: info.mainNoExample, fresh: info.fresh, missing: tokens.filter((t) => !info.bodyText.includes(t)) });
+      if (!ok) { results.failures++; console.log('V485', route, JSON.stringify({ vw: info.vw, sw: info.sw, footerHref: info.footerHref, footerText: info.footerText, footerH: info.footerH, footerCount: info.footerCount, missing: tokens.filter((t) => !info.bodyText.includes(t)), mainNoExample: info.mainNoExample, fresh: info.fresh, docs: info.docs, chartOk })); }
     }
-    await wctx484.close();
-    console.log(`charts 484: ${results.v484.filter((x) => x.ok).length}/${results.v484.length} checks at 390 px, screenshots in ${OUT484}`);
+    await chartCtx485.close();
+    await wctx485.close();
+    console.log(`charts 485: ${results.v485.filter((x) => x.ok).length}/${results.v485.length} checks at 390 px, screenshots in ${OUT485}`);
+    const headerPaths485 = ['/', '/status.json', '/assets/css/pulse.css?v=4.8.5', '/assets/fonts/anybody-variable-latin.woff2?v=4.8.5'];
+    const headerReads485 = [];
+    for (const hp of headerPaths485) {
+      const r = await fetch(BASE + hp, { cache: 'no-store' });
+      headerReads485.push({ path: hp, status: r.status, cacheControl: r.headers.get('cache-control') || '', etag: r.headers.get('etag') || '' });
+      await r.arrayBuffer().catch(() => {});
+    }
+    const headerOk485 = headerReads485.length === 4 && headerReads485.every((r) => r.status === 200) && headerReads485[0].cacheControl === 'public, max-age=0, must-revalidate' && headerReads485[1].cacheControl === 'public, max-age=0, must-revalidate' && !!headerReads485[0].etag && !!headerReads485[1].etag && headerReads485[2].cacheControl === 'public, max-age=31536000' && headerReads485[3].cacheControl === 'public, max-age=31536000' && headerReads485.every((r) => !/immutable|s-maxage|stale-while-revalidate/.test(r.cacheControl));
+    if (!headerOk485) { results.failures++; console.log('V485 HEADER', JSON.stringify(headerReads485)); }
+    results.v485Headers = headerReads485;
+    console.log(`header 485: ${headerReads485.map((x) => x.path + ' ' + x.cacheControl + (x.etag ? ' etag' : '')).join(' | ')}`);
   }
+
 
   // ---------- Site 4.3.1: phone readability, 390 px contrast audit on every heading, red label and secondary text ----------
   {
@@ -2584,5 +2587,5 @@ const fontCls = results.mobile.fontSwap.map((f) => `${f.route} ${f.cls}`).join('
 const frameSummary = results.scrollPass.map((f) => `${f.route}@${f.width}: avg ${f.avg}ms p95 ${f.p95}ms max ${f.max}ms over25 ${f.over25}`).join('; ');
 const gameSummary = results.game.map((g) => `${g.route}@${g.width}: icon ${g.icon ? g.icon.w + 'x' + g.icon.h + ' alt "' + g.icon.alt + '"' : 'missing'} votes ${g.votes ? 'ok' : 'fail'} pics ${g.pictures && g.pictures.present ? g.pictures.frames.length : 'fail'} servers ${g.servers && g.servers.present ? g.servers.rows.length : 'fail'} taps ${g.small.length ? 'fail' : 'ok'} overflow ${g.scrollWidth > g.vw + 1 ? 'fail' : 'ok'}`).join('; ');
 const chartsSummary = results.charts.map((x) => `${x.route}@${x.width}: ${Object.entries(x.checks).filter(([, v]) => !v).map(([k]) => k).join(',') || 'ok'} rows ${x.shelves.map((s) => s.rows).join('/')}`).join('; ');
-console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; charts 484 ${results.v484.filter((x) => x.ok).length}/${results.v484.length}; failures ${results.failures}`);
+console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; charts 485 ${results.v485.filter((x) => x.ok).length}/${results.v485.length}; failures ${results.failures}`);
 if (results.failures) process.exit(1);

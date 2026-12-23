@@ -1,0 +1,4 @@
+# PULSE site 4.8.5: /assets/* carries a one-year cache.
+# No hard-cache flag: the same path also exists without a ?v= token.
+/assets/*
+  Cache-Control: public, max-age=31536000

@@ -303,9 +303,9 @@ ${hreflang}
 <meta name="twitter:image" content="${ogImage}">
 <meta name="twitter:image:alt" content="${att(ogAlt)}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/pulse.css">
+<link rel="preload" href="/assets/fonts/anybody-variable-latin.woff2?v=${SITE_VERSION.replace(/^v/, '')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/familjen-grotesk-latin.woff2?v=${SITE_VERSION.replace(/^v/, '')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/pulse.css?v=${SITE_VERSION.replace(/^v/, '')}">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('pulse-theme')==='light')document.documentElement.dataset.theme='light';if(/[?&]glass=off(?:&|$)/.test(location.search))document.documentElement.dataset.glass='off';}catch(e){}</script>
 </head>`;
 }

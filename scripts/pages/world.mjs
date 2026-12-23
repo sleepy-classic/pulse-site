@@ -3,7 +3,7 @@
    No images of text, no external assets, no buttons inside a mock except real links to site pages. */
 import { PAGES, DE_PAGES, COMMANDS, SITE_VERSION, CONFIG, BOT_FACTS, DM_READ_COMMANDS } from '../data.mjs';
 import { layout, pageHero, crumbs, ctaSection, esc, att, linkArrow, trustNote, honestyLine, EN_CHROME, DE_CHROME, tutorialLinks } from '../ui.mjs';
-import { tcWeeklyBoard, tcDmCard, tcPlainNames } from '../cards.mjs';
+import { tcWeeklyBoard, tcDmCard, tcPlainNames, tcChartsFreshness } from '../cards.mjs';
 import { glyphTag } from '../glyphs.mjs';
 
 const metaFor = (key, de) => (de ? DE_PAGES.find((p) => p.key === key) : PAGES.find((p) => p.slug === key));
@@ -1122,11 +1122,13 @@ export function chartsPage(lang = 'en') {
     crumb: 'Charts',
     eyebrow: 'CHARTS · WAS PULSE BEOBACHTET',
     title: 'Charts: was PULSE außerhalb deines Profils beobachtet.',
-    lead: 'PULSE liest fünf öffentliche Roblox-Chart-Regale und macht daraus ein Radar. Nur Fakten, keine Beispielzeilen, keine erfundenen Zahlen und keine Bilder.',
+    lead: 'PULSE liest fünf öffentliche Roblox-Chart-Regale und macht daraus ein Radar. Nur Fakten, mit einem markierten Beispiel, keinen erfundenen Zahlen und keinen Bildern.',
     tags: ['Öffentliche Spieldaten', `Bot ${CONFIG.botVersion}`],
     shelvesLabel: 'Die fünf Regale',
     shelvesTitle: 'Was PULSE von Roblox liest.',
-    shelvesLead: 'Jedes Regal sagt in einem kurzen Satz, was es bedeutet.',
+    shelvesLead: 'Jedes Regal sagt in einem kurzen Satz, was es bedeutet. Die Zeile über den Regalen ist ein markiertes Beispiel mit festen exportierten Daten.',
+    freshAria: 'Markiertes Beispiel der Frische-Zeile',
+    freshExample: 'Beispieldaten',
     meansLabel: 'Bedeutet',
     factsLabel: 'Radar-Fakten',
     factsTitle: 'Sieben Fakten, kurz gesagt.',
@@ -1136,7 +1138,7 @@ export function chartsPage(lang = 'en') {
       ['Werbung', 'Gesponserte Spiele sind als Werbung markiert und zählen nie als steigend.'],
       ['Alarm-Regel und kleine Spiele', 'Ein Radar-Alarm kommt nur, wenn ein Spiel neu ist (in den letzten 24 Stunden auf keiner Liste), auf oder über der Spielergrenze liegt (Standard 500, der Betreiber kann sie mit /radar shelves floor ändern) und auf zwei oder mehr Regalen steht. Ein Spiel, das schon auf einer Liste steht und seit dem letzten Lesen um mehr als 50% steigt, alarmiert als eigener Typ radar_jump. Höchstens 3 Radar-Alarme pro Server und Stunde und höchstens 1 Sprung. Der Rest wird zurückgehalten und erscheint im Digest als Zahl („and 4 more new games“); ein zurückgehaltener Alarm, der unter der Grenze liegt oder bis zur Digest-Zeit von allen Listen verschwunden ist, wird verworfen.'],
       ['Neu und zurück auf der Liste', '„Neu im Radar“ bedeutet: Ein Spiel stand in den letzten 24 Stunden auf keiner Liste. Das 24-Stunden-Seen-Set bleibt, deshalb wird ein Spiel, das nach einer Pause zurückkehrt, als „back on the list“ markiert und nicht als „new“. Nach einer ganzen Woche ohne neues Spiel über der Grenze auf zwei oder mehr Regalen bekommt der Betreiber eine einzelne DM.'],
-      ['Wenn ein Regal ausfällt', 'Wenn ein Regal ausfällt, bleibt die letzte gute Liste mit ihrem Alter. Nach drei fehlgeschlagenen Runden in Folge zeigt das Radar einen pausierten Zustand.'],
+      ['Wenn ein Regal ausfällt', 'Wenn ein Regal ausfällt, bleibt die letzte gute Liste mit ihrem Alter. Die Frische-Zeile nennt, wie viel zurückkam (3 von 5 Listen gelesen), und der Rest der Charts wird weiter gezeichnet. Nach drei fehlgeschlagenen Runden in Folge zeigt das Radar einen pausierten Zustand.'],
       ['Beweger und Zahlen', 'Das Board zeigt die Spielerzahlen aus den Charts. Eine Spielseite kann eine Live-Zahl von Roblox zeigen, und beide können sich unterscheiden. Der Block „Movers this hour“ zeigt bis zu 3 Steiger und 3 Faller mit vorzeichenbehafteten Zahlen, oder er sagt, dass das letzte Lesen zu alt ist, und zeigt nichts. /status zeigt eine Radar-Wechselzeile mit gewonnenen und verlorenen Spielen pro Regal.'],
     ],
     plainLabel: 'Klare Spielnamen',
@@ -1149,6 +1151,15 @@ export function chartsPage(lang = 'en') {
       ['Suche, /game, /settings watch und die Auswahl', 'Suche, /game, /settings watch und die Auswahl in den Einstellungen passen auf den rohen Namen und den klaren Namen, und Vorschläge füllen den klaren Namen ein.'],
       ['Der Sprung-Alarm sagt: schon gelistet', 'Der Sprung-Alarm sagt jetzt, dass das Spiel schon gelistet war und von X auf Y Spieler gestiegen ist, und sagt nie „neu“.'],
     ],
+    freshLabel: 'Frische-Zeile',
+    freshTitle: 'Die Frische-Zeile: Lesezeit, veraltet-Wort und Bruch.',
+    freshLead: 'Eine kleine Zeile über dem ersten Chart sagt, wann die Daten gelesen wurden. Ein markiertes Beispiel darunter zeigt jeden Zustand.',
+    freshRules: [
+      ['Lesezeit, nie Build-Zeit', 'Die Zeile zeigt, wann die Daten gelesen wurden, nie wann die Seite gebaut wurde. Browser berechnen die Wörter im Seitenskript aus den exportierten Epoch-Sekunden und einer ausdrücklichen Zeitzone (Europe/Berlin), nie eine einfache lokale Zeit. Fehlt das exportierte Feld, sagt die Zeile „Noch keine Daten“, nie 0.'],
+      ['Veraltet nach 20 Minuten', 'Daten, die älter als 20 Minuten sind, ergänzen das Wort „veraltet“ neben der Zeile. 19 Minuten sind frisch; 20 und 21 Minuten zeigen „veraltet“. Es ist ein Wort, nie ein Ausblenden oder eine hellere Farbe.'],
+      ['Eine kurze Runde nennt, was zurückkam', 'Wenn ein Regal ausfällt, sagt die Zeile, wie viel zurückkam: „vor 4 Min. gelesen · 3 von 5 Listen gelesen“. Die Zeile behält ihre Lesezeit, der Rest der Charts wird weiter gezeichnet; die letzte gute Liste behält ihr eigenes Alter.'],
+      ['Ein fehlender Punkt ist ein Bruch', 'Ein fehlender Punkt in einem Chart ist ein Bruch in der Linie, mit einer gestrichelten Lücke und „keine Daten“, nie ein Null-Balken oder ein Null-Punkt. Eine fehlende Zahl heißt „keine Daten“, verschieden von 0 spielend, und wird nie 0.'],
+    ],
     privacy: 'Diese Listen sind öffentliche Spieldaten. Es werden keine Personendaten genutzt.',
     gameLink: 'Zur Spielseite',
     cmdLink: 'Befehl /charts ansehen',
@@ -1156,11 +1167,13 @@ export function chartsPage(lang = 'en') {
     crumb: 'Charts',
     eyebrow: 'CHARTS · WHAT PULSE WATCHES',
     title: 'Charts: what PULSE watches outside your profile.',
-    lead: 'PULSE reads five public Roblox chart shelves and turns them into one radar. Plain facts only, with no example rows, no invented numbers and no images.',
+    lead: 'PULSE reads five public Roblox chart shelves and turns them into one radar. Plain facts only, with one labelled example, no invented numbers and no images.',
     tags: ['Public game data', `Bot ${CONFIG.botVersion}`],
     shelvesLabel: 'The five shelves',
     shelvesTitle: 'What PULSE reads from Roblox.',
-    shelvesLead: 'Each shelf says in one short sentence what it means.',
+    shelvesLead: 'Each shelf says in one short sentence what it means. The line above the shelves is a labelled example with fixed exported data.',
+    freshAria: 'Labelled example of the freshness line',
+    freshExample: 'Example data',
     meansLabel: 'Means',
     factsLabel: 'Radar facts',
     factsTitle: 'Seven facts, in short.',
@@ -1170,7 +1183,7 @@ export function chartsPage(lang = 'en') {
       ['Ads', 'Sponsored games are marked as ads and never count as rising.'],
       ['Alert gate and small games', 'A radar alert fires only when a game is new (on no list in the last 24 hours), at or above the player floor (default 500, which the owner can change with /radar shelves floor) and on two or more shelves. A game already on a list that rises more than 50% since the last read alerts as its own type, radar_jump. At most 3 radar alerts per guild per hour and at most 1 jump. The rest are held and appear in the digest as a count ("and 4 more new games"); a held alert that is under the floor or gone from every list by digest time is dropped.'],
       ['New and back on the list', 'New on the radar means a game that was not on any list in the last 24 hours. The 24-hour seen set stays, so a game that returns after a gap is tagged "back on the list", not "new". After a whole week with no new above-floor multi-shelf game, the owner gets one single DM.'],
-      ['When a shelf fails', 'When a shelf fails, the last good list stays with its age. After three failed rounds in a row, the radar shows a paused state.'],
+      ['When a shelf fails', 'When a shelf fails, the last good list stays with its age. The freshness line names how much came back (3 of 5 lists read) and the rest of the charts still draw. After three failed rounds in a row, the radar shows a paused state.'],
       ['Movers and numbers', 'The board shows chart player numbers. A game page may show a live count from Roblox, and the two can differ. The Movers this hour block shows up to 3 risers and 3 fallers with signed numbers, or says the previous read is too old and shows nothing. /status shows one radar churn line with per-shelf gained and lost.'],
     ],
     plainLabel: 'Plain game names',
@@ -1182,6 +1195,15 @@ export function chartsPage(lang = 'en') {
       ['A rename is the same game', 'When a game renames itself and keeps the same id, PULSE treats it as the same game: the core name stays, it is never an alert and never shows up as a new game. One line of rename history is kept.'],
       ['Search, /game, /settings watch and the picker', 'Search, /game, /settings watch and the settings picker all match both the raw name and the clean name, and suggestions fill in the clean name.'],
       ['The jump alert says it was listed', 'The jump alert now says the game was already listed and rose from X to Y players, and never says "new".'],
+    ],
+    freshLabel: 'Freshness line',
+    freshTitle: 'The freshness line: read time, stale word and break.',
+    freshLead: 'One small line above the first chart says when the data was read. A labelled example below shows every state.',
+    freshRules: [
+      ['Read time, never build time', 'The line shows when the data was read, never when the page was built. Browsers compute the words in the page script from the exported epoch seconds and an explicit time zone (Europe/Berlin), never a naive local time. If the exported field is missing, the line says "no data yet", never 0.'],
+      ['Stale after 20 minutes', 'Data older than 20 minutes adds the word "stale" next to the line. 19 minutes is fresh; 20 and 21 minutes show "stale". It is a word, never a fade or a lighter colour.'],
+      ['A short round names what came back', 'When a shelf fails, the line says how much came back: "3 of 5 lists read". The line keeps its read time and the rest of the charts still draw; the last good list keeps its own age.'],
+      ['A missing point is a break', 'A missing point in a chart is a break in the line, with a dashed gap marked "no data", never a zero bar or a zero point. A missing count says "no data", distinct from 0 playing, and never becomes 0.'],
     ],
     privacy: 'These lists are public game data. No player data is used.',
     gameLink: 'Open the game page',
@@ -1221,8 +1243,31 @@ export function chartsPage(lang = 'en') {
       <h2 id="shelves-title">${esc(t.shelvesTitle)}</h2>
       <p class="lead">${esc(t.shelvesLead)}</p>
     </div>
+    <div class="charts-fresh-wrap" data-fresh-example>
+      <p class="charts-fresh" data-fresh-line data-fresh-at="1798038360" data-fresh-zone="Europe/Berlin" data-fresh-lists="5" data-fresh-total="5" aria-label="${esc(t.freshAria)}">${de ? 'Noch keine Daten' : 'No data yet'}</p>
+      <span class="tag tag--ghost">${esc(t.freshExample)}</span>
+    </div>
     <div class="charts-shelves">
       ${shelfHtml}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="freshness" aria-labelledby="freshness-title" data-charts-freshness>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.freshLabel)}</span>
+      <h2 id="freshness-title">${esc(t.freshTitle)}</h2>
+      <p class="lead">${esc(t.freshLead)}</p>
+    </div>
+    <div class="two-col mt-12">
+      ${t.freshRules.map(([h, p], i) => `<div class="info-card" data-fresh-rule="${['line', 'stale', 'short', 'break'][i]}">
+        <h3>${esc(h)}</h3>
+        <p>${esc(p)}</p>
+      </div>`).join('\n      ')}
+    </div>
+    <div class="world-board-stage mt-16">
+      ${tcChartsFreshness(lang)}
     </div>
   </div>
 </section>
@@ -1262,5 +1307,5 @@ export function chartsPage(lang = 'en') {
 </section>
 ${worldFooter(lang)}
 `;
-  return layout(meta, { body, lang: de ? 'de' : 'en', activeKey: 'charts', chrome: chromeFor(de) });
+  return layout(meta, { body, lang: de ? 'de' : 'en', activeKey: 'charts', chrome: chromeFor(de), scripts: ['pulse.js', 'charts.js'] });
 }

@@ -1,6 +1,8 @@
 /* Tiny zero-dependency static server for local preview. Serves dist/ with a real 404 status.
    Dev-only OG render routes: GET /_og/<slug> renders the share card, POST /_og/save writes shots/og/<slug>.png. */
 import { createServer } from 'node:http';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { readFile, stat, mkdir, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { join, normalize, extname, dirname } from 'node:path';
@@ -9,6 +11,7 @@ import { PAGES, DE_PAGES, REDIRECTS } from './data.mjs';
 import { ogHtml, profileShareHtml } from './og.mjs';
 import { gCardPulse, gCardTimeline, gCardHeatmap, gCardRecords, gCardRadar } from './cards.mjs';
 import { gCardProfileHero } from './cards2.mjs';
+import { parseHeaders, headersFor } from './headers.mjs';
 
 /* Dev-only: current drawn cards rendered alone for the local card WebP images. */
 const CARD_RENDER = {
@@ -22,6 +25,7 @@ const CARD_RENDER = {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
+const HEADER_RULES = existsSync(join(DIST, '_headers')) ? parseHeaders(readFileSync(join(DIST, '_headers'), 'utf8')) : [];
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
 const OG_META = new Map([...PAGES, ...DE_PAGES].map((p) => [p.slug, p]));
@@ -196,12 +200,19 @@ const server = createServer(async (req, res) => {
     const compressible = /\.(html|css|js|mjs|json|xml|txt|svg|webmanifest)$/.test(file) || type.startsWith('text/');
     const gzip = compressible && /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
     const bodyOut = gzip ? gzipSync(data, { level: 6 }) : data;
+    const etag = '"' + createHash('sha256').update(data).digest('hex').slice(0, 16) + '"';
     const headers = {
       'Content-Type': type,
       'Content-Length': bodyOut.length,
-      'Cache-Control': 'no-store',
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+      'ETag': etag,
       'X-Content-Type-Options': 'nosniff',
     };
+    const extra = headersFor(HEADER_RULES, pathname);
+    for (const [k, v] of Object.entries(extra)) {
+      for (const existing of Object.keys(headers)) if (existing.toLowerCase() === k.toLowerCase()) delete headers[existing];
+      headers[k] = v;
+    }
     if (gzip) { headers['Content-Encoding'] = 'gzip'; headers['Vary'] = 'Accept-Encoding'; }
     res.writeHead(status, headers);
     if (req.method === 'HEAD') { res.end(); return; }

@@ -688,6 +688,48 @@ export function tcPlainNames(lang = 'en') {
   </article>`;
 }
 
+/* Site 4.8.5: freshness line, stale word and chart break, as one labelled example text card. */
+/* Dark red card, drawn glyph, no image and no emoji. The chart gap is a dashed */
+/* break marked no data, never a zero point or a zero bar. */
+export function tcChartsFreshness(lang = 'en') {
+  const de = lang === 'de';
+  const rows = de ? [
+    { id: 'fresh', label: 'Frisch · 4 Min.', text: 'vor 4 Min. gelesen · 5 von 5 Listen' },
+    { id: 'stale', label: 'Veraltet · 24 Min.', text: 'vor 24 Min. gelesen · 5 von 5 Listen', stale: 'veraltet' },
+    { id: 'short', label: 'Kurze Runde', text: 'vor 4 Min. gelesen · 3 von 5 Listen gelesen' },
+    { id: 'missing', label: 'Feld fehlt', text: 'Noch keine Daten' },
+  ] : [
+    { id: 'fresh', label: 'Fresh · 4 min', text: 'read 4 min ago · 5 of 5 lists' },
+    { id: 'stale', label: 'Stale · 24 min', text: 'read 24 min ago · 5 of 5 lists', stale: 'stale' },
+    { id: 'short', label: 'Short round', text: 'read 4 min ago · 3 of 5 lists read' },
+    { id: 'missing', label: 'Field missing', text: 'no data yet' },
+  ];
+  const rowHtml = rows.map((r) => `<div class="tc-fresh-row" data-fresh-case="${r.id}">
+        <span class="tc-fresh-k">${esc(r.label)}</span>
+        <span class="tc-fresh-v" data-fresh-example-text="${r.id}">${esc(r.text)}${r.stale ? ` · <span class="tc-fresh-stale">${esc(r.stale)}</span>` : ''}</span>
+      </div>`).join('\n      ');
+  return `<article class="tc tc-fresh" data-fresh-example aria-label="${de ? 'Beispiel-Textkarte für die Frische-Zeile' : 'Freshness line example text card'}. ${de ? 'Beispieldaten' : 'Example data'}.">
+    <div class="tc-head">
+      <span class="tc-title">${glyphTag('radar')}<span class="tc-name">${de ? 'FRISCHE-ZEILE' : 'FRESHNESS LINE'}</span></span>
+      <span class="tc-badge">${de ? 'Beispieldaten' : 'Example data'}</span>
+    </div>
+    <div class="tc-fresh-rows">
+      ${rowHtml}
+    </div>
+    <div class="tc-fresh-chart" data-fresh-break role="img" aria-label="${de ? 'Beispiel-Chart: eine Linie mit einer gestrichelten Lücke, markiert mit keine Daten. Kein Null-Punkt.' : 'Example chart: one line with a dashed gap, marked no data. No zero point.'}">
+      <svg viewBox="0 0 320 92" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+        <line class="tc-fresh-axis" x1="8" y1="80" x2="312" y2="80" fill="none" stroke="currentColor" stroke-width="1"/>
+        <path class="tc-fresh-line" d="M8 70 L40 62 L72 66 L104 50 L132 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="tc-fresh-break-line" d="M132 56 L152 50 L172 47" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <path class="tc-fresh-line" d="M172 47 L204 36 L236 42 L268 26 L312 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="tc-fresh-gap-text" x="152" y="18" text-anchor="middle" fill="currentColor">${de ? 'keine Daten' : 'no data'}</text>
+      </svg>
+      <p class="tc-fresh-note" data-fresh-gap>${de ? 'Gestrichelte Lücke: ein fehlender Punkt ist ein Bruch in der Linie, nie eine Null.' : 'Dashed gap: a missing point is a break in the line, never a zero.'}</p>
+    </div>
+    <div class="tc-foot"><span>${de ? 'Beispieldaten · Gezeichnete Karte, nicht klickbar · Zeitzone Europe/Berlin' : 'Example data · Drawn card, not clickable · Time zone Europe/Berlin'}</span><span aria-hidden="true">·</span><time datetime="2026-12-23T16:06:00+01:00">${de ? '23.12.2026, 16:06 Berlin' : '23 Dec 2026, 16:06 Berlin'}</time></div>
+  </article>`;
+}
+
 export const TC_SAMPLES = [
   { id: 'pulse', path: '/pulse', html: { en: tcPulse('en'), de: tcPulse('de') } },
   { id: 'today', path: '/today', html: { en: tcToday('en'), de: tcToday('de') } },

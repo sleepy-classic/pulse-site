@@ -465,3 +465,21 @@ html:not([data-theme="light"]) .hero-tutorial__mark{color:var(--palette-text)!im
 .tc-plain-tag{display:block;margin-top:0;font-family:var(--font-body);font-size:.68rem;font-weight:700;letter-spacing:.04em;color:var(--palette-text-2)!important;overflow-wrap:anywhere}
 .tc-plain-note,.tc-plain-history{margin:0;font-size:.74rem;line-height:1.45;color:var(--palette-text-2)!important;overflow-wrap:anywhere}
 .tc-plain-history{padding-top:4px;border-top:1px solid color-mix(in srgb,var(--palette-grey) 34%,transparent)}
+
+/* ---------- Site 4.8.5: Charts freshness line and example card ---------- */
+.charts-fresh-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 12px;padding:8px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface)}
+.charts-fresh{margin:0;font-size:.8rem;font-weight:600;line-height:1.4;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.charts-fresh__stale{color:inherit;font-weight:inherit;opacity:1}
+.tc-fresh-rows{display:grid;gap:0;min-width:0}
+.tc-fresh-row{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:baseline;gap:8px 10px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--palette-grey) 34%,transparent);min-width:0}
+.tc-fresh-row:last-child{border-bottom:0}
+.tc-fresh-k{font-size:.68rem;font-weight:700;letter-spacing:.04em;line-height:1.35;color:var(--palette-text-2)!important}
+.tc-fresh-v{min-width:0;font-size:.78rem;font-weight:600;line-height:1.4;color:var(--palette-text)!important;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.tc-fresh-stale{color:inherit;font-weight:inherit;opacity:1}
+.tc-fresh-chart{display:grid;gap:4px;min-width:0;padding:8px 10px 6px;border:1px solid color-mix(in srgb,var(--palette-red-deep) 55%,transparent);border-radius:10px;background:var(--palette-ink)!important}
+.tc-fresh-chart svg{display:block;width:100%;height:92px;color:var(--palette-red-bright)!important}
+.tc-fresh-axis{color:color-mix(in srgb,var(--palette-grey) 60%,transparent)!important}
+.tc-fresh-break-line{color:var(--palette-text-2)!important}
+.tc-fresh-gap-text{font-family:var(--font-body);font-size:9px;font-weight:700;letter-spacing:.04em}
+.tc-fresh-note{margin:0;font-size:.72rem;line-height:1.45;color:var(--palette-text-2)!important;overflow-wrap:anywhere}
+@media (max-width:420px){.tc-fresh-row{grid-template-columns:minmax(0,1fr);gap:2px}.tc-fresh-v{font-size:.8rem}}
