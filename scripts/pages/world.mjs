@@ -1170,6 +1170,15 @@ export function chartsPage(lang = 'en') {
       ['Höchstens 25 Zeilen', 'Eine Karte darf nicht mehr als 25 Zeilen tragen, und ein Board nimmt nie mehr als das auf, selbst wenn noch Platz ist.'],
     ],
     limitsRead: 'Die Lesezeit steht jetzt unten auf der Karte, in der Fußzeile, nicht im Karteninhalt.',
+    boardLabel: 'Board-Leben',
+    boardTitle: 'Ein Board, das die Stunde überlebt',
+    boardLead: 'Ein Radar-Board bleibt über Stunden und Tage nutzbar. Diese drei Regeln sagen, wann PULSE es bearbeitet, was bei einer alten Nachricht passiert und wie viele Befehle der Tag noch hat.',
+    boardRules: [
+      ['Nur bei echter Änderung bearbeitet', 'Das Board wird nur bearbeitet, wenn sich wirklich etwas geändert hat. Wenn sich nichts geändert hat, sendet PULSE nichts.'],
+      ['Eine alte Nachricht bekommt einmal ein neues Board', 'Verweigert Discord die Bearbeitung, weil die Nachricht alt ist, postet PULSE einmal ein neues Board und behält das alte, wenn es älter als 14 Tage ist.'],
+      ['Ein Befehlsbudget beim Start pro Tag', 'PULSE schreibt eine Zeile pro Start, wie viele der 200 Befehls-Erstellungen des Tages es genutzt hat, und lässt den ganzen Satz aus, wenn der Tag verbraucht ist. Die alten Befehle funktionieren weiter.'],
+    ],
+    boardReadOnly: 'PULSE liest nur auf dem Roblox-Konto des Betreibers.',
     privacy: 'Diese Listen sind öffentliche Spieldaten. Es werden keine Personendaten genutzt.',
     gameLink: 'Zur Spielseite',
     cmdLink: 'Befehl /charts ansehen',
@@ -1225,6 +1234,15 @@ export function chartsPage(lang = 'en') {
       ['At most 25 lines', 'A card cannot carry more than 25 lines, and a board never takes more than that even if the room is left.'],
     ],
     limitsRead: 'The read time now sits at the bottom of the card, in the footer, not in the body.',
+    boardLabel: 'Board life',
+    boardTitle: 'A board that outlives the hour',
+    boardLead: 'A radar board stays usable over hours and days. These three rules say when PULSE edits it, what happens when the message is old, and how many command creates the day still has.',
+    boardRules: [
+      ['Edited only on a real change', 'The board is edited only when something really changed. If nothing changed, PULSE sends nothing.'],
+      ['An old message gets one new board', 'If Discord refuses the edit because the message is old, PULSE posts a new board once and keeps the old one if it is older than 14 days.'],
+      ['A boot command budget each day', 'PULSE writes one line per boot to say how many of the day\'s 200 command creates it used, and it skips the whole set when the day is spent. The old commands keep working.'],
+    ],
+    boardReadOnly: 'PULSE is read only on the owner\'s Roblox account.',
     privacy: 'These lists are public game data. No player data is used.',
     gameLink: 'Open the game page',
     cmdLink: 'See the /charts command',
@@ -1307,6 +1325,25 @@ export function chartsPage(lang = 'en') {
     </div>
     <div class="note-card mt-16" data-card-readtime>
       <p>${esc(t.limitsRead)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="board-life" aria-labelledby="board-life-title" data-board-life>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.boardLabel)}</span>
+      <h2 id="board-life-title">${esc(t.boardTitle)}</h2>
+      <p class="lead">${esc(t.boardLead)}</p>
+    </div>
+    <div class="two-col mt-12">
+      ${t.boardRules.map(([h, p], i) => `<div class="info-card" data-board-rule="${['change', 'new', 'budget'][i]}">
+        <h3>${esc(h)}</h3>
+        <p>${esc(p)}</p>
+      </div>`).join('\n      ')}
+    </div>
+    <div class="note-card mt-16" data-docs-readonly>
+      <p>${esc(t.boardReadOnly)}</p>
     </div>
   </div>
 </section>
