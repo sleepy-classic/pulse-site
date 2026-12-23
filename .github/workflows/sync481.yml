@@ -1,0 +1,32 @@
+name: Sync source 4.8.1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch source bundle from preview
+        run: |
+          mkdir -p /tmp/sync481
+          curl -fsSL --retry 5 --retry-delay 5 https://pulse-li3x7n-preview.freebuff.site/assets/_sync/SHA256SUMS -o /tmp/sync481/SHA256SUMS
+          for f in part-00 part-01 part-02 part-03 part-04; do
+            curl -fsSL --retry 5 --retry-delay 5 "https://pulse-li3x7n-preview.freebuff.site/assets/_sync/$f" -o "/tmp/sync481/$f"
+          done
+          (cd /tmp/sync481 && sha256sum -c SHA256SUMS)
+          cat /tmp/sync481/part-* | tar -xzf - -C "$GITHUB_WORKSPACE"
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.github/workflows/sync481.yml'
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Release site 4.8.1 for bot 2.41.0"
+          git push
