@@ -61,7 +61,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], v481: [], v482: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], v481: [], v482: [], v483: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -1317,9 +1317,9 @@ try {
       });
       const names = CHART_NAMES[lang];
       const needFacts = de ? [
-        'liest die fünf Regale einmal beim Start und danach alle 10 Minuten', 'mit 5 Abfragen pro Runde', 'nie den Login einer Person', 'führt PULSE die Zeilen zusammen und markiert es als auf mehreren Listen', 'als Werbung markiert und zählen nie als steigend', 'unter 500 aktuellen Spielern bleiben aus dem Board und aus Alarmen heraus', 'Der Betreiber kann diese Zahl ändern', '„Neu im Radar“ bedeutet: Ein Spiel stand in den letzten 24 Stunden auf keiner Liste.', 'Wenn ein Regal ausfällt, bleibt die letzte gute Liste mit ihrem Alter.', 'Nach drei fehlgeschlagenen Runden in Folge zeigt das Radar einen pausierten Zustand.', 'Das Board zeigt die Spielerzahlen aus den Charts.', 'Eine Spielseite kann eine Live-Zahl von Roblox zeigen, und beide können sich unterscheiden.', 'öffentliche Spieldaten', 'keine Personendaten',
+        'liest die fünf Regale einmal beim Start und danach alle 10 Minuten', 'mit 5 Abfragen pro Runde', 'nie den Login einer Person', '30 Minuten auf keinem Regal steht, verlässt das Board und wird nie angekündigt', 'Radar-Logzeile pro Tag um 00:05 Berliner Zeit', 'führt PULSE die Zeilen zusammen und markiert es als auf mehreren Listen', '3 oder mehr Regalen bekommt die stärkste Marke, ein gezeichnetes Symbol ohne Emoji', 'Kopfzeile von /radar shelves (auf Deutsch /entdecken listen) zeigt Lesezeit, zurückgemeldete Regale, Zeilen, eindeutige Spiele und wie viele auf mehreren Listen stehen', 'als Werbung markiert und zählen nie als steigend', 'Ein Radar-Alarm kommt nur, wenn ein Spiel neu ist (in den letzten 24 Stunden auf keiner Liste), auf oder über der Spielergrenze liegt (Standard 500, der Betreiber kann sie mit /radar shelves floor ändern) und auf zwei oder mehr Regalen steht', 'um mehr als 50% steigt, alarmiert als eigener Typ radar_jump', 'Höchstens 3 Radar-Alarme pro Server und Stunde und höchstens 1 Sprung', 'Digest als Zahl', 'and 4 more new games', 'unter der Grenze liegt oder bis zur Digest-Zeit von allen Listen verschwunden ist, wird verworfen', '24-Stunden-Seen-Set bleibt', 'back on the list', 'ganzen Woche ohne neues Spiel über der Grenze auf zwei oder mehr Regalen bekommt der Betreiber eine einzelne DM', 'Wenn ein Regal ausfällt, bleibt die letzte gute Liste mit ihrem Alter.', 'Nach drei fehlgeschlagenen Runden in Folge zeigt das Radar einen pausierten Zustand.', 'Das Board zeigt die Spielerzahlen aus den Charts.', 'Eine Spielseite kann eine Live-Zahl von Roblox zeigen, und beide können sich unterscheiden.', 'Block „Movers this hour“ zeigt bis zu 3 Steiger und 3 Faller mit vorzeichenbehafteten Zahlen', 'sagt, dass das letzte Lesen zu alt ist, und zeigt nichts', '/status zeigt eine Radar-Wechselzeile mit gewonnenen und verlorenen Spielen pro Regal', 'öffentliche Spieldaten', 'keine Personendaten',
       ] : [
-        'once at start and then every 10 minutes', 'with 5 asks per round', 'never uses a user', 'merges the rows and marks it as on several lists', 'marked as ads and never count as rising', 'stay off the board and out of alerts', 'owner can change that number', 'New on the radar means a game that was not on any list in the last 24 hours', 'last good list stays with its age', 'three failed rounds in a row', 'radar shows a paused state', 'board shows chart player numbers', 'live count from Roblox, and the two can differ', 'public game data', 'No player data is used',
+        'once at start and then every 10 minutes', 'with 5 asks per round', 'never uses a user', 'merges the rows and marks it as on several lists', '3 or more shelves', 'strongest mark', 'drawn glyph with no emoji', '/radar shelves header line', 'read time, shelves back, rows, unique games and how many are on several lists', 'marked as ads and never count as rising', '30 minutes', 'leaves the board and is never announced', 'One radar log line a day at 00:05 Berlin time', 'A radar alert fires only when a game is new (on no list in the last 24 hours), at or above the player floor (default 500, which the owner can change with /radar shelves floor) and on two or more shelves', 'rises more than 50% since the last read alerts as its own type, radar_jump', 'At most 3 radar alerts per guild per hour and at most 1 jump', 'digest as a count', 'and 4 more new games', 'under the floor or gone from every list by digest time is dropped', '24-hour seen set stays', 'back on the list', 'whole week with no new above-floor multi-shelf game, the owner gets one single DM', 'last good list stays with its age', 'three failed rounds in a row', 'radar shows a paused state', 'board shows chart player numbers', 'live count from Roblox, and the two can differ', 'Movers this hour block shows up to 3 risers and 3 fallers with signed numbers', 'previous read is too old and shows nothing', '/status shows one radar churn line with per-shelf gained and lost', 'public game data', 'No player data is used',
       ];
       const checks = {
         viewport: c.vw === width && c.scrollWidth <= c.vw + 1,
@@ -2132,7 +2132,7 @@ try {
         waitCount: document.querySelectorAll('[data-wait-indicator="status"]').length,
         sw: document.documentElement.scrollWidth, vw: innerWidth,
       }));
-      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.42.0' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
+      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.43.0' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
       results.v480.push({ kind: 'status-fast', ...fast, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAST', JSON.stringify(fast)); }
       await p.close();
@@ -2171,7 +2171,7 @@ try {
         oldNumber: document.querySelector('.status-top h2').textContent.trim(),
       }));
       const duration = timed.hidden - timed.shown;
-      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.42.0' && /v4\.8\.2/.test(timed.site) && timed.oldNumber.includes('2.42.0');
+      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.43.0' && /v4\.8\.3/.test(timed.site) && timed.oldNumber.includes('2.43.0');
       results.v480.push({ kind: 'status-min-show', early, waitText: waitText.trim(), duration: Math.round(duration), ...timed, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS MIN SHOW', JSON.stringify({ early, waitText, duration, timed })); }
       await p.close();
@@ -2206,7 +2206,7 @@ try {
           sw: document.documentElement.scrollWidth, vw: innerWidth,
         };
       });
-      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.42.0') && info.sw <= info.vw + 1;
+      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.43.0') && info.sw <= info.vw + 1;
       results.v480.push({ kind: 'status-wait-shot', ...info, ok, file: statusShot });
       if (!ok) { results.failures++; console.log('V480 STATUS WAIT SHOT', JSON.stringify(info)); }
       await p.close();
@@ -2250,7 +2250,7 @@ try {
         duration: Math.round(window.__wait.hidden - window.__wait.shown),
         shown: window.__wait.shown > 0,
       }));
-      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.42.0' && failInfo.h2.includes('2.42.0') && failInfo.clock === 'Checked at build time.';
+      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.43.0' && failInfo.h2.includes('2.43.0') && failInfo.clock === 'Checked at build time.';
       await p.locator('[data-status-retry]').click();
       await p.waitForFunction(() => { const f = document.querySelector('[data-status-fail]'); const c = document.querySelector('[data-status-clock]'); return f && f.hidden && c && /As of just now\./.test(c.textContent); }, null, { timeout: 4000 });
       const retryInfo = await p.evaluate(() => ({
@@ -2260,7 +2260,7 @@ try {
         clock: document.querySelector('[data-status-clock]').textContent.trim(),
         bot: document.querySelector('[data-status="botVersion"]').textContent.trim(),
       }));
-      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.42.0';
+      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.43.0';
       const ok = failOk && retryOk;
       results.v480.push({ kind: 'status-fail-retry', fail: failInfo, retry: retryInfo, failOk, retryOk, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAIL RETRY', JSON.stringify({ failInfo, retryInfo, failOk, retryOk })); }
@@ -2418,35 +2418,35 @@ try {
     await wctx480.close();
     console.log(`waiting 480: ${results.v480.filter((x) => x.ok).length}/${results.v480.length} checks at 390 px, images off text versions ok, screenshots in ${OUT480}`);
   }
-  // ---------- Site 4.8.2: radar facts and phone screenshots at 390 px ----------
+  // ---------- Site 4.8.3: radar alert facts and phone screenshots at 390 px ----------
   {
-    console.log('Site 4.8.2: radar facts and phone screenshots at 390 px');
-    const OUT482 = 'screenshots/v482';
-    mkdirSync(OUT482, { recursive: true });
-    const shotCss482 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}html.js.settle-armed [data-settle]{opacity:1!important;transform:none!important}';
-    const wctx482 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-    const p = await wctx482.newPage();
-    const routes482 = [
-      ['/', 'home', 'en', ['New in site v4.8.2.']],
-      ['/charts', 'charts', 'en', ['Top trending', 'once at start', '10 minutes', 'several lists', '500 current players', 'paused state', 'public game data']],
-      ['/de/charts', 'de-charts', 'de', ['Top im Trend', 'einmal beim Start', '10 Minuten', 'mehreren Listen', '500 aktuellen Spielern', 'pausierten Zustand', 'öffentliche Spieldaten']],
-      ['/status', 'status', 'en', ['2.42.0', 'v4.8.2', '940', '100']],
-      ['/de/status', 'de-status', 'de', ['2.42.0', 'v4.8.2', '940', '100']],
-      ['/changelog', 'changelog', 'en', ['v2.42.0', 'Site v4.8.2', 'Charts radar', 'once at start']],
-      ['/de/changelog', 'de-changelog', 'de', ['v2.42.0', 'Seite v4.8.2', 'Chart-Radar', 'einmal beim Start']],
-      ['/privacy', 'privacy', 'en', ['2.42.0', '839b7fb', '100 test files']],
-      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.42.0', '839b7fb', '100 Testdateien']],
-      ['/roadmap', 'roadmap', 'en', ['2.42.0', '940', 'Charts radar']],
-      ['/de/roadmap', 'de-roadmap', 'de', ['2.42.0', '940', 'Chart-Radar']],
-      ['/faq', 'faq', 'en', ['What is new in PULSE 2.42.0?', 'once at start', 'New on the radar']],
-      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.42.0?', 'einmal beim Start', 'Neu im Radar']],
-      ['/commands', 'commands', 'en', ['once at start', 'several lists', '500 current players']],
-      ['/de/commands', 'de-commands', 'de', ['einmal beim Start', 'mehreren Listen', '500 aktuellen Spielern']],
+    console.log('Site 4.8.3: radar alert facts and phone screenshots at 390 px');
+    const OUT483 = 'screenshots/v483';
+    mkdirSync(OUT483, { recursive: true });
+    const shotCss483 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}html.js.settle-armed [data-settle]{opacity:1!important;transform:none!important}';
+    const wctx483 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const p = await wctx483.newPage();
+    const routes483 = [
+      ['/', 'home', 'en', ['New in site v4.8.3.']],
+      ['/charts', 'charts', 'en', ['Top trending', 'once at start', '10 minutes', 'several lists', 'player floor', '/radar shelves floor', 'radar_jump', '3 radar alerts', 'back on the list', 'Movers this hour', 'public game data']],
+      ['/de/charts', 'de-charts', 'de', ['Top im Trend', 'einmal beim Start', '10 Minuten', 'mehreren Listen', 'Spielergrenze', '/radar shelves floor', 'radar_jump', '3 Radar-Alarme', 'back on the list', 'Movers this hour', 'öffentliche Spieldaten']],
+      ['/status', 'status', 'en', ['2.43.0', 'v4.8.3', '956', '101']],
+      ['/de/status', 'de-status', 'de', ['2.43.0', 'v4.8.3', '956', '101']],
+      ['/changelog', 'changelog', 'en', ['v2.43.0', 'Site v4.8.3', 'Radar alerts that do not spam', '3 radar alerts']],
+      ['/de/changelog', 'de-changelog', 'de', ['v2.43.0', 'Seite v4.8.3', 'Radar-Alarme, die nicht spammen', '3 Radar-Alarme']],
+      ['/privacy', 'privacy', 'en', ['2.43.0', 'e5048f5', '101 test files']],
+      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.43.0', 'e5048f5', '101 Testdateien']],
+      ['/roadmap', 'roadmap', 'en', ['2.43.0', '956', 'Radar alerts that do not spam']],
+      ['/de/roadmap', 'de-roadmap', 'de', ['2.43.0', '956', 'Radar-Alarme, die nicht spammen']],
+      ['/faq', 'faq', 'en', ['What is new in PULSE 2.43.0?', 'Why does PULSE not ping for every new game?', 'player numbers move all the time']],
+      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.43.0?', 'Warum pingt PULSE nicht bei jedem neuen Spiel?', 'Spielerzahlen bewegen sich ständig']],
+      ['/commands', 'commands', 'en', ['quiet radar alerts', '/radar shelves floor', 'back on the list']],
+      ['/de/commands', 'de-commands', 'de', ['leisen Radar-Alarmen', '/radar shelves floor', 'back on the list']],
     ];
-    for (const [route, slug, lang, tokens] of routes482) {
+    for (const [route, slug, lang, tokens] of routes483) {
       await p.goto(BASE + route, { waitUntil: 'load' });
       await p.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
-      await p.addStyleTag({ content: shotCss482 });
+      await p.addStyleTag({ content: shotCss483 });
       await p.waitForTimeout(120);
       const info = await p.evaluate(() => {
         const main = document.querySelector('main');
@@ -2466,12 +2466,12 @@ try {
       });
       const isCharts = route === '/charts' || route === '/de/charts';
       const expectedHref = lang === 'de' ? '/de/charts' : '/charts';
-      const ok = info.vw === 390 && info.sw <= info.vw + 1 && info.footerCount === 1 && info.footerHref === expectedHref && info.footerText === 'Charts' && info.footerH > 0 && info.footerH < 40 && !/2\.39\.0|e5b38cb|\b894\b|95 test files|95 Testdateien|2\.41\.0|d7476d6|\b920\b|99 test files|99 Testdateien/.test(info.bodyText) && tokens.every((t) => info.bodyText.includes(t)) && (!isCharts || info.mainNoExample);
-      const file = `${OUT482}/v482-${slug}-390.png`;
+      const ok = info.vw === 390 && info.sw <= info.vw + 1 && info.footerCount === 1 && info.footerHref === expectedHref && info.footerText === 'Charts' && info.footerH > 0 && info.footerH < 40 && !/2\.39\.0|e5b38cb|\b894\b|95 test files|95 Testdateien|2\.41\.0|d7476d6|\b920\b|99 test files|99 Testdateien|839b7fb/.test(info.bodyText) && tokens.every((t) => info.bodyText.includes(t)) && (!isCharts || info.mainNoExample);
+      const file = `${OUT483}/v483-${slug}-390.png`;
       await p.screenshot({ path: file });
       results.screenshots.push(file);
       if (isCharts) {
-        const full = `${OUT482}/${slug === 'charts' ? 'v482-charts-full-390.png' : 'v482-de-charts-full-390.png'}`;
+        const full = `${OUT483}/${slug === 'charts' ? 'v483-charts-full-390.png' : 'v483-de-charts-full-390.png'}`;
         await p.screenshot({ path: full, fullPage: true });
         results.screenshots.push(full);
       }
@@ -2480,13 +2480,13 @@ try {
         if (await wc.count()) {
           await wc.scrollIntoViewIfNeeded();
           await p.waitForTimeout(60);
-          const wfile = `${OUT482}/v482-home-what-changed-390.png`;
+          const wfile = `${OUT483}/v483-home-what-changed-390.png`;
           await p.screenshot({ path: wfile });
           results.screenshots.push(wfile);
         }
       }
       if (route === '/faq' || route === '/de/faq') {
-        const full = `${OUT482}/v482-${slug}-full-390.png`;
+        const full = `${OUT483}/v483-${slug}-full-390.png`;
         await p.screenshot({ path: full, fullPage: true });
         results.screenshots.push(full);
       }
@@ -2495,7 +2495,7 @@ try {
         if (await card.count()) {
           await card.scrollIntoViewIfNeeded();
           await p.waitForTimeout(60);
-          const cfile = `${OUT482}/v482-${slug === 'commands' ? 'commands-charts' : 'de-commands-charts'}-390.png`;
+          const cfile = `${OUT483}/v483-${slug === 'commands' ? 'commands-charts' : 'de-commands-charts'}-390.png`;
           await p.screenshot({ path: cfile });
           results.screenshots.push(cfile);
         }
@@ -2505,16 +2505,16 @@ try {
         if (await item.count()) {
           await item.scrollIntoViewIfNeeded();
           await p.waitForTimeout(60);
-          const rfile = `${OUT482}/v482-${slug === 'roadmap' ? 'roadmap-top' : 'de-roadmap-top'}-390.png`;
+          const rfile = `${OUT483}/v483-${slug === 'roadmap' ? 'roadmap-top' : 'de-roadmap-top'}-390.png`;
           await p.screenshot({ path: rfile });
           results.screenshots.push(rfile);
         }
       }
-      results.v482.push({ route, slug, lang, ok, footerHref: info.footerHref, footerH: info.footerH, mainNoExample: info.mainNoExample, missing: tokens.filter((t) => !info.bodyText.includes(t)) });
-      if (!ok) { results.failures++; console.log('V482', route, JSON.stringify({ vw: info.vw, sw: info.sw, footerHref: info.footerHref, footerText: info.footerText, footerH: info.footerH, footerCount: info.footerCount, missing: tokens.filter((t) => !info.bodyText.includes(t)), mainNoExample: info.mainNoExample })); }
+      results.v483.push({ route, slug, lang, ok, footerHref: info.footerHref, footerH: info.footerH, mainNoExample: info.mainNoExample, missing: tokens.filter((t) => !info.bodyText.includes(t)) });
+      if (!ok) { results.failures++; console.log('V483', route, JSON.stringify({ vw: info.vw, sw: info.sw, footerHref: info.footerHref, footerText: info.footerText, footerH: info.footerH, footerCount: info.footerCount, missing: tokens.filter((t) => !info.bodyText.includes(t)), mainNoExample: info.mainNoExample })); }
     }
-    await wctx482.close();
-    console.log(`charts 482: ${results.v482.filter((x) => x.ok).length}/${results.v482.length} checks at 390 px, screenshots in ${OUT482}`);
+    await wctx483.close();
+    console.log(`charts 483: ${results.v483.filter((x) => x.ok).length}/${results.v483.length} checks at 390 px, screenshots in ${OUT483}`);
   }
 
   // ---------- Site 4.3.1: phone readability, 390 px contrast audit on every heading, red label and secondary text ----------
@@ -2548,5 +2548,5 @@ const fontCls = results.mobile.fontSwap.map((f) => `${f.route} ${f.cls}`).join('
 const frameSummary = results.scrollPass.map((f) => `${f.route}@${f.width}: avg ${f.avg}ms p95 ${f.p95}ms max ${f.max}ms over25 ${f.over25}`).join('; ');
 const gameSummary = results.game.map((g) => `${g.route}@${g.width}: icon ${g.icon ? g.icon.w + 'x' + g.icon.h + ' alt "' + g.icon.alt + '"' : 'missing'} votes ${g.votes ? 'ok' : 'fail'} pics ${g.pictures && g.pictures.present ? g.pictures.frames.length : 'fail'} servers ${g.servers && g.servers.present ? g.servers.rows.length : 'fail'} taps ${g.small.length ? 'fail' : 'ok'} overflow ${g.scrollWidth > g.vw + 1 ? 'fail' : 'ok'}`).join('; ');
 const chartsSummary = results.charts.map((x) => `${x.route}@${x.width}: ${Object.entries(x.checks).filter(([, v]) => !v).map(([k]) => k).join(',') || 'ok'} rows ${x.shelves.map((s) => s.rows).join('/')}`).join('; ');
-console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; charts 481 ${results.v481.filter((x) => x.ok).length}/${results.v481.length}; failures ${results.failures}`);
+console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; charts 483 ${results.v483.filter((x) => x.ok).length}/${results.v483.length}; failures ${results.failures}`);
 if (results.failures) process.exit(1);
