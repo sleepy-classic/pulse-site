@@ -390,7 +390,7 @@ ${worldFooter(lang)}
 /* ---------------------------------------------------------------- */
 /* PULSE IN YOUR DMS (/dm and /de/dm) — site 4.6.0, bot 2.38.0        */
 /* ---------------------------------------------------------------- */
-/* Rules 2161-2170: 26 read commands work on a person's own account */
+/* Rules 2161-2170: 27 read commands work on a person's own account */
 /* (bot DM, group DMs, any server); /forget works in the bot DM;    */
 /* the other 17 write commands stay server-only.                    */
 /* only; answers stay inside the person's own permissions; no page  */
@@ -408,7 +408,7 @@ const DM_GROUPS = [
     enTitle: 'Your progress', deTitle: 'Dein Fortschritt',
     enLead: 'Your Pulse Score, personal bests, badges, the top list and your history.',
     deLead: 'Dein Pulse Score, persönliche Bestwerte, Abzeichen, die Top-Liste und dein Verlauf.',
-    names: ['pulse', 'records', 'achievements', 'stats', 'top', 'last', 'history'],
+    names: ['pulse', 'records', 'badges', 'achievements', 'stats', 'top', 'last', 'history'],
   },
   {
     id: 'games', glyph: 'radar',
@@ -442,8 +442,8 @@ export function dmPage(lang = 'en') {
     throw new Error(`DM page counts: ${reads.length} read + ${botDmWrites.length} bot-DM write + ${writes.length} write`);
   }
   const plainLine = de
-    ? `Bot ${CONFIG.botVersion} lässt 27 Befehle ohne Server laufen: 26 Lese-Befehle auf deinem eigenen Discord-Konto in der Bot-DM, in Gruppen-DMs und in jedem Server, dazu /forget in der Bot-DM. Kein Server, kein Admin, keine Einladung.`
-    : `Bot ${CONFIG.botVersion} lets 27 commands work without a server: 26 read commands on your own Discord account in the bot DM, in group DMs and in any server, plus /forget in the bot DM. No server, no admin, no invite.`;
+    ? `Bot ${CONFIG.botVersion} lässt 28 Befehle ohne Server laufen: 27 Lese-Befehle auf deinem eigenen Discord-Konto in der Bot-DM, in Gruppen-DMs und in jedem Server, dazu /forget in der Bot-DM. Kein Server, kein Admin, keine Einladung.`
+    : `Bot ${CONFIG.botVersion} lets 28 commands work without a server: 27 read commands on your own Discord account in the bot DM, in group DMs and in any server, plus /forget in the bot DM. No server, no admin, no invite.`;
   const groupHtml = DM_GROUPS.map((g) => {
     const list = g.names.map((name) => {
       const c = DM_BY_NAME.get(name);
@@ -477,14 +477,14 @@ ${worldHero(lang, 'dm', {
     crumb: de ? 'PULSE in deinen DMs' : 'PULSE in your DMs',
     title: de ? 'PULSE in deinen DMs. Kein Server. Kein Admin.' : 'PULSE in your DMs. No server. No admin.',
     lead: esc(plainLine),
-    tag: de ? '27 Befehle ohne Server' : '27 commands without a server',
+    tag: de ? '28 Befehle ohne Server' : '28 commands without a server',
   })}
 
 <section class="section world-section" id="dm-what" aria-labelledby="dm-what-title">
   <div class="wrap">
-    ${worldSectionHead(de, de ? `Was ohne Server funktioniert · Bot ${CONFIG.botVersion}` : `What works without a server · bot ${CONFIG.botVersion}`, de ? 'Lesen geht überall. /forget geht in der Bot-DM.' : 'Reading works anywhere. /forget works in the bot DM.', de ? '26 Lese-Befehle sind für dein eigenes Discord-Konto freigeschaltet, dazu /forget in der Bot-DM.' : '26 read commands are open on your own Discord account, plus /forget in the bot DM.')}
+    ${worldSectionHead(de, de ? `Was ohne Server funktioniert · Bot ${CONFIG.botVersion}` : `What works without a server · bot ${CONFIG.botVersion}`, de ? 'Lesen geht überall. /forget geht in der Bot-DM.' : 'Reading works anywhere. /forget works in the bot DM.', de ? '27 Lese-Befehle sind für dein eigenes Discord-Konto freigeschaltet, dazu /forget in der Bot-DM.' : '27 read commands are open on your own Discord account, plus /forget in the bot DM.')}
     <div class="grid grid--3 dm-what-grid">
-      <article class="info-card"><span class="eyebrow">${de ? 'Dein Konto' : 'Your account'}</span><h3>${de ? 'Kein Server, kein Admin.' : 'No server, no admin.'}</h3><p>${de ? '26 Lese-Befehle laufen auf deinem eigenen Discord-Konto: in der Bot-DM, in Gruppen-DMs und in jedem Server. /forget läuft in der Bot-DM. Keine Einladung, keine Admin-Rechte.' : '26 read commands work on your own Discord account: in the bot DM, in group DMs and in any server. /forget works in the bot DM. No invite, no admin rights.'}</p></article>
+      <article class="info-card"><span class="eyebrow">${de ? 'Dein Konto' : 'Your account'}</span><h3>${de ? 'Kein Server, kein Admin.' : 'No server, no admin.'}</h3><p>${de ? '27 Lese-Befehle laufen auf deinem eigenen Discord-Konto: in der Bot-DM, in Gruppen-DMs und in jedem Server. /forget läuft in der Bot-DM. Keine Einladung, keine Admin-Rechte.' : '27 read commands work on your own Discord account: in the bot DM, in group DMs and in any server. /forget works in the bot DM. No invite, no admin rights.'}</p></article>
       <article class="info-card"><span class="eyebrow">${de ? 'Private Antwort' : 'Private answer'}</span><h3>${de ? 'Nur du siehst die Karte.' : 'Only you see the card.'}</h3><p>${de ? 'Antworten sind privat. Nur du siehst die Karte, und Antworten bleiben in deinen eigenen Rechten.' : 'Answers are private. Only you see the card, and every answer stays inside your own permissions.'}</p></article>
       <article class="info-card"><span class="eyebrow">${de ? 'Sprache' : 'Language'}</span><h3>${de ? 'Deine gespeicherte Sprache.' : 'Your saved language.'}</h3><p>${de ? 'PULSE antwortet in deiner gespeicherten Sprache, sonst auf Englisch. Die Server-Sprache zählt nie.' : 'PULSE answers in your saved language, else in English. The server language never decides.'}</p></article>
     </div>
@@ -532,7 +532,7 @@ ${worldHero(lang, 'dm', {
 
 <section class="section world-section" id="dm-commands" aria-labelledby="dm-commands-title">
   <div class="wrap">
-    ${worldSectionHead(de, de ? `${BOT_FACTS.readCommands} Befehle ohne Server: 26 Lese-Befehle und /forget` : `${BOT_FACTS.readCommands} commands without a server: 26 read commands and /forget`, de ? 'Alle Lese-Befehle in einfachen Worten.' : 'All read commands in plain words.', de ? 'Vier Gruppen. Jeder Befehl hier funktioniert in deinen DMs, in Gruppen-DMs und in jedem Server.' : 'Four groups. Every command here works in your DMs, in group DMs and in any server.')}
+    ${worldSectionHead(de, de ? `${BOT_FACTS.readCommands} Befehle ohne Server: 27 Lese-Befehle und /forget` : `${BOT_FACTS.readCommands} commands without a server: 27 read commands and /forget`, de ? 'Alle Lese-Befehle in einfachen Worten.' : 'All read commands in plain words.', de ? 'Vier Gruppen. Jeder Befehl hier funktioniert in deinen DMs, in Gruppen-DMs und in jedem Server.' : 'Four groups. Every command here works in your DMs, in group DMs and in any server.')}
     <div class="dm-groups">
       ${groupHtml}
     </div>
@@ -1195,6 +1195,23 @@ export function chartsPage(lang = 'en') {
       ['Ein langer Name endet bei 60 Zeichen', 'Ein langer Spielname wird bei 60 Zeichen gekürzt.'],
       ['Die Karte sagt, wie viele Zeilen fehlen', 'Wenn Zeilen weggelassen werden, sagt die Karte, wie viele.'],
     ],
+    cannotLabel: 'Was PULSE nicht wissen kann',
+    cannotTitle: 'Was PULSE nicht wissen kann',
+    cannotLead: 'PULSE zeigt, was es selbst gesehen hat. Über Roblox selbst kann es nichts sagen, was es nicht messen kann.',
+    cannotRules: [
+      ['Roblox hat keinen Status-Feed', 'Roblox veröffentlicht keinen maschinenlesbaren Status-Feed. Die Statusseite wird von einem Menschen geschrieben, und die üblichen API-Pfade antworten mit 404. Deshalb kann PULSE nie sagen „Roblox ist down“.'],
+      ['PULSE sagt, was es selbst gesehen hat', 'PULSE kann nur sagen, was es selbst gesehen hat, zum Beispiel „Roblox hat 2 Minuten lang nicht geantwortet“.'],
+      ['Unbekannt ist kein verpasster Tag', 'Ein Zeitraum, in dem unsere eigenen Prüfungen fehlschlugen, wird als unbekannt markiert, nie als verpasster Tag, und ein unbekannter Zeitraum bricht nie eine Serie.'],
+    ],
+    cannotView: 'PULSE berichtet die eigene Sicht, nicht die von Roblox.',
+    unknownLabel: 'Unbekannter Tag',
+    unknownTitle: 'Ein Tag, der unbekannt ist',
+    unknownLead: 'Ein Tag, an dem PULSE nichts sehen konnte, ist weder gespielt noch verpasst. Er ist unbekannt.',
+    unknownRules: [
+      ['Drei Markenarten', 'Es gibt jetzt drei Markenarten: gespielt, verpasst und unbekannt.'],
+      ['Unbekannt wird anders gezeichnet', 'Ein unbekannter Tag wird anders gezeichnet und zählt nie als verpasster Tag.'],
+    ],
+    unknownNext: 'Die nächste Version ergänzt das auf den Karten.',
     privacy: 'Diese Listen sind öffentliche Spieldaten. Es werden keine Personendaten genutzt.',
     gameLink: 'Zur Spielseite',
     cmdLink: 'Befehl /charts ansehen',
@@ -1275,6 +1292,23 @@ export function chartsPage(lang = 'en') {
       ['A long name stops at 60 characters', 'A long game name is cut at 60 characters.'],
       ['The card says how many rows are left out', 'If rows are left out, the card says how many.'],
     ],
+    cannotLabel: 'What PULSE cannot know',
+    cannotTitle: 'What PULSE cannot know',
+    cannotLead: 'PULSE shows what it saw itself. About Roblox itself it cannot say what it cannot measure.',
+    cannotRules: [
+      ['Roblox has no status feed', 'Roblox publishes no machine-readable status feed. Its status page is written by a person, and its usual API paths answer 404. So PULSE can never say "Roblox is down".'],
+      ['PULSE says what it saw itself', 'PULSE can only say what it saw itself, for example "Roblox did not answer for 2 minutes".'],
+      ['Unknown is not a missed day', 'A stretch where our own checks failed is marked unknown, never as a missed day, and an unknown stretch never breaks a run.'],
+    ],
+    cannotView: "PULSE reports its own view, not Roblox's.",
+    unknownLabel: 'Unknown day',
+    unknownTitle: 'A day that is unknown',
+    unknownLead: 'A day PULSE could not see is neither played nor missed. It is unknown.',
+    unknownRules: [
+      ['Three mark types', 'Three mark types now exist: played, missed and unknown.'],
+      ['Unknown is drawn differently', 'An unknown day is drawn differently and never counts as a missed day.'],
+    ],
+    unknownNext: 'The next release adds this to the cards.',
     privacy: 'These lists are public game data. No player data is used.',
     gameLink: 'Open the game page',
     cmdLink: 'See the /charts command',
@@ -1408,6 +1442,44 @@ export function chartsPage(lang = 'en') {
         <h3>${esc(h)}</h3>
         <p>${esc(p)}</p>
       </div>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="cannot-know" aria-labelledby="cannot-know-title" data-cannot-know>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.cannotLabel)}</span>
+      <h2 id="cannot-know-title">${esc(t.cannotTitle)}</h2>
+      <p class="lead">${esc(t.cannotLead)}</p>
+    </div>
+    <div class="two-col mt-12">
+      ${t.cannotRules.map(([h, p], i) => `<div class="info-card" data-cannot-rule="${['feed', 'seen', 'unknown'][i]}">
+        <h3>${esc(h)}</h3>
+        <p>${esc(p)}</p>
+      </div>`).join('\n      ')}
+    </div>
+    <div class="note-card mt-16" data-cannot-view>
+      <p>${esc(t.cannotView)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="unknown-day" aria-labelledby="unknown-day-title" data-unknown-day>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.unknownLabel)}</span>
+      <h2 id="unknown-day-title">${esc(t.unknownTitle)}</h2>
+      <p class="lead">${esc(t.unknownLead)}</p>
+    </div>
+    <div class="two-col mt-12">
+      ${t.unknownRules.map(([h, p], i) => `<div class="info-card" data-unknown-rule="${['types', 'drawn'][i]}">
+        <h3>${esc(h)}</h3>
+        <p>${esc(p)}</p>
+      </div>`).join('\n      ')}
+    </div>
+    <div class="note-card mt-16" data-unknown-next>
+      <p>${esc(t.unknownNext)}</p>
     </div>
   </div>
 </section>

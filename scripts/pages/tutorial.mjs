@@ -43,8 +43,8 @@ const COPY = {
       },
       {
         key: 'invite', title: 'Add PULSE to your Discord server.',
-        text: 'Press the invite button. Discord asks for six small permissions only: View Channel, Send Messages, Embed Links, Attach Files, Read History and Add Reactions (117824). That is the least-permission invite. For your own DMs only, use the user link on /dm instead: no server, no admin, 26 read commands, and /forget works in the bot DM.',
-        tip: 'No server yet? Click the user link on /dm, add PULSE to your own account with the applications.commands scope only, and 26 read commands work in your DMs; /forget works in the bot DM. The other 17 write commands still need a server. PULSE never asks for Administrator, Manage Server or Kick.',
+        text: 'Press the invite button. Discord asks for six small permissions only: View Channel, Send Messages, Embed Links, Attach Files, Read History and Add Reactions (117824). That is the least-permission invite. For your own DMs only, use the user link on /dm instead: no server, no admin, 27 read commands, and /forget works in the bot DM.',
+        tip: 'No server yet? Click the user link on /dm, add PULSE to your own account with the applications.commands scope only, and 27 read commands work in your DMs; /forget works in the bot DM. The other 17 write commands still need a server. PULSE never asks for Administrator, Manage Server or Kick.',
         art: `<div class="tut-art-card glass"><span class="tut-art-label">Add PULSE · permissions 117824</span><ul class="tut-perm"><li>View Channel</li><li>Send Messages</li><li>Embed Links</li><li>Attach Files</li><li>Read History</li><li>Add Reactions</li></ul><p class="tut-art-line"><b>Never Administrator.</b> No Manage Server. No Kick.</p><div class="tut-art-row"><span class="example-tag">Example data</span><span class="tut-drawn-btn" aria-hidden="true">Add to Discord</span></div></div>`,
       },
       {
@@ -121,8 +121,8 @@ const COPY = {
       },
       {
         key: 'invite', title: 'Füge PULSE zu deinem Discord-Server hinzu.',
-        text: 'Drücke auf die Einladung. Discord fragt nur nach sechs kleinen Rechten: Kanal sehen, Nachrichten senden, Embeds senden, Dateien anhängen, Verlauf lesen und Reaktionen hinzufügen (117824). Das ist die Einladung mit den wenigsten Rechten. Nur für deine eigenen DMs nutze stattdessen den Nutzerlink auf /dm: kein Server, kein Admin, 26 Lese-Befehle, und /forget funktioniert in der Bot-DM.',
-        tip: 'Noch kein Server? Klick auf den Nutzerlink auf /dm, füge PULSE zu deinem eigenen Konto hinzu, nur mit dem applications.commands-Bereich, und 26 Lese-Befehle funktionieren in deinen DMs; /forget funktioniert in der Bot-DM. Die anderen 17 Schreib-Befehle brauchen weiter einen Server. PULSE fragt nie nach Administrator, Server verwalten oder Kick.',
+        text: 'Drücke auf die Einladung. Discord fragt nur nach sechs kleinen Rechten: Kanal sehen, Nachrichten senden, Embeds senden, Dateien anhängen, Verlauf lesen und Reaktionen hinzufügen (117824). Das ist die Einladung mit den wenigsten Rechten. Nur für deine eigenen DMs nutze stattdessen den Nutzerlink auf /dm: kein Server, kein Admin, 27 Lese-Befehle, und /forget funktioniert in der Bot-DM.',
+        tip: 'Noch kein Server? Klick auf den Nutzerlink auf /dm, füge PULSE zu deinem eigenen Konto hinzu, nur mit dem applications.commands-Bereich, und 27 Lese-Befehle funktionieren in deinen DMs; /forget funktioniert in der Bot-DM. Die anderen 17 Schreib-Befehle brauchen weiter einen Server. PULSE fragt nie nach Administrator, Server verwalten oder Kick.',
         art: `<div class="tut-art-card glass"><span class="tut-art-label">PULSE hinzufügen · Rechte 117824</span><ul class="tut-perm"><li>Kanal sehen</li><li>Nachrichten senden</li><li>Embeds senden</li><li>Dateien anhängen</li><li>Verlauf lesen</li><li>Reaktionen hinzufügen</li></ul><p class="tut-art-line"><b>Nie Administrator.</b> Kein Server verwalten. Kein Kick.</p><div class="tut-art-row"><span class="example-tag">Beispieldaten</span><span class="tut-drawn-btn" aria-hidden="true">Zu Discord hinzufügen</span></div></div>`,
       },
       {

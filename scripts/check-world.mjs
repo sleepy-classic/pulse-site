@@ -61,7 +61,7 @@ const server = spawn(process.execPath, ['scripts/dev.mjs'], {
   stdio: 'ignore',
 });
 
-const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], v481: [], v482: [], v483: [], v484: [], v492: [], failures: 0 };
+const results = { at: new Date().toISOString(), base: BASE, widths: WIDTHS, routes: ALL_ROUTES.length, worldRoutes: WORLD_ROUTES.length, overflow: [], textCut: [], firstScreen: [], taps: [], worldLabels: [], game: [], charts: [], pacts: [], legal470: [], robots: {}, key: {}, mobile: { context: null, heroButtons: [], frames: [], fontSwap: [] }, scrollPass: [], mainShots: [], screenshots: [], iphone: { pages402: [], glassOff: [], toolbar: null, keyboard: [], targets: [], paste: [], ask: [], steps: [] }, steps: [], palette: null, glyphs: [], phone431: [], phone431: [], contrast431: null, textCards: [], weeklyBoard: [], dm: [], greyscale: [], v480: [], v481: [], v482: [], v483: [], v484: [], v493: [], failures: 0 };
 let browser;
 try {
   await waitForServer();
@@ -2007,7 +2007,7 @@ try {
           };
         });
         const needHero = lang === 'de' ? 'PULSE in deinen DMs' : 'PULSE in your DMs';
-        const okNormal = info.hero.includes(needHero) && info.link === 'https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=applications.commands&integration_type=1' && info.steps === 2 && info.groups === 4 && info.cmds === 26 && info.writeLine && info.botLine && info.card && info.phones === 1 && info.cardW <= 390 && info.cardW >= 300 && info.cardBg !== '' && info.cardBg !== 'rgba(0, 0, 0, 0)' && info.cardBorder !== '' && info.glyphs >= 1 && info.headGlyphs === info.heads && info.heads >= 4 && info.imgs === 0 && info.sw <= info.vw + 1;
+        const okNormal = info.hero.includes(needHero) && info.link === 'https://discord.com/oauth2/authorize?client_id=1584219921997635698&scope=applications.commands&integration_type=1' && info.steps === 2 && info.groups === 4 && info.cmds === 27 && info.writeLine && info.botLine && info.card && info.phones === 1 && info.cardW <= 390 && info.cardW >= 300 && info.cardBg !== '' && info.cardBg !== 'rgba(0, 0, 0, 0)' && info.cardBorder !== '' && info.glyphs >= 1 && info.headGlyphs === info.heads && info.heads >= 4 && info.imgs === 0 && info.sw <= info.vw + 1;
         await wp.evaluate(() => { document.querySelectorAll('*').forEach((el) => { if (/(fixed|sticky)/.test(getComputedStyle(el).position)) el.style.setProperty('visibility', 'hidden', 'important'); }); });
         const secFile = `${OUT460}/v460-dm-${lang}-390-${theme}.png`;
         const cardFile = `${OUT460}/v460-dm-card-${lang}-390-${theme}.png`;
@@ -2059,7 +2059,7 @@ try {
           const block = document.querySelector('[data-dm-block]');
           return { cards: cards.length, read: read.length, botDm: botDm.length, write: write.length, badClaims: badClaims.length, block: !!(block && block.getBoundingClientRect().height > 40), sw: document.documentElement.scrollWidth, vw: innerWidth };
         }, lang);
-        const ok = marks.cards === 44 && marks.read === 26 && marks.botDm === 1 && marks.write === 17 && marks.badClaims === 0 && marks.block && marks.sw <= marks.vw + 1;
+        const ok = marks.cards === 45 && marks.read === 27 && marks.botDm === 1 && marks.write === 17 && marks.badClaims === 0 && marks.block && marks.sw <= marks.vw + 1;
         results.dm.push({ route, lang, theme, marks, ok });
         if (!ok) {
           results.failures++;
@@ -2153,7 +2153,7 @@ try {
         waitCount: document.querySelectorAll('[data-wait-indicator="status"]').length,
         sw: document.documentElement.scrollWidth, vw: innerWidth,
       }));
-      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.45.3' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
+      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.45.4' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
       results.v480.push({ kind: 'status-fast', ...fast, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAST', JSON.stringify(fast)); }
       await p.close();
@@ -2192,7 +2192,7 @@ try {
         oldNumber: document.querySelector('.status-top h2').textContent.trim(),
       }));
       const duration = timed.hidden - timed.shown;
-      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.45.3' && /v4\.9\.2/.test(timed.site) && timed.oldNumber.includes('2.45.3');
+      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.45.4' && /v4\.9\.3/.test(timed.site) && timed.oldNumber.includes('2.45.4');
       results.v480.push({ kind: 'status-min-show', early, waitText: waitText.trim(), duration: Math.round(duration), ...timed, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS MIN SHOW', JSON.stringify({ early, waitText, duration, timed })); }
       await p.close();
@@ -2227,7 +2227,7 @@ try {
           sw: document.documentElement.scrollWidth, vw: innerWidth,
         };
       });
-      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.45.3') && info.sw <= info.vw + 1;
+      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.45.4') && info.sw <= info.vw + 1;
       results.v480.push({ kind: 'status-wait-shot', ...info, ok, file: statusShot });
       if (!ok) { results.failures++; console.log('V480 STATUS WAIT SHOT', JSON.stringify(info)); }
       await p.close();
@@ -2271,7 +2271,7 @@ try {
         duration: Math.round(window.__wait.hidden - window.__wait.shown),
         shown: window.__wait.shown > 0,
       }));
-      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.45.3' && failInfo.h2.includes('2.45.3') && failInfo.clock === 'Checked at build time.';
+      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.45.4' && failInfo.h2.includes('2.45.4') && failInfo.clock === 'Checked at build time.';
       await p.locator('[data-status-retry]').click();
       await p.waitForFunction(() => { const f = document.querySelector('[data-status-fail]'); const c = document.querySelector('[data-status-clock]'); return f && f.hidden && c && /As of just now\./.test(c.textContent); }, null, { timeout: 4000 });
       const retryInfo = await p.evaluate(() => ({
@@ -2281,7 +2281,7 @@ try {
         clock: document.querySelector('[data-status-clock]').textContent.trim(),
         bot: document.querySelector('[data-status="botVersion"]').textContent.trim(),
       }));
-      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.45.3';
+      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.45.4';
       const ok = failOk && retryOk;
       results.v480.push({ kind: 'status-fail-retry', fail: failInfo, retry: retryInfo, failOk, retryOk, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAIL RETRY', JSON.stringify({ failInfo, retryInfo, failOk, retryOk })); }
@@ -2439,40 +2439,40 @@ try {
     await wctx480.close();
     console.log(`waiting 480: ${results.v480.filter((x) => x.ok).length}/${results.v480.length} checks at 390 px, images off text versions ok, screenshots in ${OUT480}`);
   }
-  // ---------- Site 4.9.2: board waits, folded card, long-lived boards and phone screenshots at 390 px ----------
+  // ---------- Site 4.9.3: unknown marks, folded card, long-lived boards and phone screenshots at 390 px ----------
   {
-    console.log('Site 4.9.2: board waits and folded card docs sections, long-lived boards and phone screenshots at 390 px');
-    const OUT492 = 'screenshots/v492';
-    mkdirSync(OUT492, { recursive: true });
-    const shotCss492 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}html.js.settle-armed [data-settle]{opacity:1!important;transform:none!important}';
-    const wctx492 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-    const p = await wctx492.newPage();
-    const chartCtx492 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-    await chartCtx492.addInitScript(() => { const fixed = (1798038360 + 240) * 1000; Date.now = () => fixed; });
-    const chartP = await chartCtx492.newPage();
-    const routes492 = [
-      ['/', 'home', 'en', ['New in site v4.9.2.', 'Why a board waits and a card that folds', 'Bot facts up to date', '2.45.3', '1050', '109', '0.4 s', '152 KB']],
-      ['/charts', 'charts', 'en', ['How a card stays inside its limits', 'A board that outlives the hour', 'Why a board waits', 'Discord slows edits on messages older than one hour and answers "try again later".', 'PULSE waits once, tries the same board again, and only posts a new board if it is refused twice in the same hour.', 'If it is refused three times, it stays quiet until the hour is over.', 'A card that folds', 'The radar card shows five rows. The rest sit behind a closed "All N rows" line.', 'A long game name is cut at 60 characters.', 'If rows are left out, the card says how many.', 'One round takes about 0.4 s and about 152 KB.', 'read 4 min ago · 5 of 5 lists', '2.45.3']],
-      ['/de/charts', 'de-charts', 'de', ['Wie eine Karte in ihren Grenzen bleibt', 'Ein Board, das die Stunde überlebt', 'Warum ein Board wartet', 'Discord bremst Bearbeitungen an Nachrichten, die älter als eine Stunde sind, und antwortet mit „try again later“.', 'PULSE wartet einmal, versucht dasselbe Board noch einmal und postet nur dann ein neues Board, wenn es in derselben Stunde zweimal abgelehnt wird.', 'Wird es dreimal abgelehnt, bleibt es still, bis die Stunde vorbei ist.', 'Eine Karte, die sich faltet', 'Die Radar-Karte zeigt fünf Zeilen. Der Rest steht hinter einer geschlossenen Zeile „Alle N Zeilen“.', 'Ein langer Spielname wird bei 60 Zeichen gekürzt.', 'Wenn Zeilen weggelassen werden, sagt die Karte, wie viele.', 'Eine Runde dauert etwa 0,4 s und braucht etwa 152 KB.', 'vor 4 Min. gelesen · 5 von 5 Listen', '2.45.3']],
-      ['/status', 'status', 'en', ['2.45.3', 'v4.9.2', '1050', '109']],
-      ['/de/status', 'de-status', 'de', ['2.45.3', 'v4.9.2', '1050', '109']],
-      ['/changelog', 'changelog', 'en', ['v2.45.3', 'Site v4.9.2', 'Board waits and radar card fold-out: a board moves only when it must', 'v2.45.2', 'Long-lived boards: edits only on change, one new board and a boot command budget', 'v2.45.1']],
-      ['/de/changelog', 'de-changelog', 'de', ['v2.45.3', 'Seite v4.9.2', 'Board-Warten und Radar-Karte zum Aufklappen: Ein Board bewegt sich nur, wenn es muss', 'v2.45.2', 'Langlebige Boards: Bearbeiten nur bei Änderung, einmal ein neues Board und ein Befehlsbudget beim Start', 'v2.45.1']],
-      ['/privacy', 'privacy', 'en', ['2.45.3', 'e68776f', '1050 tests in 109 test files']],
-      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.45.3', 'e68776f', '1050 Tests in 109 Testdateien']],
-      ['/roadmap', 'roadmap', 'en', ['2.45.3 · Board waits and radar card fold-out', 'Done. 44 of 45 slots used, 1050 tests in 109 test files, 12 glyphs.', 'Profile card: a small face, folded numbers', 'The profile card shows a small face and its numbers sit folded, so the card stays short at a glance.', '2.45.2 · Long-lived boards']],
-      ['/de/roadmap', 'de-roadmap', 'de', ['2.45.3 · Board-Warten und Radar-Karte zum Aufklappen', 'Erledigt. 44 von 45 Plätzen belegt, 1050 Tests in 109 Testdateien, 12 Symbole.', 'Profilkarte: ein kleines Gesicht, gefaltete Zahlen', '2.45.2 · Langlebige Boards']],
-      ['/faq', 'faq', 'en', ['What is new in PULSE 2.45.3?', 'Why do I not see all games in the radar card?', 'Discord slows edits on messages older than one hour', 'refused twice in the same hour', 'shows five rows', 'All N rows', 'cut at 60 characters', '1050 tests in 109 test files', 'How does PULSE show game names on cards and alerts?']],
-      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.45.3?', 'Warum sehe ich nicht alle Spiele in der Radar-Karte?', 'Discord bremst Bearbeitungen an Nachrichten, die älter als eine Stunde sind', 'zweimal abgelehnt', 'zeigt fünf Zeilen', 'Alle N Zeilen', 'bei 60 Zeichen gekürzt', '1050 Tests in 109 Testdateien', 'Wie zeigt PULSE Spielnamen auf Karten und Alarmen?']],
-      ['/commands', 'commands', 'en', ['clean game name', 'watchlist picker', 'quiet radar alerts', '/radar shelves floor', 'back on the list']],
-      ['/de/commands', 'de-commands', 'de', ['klaren Spielnamen', 'Auswahl für beobachtete Spiele', 'leisen Radar-Alarmen', '/radar shelves floor', 'back on the list']],
+    console.log('Site 4.9.3: unknown marks and quiet alerts, bot 2.45.4 facts and phone screenshots at 390 px');
+    const OUT493 = 'screenshots/v493';
+    mkdirSync(OUT493, { recursive: true });
+    const shotCss493 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}html.js.settle-armed [data-settle]{opacity:1!important;transform:none!important}.site-header{position:static!important}.back-top{display:none!important}';
+    const wctx493 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const p = await wctx493.newPage();
+    const chartCtx493 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    await chartCtx493.addInitScript(() => { const fixed = (1798038360 + 240) * 1000; Date.now = () => fixed; });
+    const chartP = await chartCtx493.newPage();
+    const routes493 = [
+      ['/', 'home', 'en', ['New in site v4.9.3.', 'What PULSE cannot know, and a day that is unknown', 'Bot facts up to date', '2.45.4', '1064', '110', '/records', '/badges', 'What PULSE cannot know', 'A day that is unknown']],
+      ['/charts', 'charts', 'en', ['What PULSE cannot know', 'Roblox has no status feed', 'Roblox publishes no machine-readable status feed. Its status page is written by a person, and its usual API paths answer 404. So PULSE can never say "Roblox is down".', 'PULSE says what it saw itself', 'PULSE can only say what it saw itself, for example "Roblox did not answer for 2 minutes".', 'Unknown is not a missed day', 'A stretch where our own checks failed is marked unknown, never as a missed day, and an unknown stretch never breaks a run.', "PULSE reports its own view, not Roblox's.", 'A day that is unknown', 'Three mark types', 'Three mark types now exist: played, missed and unknown.', 'Unknown is drawn differently', 'An unknown day is drawn differently and never counts as a missed day.', 'The next release adds this to the cards.', 'How a card stays inside its limits', 'A board that outlives the hour', 'Why a board waits', 'A card that folds', 'One round takes about 0.4 s and about 152 KB.', 'read 4 min ago · 5 of 5 lists', '2.45.4']],
+      ['/de/charts', 'de-charts', 'de', ['Was PULSE nicht wissen kann', 'Roblox hat keinen Status-Feed', 'Roblox veröffentlicht keinen maschinenlesbaren Status-Feed. Die Statusseite wird von einem Menschen geschrieben, und die üblichen API-Pfade antworten mit 404. Deshalb kann PULSE nie sagen „Roblox ist down“.', 'PULSE sagt, was es selbst gesehen hat', 'PULSE kann nur sagen, was es selbst gesehen hat, zum Beispiel „Roblox hat 2 Minuten lang nicht geantwortet“.', 'Unbekannt ist kein verpasster Tag', 'Ein Zeitraum, in dem unsere eigenen Prüfungen fehlschlugen, wird als unbekannt markiert, nie als verpasster Tag, und ein unbekannter Zeitraum bricht nie eine Serie.', 'PULSE berichtet die eigene Sicht, nicht die von Roblox.', 'Ein Tag, der unbekannt ist', 'Drei Markenarten', 'Es gibt jetzt drei Markenarten: gespielt, verpasst und unbekannt.', 'Unbekannt wird anders gezeichnet', 'Ein unbekannter Tag wird anders gezeichnet und zählt nie als verpasster Tag.', 'Die nächste Version ergänzt das auf den Karten.', 'Wie eine Karte in ihren Grenzen bleibt', 'Ein Board, das die Stunde überlebt', 'Warum ein Board wartet', 'Eine Karte, die sich faltet', 'Eine Runde dauert etwa 0,4 s und braucht etwa 152 KB.', 'vor 4 Min. gelesen · 5 von 5 Listen', '2.45.4']],
+      ['/status', 'status', 'en', ['2.45.4', 'v4.9.3', '1064', '110', '45 of 45']],
+      ['/de/status', 'de-status', 'de', ['2.45.4', 'v4.9.3', '1064', '110', '45 von 45']],
+      ['/changelog', 'changelog', 'en', ['v2.45.4', 'Site v4.9.3', 'Records and badges cards for the owner only: 45 of 45 slots used, no free slot left', 'v2.45.3', 'Board waits and radar card fold-out: a board moves only when it must', 'v2.45.2']],
+      ['/de/changelog', 'de-changelog', 'de', ['v2.45.4', 'Seite v4.9.3', 'Bestwerte- und Abzeichen-Karten nur für den Inhaber: 45 von 45 Plätzen belegt, kein Platz mehr frei', 'v2.45.3', 'Board-Warten und Radar-Karte zum Aufklappen: Ein Board bewegt sich nur, wenn es muss', 'v2.45.2']],
+      ['/privacy', 'privacy', 'en', ['2.45.4', '7341678', '1064 tests in 110 test files']],
+      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.45.4', '7341678', '1064 Tests in 110 Testdateien']],
+      ['/roadmap', 'roadmap', 'en', ['2.45.4 · Records and badges cards for the owner only: 45 of 45 slots used, no free slot left', 'Done. 45 of 45 slots used, 1064 tests in 110 test files, 12 glyphs; 45 commands (28 read and 17 write). There is no free slot left, and no 46th command is offered.', 'A day Roblox does not answer: unknown marks, quiet alerts', '2.45.3 · Board waits and radar card fold-out']],
+      ['/de/roadmap', 'de-roadmap', 'de', ['2.45.4 · Bestwerte- und Abzeichen-Karten nur für den Inhaber: 45 von 45 Plätzen belegt, kein Platz mehr frei', 'Erledigt. 45 von 45 Plätzen belegt, 1064 Tests in 110 Testdateien, 12 Symbole; 45 Befehle (28 lesend und 17 schreibend). Es ist kein Platz mehr frei, und es wird kein 46. Befehl angeboten.', 'Ein Tag ohne Antwort von Roblox: unbekannte Marken, stille Alarme', '2.45.3 · Board-Warten und Radar-Karte zum Aufklappen']],
+      ['/faq', 'faq', 'en', ['What is new in PULSE 2.45.4?', 'Why can PULSE not tell me that Roblox is down?', 'Roblox publishes no machine-readable status feed', 'Roblox did not answer for 2 minutes', 'How does PULSE show game names on cards and alerts?']],
+      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.45.4?', 'Warum kann PULSE mir nicht sagen, dass Roblox down ist?', 'Roblox veröffentlicht keinen maschinenlesbaren Status-Feed', 'Roblox hat 2 Minuten lang nicht geantwortet', 'Wie zeigt PULSE Spielnamen auf Karten und Alarmen?']],
+      ['/commands', 'commands', 'en', ['PULSE reads only the one account the owner controls and nothing else.', 'no free slot left', 'Owner-only milestone badges', 'clean game name', 'watchlist picker', 'quiet radar alerts', '/radar shelves floor', 'back on the list']],
+      ['/de/commands', 'de-commands', 'de', ['PULSE liest nur das eine Konto, das der Betreiber kontrolliert, und sonst nichts.', 'kein Platz mehr frei', 'Meilenstein-Abzeichen nur für den Inhaber', 'klaren Spielnamen', 'Auswahl für beobachtete Spiele', 'leisen Radar-Alarmen', '/radar shelves floor', 'back on the list']],
     ];
-    for (const [route, slug, lang, tokens] of routes492) {
+    for (const [route, slug, lang, tokens] of routes493) {
       const isCharts = route === '/charts' || route === '/de/charts';
       const pg = isCharts ? chartP : p;
       await pg.goto(BASE + route, { waitUntil: 'load' });
       await pg.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
-      await pg.addStyleTag({ content: shotCss492 });
+      await pg.addStyleTag({ content: shotCss493 });
       await pg.waitForTimeout(120);
       const info = await pg.evaluate(() => {
         const main = document.querySelector('main');
@@ -2516,6 +2516,8 @@ try {
           boardWait: (() => { const sec = main ? main.querySelector('[data-board-wait]') : null; if (!sec) return null; const txt = (sec.textContent || '').replace(/\s+/g, ' ').trim(); const nums = [...new Set(txt.match(/\d+/g) || [])].join(','); const rules = [...sec.querySelectorAll('[data-wait-rule]')]; const fits = [...sec.querySelectorAll('*')].filter((el) => el.children.length === 0 && (el.textContent || '').trim() && !el.closest('svg')).every((el) => { const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return true; const cs = getComputedStyle(el); const inline = cs.display.startsWith('inline') || cs.display === 'contents'; return r.left >= -1 && r.right <= innerWidth + 1 && (inline || el.scrollWidth <= el.clientWidth + 1); }); return { rules: rules.length, order: rules.map((x) => x.getAttribute('data-wait-rule')).join(','), nums, imgs: sec.querySelectorAll('img').length, tables: sec.querySelectorAll('table').length, charts: sec.querySelectorAll('[data-chart]').length, emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(txt), slowSentence: txt.includes('Discord slows edits on messages older than one hour and answers "try again later".') || txt.includes('Discord bremst Bearbeitungen an Nachrichten, die älter als eine Stunde sind, und antwortet mit „try again later“.'), retrySentence: txt.includes('PULSE waits once, tries the same board again, and only posts a new board if it is refused twice in the same hour.') || txt.includes('PULSE wartet einmal, versucht dasselbe Board noch einmal und postet nur dann ein neues Board, wenn es in derselben Stunde zweimal abgelehnt wird.'), quietSentence: txt.includes('If it is refused three times, it stays quiet until the hour is over.') || txt.includes('Wird es dreimal abgelehnt, bleibt es still, bis die Stunde vorbei ist.'), fits, clipped: [...sec.querySelectorAll('h2,h3,p,a,span,strong,li')].filter((el) => { if (el.closest('svg')) return false; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); if (r.width === 0 || cs.display === 'none') return false; return r.left < -1 || r.right > innerWidth + 1; }).length }; })(),
           cardFold: (() => { const sec = main ? main.querySelector('[data-card-fold]') : null; if (!sec) return null; const txt = (sec.textContent || '').replace(/\s+/g, ' ').trim(); const nums = [...new Set(txt.match(/\d+/g) || [])].join(','); const rules = [...sec.querySelectorAll('[data-fold-rule]')]; const fits = [...sec.querySelectorAll('*')].filter((el) => el.children.length === 0 && (el.textContent || '').trim() && !el.closest('svg')).every((el) => { const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return true; const cs = getComputedStyle(el); const inline = cs.display.startsWith('inline') || cs.display === 'contents'; return r.left >= -1 && r.right <= innerWidth + 1 && (inline || el.scrollWidth <= el.clientWidth + 1); }); return { rules: rules.length, order: rules.map((x) => x.getAttribute('data-fold-rule')).join(','), nums, imgs: sec.querySelectorAll('img').length, tables: sec.querySelectorAll('table').length, charts: sec.querySelectorAll('[data-chart]').length, emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(txt), rowsSentence: txt.includes('The radar card shows five rows. The rest sit behind a closed "All N rows" line.') || txt.includes('Die Radar-Karte zeigt fünf Zeilen. Der Rest steht hinter einer geschlossenen Zeile „Alle N Zeilen“.'), nameSentence: txt.includes('A long game name is cut at 60 characters.') || txt.includes('Ein langer Spielname wird bei 60 Zeichen gekürzt.'), countSentence: txt.includes('If rows are left out, the card says how many.') || txt.includes('Wenn Zeilen weggelassen werden, sagt die Karte, wie viele.'), fits, clipped: [...sec.querySelectorAll('h2,h3,p,a,span,strong,li')].filter((el) => { if (el.closest('svg')) return false; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); if (r.width === 0 || cs.display === 'none') return false; return r.left < -1 || r.right > innerWidth + 1; }).length }; })(),
           cardLimits: (() => { const sec = main ? main.querySelector('[data-card-limits]') : null; if (!sec) return null; const txt = (sec.textContent || '').replace(/\s+/g, ' ').trim(); const nums = [...new Set(txt.match(/\d+/g) || [])].join(','); const rt = sec.querySelector('[data-card-readtime]'); const rules = [...sec.querySelectorAll('[data-card-rule]')]; const fits = [...sec.querySelectorAll('*')].filter((el) => el.children.length === 0 && (el.textContent || '').trim() && !el.closest('svg')).every((el) => { const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return true; const cs = getComputedStyle(el); const inline = cs.display.startsWith('inline') || cs.display === 'contents'; return r.left >= -1 && r.right <= innerWidth + 1 && (inline || el.scrollWidth <= el.clientWidth + 1); }); return { rules: rules.length, order: rules.map((x) => x.getAttribute('data-card-rule')).join(','), readtime: rt ? (rt.textContent || '').replace(/\s+/g, ' ').trim() : '', nums, imgs: sec.querySelectorAll('img').length, tables: sec.querySelectorAll('table').length, charts: sec.querySelectorAll('[data-chart]').length, emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(txt), readtimeSentence: /bottom of the card, in the footer, not in the body|unten auf der Karte, in der Fußzeile, nicht im Karteninhalt/.test(txt), fits, clipped: [...sec.querySelectorAll('h2,h3,p,a,span,strong,li')].filter((el) => { if (el.closest('svg')) return false; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); if (r.width === 0 || cs.display === 'none') return false; return r.left < -1 || r.right > innerWidth + 1; }).length }; })(),
+          cannotKnow: (() => { const sec = main ? main.querySelector('[data-cannot-know]') : null; if (!sec) return null; const txt = (sec.textContent || '').replace(/\s+/g, ' ').trim(); const nums = [...new Set(txt.match(/\d+/g) || [])].sort().join(','); const rules = [...sec.querySelectorAll('[data-cannot-rule]')]; const fits = [...sec.querySelectorAll('*')].filter((el) => el.children.length === 0 && (el.textContent || '').trim() && !el.closest('svg')).every((el) => { const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return true; const cs = getComputedStyle(el); const inline = cs.display.startsWith('inline') || cs.display === 'contents'; return r.left >= -1 && r.right <= innerWidth + 1 && (inline || el.scrollWidth <= el.clientWidth + 1); }); const note = sec.querySelector('[data-cannot-view]'); const fold = main.querySelector('[data-card-fold]'); const plain = main.querySelector('[data-plain-names]'); return { rules: rules.length, order: rules.map((x) => x.getAttribute('data-cannot-rule')).join(','), nums, cards: sec.querySelectorAll('.info-card').length, notes: sec.querySelectorAll('.note-card').length, note: note ? (note.textContent || '').replace(/\s+/g, ' ').trim() : '', imgs: sec.querySelectorAll('img').length, tables: sec.querySelectorAll('table').length, charts: sec.querySelectorAll('[data-chart]').length, emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(txt), feedSentence: /Roblox publishes no machine-readable status feed\. Its status page is written by a person, and its usual API paths answer 404\. So PULSE can never say "Roblox is down"\.|Roblox veröffentlicht keinen maschinenlesbaren Status-Feed\. Die Statusseite wird von einem Menschen geschrieben, und die üblichen API-Pfade antworten mit 404\. Deshalb kann PULSE nie sagen „Roblox ist down“\./.test(txt), seenSentence: /PULSE can only say what it saw itself, for example "Roblox did not answer for 2 minutes"\.|PULSE kann nur sagen, was es selbst gesehen hat, zum Beispiel „Roblox hat 2 Minuten lang nicht geantwortet“\./.test(txt), unknownSentence: /A stretch where our own checks failed is marked unknown, never as a missed day, and an unknown stretch never breaks a run\.|Ein Zeitraum, in dem unsere eigenen Prüfungen fehlschlugen, wird als unbekannt markiert, nie als verpasster Tag, und ein unbekannter Zeitraum bricht nie eine Serie\./.test(txt), ownView: /PULSE reports its own view, not Roblox's\.|PULSE berichtet die eigene Sicht, nicht die von Roblox\./.test(txt), afterFold: !!(fold && (fold.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_FOLLOWING)), beforeNext: !!(plain && (sec.compareDocumentPosition(plain) & Node.DOCUMENT_POSITION_FOLLOWING)), fits, clipped: [...sec.querySelectorAll('h2,h3,p,a,span,strong,li')].filter((el) => { if (el.closest('svg')) return false; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); if (r.width === 0 || cs.display === 'none') return false; return r.left < -1 || r.right > innerWidth + 1; }).length }; })(),
+          unknownDay: (() => { const sec = main ? main.querySelector('[data-unknown-day]') : null; if (!sec) return null; const txt = (sec.textContent || '').replace(/\s+/g, ' ').trim(); const rules = [...sec.querySelectorAll('[data-unknown-rule]')]; const fits = [...sec.querySelectorAll('*')].filter((el) => el.children.length === 0 && (el.textContent || '').trim() && !el.closest('svg')).every((el) => { const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return true; const cs = getComputedStyle(el); const inline = cs.display.startsWith('inline') || cs.display === 'contents'; return r.left >= -1 && r.right <= innerWidth + 1 && (inline || el.scrollWidth <= el.clientWidth + 1); }); const next = sec.querySelector('[data-unknown-next]'); const cannot = main.querySelector('[data-cannot-know]'); const plain = main.querySelector('[data-plain-names]'); return { rules: rules.length, order: rules.map((x) => x.getAttribute('data-unknown-rule')).join(','), nums: [...new Set(txt.match(/\d+/g) || [])].join(','), cards: sec.querySelectorAll('.info-card').length, notes: sec.querySelectorAll('.note-card').length, next: next ? (next.textContent || '').replace(/\s+/g, ' ').trim() : '', imgs: sec.querySelectorAll('img').length, tables: sec.querySelectorAll('table').length, charts: sec.querySelectorAll('[data-chart]').length, emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(txt), typesSentence: /Three mark types now exist: played, missed and unknown\.|Es gibt jetzt drei Markenarten: gespielt, verpasst und unbekannt\./.test(txt), drawnSentence: /An unknown day is drawn differently and never counts as a missed day\.|Ein unbekannter Tag wird anders gezeichnet und zählt nie als verpasster Tag\./.test(txt), nextSentence: /The next release adds this to the cards\.|Die nächste Version ergänzt das auf den Karten\./.test(txt), afterCannot: !!(cannot && (cannot.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_FOLLOWING)), beforeNext: !!(plain && (sec.compareDocumentPosition(plain) & Node.DOCUMENT_POSITION_FOLLOWING)), fits, clipped: [...sec.querySelectorAll('h2,h3,p,a,span,strong,li')].filter((el) => { if (el.closest('svg')) return false; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); if (r.width === 0 || cs.display === 'none') return false; return r.left < -1 || r.right > innerWidth + 1; }).length }; })(),
         };
       });
       const expectedHref = lang === 'de' ? '/de/charts' : '/charts';
@@ -2525,66 +2527,78 @@ try {
       const boardOk = !isCharts || (!!info.boardLife && info.boardLife.rules === 3 && info.boardLife.order === 'change,new,budget' && info.boardLife.nums === '14,200' && info.boardLife.imgs === 0 && info.boardLife.tables === 0 && info.boardLife.charts === 0 && !info.boardLife.emoji && info.boardLife.readOnlySentence && info.boardLife.changeSentence && info.boardLife.oldSentence && info.boardLife.budgetSentence && info.boardLife.fits && info.boardLife.clipped === 0 && /Example data|Beispieldaten/.test(info.boardLife.readonly) === false);
       const waitOk = !isCharts || (!!info.boardWait && info.boardWait.rules === 3 && info.boardWait.order === 'slow,retry,quiet' && info.boardWait.nums === '' && info.boardWait.imgs === 0 && info.boardWait.tables === 0 && info.boardWait.charts === 0 && !info.boardWait.emoji && info.boardWait.slowSentence && info.boardWait.retrySentence && info.boardWait.quietSentence && info.boardWait.fits && info.boardWait.clipped === 0);
       const foldOk = !isCharts || (!!info.cardFold && info.cardFold.rules === 3 && info.cardFold.order === 'rows,name,count' && info.cardFold.nums === '60' && info.cardFold.imgs === 0 && info.cardFold.tables === 0 && info.cardFold.charts === 0 && !info.cardFold.emoji && info.cardFold.rowsSentence && info.cardFold.nameSentence && info.cardFold.countSentence && info.cardFold.fits && info.cardFold.clipped === 0);
+      const cannotOk = !isCharts || (!!info.cannotKnow && info.cannotKnow.rules === 3 && info.cannotKnow.order === 'feed,seen,unknown' && info.cannotKnow.nums === '2,404' && info.cannotKnow.cards === 3 && info.cannotKnow.notes === 1 && info.cannotKnow.note === (lang === 'de' ? 'PULSE berichtet die eigene Sicht, nicht die von Roblox.' : "PULSE reports its own view, not Roblox's.") && info.cannotKnow.imgs === 0 && info.cannotKnow.tables === 0 && info.cannotKnow.charts === 0 && !info.cannotKnow.emoji && info.cannotKnow.feedSentence && info.cannotKnow.seenSentence && info.cannotKnow.unknownSentence && info.cannotKnow.ownView && info.cannotKnow.afterFold && info.cannotKnow.beforeNext && info.cannotKnow.fits && info.cannotKnow.clipped === 0);
+      const unknownOk = !isCharts || (!!info.unknownDay && info.unknownDay.rules === 2 && info.unknownDay.order === 'types,drawn' && info.unknownDay.nums === '' && info.unknownDay.cards === 2 && info.unknownDay.notes === 1 && info.unknownDay.next === (lang === 'de' ? 'Die nächste Version ergänzt das auf den Karten.' : 'The next release adds this to the cards.') && info.unknownDay.imgs === 0 && info.unknownDay.tables === 0 && info.unknownDay.charts === 0 && !info.unknownDay.emoji && info.unknownDay.typesSentence && info.unknownDay.drawnSentence && info.unknownDay.nextSentence && info.unknownDay.afterCannot && info.unknownDay.beforeNext && info.unknownDay.fits && info.unknownDay.clipped === 0);
       const clippedOk = info.clippedCount === 0 && info.blockClipped.length === 0;
-      const ok = info.vw === 390 && info.sw <= info.vw + 1 && info.footerCount === 1 && info.footerHref === expectedHref && info.footerText === 'Charts' && info.footerH > 0 && info.footerH < 40 && clippedOk && !/2\.39\.0|e5b38cb|\b894\b|95 test files|95 Testdateien|2\.41\.0|d7476d6|\b920\b|99 test files|99 Testdateien|839b7fb/.test(info.bodyText) && tokens.every((t) => info.bodyText.includes(t)) && (!isCharts || (info.mainNoExample && info.plainRules === 5 && info.plainCases === 2 && !!info.plainTag && info.plainTag.text === '[UPDATE]' && info.plainTag.display === 'block' && info.plainTag.below && info.plainTag.smaller && (lang === 'de' ? info.plainTag.label.includes('Beispieldaten') : info.plainTag.label.includes('Example data')) && chartOk && limitsOk && boardOk && waitOk && foldOk));
-      const file = `${OUT492}/v492-${slug}-390.png`;
+      const ok = info.vw === 390 && info.sw <= info.vw + 1 && info.footerCount === 1 && info.footerHref === expectedHref && info.footerText === 'Charts' && info.footerH > 0 && info.footerH < 40 && clippedOk && !/2\.39\.0|e5b38cb|\b894\b|95 test files|95 Testdateien|2\.41\.0|d7476d6|\b920\b|99 test files|99 Testdateien|839b7fb/.test(info.bodyText) && tokens.every((t) => info.bodyText.includes(t)) && (!isCharts || (info.mainNoExample && info.plainRules === 5 && info.plainCases === 2 && !!info.plainTag && info.plainTag.text === '[UPDATE]' && info.plainTag.display === 'block' && info.plainTag.below && info.plainTag.smaller && (lang === 'de' ? info.plainTag.label.includes('Beispieldaten') : info.plainTag.label.includes('Example data')) && chartOk && limitsOk && boardOk && waitOk && foldOk && cannotOk && unknownOk));
+      const file = `${OUT493}/v493-${slug}-390.png`;
       await pg.screenshot({ path: file });
       results.screenshots.push(file);
       if (isCharts) {
-        const full = `${OUT492}/${slug === 'charts' ? 'v492-charts-full-390.png' : 'v492-de-charts-full-390.png'}`;
+        const full = `${OUT493}/${slug === 'charts' ? 'v493-charts-full-390.png' : 'v493-de-charts-full-390.png'}`;
         await pg.screenshot({ path: full, fullPage: true });
         results.screenshots.push(full);
         await pg.locator('[data-card-limits]').scrollIntoViewIfNeeded();
         await pg.waitForTimeout(80);
-        const limitsFile = `${OUT492}/${slug === 'charts' ? 'v492-card-limits-390.png' : 'v492-de-card-limits-390.png'}`;
+        const limitsFile = `${OUT493}/${slug === 'charts' ? 'v493-card-limits-390.png' : 'v493-de-card-limits-390.png'}`;
         await pg.locator('[data-card-limits]').screenshot({ path: limitsFile });
         results.screenshots.push(limitsFile);
         await pg.locator('[data-board-life]').scrollIntoViewIfNeeded();
         await pg.waitForTimeout(80);
-        const boardFile = `${OUT492}/${slug === 'charts' ? 'v492-board-life-390.png' : 'v492-de-board-life-390.png'}`;
+        const boardFile = `${OUT493}/${slug === 'charts' ? 'v493-board-life-390.png' : 'v493-de-board-life-390.png'}`;
         await pg.locator('[data-board-life]').screenshot({ path: boardFile });
         results.screenshots.push(boardFile);
         await pg.locator('[data-board-wait]').scrollIntoViewIfNeeded();
         await pg.waitForTimeout(80);
-        const waitFile = `${OUT492}/${slug === 'charts' ? 'v492-board-wait-390.png' : 'v492-de-board-wait-390.png'}`;
+        const waitFile = `${OUT493}/${slug === 'charts' ? 'v493-board-wait-390.png' : 'v493-de-board-wait-390.png'}`;
         await pg.locator('[data-board-wait]').screenshot({ path: waitFile });
         results.screenshots.push(waitFile);
         await pg.locator('[data-card-fold]').scrollIntoViewIfNeeded();
         await pg.waitForTimeout(80);
-        const foldFile = `${OUT492}/${slug === 'charts' ? 'v492-card-fold-390.png' : 'v492-de-card-fold-390.png'}`;
+        const foldFile = `${OUT493}/${slug === 'charts' ? 'v493-card-fold-390.png' : 'v493-de-card-fold-390.png'}`;
         await pg.locator('[data-card-fold]').screenshot({ path: foldFile });
         results.screenshots.push(foldFile);
+        await pg.locator('[data-cannot-know]').scrollIntoViewIfNeeded();
+        await pg.waitForTimeout(80);
+        const cannotFile = `${OUT493}/${slug === 'charts' ? 'v493-cannot-know-390.png' : 'v493-de-cannot-know-390.png'}`;
+        await pg.locator('[data-cannot-know]').screenshot({ path: cannotFile });
+        results.screenshots.push(cannotFile);
+        await pg.locator('[data-unknown-day]').scrollIntoViewIfNeeded();
+        await pg.waitForTimeout(80);
+        const unknownFile = `${OUT493}/${slug === 'charts' ? 'v493-unknown-day-390.png' : 'v493-de-unknown-day-390.png'}`;
+        await pg.locator('[data-unknown-day]').screenshot({ path: unknownFile });
+        results.screenshots.push(unknownFile);
         await pg.locator('.charts-fresh-wrap').scrollIntoViewIfNeeded();
         await pg.waitForTimeout(80);
-        const lineFile = `${OUT492}/${slug === 'charts' ? 'v492-charts-fresh-line-390.png' : 'v492-de-charts-fresh-line-390.png'}`;
+        const lineFile = `${OUT493}/${slug === 'charts' ? 'v493-charts-fresh-line-390.png' : 'v493-de-charts-fresh-line-390.png'}`;
         await pg.locator('.charts-fresh-wrap').screenshot({ path: lineFile });
         results.screenshots.push(lineFile);
       }
       if (route === '/') {
         await pg.locator('#what-changed').scrollIntoViewIfNeeded();
         await pg.waitForTimeout(80);
-        const wfile = `${OUT492}/v492-home-what-changed-390.png`;
+        const wfile = `${OUT493}/v493-home-what-changed-390.png`;
         await pg.screenshot({ path: wfile });
         results.screenshots.push(wfile);
       }
-      results.v492.push({ route, slug, lang, ok, chartOk, limitsOk, boardOk, waitOk, foldOk, clippedOk, footerHref: info.footerHref, footerH: info.footerH, mainNoExample: info.mainNoExample, fresh: info.fresh, cardLimits: info.cardLimits, boardLife: info.boardLife, boardWait: info.boardWait, cardFold: info.cardFold, clipped: info.clipped, blockClipped: info.blockClipped, missing: tokens.filter((t) => !info.bodyText.includes(t)) });
-      if (!ok) { results.failures++; console.log('V492', route, JSON.stringify({ vw: info.vw, sw: info.sw, footerHref: info.footerHref, footerText: info.footerText, footerH: info.footerH, footerCount: info.footerCount, missing: tokens.filter((t) => !info.bodyText.includes(t)), clipped: info.clipped, blockClipped: info.blockClipped, mainNoExample: info.mainNoExample, fresh: info.fresh, docs: info.docs, cardLimits: info.cardLimits, boardLife: info.boardLife, boardWait: info.boardWait, cardFold: info.cardFold, chartOk, limitsOk, boardOk, waitOk, foldOk, clippedOk })); }
+      results.v493.push({ route, slug, lang, ok, chartOk, limitsOk, boardOk, waitOk, foldOk, cannotOk, unknownOk, clippedOk, footerHref: info.footerHref, footerH: info.footerH, mainNoExample: info.mainNoExample, fresh: info.fresh, cardLimits: info.cardLimits, boardLife: info.boardLife, boardWait: info.boardWait, cardFold: info.cardFold, cannotKnow: info.cannotKnow, unknownDay: info.unknownDay, clipped: info.clipped, blockClipped: info.blockClipped, missing: tokens.filter((t) => !info.bodyText.includes(t)) });
+      if (!ok) { results.failures++; console.log('V493', route, JSON.stringify({ vw: info.vw, sw: info.sw, footerHref: info.footerHref, footerText: info.footerText, footerH: info.footerH, footerCount: info.footerCount, missing: tokens.filter((t) => !info.bodyText.includes(t)), clipped: info.clipped, blockClipped: info.blockClipped, mainNoExample: info.mainNoExample, fresh: info.fresh, docs: info.docs, cardLimits: info.cardLimits, boardLife: info.boardLife, boardWait: info.boardWait, cardFold: info.cardFold, cannotKnow: info.cannotKnow, unknownDay: info.unknownDay, chartOk, limitsOk, boardOk, waitOk, foldOk, cannotOk, unknownOk, clippedOk })); }
     }
-    await chartCtx492.close();
-    await wctx492.close();
-    console.log(`charts 492: ${results.v492.filter((x) => x.ok).length}/${results.v492.length} checks at 390 px, screenshots in ${OUT492}`);
-    console.log(`clipped 492: ${results.v492.filter((x) => x.clippedOk).length}/${results.v492.length} routes with no clipped text at 390 px`);
-    const headerPaths492 = ['/', '/status.json', '/assets/css/pulse.css?v=4.9.2', '/assets/fonts/anybody-variable-latin.woff2?v=4.9.2'];
-    const headerReads492 = [];
-    for (const hp of headerPaths492) {
+    await chartCtx493.close();
+    await wctx493.close();
+    console.log(`charts 493: ${results.v493.filter((x) => x.ok).length}/${results.v493.length} checks at 390 px, screenshots in ${OUT493}`);
+    console.log(`clipped 493: ${results.v493.filter((x) => x.clippedOk).length}/${results.v493.length} routes with no clipped text at 390 px`);
+    const headerPaths493 = ['/', '/status.json', '/assets/css/pulse.css?v=4.9.3', '/assets/fonts/anybody-variable-latin.woff2?v=4.9.3'];
+    const headerReads493 = [];
+    for (const hp of headerPaths493) {
       const r = await fetch(BASE + hp, { cache: 'no-store' });
-      headerReads492.push({ path: hp, status: r.status, cacheControl: r.headers.get('cache-control') || '', etag: r.headers.get('etag') || '' });
+      headerReads493.push({ path: hp, status: r.status, cacheControl: r.headers.get('cache-control') || '', etag: r.headers.get('etag') || '' });
       await r.arrayBuffer().catch(() => {});
     }
-    const headerOk492 = headerReads492.length === 4 && headerReads492.every((r) => r.status === 200) && headerReads492[0].cacheControl === 'public, max-age=0, must-revalidate' && headerReads492[1].cacheControl === 'public, max-age=0, must-revalidate' && !!headerReads492[0].etag && !!headerReads492[1].etag && headerReads492[2].cacheControl === 'public, max-age=31536000' && headerReads492[3].cacheControl === 'public, max-age=31536000' && headerReads492.every((r) => !/immutable|s-maxage|stale-while-revalidate/.test(r.cacheControl));
-    if (!headerOk492) { results.failures++; console.log('V492 HEADER', JSON.stringify(headerReads492)); }
-    results.v492Headers = headerReads492;
-    console.log(`header 492: ${headerReads492.map((x) => x.path + ' ' + x.cacheControl + (x.etag ? ' etag' : '')).join(' | ')}`);
+    const headerOk493 = headerReads493.length === 4 && headerReads493.every((r) => r.status === 200) && headerReads493[0].cacheControl === 'public, max-age=0, must-revalidate' && headerReads493[1].cacheControl === 'public, max-age=0, must-revalidate' && !!headerReads493[0].etag && !!headerReads493[1].etag && headerReads493[2].cacheControl === 'public, max-age=31536000' && headerReads493[3].cacheControl === 'public, max-age=31536000' && headerReads493.every((r) => !/immutable|s-maxage|stale-while-revalidate/.test(r.cacheControl));
+    if (!headerOk493) { results.failures++; console.log('V493 HEADER', JSON.stringify(headerReads493)); }
+    results.v493Headers = headerReads493;
+    console.log(`header 493: ${headerReads493.map((x) => x.path + ' ' + x.cacheControl + (x.etag ? ' etag' : '')).join(' | ')}`);
   }
 
 
@@ -2619,5 +2633,5 @@ const fontCls = results.mobile.fontSwap.map((f) => `${f.route} ${f.cls}`).join('
 const frameSummary = results.scrollPass.map((f) => `${f.route}@${f.width}: avg ${f.avg}ms p95 ${f.p95}ms max ${f.max}ms over25 ${f.over25}`).join('; ');
 const gameSummary = results.game.map((g) => `${g.route}@${g.width}: icon ${g.icon ? g.icon.w + 'x' + g.icon.h + ' alt "' + g.icon.alt + '"' : 'missing'} votes ${g.votes ? 'ok' : 'fail'} pics ${g.pictures && g.pictures.present ? g.pictures.frames.length : 'fail'} servers ${g.servers && g.servers.present ? g.servers.rows.length : 'fail'} taps ${g.small.length ? 'fail' : 'ok'} overflow ${g.scrollWidth > g.vw + 1 ? 'fail' : 'ok'}`).join('; ');
 const chartsSummary = results.charts.map((x) => `${x.route}@${x.width}: ${Object.entries(x.checks).filter(([, v]) => !v).map(([k]) => k).join(',') || 'ok'} rows ${x.shelves.map((s) => s.rows).join('/')}`).join('; ');
-console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; charts 492 ${results.v492.filter((x) => x.ok).length}/${results.v492.length}; failures ${results.failures}`);
+console.log(`check-world: ${results.routes} routes x ${WIDTHS.join('/')} px = ${results.overflow.length} overflow checks, ${overflowBad} overflow, ${results.textCut.length} text cut; ${results.worldRoutes} world routes first screen max ${maxWords} words; ${results.taps.length} small taps; ${results.screenshots.length} screenshots; game checks: ${gameSummary}; charts checks: ${chartsSummary}; phone mobile=${results.mobile.context ? results.mobile.context.maxTouch + ' touch / coarse ' + results.mobile.context.coarse : 'none'}, hero buttons ${results.mobile.heroButtons.map((b) => b.width + ':' + (b.hubTap && b.hubTap.ok ? 'tap ok' : 'tap fail') + ' ' + b.btns.map((x) => Math.round(x.w) + 'x' + Math.round(x.h)).join('/')).join(', ')}; bg ${liveRows}; font-delay CLS ${fontCls}; scroll frames (budget avg <=${SCROLL_BUDGET.avg}ms p95 <=${SCROLL_BUDGET.p95}ms): ${frameSummary}; contrast 4.3.1 ${results.contrast431 ? (results.contrast431.ok ? 'ok' : 'FAIL') + ' lowest ' + results.contrast431.lowest.ratio + ':1 ' + results.contrast431.lowest.theme + ' ' + results.contrast431.lowest.route + ' ' + results.contrast431.lowest.sel : 'missing'}; phone dark/light shots ${results.phone431.length}; text cards 390 ${results.textCards.filter((x) => x.ok).length}/${results.textCards.length}; weekly board ${results.weeklyBoard.filter((x) => x.ok).length}/${results.weeklyBoard.length}; dm read commands ${results.dm.filter((x) => x.ok).length}/${results.dm.length} COVER; waiting 480 ${results.v480.filter((x) => x.ok).length}/${results.v480.length}; charts 493 ${results.v493.filter((x) => x.ok).length}/${results.v493.length}; failures ${results.failures}`);
 if (results.failures) process.exit(1);

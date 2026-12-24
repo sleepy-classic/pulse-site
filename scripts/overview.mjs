@@ -4,8 +4,8 @@ export const OVERVIEW_LINES = {
   index: 'Start here: what PULSE is, and every page one tap away.',
   tutorial: 'Eight guided steps from first look to your open HUB.',
   features: 'Every card, command and feature in one place.',
-  commands: 'Search all 44 slash commands and copy examples.',
-  dm: '27 commands work without a server: 26 read commands and /forget in the bot DM.',
+  commands: 'Search all 45 slash commands and copy examples.',
+  dm: '28 commands work without a server: 27 read commands and /forget in the bot DM.',
   score: 'Try the real Pulse Score formula with example inputs.',
   playground: 'Play with example cards, a timeline, a heatmap and a quiz.',
   discover: 'Radar picks with reasons and six example Ask AI answers.',
@@ -40,15 +40,15 @@ export const OVERVIEW_LINES = {
   listing: 'The bot’s own listing words, tags and images.',
   accessibility: 'What was tested, what was not; no conformance claim.',
   'what-pulse-never-does': 'Six promises PULSE will never break.',
-  roadmap: 'What is live in 2.28.0 and ideas beyond.',
+  roadmap: 'What is live in 2.45.4 and ideas beyond.',
 };
 
 export const OVERVIEW_LINES_DE = {
   index: 'Start hier: was PULSE ist und jede Seite mit einem Tipp.',
   tutorial: 'Acht geführte Schritte vom ersten Blick bis zum offenen HUB.',
   features: 'Jede Karte, jeder Befehl und jede Funktion an einem Ort.',
-  commands: 'Durchsuche alle 44 Slash-Befehle und kopiere Beispiele.',
-  dm: '27 Befehle laufen ohne Server: 26 Lese-Befehle und /forget in der Bot-DM.',
+  commands: 'Durchsuche alle 45 Slash-Befehle und kopiere Beispiele.',
+  dm: '28 Befehle laufen ohne Server: 27 Lese-Befehle und /forget in der Bot-DM.',
   score: 'Probiere die echte Pulse-Score-Formel mit Beispielwerten.',
   playground: 'Spiele mit Beispielkarten, Zeitachse, Heatmap und Quiz.',
   discover: 'Radar-Tipps mit Gründen und sechs Beispielantworten von Ask AI.',
@@ -83,5 +83,5 @@ export const OVERVIEW_LINES_DE = {
   listing: 'Die eigenen Worte des Bots, Tags und Bilder.',
   accessibility: 'Was getestet wurde und was nicht; keine Konformitätsaussage.',
   'what-pulse-never-does': 'Sechs Versprechen, die PULSE nie bricht.',
-  roadmap: 'Was in 2.28.0 live ist und Ideen darüber hinaus.',
+  roadmap: 'Was in 2.45.4 live ist und Ideen darüber hinaus.',
 };
