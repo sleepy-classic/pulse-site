@@ -1200,18 +1200,19 @@ export function chartsPage(lang = 'en') {
     cannotLead: 'PULSE zeigt, was es selbst gesehen hat. Über Roblox selbst kann es nichts sagen, was es nicht messen kann.',
     cannotRules: [
       ['Roblox hat keinen Status-Feed', 'Roblox veröffentlicht keinen maschinenlesbaren Status-Feed. Die Statusseite wird von einem Menschen geschrieben, und die üblichen API-Pfade antworten mit 404. Deshalb kann PULSE nie sagen „Roblox ist down“.'],
-      ['PULSE sagt, was es selbst gesehen hat', 'PULSE kann nur sagen, was es selbst gesehen hat, zum Beispiel „Roblox hat 2 Minuten lang nicht geantwortet“.'],
-      ['Unbekannt ist kein verpasster Tag', 'Ein Zeitraum, in dem unsere eigenen Prüfungen fehlschlugen, wird als unbekannt markiert, nie als verpasster Tag, und ein unbekannter Zeitraum bricht nie eine Serie.'],
+      ['PULSE sagt, was es selbst gesehen hat', 'PULSE kann nur sagen, was es selbst gesehen hat, zum Beispiel „Roblox hat 4 Minuten lang nicht geantwortet“ und ab zwei Stunden „Wir konnten Roblox 2 Stunden lang nicht sehen“.'],
+      ['Unbekannt ist kein verpasster Tag', 'Ein Tag, an dem Roblox nicht antwortet, wird als unbekannt markiert, nie als verpasster Tag, und ein Lauf geht über ihn hinweg.'],
     ],
     cannotView: 'PULSE berichtet die eigene Sicht, nicht die von Roblox.',
     unknownLabel: 'Unbekannter Tag',
     unknownTitle: 'Ein Tag, der unbekannt ist',
-    unknownLead: 'Ein Tag, an dem PULSE nichts sehen konnte, ist weder gespielt noch verpasst. Er ist unbekannt.',
+    unknownLead: 'Ein Tag, an dem Roblox nicht antwortet, ist unbekannt, nicht verpasst.',
     unknownRules: [
-      ['Drei Markenarten', 'Es gibt jetzt drei Markenarten: gespielt, verpasst und unbekannt.'],
-      ['Unbekannt wird anders gezeichnet', 'Ein unbekannter Tag wird anders gezeichnet und zählt nie als verpasster Tag.'],
+      ['Drei Zustände', 'Ein Tag mit einem gespielten Abruf ist gespielt, ein Tag mit nur unbekannten Abrufen wird unbekannt mit der Blockmarke ▒ gezeichnet, und jeder andere Tag ist verpasst.'],
+      ['Nie verpasst', 'Ein unbekannter Tag beendet nie eine Serie, bricht nie einen Lauf und senkt nie einen Bestlauf.'],
     ],
-    unknownNext: 'Die nächste Version ergänzt das auf den Karten.',
+    unknownNoBlame: 'PULSE kann nicht sagen, ob das Spiel oder das Netz das Problem hatte.',
+    unknownExample: 'Beispiel: ● gespielt · ▒ unbekannt · ○ verpasst',
     privacy: 'Diese Listen sind öffentliche Spieldaten. Es werden keine Personendaten genutzt.',
     gameLink: 'Zur Spielseite',
     cmdLink: 'Befehl /charts ansehen',
@@ -1297,18 +1298,19 @@ export function chartsPage(lang = 'en') {
     cannotLead: 'PULSE shows what it saw itself. About Roblox itself it cannot say what it cannot measure.',
     cannotRules: [
       ['Roblox has no status feed', 'Roblox publishes no machine-readable status feed. Its status page is written by a person, and its usual API paths answer 404. So PULSE can never say "Roblox is down".'],
-      ['PULSE says what it saw itself', 'PULSE can only say what it saw itself, for example "Roblox did not answer for 2 minutes".'],
-      ['Unknown is not a missed day', 'A stretch where our own checks failed is marked unknown, never as a missed day, and an unknown stretch never breaks a run.'],
+      ['PULSE says what it saw itself', 'PULSE can only say what it saw itself, for example "Roblox did not answer for 4 minutes" and, from two hours, "We could not see Roblox for 2 hours".'],
+      ['Unknown is not a missed day', 'A day Roblox does not answer is marked unknown, never as a missed day, and a run continues across it.'],
     ],
     cannotView: "PULSE reports its own view, not Roblox's.",
     unknownLabel: 'Unknown day',
     unknownTitle: 'A day that is unknown',
-    unknownLead: 'A day PULSE could not see is neither played nor missed. It is unknown.',
+    unknownLead: 'A day Roblox does not answer is unknown, not missed.',
     unknownRules: [
-      ['Three mark types', 'Three mark types now exist: played, missed and unknown.'],
-      ['Unknown is drawn differently', 'An unknown day is drawn differently and never counts as a missed day.'],
+      ['Three states', 'A day with any played read is played, a day with only unknown reads is drawn unknown with the block glyph ▒, and every other day is missed.'],
+      ['Never missed', 'An unknown day never ends a streak, never breaks a run and never lowers a best run.'],
     ],
-    unknownNext: 'The next release adds this to the cards.',
+    unknownNoBlame: 'PULSE cannot tell whether the game or the network had the problem.',
+    unknownExample: 'Example: ● played · ▒ unknown · ○ missed',
     privacy: 'These lists are public game data. No player data is used.',
     gameLink: 'Open the game page',
     cmdLink: 'See the /charts command',
@@ -1473,13 +1475,14 @@ export function chartsPage(lang = 'en') {
       <p class="lead">${esc(t.unknownLead)}</p>
     </div>
     <div class="two-col mt-12">
-      ${t.unknownRules.map(([h, p], i) => `<div class="info-card" data-unknown-rule="${['types', 'drawn'][i]}">
+      ${t.unknownRules.map(([h, p], i) => `<div class="info-card" data-unknown-rule="${['types', 'never'][i]}">
         <h3>${esc(h)}</h3>
         <p>${esc(p)}</p>
       </div>`).join('\n      ')}
     </div>
-    <div class="note-card mt-16" data-unknown-next>
-      <p>${esc(t.unknownNext)}</p>
+    <div class="note-card mt-16" data-unknown-example>
+      <p data-unknown-noblame>${esc(t.unknownNoBlame)}</p>
+      <p class="small muted mt-8" data-unknown-example-line>${esc(t.unknownExample)}</p>
     </div>
   </div>
 </section>

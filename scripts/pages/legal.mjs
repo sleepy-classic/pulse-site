@@ -1,6 +1,6 @@
 /* PULSE site 4.7.0 legal pages: imprint and privacy (EN + DE).
    Imprint keeps an honest placeholder guard; privacy uses the five retention numbers
-   from scripts/retention.mjs, which mirror bot src/retention.js at PULSE 2.45.4. */
+   from scripts/retention.mjs, which mirror bot src/retention.js at PULSE 2.45.5. */
 import { CONFIG, SITE_VERSION, DE_PAGES, BOT_FACTS } from '../data.mjs';
 import { RETENTION } from '../retention.mjs';
 import { esc, layout, pageMeta, pageHero, crumbs, linkArrow, trustNote, ctaSection, EN_CHROME, DE_CHROME } from '../ui.mjs';
@@ -139,7 +139,7 @@ ${ctaSection(lang)}
 }
 
 /* ---------------------------------------------------------------- */
-/* PRIVACY POLICY / DATENSCHUTZ (bot 2.45.4, site 4.9.3)             */
+/* PRIVACY POLICY / DATENSCHUTZ (bot 2.45.5, site 4.9.4)             */
 /* ---------------------------------------------------------------- */
 const R = RETENTION;
 const PRIVACY_ROWS = {
@@ -165,11 +165,11 @@ export function privacyPage(lang = 'en') {
   const rows = PRIVACY_ROWS[lang] || PRIVACY_ROWS.en;
   const t = de ? {
     eyebrow: 'Datenschutz', title: 'Was PULSE speichert. Und was nie.',
-    lead: 'Diese Datenschutzerklärung sagt in kurzen Sätzen, wer verantwortlich ist, was PULSE speichert und wie lange, was es nie sieht, auf welcher Rechtsgrundlage es handelt, welche Rechte du hast und wie du mit /forget alles löschst.',
+    lead: 'Diese Datenschutzerklärung sagt in kurzen Sätzen, wer verantwortlich ist, was PULSE speichert und wie lange, welche Dienste außerhalb Daten erhalten, was PULSE nie sieht, auf welcher Rechtsgrundlage es handelt, welche Rechte du hast und wie du mit /forget alles löschst.',
     crumbs: [['Start', '/de/'], ['Datenschutz', '/de/datenschutz']],
-    changedTag: 'Aktueller Bot 2.45.4',
-    changedH: 'Diese Seite gilt für Bot 2.45.4',
-    changedP: 'Diese Seite gilt für Bot 2.45.4 (Commit 7341678, 1064 Tests in 110 Testdateien). /privacy und /forget bleiben unter diesem Bot live, mit genau diesen Fristen.',
+    changedTag: 'Aktueller Bot 2.45.5',
+    changedH: 'Diese Seite gilt für Bot 2.45.5',
+    changedP: 'Diese Seite gilt für Bot 2.45.5 (Commit 27445a0, 1122 Tests in 111 Testdateien). /privacy und /forget bleiben unter diesem Bot live, mit genau diesen Fristen.',
     hController: '1. Wer verantwortlich ist',
     controllerH: 'Verantwortlicher',
     controllerP: `Verantwortlich für PULSE ist der Betreiber dieses privaten Projekts. Die Betreiberangaben im <a href="/de/impressum">Impressum</a> sind noch nicht eingetragen und werden dort klar als offen markiert. Bis dahin erreichst du den Verantwortlichen unter`,
@@ -179,6 +179,17 @@ export function privacyPage(lang = 'en') {
     th: ['Daten', 'Zweck', 'Dauer'],
     storedLead: 'Fünf Zeilen, eine pro Datum, mit Zweck und Dauer nebeneinander. Die Zahlen stammen aus derselben Tabelle wie im Bot.',
     storedNote: 'Profil-Einstellungen, Sprache und die Roblox-Verknüpfung bleiben, bis du sie änderst oder /forget ausführst. Das gespeicherte Roblox-Cookie ist mit AES-256-GCM verschlüsselt und wird von /mydata oder /forget entfernt. Es wird nur beim festen Präsenz-Abruf an Roblox gesendet und nie gezeigt, protokolliert oder exportiert.',
+    hOutside: 'Dienste außerhalb, die Daten erhalten',
+    outsideLead: 'PULSE nutzt diese Dienste außerhalb. Jede Zeile sagt, was der Dienst erhält und wie lange die Daten aufbewahrt werden.',
+    outsideIds: ['roblox', 'discord', 'host', 'nvidia', 'gemini', 'keyless'],
+    outside: [
+      ['Roblox', 'PULSE sendet Roblox den festen Präsenz-Abruf mit dem Cookie des Betreibers und öffentliche Profil-, Spiel- und News-Abrufe ohne Cookie. PULSE hält rohe Sitzungen 24 Monate und rohe Spielzeilen 365 Tage; für die Aufbewahrung bei Roblox gelten Roblox\' eigene Regeln.'],
+      ['Discord', 'Discord erhält jeden Befehl, jede Karte, jeden Alarm und jeden Knopfdruck sowie den Bot-Token für das Gateway. PULSE hält deine Discord-IDs in deinen gespeicherten Daten, bis du sie löschst oder /forget ausführst, Nutzungsereignisse 30 Tage, Lösch-Tombstones 24 Stunden und Exportdateien 1 Stunde; für Discords eigene Aufbewahrung gelten Discords Regeln.'],
+      ['Bot-Hosting.net', 'Bot-Hosting.net betreibt den Bot und speichert die lokale Zustandsdatei und die geheimen Felder (Discord-Token, Roblox-Cookie und KI-Schlüssel). PULSE-Daten folgen denselben Fristen (Sitzungen 24 Monate, Spielzeilen 365 Tage, Nutzungsereignisse 30 Tage, Tombstones 24 Stunden, Exporte 1 Stunde), und der Hoster bewahrt Sicherheitsprotokolle 12 Monate und Host-IP-Adressen 90 Tage auf, wie Abschnitt 1 sagt.'],
+      ['NVIDIA', 'NVIDIA erhält den kurzen Prompt für /ask, /review, den Wochenrückblick oder eine KI-Zusammenfassung: kompakte verfolgte Fakten oder öffentlichen News-Text, nie das Roblox-Cookie, Discord-Tokens, Geheimnisse, Dateipfade oder Daten anderer Mitglieder. PULSE hält identische Antworten 10 Minuten im Cache und schreibt keinen Prompt und keine Antwort in Info-Protokolle; die Aufbewahrung bei NVIDIA steht nicht im Bot-Repo.'],
+      ['Google Gemini', 'Google Gemini erhält denselben kurzen Prompt nur, wenn NVIDIA nicht gesetzt ist oder nicht antwortet, nach derselben Regel: kompakte Fakten oder öffentlicher News-Text, nie Cookie, Tokens, Geheimnisse, Dateipfade oder Daten anderer Mitglieder. PULSE hält identische Antworten 10 Minuten im Cache und schreibt keinen Prompt und keine Antwort in Info-Protokolle; die Aufbewahrung bei Google steht nicht im Bot-Repo.'],
+      ['Pollinations (schlüsselfreier Endpunkt)', 'Der schlüsselfreie Endpunkt text.pollinations.ai (Pollinations) erhält denselben kurzen Prompt, wenn NVIDIA und Gemini nicht gesetzt sind oder nicht antworten, ohne API-Schlüssel. PULSE hält identische Antworten 10 Minuten im Cache und schreibt keinen Prompt und keine Antwort in Info-Protokolle; die Aufbewahrung bei Pollinations steht nicht im Bot-Repo.'],
+    ],
     hNever: '3. Was PULSE nie sieht',
     neverLead: 'PULSE sieht nie:',
     never: ['Nachrichteninhalte', 'Mitgliederlisten', 'Dein Roblox-Passwort', 'Den Discord-Token', 'Tracking-Cookies – es gibt keine', 'Werbung – es gibt keine'],
@@ -203,7 +214,7 @@ export function privacyPage(lang = 'en') {
     hDelete: 'So löschst du deine Daten mit /forget',
     deleteTag: 'Ein Bestätigungsknopf',
     deleteSteps: [
-      ['/forget in einer DM senden', 'Schick /forget in einer DM an PULSE. /forget bleibt in Bot 2.45.4 live.'],
+      ['/forget in einer DM senden', 'Schick /forget in einer DM an PULSE. /forget bleibt in Bot 2.45.5 live.'],
       ['Einmal bestätigen', 'Die Karte hat einen roten Bestätigungsknopf und Behalten sowie Abbrechen. Andere Personen, auch der Server-Inhaber, können nicht bestätigen.'],
       ['Was entfernt wird', 'PULSE löscht nur deine eigenen Sitzungen, Spielzeilen, Einstellungen, Sprache, Notizen, Roblox-Verknüpfung, Freunde und Protokolle.'],
       ['Was bleibt', 'Nichts Persönliches. Es bleiben nur Sammelzahlen ohne Nutzer-ID und ein 24-Stunden-Einwegschlüssel (Tombstone), damit alte Sicherungen deine Daten nicht zurückbringen. Ein zweiter Druck sagt, dass nichts mehr da ist.'],
@@ -215,11 +226,11 @@ export function privacyPage(lang = 'en') {
     note: 'Beispieldaten: Alle Kartenbeispiele auf dieser Website nutzen Beispieldaten.',
   } : {
     eyebrow: 'Privacy policy', title: 'What PULSE stores. And what it never sees.',
-    lead: 'This privacy policy says in short sentences who is responsible, what PULSE stores and for how long, what it never sees, the legal basis for each purpose, your rights and how to delete everything with /forget.',
+    lead: 'This privacy policy says in short sentences who is responsible, what PULSE stores and for how long, which outside services receive data, what it never sees, the legal basis for each purpose, your rights and how to delete everything with /forget.',
     crumbs: [['Home', '/'], ['Privacy', '/privacy']],
-    changedTag: 'Current bot 2.45.4',
-    changedH: 'This page is current for bot 2.45.4',
-    changedP: 'This page is current for bot 2.45.4 (commit 7341678, 1064 tests in 110 test files). /privacy and /forget stay live under this bot, with exactly these retention times.',
+    changedTag: 'Current bot 2.45.5',
+    changedH: 'This page is current for bot 2.45.5',
+    changedP: 'This page is current for bot 2.45.5 (commit 27445a0, 1122 tests in 111 test files). /privacy and /forget stay live under this bot, with exactly these retention times.',
     hController: '1. Who is responsible',
     controllerH: 'Controller',
     controllerP: `The controller for PULSE is the operator of this private project. The operator details in the <a href="/imprint">imprint</a> are not yet filled in and are clearly marked as pending there. Until then, you can reach the controller at`,
@@ -229,6 +240,17 @@ export function privacyPage(lang = 'en') {
     th: ['Data', 'Purpose', 'Retention'],
     storedLead: 'Five rows, one per data type, with purpose and retention side by side. The numbers come from the same table the bot uses.',
     storedNote: 'Profile settings, language and your linked Roblox account stay until you change them or run /forget. The saved Roblox cookie is encrypted with AES-256-GCM and is removed by /mydata or /forget. It is sent only for the fixed presence read and is never shown, logged or exported.',
+    hOutside: 'Outside services that receive data',
+    outsideLead: 'PULSE uses these outside services. Each line says what the service receives and how long the data is kept.',
+    outsideIds: ['roblox', 'discord', 'host', 'nvidia', 'gemini', 'keyless'],
+    outside: [
+      ['Roblox', 'PULSE sends Roblox the fixed presence read with the owner\'s cookie, and public profile, game and news reads with no cookie. PULSE keeps raw sessions 24 months and raw play rows 365 days; Roblox\'s own retention follows Roblox\'s rules.'],
+      ['Discord', 'Discord receives every command, card, alert and button press, and the bot token for the gateway. PULSE keeps your Discord ids in your stored data until you delete it or run /forget, usage events 30 days, deletion tombstones 24 hours and export files 1 hour; Discord\'s own retention follows Discord\'s rules.'],
+      ['Bot-Hosting.net', 'Bot-Hosting.net runs the bot and keeps the local state file and secret fields (the Discord token, the Roblox cookie and the AI keys). PULSE data follows the same windows (sessions 24 months, play rows 365 days, usage events 30 days, tombstones 24 hours, exports 1 hour), and the host keeps security logs 12 months and host IP addresses 90 days, as section 1 says.'],
+      ['NVIDIA', 'NVIDIA receives the short prompt for /ask, /review, the weekly recap or an AI summary line: compact tracked facts or public news and radar text, never the Roblox cookie, Discord tokens, secrets, file paths or other members\' data. PULSE keeps identical answers cached 10 minutes and writes no prompt or answer to info logs; NVIDIA\'s own retention is not stated in the bot repo.'],
+      ['Google Gemini', 'Google Gemini receives the same short prompt only when NVIDIA is not set or does not answer, under the same rule: compact facts or public news and radar text, never the cookie, tokens, secrets, file paths or other members\' data. PULSE caches identical answers 10 minutes and writes no prompt or answer to info logs; Google\'s own retention is not stated in the bot repo.'],
+      ['Pollinations (keyless endpoint)', 'The keyless endpoint at text.pollinations.ai (Pollinations) receives the same short prompt when NVIDIA and Gemini are not set or do not answer, with no API key. PULSE caches identical answers 10 minutes and writes no prompt or answer to info logs; Pollinations\' own retention is not stated in the bot repo.'],
+    ],
     hNever: '3. What PULSE never sees',
     neverLead: 'PULSE never sees:',
     never: ['Message content', 'Member lists', 'Your Roblox password', 'The Discord token', 'Tracking cookies – there are none', 'Ads – there are none'],
@@ -253,7 +275,7 @@ export function privacyPage(lang = 'en') {
     hDelete: 'How to delete with /forget',
     deleteTag: 'One confirm press',
     deleteSteps: [
-      ['Send /forget in a DM', 'Send /forget in a DM with PULSE. /forget stays live in bot 2.45.4.'],
+      ['Send /forget in a DM', 'Send /forget in a DM with PULSE. /forget stays live in bot 2.45.5.'],
       ['Press the one confirm button', 'The card has one red confirm button plus keep and cancel. Any other person, including the server owner, cannot confirm.'],
       ['What it removes', 'PULSE deletes only your own sessions, play rows, settings, language, notes, Roblox link, friends and logs.'],
       ['What stays', 'Nothing personal. Only aggregate counts with no user id stay, plus a 24 hour one-way deletion key (tombstone) so old backups cannot bring your data back. A second press says nothing is left.'],
@@ -271,7 +293,7 @@ ${pageHero({
   })}
 <section class="section section--tight" aria-labelledby="changed-h">
   <div class="wrap wrap--narrow">
-    <div class="note-card" data-privacy-changed="2.45.4">
+    <div class="note-card" data-privacy-changed="2.45.5">
       <span class="example-tag">${esc(t.changedTag)}</span>
       <h2 id="changed-h" class="mt-8">${esc(t.changedH)}</h2>
       <p>${esc(t.changedP)}</p>
@@ -300,6 +322,15 @@ ${pageHero({
     </div>
     <p class="mt-12">${esc(t.storedNote)}</p>
     <p class="small muted mt-8">${esc(t.note)}</p>
+  </div>
+</section>
+<section class="section section--tight anchor-section" id="outside" aria-labelledby="outside-h" data-privacy-outside>
+  <div class="wrap wrap--narrow">
+    <h2 id="outside-h">${esc(t.hOutside)}</h2>
+    <p class="mt-8">${esc(t.outsideLead)}</p>
+    <div class="grid grid--2 mt-12" data-outside-services>
+      ${t.outside.map(([name, line], i) => `<article class="info-card" data-outside-service="${esc(t.outsideIds[i])}"><h3>${esc(name)}</h3><p>${esc(line)}</p></article>`).join('\n      ')}
+    </div>
   </div>
 </section>
 <section class="section section--tight anchor-section" id="never" aria-labelledby="never-h">

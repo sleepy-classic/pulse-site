@@ -6,8 +6,8 @@
 .honesty-line{margin-top:10px;padding-top:8px;border-top:1px solid var(--line-soft);font-size:.8125rem;line-height:1.45;color:var(--muted);font-weight:500}
 .honesty-line--mini{margin-top:6px;padding-top:6px;font-size:.75rem}
 /* Both faces are preloaded in the page head. The optional display setting uses the real face when it is ready at first paint and never swaps late, so late fonts never move text. */
-@font-face{font-family:"Familjen Grotesk";src:url("../fonts/familjen-grotesk-latin.woff2?v=4.9.3") format("woff2");font-weight:400 700;font-style:normal;font-display:optional}
-@font-face{font-family:"Anybody";src:url("../fonts/anybody-variable-latin.woff2?v=4.9.3") format("woff2");font-weight:400 800;font-stretch:75% 125%;font-style:normal;font-display:optional}
+@font-face{font-family:"Familjen Grotesk";src:url("../fonts/familjen-grotesk-latin.woff2?v=4.9.4") format("woff2");font-weight:400 700;font-style:normal;font-display:optional}
+@font-face{font-family:"Anybody";src:url("../fonts/anybody-variable-latin.woff2?v=4.9.4") format("woff2");font-weight:400 800;font-stretch:75% 125%;font-style:normal;font-display:optional}
 
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}

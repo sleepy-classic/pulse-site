@@ -40,7 +40,7 @@ export const OVERVIEW_LINES = {
   listing: 'The bot’s own listing words, tags and images.',
   accessibility: 'What was tested, what was not; no conformance claim.',
   'what-pulse-never-does': 'Six promises PULSE will never break.',
-  roadmap: 'What is live in 2.45.4 and ideas beyond.',
+  roadmap: 'What is live in 2.45.5 and ideas beyond.',
 };
 
 export const OVERVIEW_LINES_DE = {
@@ -83,5 +83,5 @@ export const OVERVIEW_LINES_DE = {
   listing: 'Die eigenen Worte des Bots, Tags und Bilder.',
   accessibility: 'Was getestet wurde und was nicht; keine Konformitätsaussage.',
   'what-pulse-never-does': 'Sechs Versprechen, die PULSE nie bricht.',
-  roadmap: 'Was in 2.45.4 live ist und Ideen darüber hinaus.',
+  roadmap: 'Was in 2.45.5 live ist und Ideen darüber hinaus.',
 };
