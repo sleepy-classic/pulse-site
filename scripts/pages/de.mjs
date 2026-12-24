@@ -1186,7 +1186,7 @@ ${pageHero({
     eyebrow: 'Fragen, beantwortet', title: 'Klare Antworten, kein Kleingedrucktes.',
     lead: `${FAQ_DE.length} kurze Antworten zu Sicherheit, Cookie, Null-Spielzeit, Speicherung, Freunde-Datenschutz, Einladungslink, Datenschutz auf dieser Website und den Neuerungen in ${CONFIG.botVersion}. Jede Antwort passt zu den Bot-Dokumenten und Version ${CONFIG.botVersion}.`,
     crumbs: crumbs([['Start', '/de/'], ['FAQ', '/de/faq']]),
-    extra: `<div class="tag-row"><span class="tag">${FAQ_DE.length} Antworten</span><span class="tag tag--ghost">Aktueller Bot ${CONFIG.botVersion}</span><span class="tag tag--ghost">Zuletzt gegen Bot-Dokumente geprüft: 2026-12-23</span></div>`,
+    extra: `<div class="tag-row"><span class="tag">${FAQ_DE.length} Antworten</span><span class="tag tag--ghost">Aktueller Bot ${CONFIG.botVersion}</span><span class="tag tag--ghost">Zuletzt gegen Bot-Dokumente geprüft: 2026-12-24</span></div>`,
   })}
 <section class="section section--tight" aria-label="Häufig gestellte Fragen">
   <div class="wrap">

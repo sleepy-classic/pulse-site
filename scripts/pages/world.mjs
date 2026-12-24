@@ -1213,6 +1213,22 @@ export function chartsPage(lang = 'en') {
     ],
     unknownNoBlame: 'PULSE kann nicht sagen, ob das Spiel oder das Netz das Problem hatte.',
     unknownExample: 'Beispiel: ● gespielt · ▒ unbekannt · ○ verpasst',
+    dayLabel: '30-Tage-Streifen',
+    dayTitle: 'Ein Monat auf einen Blick',
+    dayLead: 'Unter der aktuellen Serie zeigt /records einen Streifen aus 30 Tagen. Jeder Tag ist ein Zeichen, der älteste links und heute rechts. Nichts Neues beobachtet etwas: Der Streifen liest dieselben gespeicherten Tage.',
+    dayRules: [
+      ['Drei Zeichen, drei Formen', '● gespielt, ○ verpasst, ▒ unbekannt. Die drei Marken unterscheiden sich in der Form, nicht nur in der Farbe.'],
+      ['Nicht gesehen heißt ▒, nie ○', 'Ein Tag, den PULSE nicht gesehen hat, ist unbekannt und wird als ▒ gezeichnet, nie als ○.'],
+      ['Null Sekunden zählen als gespielt', 'Eine Sitzung von null Sekunden zählt trotzdem als gespielt und wird als ● gezeichnet.'],
+      ['Fenster und Abdeckung in einer Zeile', 'Unter dem Streifen stehen die Fensterzeile „30 days to 24 Dec“ (auch auf Deutsch) und die Abdeckung, zum Beispiel „Nur 27 von 30 Tagen gesehen“ oder „Alle 30 Tage gesehen“.'],
+    ],
+    dayExampleLabel: 'Beispieldaten',
+    dayExampleNote: 'So sieht der Streifen aus. Feste Beispieldaten, keine echten Spielerzahlen.',
+    dayExampleStrip: '▒▒●○●○●○●○●○▒●○○●○○●○○●○○●○●○●',
+    dayExampleLegend: '● gespielt · ○ verpasst · ▒ unbekannt',
+    dayExampleWindow: '30 days to 24 Dec',
+    dayExampleCoverage: 'Nur 27 von 30 Tagen gesehen',
+    dayExampleAll: 'Alle 30 Tage gesehen',
     privacy: 'Diese Listen sind öffentliche Spieldaten. Es werden keine Personendaten genutzt.',
     gameLink: 'Zur Spielseite',
     cmdLink: 'Befehl /charts ansehen',
@@ -1311,6 +1327,22 @@ export function chartsPage(lang = 'en') {
     ],
     unknownNoBlame: 'PULSE cannot tell whether the game or the network had the problem.',
     unknownExample: 'Example: ● played · ▒ unknown · ○ missed',
+    dayLabel: '30-day strip',
+    dayTitle: 'A month at a glance',
+    dayLead: '/records now shows a 30-day strip under the current run. Each day is one character, the oldest on the left and today on the right. Nothing new watches anything: the strip reads the same stored days.',
+    dayRules: [
+      ['Three marks, three shapes', '● played, ○ missed, ▒ unknown. The three marks differ by shape, not only by colour.'],
+      ['Not seen is ▒, never ○', 'A day PULSE did not see is unknown and is drawn ▒, never ○.'],
+      ['Zero seconds still counts', 'A session of zero seconds still counts as played and is drawn ●.'],
+      ['Window and coverage in one line', 'Under the strip sit the window line "30 days to 24 Dec" and the coverage line, for example "Seen 27 of 30 days" or "Seen all 30 days".'],
+    ],
+    dayExampleLabel: 'Example data',
+    dayExampleNote: 'This is how the strip looks. Fixed example data, not real player numbers.',
+    dayExampleStrip: '▒▒●○●○●○●○●○▒●○○●○○●○○●○○●○●○●',
+    dayExampleLegend: '● played · ○ missed · ▒ unknown',
+    dayExampleWindow: '30 days to 24 Dec',
+    dayExampleCoverage: 'Seen 27 of 30 days',
+    dayExampleAll: 'Seen all 30 days',
     privacy: 'These lists are public game data. No player data is used.',
     gameLink: 'Open the game page',
     cmdLink: 'See the /charts command',
@@ -1483,6 +1515,30 @@ export function chartsPage(lang = 'en') {
     <div class="note-card mt-16" data-unknown-example>
       <p data-unknown-noblame>${esc(t.unknownNoBlame)}</p>
       <p class="small muted mt-8" data-unknown-example-line>${esc(t.unknownExample)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="day-strip" aria-labelledby="day-strip-title" data-day-strip>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">${esc(t.dayLabel)}</span>
+      <h2 id="day-strip-title">${esc(t.dayTitle)}</h2>
+      <p class="lead">${esc(t.dayLead)}</p>
+    </div>
+    <div class="two-col mt-12">
+      ${t.dayRules.map(([h, p], i) => `<div class="info-card" data-day-strip-rule="${['marks', 'never', 'zero', 'lines'][i]}">
+        <h3>${esc(h)}</h3>
+        <p>${esc(p)}</p>
+      </div>`).join('\n      ')}
+    </div>
+    <div class="note-card mt-16" data-day-strip-example>
+      <span class="example-tag" data-day-strip-example-label>${esc(t.dayExampleLabel)}</span>
+      <p class="small muted mt-8" data-day-strip-example-note>${esc(t.dayExampleNote)}</p>
+      <p class="small" data-day-strip-strip style="font-size:1.15rem;letter-spacing:.14em;line-height:1.7;overflow-wrap:anywhere">${esc(t.dayExampleStrip)}</p>
+      <p class="small muted mt-8" data-day-strip-legend>${esc(t.dayExampleLegend)}</p>
+      <p class="small muted mt-8" data-day-strip-window>${esc(t.dayExampleWindow)}</p>
+      <p class="small muted mt-8" data-day-strip-coverage>${esc(t.dayExampleCoverage)}</p>
     </div>
   </div>
 </section>
