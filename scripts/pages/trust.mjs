@@ -34,6 +34,10 @@ export function demoPage(lang = 'en') {
     more: 'Was /demo nicht tut',
     moreList: ['Es liest keine echten Roblox-Daten und kein Konto.', 'Es speichert nichts und ändert keine Einstellungen.', 'Es sendet keine Nachricht an andere und keine ungefragte DM.', 'Es zeigt keine Geldbeträge, keine Käufe und keine Werbung.'],
     next: `Alle ${BOT_FACTS.commands} Befehle ansehen`,
+    digestKicker: 'Digest-Karte', digestTitle: 'Tages-Digest · 20:00 Berlin', digestChip: 'BEISPIELDATEN',
+    digestRows: [['Heute', '1 Std. 40 Min.'], ['Top-Spiel', 'Harbor Builder · 64m'], ['Ruhezeiten', '23:00–08:00 Berlin'], ['Pings', 'keine, nie @everyone']],
+    recovery: 'PULSE war aus: Die Uhrzeit ist unbekannt.',
+    digestNote: 'Nur Beispieldaten. Ein Digest am Tag standardmäßig um 20:00 Berlin, und er pingt niemanden.',
   } : {
     eyebrow: 'Demo command', title: 'Look around first. /demo uses example data only.',
     lead: `/demo is one of ${BOT_FACTS.commands} live commands in PULSE ${BOT_FACTS.version}. It shows real card layouts with example data, clearly labelled “Example data”, before you link anything. No account, no cookie, nothing saved.`,
@@ -51,6 +55,10 @@ export function demoPage(lang = 'en') {
     more: 'What /demo does not do',
     moreList: ['It reads no real Roblox data and no account.', 'It stores nothing and changes no settings.', 'It sends nothing to other people and no DM you did not ask for.', 'It shows no money figures, no purchases and no ads.'],
     next: `See all ${BOT_FACTS.commands} commands`,
+    digestKicker: 'Digest card', digestTitle: 'Daily digest · 20:00 Berlin', digestChip: 'EXAMPLE DATA',
+    digestRows: [['Today', '1 h 40 min'], ['Top game', 'Harbor Builder · 64m'], ['Quiet hours', '23:00-08:00 Berlin'], ['Pings', 'none, no @everyone']],
+    recovery: 'PULSE was down: the time is unknown.',
+    digestNote: 'Example data only. One digest a day at 20:00 Berlin by default, and it never pings anyone.',
   };
   const body = `
 ${pageHero({
@@ -71,6 +79,14 @@ ${pageHero({
           <div class="g-window">${esc(t.window)}</div>
           ${gActions(lang)}
           <p class="small muted">${esc(t.note)}</p>
+        </div>
+        <span class="eyebrow mt-16">${esc(t.digestKicker)} · ${esc(t.digestChip)}</span>
+        <div class="g-card g-card--pulse" role="img" data-demo-digest aria-label="${de ? 'Beispiel-Digest-Karte von /demo mit Beispieldaten: Tages-Digest um 20:00 Berlin, Ruhezeiten 23:00 bis 08:00, Erholungszeile PULSE war aus: Die Uhrzeit ist unbekannt.' : 'Example digest card from /demo with example data: daily digest at 20:00 Berlin, quiet hours 23:00 to 08:00, recovery line PULSE was down: the time is unknown.'}">
+          <div class="g-head"><span class="g-mark" aria-hidden="true">●</span><b>PULSE</b><span class="tag">${esc(t.digestChip)}</span></div>
+          <div class="g-title">${esc(t.digestTitle)}</div>
+          <div class="g-rows">${t.digestRows.map(([k, v]) => `<div class="g-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+          <div class="g-line g-line--soft" data-demo-recovery><span>${esc(t.recovery)}</span></div>
+          <p class="small muted">${esc(t.digestNote)}</p>
         </div>
         <div class="chip-row">${chips(['/demo'], de ? 'Kopieren' : 'Copy')}</div>
         <p class="small muted">${de ? 'Beispieldaten. Keine echten Kontodaten.' : 'Example data. No real account data.'}</p>
@@ -253,3 +269,176 @@ ${ctaSection('en')}
 
 export const deDemo = () => demoPage('de');
 export const deTerms = () => termsPage('de');
+
+/* ---------------------------------------------------------------- */
+/* LIMITS (/limits and /de/limits)                                   */
+/* ---------------------------------------------------------------- */
+export function limitsPage(lang = 'en') {
+  const de = lang === 'de';
+  const meta = metaFor('limits', de);
+  const t = de ? {
+    eyebrow: 'Bekannte Grenzen', title: 'Was PULSE nicht kann, in klaren Zeilen.',
+    lead: 'Kurze, ehrliche Grenzen. Jede Zeile sagt, was PULSE nicht tut, und was auf den Betreiber wartet, steht als wartend da.',
+    crumbs: [['Start', '/de/'], ['Grenzen', '/de/limits']],
+    limitsTitle: 'Bekannte Grenzen', limits: [
+      ['unknown-time', 'PULSE sieht keine Zeit, die es nicht beobachtet hat.', 'Ein Zeitraum oder ein Tag, den PULSE nicht gesehen hat, ist unbekannt, nicht Leerlauf. Unbekannt zählt nie als verpasster Tag.'],
+      ['one-account', 'Ein Roblox-Konto pro Person.', 'PULSE liest das eine Roblox-Konto, das du verknüpfst, und sonst nichts.'],
+      ['own-numbers', 'Deine Zahlen bleiben deine.', 'PULSE zeigt nie die Zahlen einer Person einer anderen Person. Teilen ist standardmäßig aus.'],
+    ],
+    waitingTitle: 'Was auf den Betreiber wartet', waitingLead: 'Diese Punkte brauchen den Betreiber und stehen als wartend da, nicht als erledigt.',
+    waiting: [
+      ['roblox-sign-in', 'Roblox-Anmeldefreigabe', 'Wartet auf den Betreiber.'],
+      ['discord-directory', 'Discord-Verzeichnisprüfung', 'Wartet auf den Betreiber.'],
+      ['imprint-details', 'Impressumsangaben', 'Warten auf den Betreiber. Die Impressumsseite bleibt als wartend markiert.'],
+    ],
+    note: 'Nichts auf dieser Seite ist erfunden. Ein wartender Punkt ist nicht erledigt, und es wird kein Datum versprochen.',
+    links: [['Zum Impressum', '/de/impressum'], ['Alarme ansehen', '/de/alerts'], ['Änderungsprotokoll lesen', '/de/changelog']],
+  } : {
+    eyebrow: 'Known limits', title: 'What PULSE cannot do, in plain lines.',
+    lead: 'Short, honest limits. Each line says what PULSE does not do, and anything that needs the owner is listed as waiting.',
+    crumbs: [['Home', '/'], ['Limits', '/limits']],
+    limitsTitle: 'Known limits', limits: [
+      ['unknown-time', 'PULSE cannot see time it did not observe.', 'A stretch or a day PULSE did not see is unknown, not idle. Unknown is never counted as a missed day.'],
+      ['one-account', 'One Roblox account per person.', 'PULSE reads the one Roblox account you link, and nothing else.'],
+      ['own-numbers', 'Your numbers stay yours.', 'PULSE never shows one person\'s numbers to another person. Sharing is off by default.'],
+    ],
+    waitingTitle: 'Waiting on the owner', waitingLead: 'These items need the owner. They are listed as waiting, not as done.',
+    waiting: [
+      ['roblox-sign-in', 'Roblox sign-in approval', 'Waiting on the owner.'],
+      ['discord-directory', 'Discord directory check', 'Waiting on the owner.'],
+      ['imprint-details', 'Imprint details', 'Waiting on the owner. The imprint page stays marked as waiting.'],
+    ],
+    note: 'Nothing on this page is invented. A waiting item is not done, and no date is promised.',
+    links: [['Open the imprint', '/imprint'], ['Read the alerts page', '/alerts'], ['Read the release notes', '/changelog']],
+  };
+  const body = `
+${pageHero({
+    eyebrow: t.eyebrow, title: t.title, lead: t.lead, crumbs: crumbs(t.crumbs),
+    extra: `<div class="tag-row"><span class="tag">${de ? 'Kurze Zeilen' : 'Short lines'}</span><span class="tag tag--ghost">PULSE ${BOT_FACTS.version}</span><span class="tag tag--ghost">${de ? 'Nichts erfunden' : 'Nothing invented'}</span></div>`,
+  })}
+<section class="section section--tight anchor-section" id="known-limits" aria-labelledby="known-limits-title" data-limits-page>
+  <div class="wrap wrap--narrow">
+    <h2 id="known-limits-title">${esc(t.limitsTitle)}</h2>
+    <div class="limit-list mt-12">
+      ${t.limits.map(([id, h, p]) => `<article class="info-card limit-item" data-limit="${id}"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+<section class="section section--tight anchor-section" id="waiting-on-owner" aria-labelledby="waiting-title" data-limits-waiting>
+  <div class="wrap wrap--narrow">
+    <span class="eyebrow">${de ? 'Wartend' : 'Waiting'}</span>
+    <h2 id="waiting-title" class="mt-8">${esc(t.waitingTitle)}</h2>
+    <p class="mt-8">${esc(t.waitingLead)}</p>
+    <ul class="clean-list clean-list--x mt-12">
+      ${t.waiting.map(([id, h, p]) => `<li data-waiting="${id}"><b>${esc(h)}:</b> ${esc(p)}</li>`).join('\n      ')}
+    </ul>
+    <div class="note-card mt-16"><p>${esc(t.note)}</p></div>
+    <div class="btn-row mt-16">${t.links.map(([label, href]) => linkArrow(href, label)).join('')}</div>
+    ${trustNote(lang)}
+  </div>
+</section>
+${ctaSection(lang)}
+`;
+  return layout(meta, { body, lang, chrome: de ? DE_CHROME : EN_CHROME, activeKey: 'limits' });
+}
+
+export const deLimits = () => limitsPage('de');
+
+/* ---------------------------------------------------------------- */
+/* ALERTS (/alerts and /de/alerts)                                   */
+/* ---------------------------------------------------------------- */
+export function alertsPage(lang = 'en') {
+  const de = lang === 'de';
+  const meta = metaFor('alerts', de);
+  const t = de ? {
+    eyebrow: 'Alarme', title: 'Ein Tages-Digest um 20:00 Berlin. Niemand wird gepingt.',
+    lead: 'Alles über PULSE-Alarme in kurzen Zeilen: Digest-Zeit, Ruhezeiten, die zwei Befehle zum Ändern, nie @everyone und die ehrliche Erholungszeile nach einer Pause.',
+    crumbs: [['Start', '/de/'], ['Alarme', '/de/alerts']],
+    cardsTitle: 'Alarme in kurzen Zeilen',
+    cards: [
+      ['digest', 'Ein Digest am Tag', 'Eine Karte pro Tag standardmäßig um 20:00 Berlin, höchstens ein Digest am Tag, und er pingt niemanden.'],
+      ['quiet-hours', 'Ruhezeiten 23:00–08:00', 'Die Ruhezeiten laufen von 23:00 bis 08:00 Berlin. Optionale Karten werden zurückgehalten und verworfen, nie später gesendet.'],
+      ['no-everyone', 'Nie @everyone', 'Alarme gehen nur an dich als private Antwort. PULSE pingt nie @everyone, keine Rolle und nie den ganzen Server.'],
+      ['recovery', 'Die Erholungszeile', 'War PULSE aus, sagt die nächste Karte in einer kurzen Zeile, dass die Uhrzeit unbekannt ist, und sie beschuldigt nie Roblox.'],
+    ],
+    commandsTitle: 'Uhrzeit und Ruhezeiten ändern', commandsLead: 'Zwei Befehle ändern, wann und wie still dein Digest ist, und nur deine eigenen Alarme.',
+    commands: [['/alerts time', 'Ändert die Digest-Uhrzeit. Standard ist 20:00 Berlin.'], ['/alerts quiet', 'Setzt die Ruhezeiten 23:00–08:00 Berlin. Optionale Karten werden zurückgehalten und verworfen.']],
+    otherTitle: 'Weitere Alarm-Befehle', other: ['/alerts on', '/alerts off', '/alerts test', '/alerts streak on', '/alerts streak off'],
+    exampleKicker: 'Beispiel-Digest-Karte', exampleTitle: 'Tages-Digest · 20:00 Berlin', exampleChip: 'BEISPIELDATEN',
+    exampleRows: [['Heute', '1 Std. 40 Min.'], ['Top-Spiel', 'Harbor Builder · 64m'], ['Serie', '12 Tage'], ['Ruhezeiten', '23:00–08:00 Berlin'], ['Pings', 'keine, nie @everyone']],
+    recovery: 'PULSE war aus: Die Uhrzeit ist unbekannt.',
+    exampleNote: 'Nur Beispieldaten. Ein Digest pro Tag, höchstens einer, und nie @everyone.',
+    links: [['Alle Alarm-Optionen im Befehls-Explorer', '/de/commands#cmd-alerts'], ['Bekannte Grenzen', '/de/limits'], ['Release-Hinweise', '/de/changelog']],
+  } : {
+    eyebrow: 'Alerts', title: 'One daily digest at 20:00 Berlin. No pings, ever.',
+    lead: 'Everything about PULSE alerts in short lines: digest time, quiet hours, the two commands to change them, no @everyone ever, and the honest recovery line after a pause.',
+    crumbs: [['Home', '/'], ['Alerts', '/alerts']],
+    cardsTitle: 'Alerts in short lines',
+    cards: [
+      ['digest', 'One digest a day', 'One card per day at 20:00 Berlin by default, at most one digest a day, and it never pings anyone.'],
+      ['quiet-hours', 'Quiet hours 23:00-08:00', 'Quiet hours run 23:00 to 08:00 Berlin. Optional cards are held and dropped, never sent late.'],
+      ['no-everyone', 'No @everyone ever', 'Alerts go only to you as a private reply. PULSE never pings @everyone, a role or the whole server.'],
+      ['recovery', 'The recovery line', 'If PULSE was down, the next card says in one short line that the time is unknown, and it never blames Roblox.'],
+    ],
+    commandsTitle: 'Change a time or the quiet hours', commandsLead: 'Two commands change when and how quiet your digest is. They change your own alerts only.',
+    commands: [['/alerts time', 'Changes the digest time. The default is 20:00 Berlin.'], ['/alerts quiet', 'Sets the quiet hours 23:00-08:00 Berlin. Optional cards are held and dropped.']],
+    otherTitle: 'Other alert commands', other: ['/alerts on', '/alerts off', '/alerts test', '/alerts streak on', '/alerts streak off'],
+    exampleKicker: 'Example digest card', exampleTitle: 'Daily digest · 20:00 Berlin', exampleChip: 'EXAMPLE DATA',
+    exampleRows: [['Today', '1 h 40 min'], ['Top game', 'Harbor Builder · 64m'], ['Streak', '12 days'], ['Quiet hours', '23:00-08:00 Berlin'], ['Pings', 'none, no @everyone']],
+    recovery: 'PULSE was down: the time is unknown.',
+    exampleNote: 'Example data only. One digest a day at most, and never @everyone.',
+    links: [['All alert options in the command explorer', '/commands#cmd-alerts'], ['Known limits', '/limits'], ['Release notes', '/changelog']],
+  };
+  const body = `
+${pageHero({
+    eyebrow: t.eyebrow, title: t.title, lead: t.lead, crumbs: crumbs(t.crumbs),
+    extra: `<div class="tag-row"><span class="tag">${de ? 'Tages-Digest' : 'Daily digest'}</span><span class="tag tag--ghost">20:00 ${de ? 'Berlin als Standard' : 'Berlin default'}</span><span class="tag tag--ghost">${de ? 'Ruhezeiten' : 'Quiet hours'} 23:00–08:00</span><span class="tag tag--ghost">${de ? 'Nie @everyone' : 'No @everyone ever'}</span></div>`,
+  })}
+<section class="section section--tight anchor-section" id="alerts-digest" aria-labelledby="alerts-cards-title" data-alerts-page>
+  <div class="wrap wrap--narrow">
+    <h2 id="alerts-cards-title">${esc(t.cardsTitle)}</h2>
+    <div class="limit-list mt-12">
+      ${t.cards.map(([id, h, p]) => `<article class="info-card limit-item" data-alert="${id}"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+<section class="section section--tight anchor-section" id="alerts-commands" aria-labelledby="alerts-cmds-title" data-alerts-commands>
+  <div class="wrap wrap--narrow">
+    <h2 id="alerts-cmds-title">${esc(t.commandsTitle)}</h2>
+    <p class="mt-8">${esc(t.commandsLead)}</p>
+    <div class="limit-list mt-12">
+      ${t.commands.map(([cmd, text]) => `<div class="info-card limit-item"><div class="chip-row">${chips([cmd], de ? 'Kopieren' : 'Copy', { copied: de ? 'Kopiert' : 'Copied', failed: de ? 'Auswählen und kopieren' : 'Select and copy' })}</div><p>${esc(text)}</p></div>`).join('\n      ')}
+    </div>
+    <div class="tag-row mt-12"><span class="eyebrow">${esc(t.otherTitle)}</span>${t.other.map((c) => `<span class="tag tag--ghost mono">${esc(c)}</span>`).join('')}</div>
+  </div>
+</section>
+<section class="section section--tight anchor-section" id="alerts-example" aria-labelledby="alerts-example-title" data-alerts-example>
+  <div class="wrap wrap--narrow">
+    <div class="two-col">
+      <div class="stack" style="gap:12px">
+        <span class="eyebrow">${esc(t.exampleKicker)} · ${esc(t.exampleChip)}</span>
+        <h2 id="alerts-example-title">${esc(t.exampleTitle)}</h2>
+        <div class="g-card g-card--pulse" role="img" aria-label="${de ? 'Beispiel-Digest-Karte mit Beispieldaten: Tages-Digest um 20:00 Berlin, Ruhezeiten 23:00 bis 08:00, Erholungszeile PULSE war aus: Die Uhrzeit ist unbekannt.' : 'Example digest card with example data: daily digest at 20:00 Berlin, quiet hours 23:00 to 08:00, recovery line PULSE was down: the time is unknown.'}">
+          <div class="g-head"><span class="g-mark" aria-hidden="true">●</span><b>PULSE</b><span class="tag">${esc(t.exampleChip)}</span></div>
+          <div class="g-title">${esc(t.exampleTitle)}</div>
+          <div class="g-rows">${t.exampleRows.map(([k, v]) => `<div class="g-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+          <div class="g-line g-line--soft" data-recovery-line><span>${esc(t.recovery)}</span></div>
+          <p class="small muted">${esc(t.exampleNote)}</p>
+        </div>
+      </div>
+      <div class="stack" style="gap:14px">
+        <div class="info-card"><h3>${esc(t.cards[3][1])}</h3><p>${esc(t.cards[3][2])}</p></div>
+        <div class="info-card"><h3>${esc(t.cards[2][1])}</h3><p>${esc(t.cards[2][2])}</p></div>
+        <div class="note-card"><p>${de ? 'Beispieldaten. PULSE pingt nie @everyone, und ein Digest am Tag reicht.' : 'Example data. PULSE never pings @everyone, and one digest a day is enough.'}</p></div>
+        ${trustNote(lang)}
+      </div>
+    </div>
+    <div class="btn-row mt-16">${t.links.map(([label, href]) => linkArrow(href, label)).join('')}</div>
+  </div>
+</section>
+${ctaSection(lang)}
+`;
+  return layout(meta, { body, lang, chrome: de ? DE_CHROME : EN_CHROME, activeKey: 'alerts' });
+}
+
+export const deAlerts = () => alertsPage('de');

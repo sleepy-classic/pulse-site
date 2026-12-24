@@ -132,8 +132,8 @@ export function phoneDock() { return ''; }
 
 /* Footer groups: three short headings, one line each, a few plain links. */
 const FOOTER_GROUPS_DE = [
-  { title: 'Nutzen', line: 'Starten, lesen und spielen.', links: [['Tutorial', '/tutorial'], ['Funktionen', '/features'], ['Befehle', '/commands'], ['Hub', '/hub'], ['Spielpakt', '/pacts']] },
-  { title: 'Vertrauen', line: 'Nur Lesen, privat, klar.', links: [['Sicherheit & Datenschutz', '/privacy'], ['AGB', '/terms'], ['Barrierefreiheit', '/accessibility'], ['Was PULSE nie tut', '/what-pulse-never-does'], ['Impressum', '/imprint']] },
+  { title: 'Nutzen', line: 'Starten, lesen und spielen.', links: [['Tutorial', '/de/tutorial'], ['Funktionen', '/de/features'], ['Befehle', '/de/commands'], ['Alarme', '/de/alerts'], ['Grenzen', '/de/limits']] },
+  { title: 'Vertrauen', line: 'Nur Lesen, privat, klar.', links: [['Sicherheit & Datenschutz', '/de/datenschutz'], ['AGB', '/de/agb'], ['Barrierefreiheit', '/accessibility'], ['Was PULSE nie tut', '/what-pulse-never-does'], ['Impressum', '/de/impressum']] },
   { title: 'Über', line: 'Wer PULSE baut und was neu ist.', links: [['Über PULSE', '/about'], ['Status', '/status'], ['Änderungsprotokoll', '/changelog'], ['FAQ', '/faq'], ['GitHub', CONFIG.githubRepo]] },
 ];
 

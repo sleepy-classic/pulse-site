@@ -186,17 +186,18 @@ export function gCardRadar(lang = 'en') {
 /* Digest example card for the playground wall. */
 export function gCardDigest() {
   return `<article class="g-card" aria-label="Pulse Glass 2 example card: daily digest. Example data.">
-  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">●</span>DAILY DIGEST</span><span class="tag tag--ghost">Private</span></div>
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">●</span>DAILY DIGEST · 20:00 BERLIN</span><span class="tag tag--ghost">Private</span></div>
   <div class="g-name">EXAMPLE DAY</div>
-  <div class="g-window">Window: today · example day</div>
+  <div class="g-window">Window: today · quiet hours 23:00-08:00 Berlin · example data</div>
   <div class="g-big g-big--sm">1h 40m<small> counted today</small></div>
   <div class="g-body">
     <div class="g-line"><span>Top game</span><b>Harbor Builder · 64m</b></div>
     <div class="g-line"><span>Current streak</span><b>12 days</b></div>
-    <div class="g-line"><span>Open play</span><b>18m · not counted yet</b></div>
+    <div class="g-line"><span>30-day strip</span><b>● played · ○ missed · ▒ unknown</b></div>
   </div>
+  <div class="g-line g-line--soft"><span>PULSE was down: the time is unknown.</span></div>
   ${gActions('en')}
-  <div class="g-foot"><span>Example data · Quick looks stay separate.</span><b>Read only.</b></div>
+  <div class="g-foot"><span>Example data · One digest a day · no @everyone ever.</span><b>Read only.</b></div>
 </article>`;
 }
 
@@ -238,7 +239,7 @@ export function cardWall() {
   return [
     { id: 'pulse', title: '/pulse hero', tag: 'Live now · 2.4.0', html: gCardPulse('en') },
     { id: 'timeline', title: '/timeline week', tag: 'Live now · 2.4.0', html: gCardTimeline('en') },
-    { id: 'digest', title: 'Daily digest', tag: 'Digest sample', html: gCardDigest() },
+    { id: 'digest', title: 'Daily digest', tag: 'Live now · 2.48.0', html: gCardDigest() },
     { id: 'records', title: '/records board', tag: 'Live now · 2.4.0', html: gCardRecords('en') },
     { id: 'achievements', title: '/achievements', tag: 'Live now · 2.4.0', html: gCardAchievements('en') },
     { id: 'goals', title: '/goals', tag: 'Live now · 2.4.0', html: gCardGoals('en') },

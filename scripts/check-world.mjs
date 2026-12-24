@@ -2153,7 +2153,7 @@ try {
         waitCount: document.querySelectorAll('[data-wait-indicator="status"]').length,
         sw: document.documentElement.scrollWidth, vw: innerWidth,
       }));
-      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.46.0' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
+      const ok = fast.shown === 0 && fast.waitHidden && fast.failHidden && /As of just now\./.test(fast.clock) && fast.bot === '2.48.0' && fast.waitCount === 1 && fast.sw <= fast.vw + 1;
       results.v480.push({ kind: 'status-fast', ...fast, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAST', JSON.stringify(fast)); }
       await p.close();
@@ -2192,7 +2192,7 @@ try {
         oldNumber: document.querySelector('.status-top h2').textContent.trim(),
       }));
       const duration = timed.hidden - timed.shown;
-      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.46.0' && /v4\.9\.5/.test(timed.site) && timed.oldNumber.includes('2.46.0');
+      const ok = early.hidden && early.shown === 0 && /Reading \/status\.json/.test(waitText) && duration >= 290 && duration <= 700 && /As of just now\./.test(timed.clock) && timed.failHidden && timed.bot === '2.48.0' && /v4\.10\.0/.test(timed.site) && timed.oldNumber.includes('2.48.0');
       results.v480.push({ kind: 'status-min-show', early, waitText: waitText.trim(), duration: Math.round(duration), ...timed, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS MIN SHOW', JSON.stringify({ early, waitText, duration, timed })); }
       await p.close();
@@ -2227,7 +2227,7 @@ try {
           sw: document.documentElement.scrollWidth, vw: innerWidth,
         };
       });
-      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.46.0') && info.sw <= info.vw + 1;
+      const ok = info.waitVisible && info.freshVisible && /Reading \/status\.json/.test(info.waitText) && info.h2.includes('2.48.0') && info.sw <= info.vw + 1;
       results.v480.push({ kind: 'status-wait-shot', ...info, ok, file: statusShot });
       if (!ok) { results.failures++; console.log('V480 STATUS WAIT SHOT', JSON.stringify(info)); }
       await p.close();
@@ -2271,7 +2271,7 @@ try {
         duration: Math.round(window.__wait.hidden - window.__wait.shown),
         shown: window.__wait.shown > 0,
       }));
-      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.46.0' && failInfo.h2.includes('2.46.0') && failInfo.clock === 'Checked at build time.';
+      const failOk = failInfo.waitHidden && !failInfo.failHidden && failInfo.shown && failInfo.duration >= 290 && /\/status\.json/.test(failInfo.text) && /Check your connection/.test(failInfo.text) && failInfo.retryText === 'Retry' && !failInfo.retryDisabled && failInfo.bot === '2.48.0' && failInfo.h2.includes('2.48.0') && failInfo.clock === 'Checked at build time.';
       await p.locator('[data-status-retry]').click();
       await p.waitForFunction(() => { const f = document.querySelector('[data-status-fail]'); const c = document.querySelector('[data-status-clock]'); return f && f.hidden && c && /As of just now\./.test(c.textContent); }, null, { timeout: 4000 });
       const retryInfo = await p.evaluate(() => ({
@@ -2281,7 +2281,7 @@ try {
         clock: document.querySelector('[data-status-clock]').textContent.trim(),
         bot: document.querySelector('[data-status="botVersion"]').textContent.trim(),
       }));
-      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.46.0';
+      const retryOk = retryInfo.failHidden && retryInfo.waitHidden && !retryInfo.retryDisabled && /As of just now\./.test(retryInfo.clock) && retryInfo.bot === '2.48.0';
       const ok = failOk && retryOk;
       results.v480.push({ kind: 'status-fail-retry', fail: failInfo, retry: retryInfo, failOk, retryOk, ok });
       if (!ok) { results.failures++; console.log('V480 STATUS FAIL RETRY', JSON.stringify({ failInfo, retryInfo, failOk, retryOk })); }
@@ -2441,8 +2441,8 @@ try {
   }
   // ---------- Site 4.9.5: 30-day strip docs, 34 FAQ answers, German badges, bot 2.46.0 facts and phone screenshots at 390 px ----------
   {
-    console.log('Site 4.9.5: 30-day strip docs, 34 FAQ answers, German badges, bot 2.46.0 facts and phone screenshots at 390 px');
-    const OUT495 = 'screenshots/v495';
+    console.log('Site 4.10.0: release notes, limits, alerts, digest mock, 35 FAQ answers, bot 2.48.0 facts and phone screenshots at 390 px');
+    const OUT495 = 'screenshots/v4100';
     mkdirSync(OUT495, { recursive: true });
     const shotCss495 = '*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.reveal,.reveal-group,[data-reveal],.what-changed__item,.js .reveal,.js .reveal-group{opacity:1!important;transform:none!important}html.js.settle-armed [data-settle]{opacity:1!important;transform:none!important}.site-header{position:static!important}.back-top{display:none!important}';
     const wctx495 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
@@ -2451,19 +2451,25 @@ try {
     await chartCtx495.addInitScript(() => { const fixed = (1798038360 + 240) * 1000; Date.now = () => fixed; });
     const chartP = await chartCtx495.newPage();
     const routes495 = [
-      ['/', 'home', 'en', ['New in site v4.9.5.', 'A month at a glance on the charts page', 'Bot facts up to date', '2.46.0', '1129', '112', '/records', '30-day strip']],
+      ['/', 'home', 'en', ['New in site v4.10.0.', 'Real release notes for 2.48.0', '2.48.0', '1216', '114', '/changelog', '/limits', '/alerts', '20:00 Berlin']],
       ['/charts', 'charts', 'en', ['What PULSE cannot know', 'A day that is unknown', 'A month at a glance', '30-day strip', '● played, ○ missed, ▒ unknown. The three marks differ by shape, not only by colour.', 'A day PULSE did not see is unknown and is drawn ▒, never ○.', 'A session of zero seconds still counts as played and is drawn ●.', 'Example data', '● played · ○ missed · ▒ unknown', '30 days to 24 Dec', 'Seen 27 of 30 days', 'Nothing new watches anything: the strip reads the same stored days.', 'Three states', 'An unknown day never ends a streak, never breaks a run and never lowers a best run.']],
       ['/de/charts', 'de-charts', 'de', ['Was PULSE nicht wissen kann', 'Ein Tag, der unbekannt ist', 'Ein Monat auf einen Blick', '30-Tage-Streifen', '● gespielt, ○ verpasst, ▒ unbekannt. Die drei Marken unterscheiden sich in der Form, nicht nur in der Farbe.', 'Ein Tag, den PULSE nicht gesehen hat, ist unbekannt und wird als ▒ gezeichnet, nie als ○.', 'Eine Sitzung von null Sekunden zählt trotzdem als gespielt und wird als ● gezeichnet.', 'Beispieldaten', '● gespielt · ○ verpasst · ▒ unbekannt', '30 days to 24 Dec', 'Nur 27 von 30 Tagen gesehen', 'Nichts Neues beobachtet etwas: Der Streifen liest dieselben gespeicherten Tage.', 'Drei Zustände', 'Ein unbekannter Tag beendet nie eine Serie, bricht nie einen Lauf und senkt nie einen Bestlauf.']],
-      ['/status', 'status', 'en', ['2.46.0', 'v4.9.5', '1129', '112', '45 of 45']],
-      ['/de/status', 'de-status', 'de', ['2.46.0', 'v4.9.5', '1129', '112', '45 von 45']],
-      ['/changelog', 'changelog', 'en', ['v2.46.0', 'Site v4.9.5', '30-day strip in /records, German badges and piece 66: 45 of 45 slots used', '30 days to 24 Dec', 'Seen 27 of 30 days', 'Nur 27 von 30 Tagen gesehen', '1129 tests in 112 test files', 'v2.45.5', 'Site v4.9.4', 'v2.45.4', 'Site v4.9.3', 'v2.45.3']],
-      ['/de/changelog', 'de-changelog', 'de', ['v2.46.0', 'Seite v4.9.5', '30-Tage-Streifen in /records, deutsche Abzeichen und Stück 66: 45 von 45 Plätzen belegt', 'Seite v4.9.4', 'Nur 27 von 30 Tagen gesehen', '1129 Tests in 112 Testdateien', 'v2.45.5', 'v2.45.4', 'Seite v4.9.3', 'v2.45.3']],
-      ['/privacy', 'privacy', 'en', ['2.46.0', '7660f34', '1129 tests in 112 test files', 'Outside services that receive data', 'Roblox', 'Discord', 'Bot-Hosting.net', 'NVIDIA', 'Google Gemini', 'text.pollinations.ai', '24 months', '365 days', '30 days', '24 hours', '1 hour']],
-      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.46.0', '7660f34', '1129 Tests in 112 Testdateien', 'Dienste außerhalb, die Daten erhalten', 'Roblox', 'Discord', 'Bot-Hosting.net', 'NVIDIA', 'Google Gemini', 'text.pollinations.ai', '24 Monate', '365 Tage', '30 Tage', '24 Stunden', '1 Stunde']],
-      ['/roadmap', 'roadmap', 'en', ['2.46.0 · 30-day strip in /records, German badges and piece 66', 'Done. 45 of 45 slots used, 1129 tests in 112 test files, 12 glyphs; 45 commands (28 read and 17 write). No new command was added, and there is no free slot left.', 'Radar and news writing upgrade', 'Nine ideas from the idea bank that are not live. The first idea is the next step: the radar and news writing upgrade.', '2.45.5 · Unknown days', '2.45.4 · Records and badges']],
-      ['/de/roadmap', 'de-roadmap', 'de', ['2.46.0 · 30-Tage-Streifen in /records, deutsche Abzeichen und Stück 66', 'Erledigt. 45 von 45 Plätzen belegt, 1129 Tests in 112 Testdateien, 12 Symbole; 45 Befehle (28 lesend und 17 schreibend). Es kam kein neuer Befehl dazu, und es ist kein Platz mehr frei.', 'Radar- und News-Texte ausbauen', 'Neun Ideen aus der Ideensammlung, die nicht live sind. Die erste Idee ist der nächste Schritt: der Ausbau von Radar- und News-Texten.', '2.45.5 · Unbekannte Tage', '2.45.4 · Bestwerte- und Abzeichen-Karten']],
-      ['/faq', 'faq', 'en', ['What is new in PULSE 2.46.0?', 'Why does a day show ▒?', 'A day PULSE did not see is unknown and shows ▒, never ○.', 'What happens when Roblox does not answer?', 'The day is marked unknown, and a run continues across it. PULSE cannot tell whether the game or the network had the problem.', 'Roblox did not answer for 4 minutes', 'How does PULSE show game names on cards and alerts?', '34 answers']],
-      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.46.0?', 'Warum zeigt ein Tag ▒?', 'Ein Tag, den PULSE nicht gesehen hat, ist unbekannt und zeigt ▒, nie ○.', 'Was passiert, wenn Roblox nicht antwortet?', 'Der Tag wird als unbekannt markiert, und ein Lauf geht über ihn hinweg. PULSE kann nicht sagen, ob das Spiel oder das Netz das Problem hatte.', 'Roblox hat 4 Minuten lang nicht geantwortet', '34 Antworten']],
+      ['/status', 'status', 'en', ['2.48.0', 'v4.10.0', '1216', '114', '45 of 45']],
+      ['/de/status', 'de-status', 'de', ['2.48.0', 'v4.10.0', '1216', '114', '45 von 45']],
+      ['/changelog', 'changelog', 'en', ['v2.48.0', 'Site v4.10.0', 'What this release does not do', 'It does not ping anyone.', 'It does not blame Roblox when PULSE was down.', 'Added', 'Changed', 'Fixed', 'Security', '20:00 Berlin', '23:00-08:00', 'v2.47.0', 'Site v4.9.5', 'v2.46.0', 'v2.45.5', 'Site v4.9.4', 'v2.45.4', 'Site v4.9.3', 'v2.45.3']],
+      ['/de/changelog', 'de-changelog', 'de', ['v2.48.0', 'Seite v4.10.0', 'Was dieses Release nicht tut', 'Es pingt niemanden.', 'Neu', 'Geändert', 'Behoben', 'Sicherheit', 'v2.47.0', 'Seite v4.9.5', 'v2.46.0', 'Seite v4.9.4', 'v2.45.5']],
+      ['/privacy', 'privacy', 'en', ['2.48.0', '4a1c126', '1216 tests in 114 test files', 'Outside services that receive data', 'Roblox', 'Discord', 'Bot-Hosting.net', 'NVIDIA', 'Google Gemini', 'text.pollinations.ai', '24 months', '365 days', '30 days', '24 hours', '1 hour']],
+      ['/de/datenschutz', 'de-datenschutz', 'de', ['2.48.0', '4a1c126', '1216 Tests in 114 Testdateien', 'Dienste außerhalb, die Daten erhalten', 'Roblox', 'Discord', 'Bot-Hosting.net', 'NVIDIA', 'Google Gemini', 'text.pollinations.ai', '24 Monate', '365 Tage', '30 Tage', '24 Stunden', '1 Stunde']],
+      ['/roadmap', 'roadmap', 'en', ['2.48.0 · Daily digest, missed-alert recovery, readable 30-day strip and a build that tests itself', 'Done. 45 of 45 slots used, 1216 tests in 114 test files, 12 glyphs; 45 commands (28 read and 17 write).', '2.47.0 · Radar board news', 'Eight ideas from the idea bank that are not live. The first idea is the profile card with a small face and folded numbers.', 'Profile card: a small face, folded numbers', '2.46.0 · 30-day strip in /records, German badges and piece 66', '2.45.5 · Unknown days', '2.45.4 · Records and badges']],
+      ['/de/roadmap', 'de-roadmap', 'de', ['2.48.0 · Tages-Digest, Erholung nach verpassten Alarmen, lesbarer 30-Tage-Streifen und ein Build, der sich selbst testet', 'Erledigt. 45 von 45 Plätzen belegt, 1216 Tests in 114 Testdateien, 12 Symbole; 45 Befehle (28 lesend und 17 schreibend).', '2.46.0 · 30-Tage-Streifen', 'Acht Ideen aus der Ideensammlung, die nicht live sind. Die erste Idee ist die Profilkarte mit einem kleinen Gesicht und gefalteten Zahlen.', '2.45.5 · Unbekannte Tage', '2.45.4 · Bestwerte- und Abzeichen-Karten']],
+      ['/faq', 'faq', 'en', ['What is new in PULSE 2.48.0?', 'When does the daily digest arrive?', 'One digest card per day at 20:00 Berlin by default.', 'Why does a day show ▒?', 'What happens when Roblox does not answer?', 'Roblox did not answer for 4 minutes', '35 answers']],
+      ['/de/faq', 'de-faq', 'de', ['Was ist neu in PULSE 2.48.0?', 'Wann kommt der Tages-Digest?', 'Eine Digest-Karte pro Tag standardmäßig um 20:00 Berlin.', 'Warum zeigt ein Tag ▒?', 'Was passiert, wenn Roblox nicht antwortet?', 'Roblox hat 4 Minuten lang nicht geantwortet', '35 Antworten']],
+      ['/limits', 'limits', 'en', ['Known limits', 'PULSE cannot see time it did not observe.', 'unknown, not idle', 'One Roblox account per person.', "PULSE never shows one person's numbers to another person.", 'Waiting on the owner.', 'Roblox sign-in approval', 'Discord directory check', 'Imprint details', 'The imprint page stays marked as waiting.']],
+      ['/de/limits', 'de-limits', 'de', ['Bekannte Grenzen', 'PULSE sieht keine Zeit, die es nicht beobachtet hat.', 'unbekannt, nicht Leerlauf', 'Ein Roblox-Konto pro Person.', 'PULSE zeigt nie die Zahlen einer Person einer anderen Person.', 'Wartet auf den Betreiber.', 'Roblox-Anmeldefreigabe', 'Discord-Verzeichnisprüfung', 'Impressumsangaben', 'Die Impressumsseite bleibt als wartend markiert.']],
+      ['/alerts', 'alerts', 'en', ['One digest a day', 'One card per day at 20:00 Berlin by default', 'Quiet hours 23:00-08:00', 'No @everyone ever', 'The recovery line', 'If PULSE was down, the next card says in one short line that the time is unknown, and it never blames Roblox.', 'Change a time or the quiet hours', '/alerts time', '/alerts quiet', 'PULSE was down: the time is unknown.', 'Example data']],
+      ['/de/alerts', 'de-alerts', 'de', ['Ein Digest am Tag', 'standardmäßig um 20:00 Berlin', 'Ruhezeiten 23:00–08:00', 'Nie @everyone', 'Die Erholungszeile', 'Uhrzeit und Ruhezeiten ändern', '/alerts time', '/alerts quiet', 'PULSE war aus: Die Uhrzeit ist unbekannt.', 'Beispieldaten']],
+      ['/commands/demo', 'demo', 'en', ['Daily digest · 20:00 Berlin', 'PULSE was down: the time is unknown.', 'EXAMPLE DATA']],
+      ['/de/commands/demo', 'de-demo', 'de', ['Tages-Digest · 20:00 Berlin', 'PULSE war aus: Die Uhrzeit ist unbekannt.', 'BEISPIELDATEN']],
       ['/commands', 'commands', 'en', ['PULSE reads only the one account the owner controls and nothing else.', 'A day Roblox does not answer is marked unknown, and a run continues across it.', 'You played 2 days ago.', 'A play today starts a new run.', 'block glyph ▒', 'no free slot left', 'Owner-only milestone badges', 'clean game name', 'watchlist picker', 'quiet radar alerts', '/radar shelves floor', 'back on the list']],
       ['/de/commands', 'de-commands', 'de', ['PULSE liest nur das eine Konto, das der Betreiber kontrolliert, und sonst nichts.', 'Ein Tag, an dem Roblox nicht antwortet, wird als unbekannt markiert, und ein Lauf geht über ihn hinweg.', 'Du hast vor 2 Tagen gespielt.', 'Ein Spiel heute startet einen neuen Lauf.', 'Blockmarke ▒', 'kein Platz mehr frei', 'Meilenstein-Abzeichen nur für den Inhaber', 'klaren Spielnamen', 'Auswahl für beobachtete Spiele', 'leisen Radar-Alarmen', '/radar shelves floor', 'back on the list']],
     ];
@@ -2592,11 +2598,32 @@ try {
       results.v495.push({ route, slug, lang, ok, chartOk, limitsOk, boardOk, waitOk, foldOk, cannotOk, unknownOk, dayStripOk, clippedOk, footerHref: info.footerHref, footerH: info.footerH, mainNoExample: info.mainNoExample, fresh: info.fresh, cardLimits: info.cardLimits, boardLife: info.boardLife, boardWait: info.boardWait, cardFold: info.cardFold, cannotKnow: info.cannotKnow, unknownDay: info.unknownDay, dayStrip: info.dayStrip, clipped: info.clipped, blockClipped: info.blockClipped, missing: tokens.filter((t) => !info.bodyText.includes(t)) });
       if (!ok) { results.failures++; console.log('V495', route, JSON.stringify({ vw: info.vw, sw: info.sw, footerHref: info.footerHref, footerText: info.footerText, footerH: info.footerH, footerCount: info.footerCount, missing: tokens.filter((t) => !info.bodyText.includes(t)), clipped: info.clipped, blockClipped: info.blockClipped, mainNoExample: info.mainNoExample, fresh: info.fresh, docs: info.docs, cardLimits: info.cardLimits, boardLife: info.boardLife, boardWait: info.boardWait, cardFold: info.cardFold, cannotKnow: info.cannotKnow, unknownDay: info.unknownDay, dayStrip: info.dayStrip, chartOk, limitsOk, boardOk, waitOk, foldOk, cannotOk, unknownOk, dayStripOk, clippedOk })); }
     }
+    const pageChecks4100 = [];
+    for (const [route, slug, attr, expect] of [['/limits', 'limits', 'data-limits-page', ['data-limit="unknown-time"', 'data-limit="one-account"', 'data-limit="own-numbers"', 'data-waiting="roblox-sign-in"']], ['/de/limits', 'de-limits', 'data-limits-page', ['data-limit="unknown-time"', 'data-limit="one-account"', 'data-limit="own-numbers"', 'data-waiting="roblox-sign-in"']], ['/alerts', 'alerts', 'data-alerts-page', ['data-alert="digest"', 'data-alert="quiet-hours"', 'data-alert="no-everyone"', 'data-alert="recovery"', 'data-alerts-commands', 'data-alerts-example', 'data-recovery-line']], ['/de/alerts', 'de-alerts', 'data-alerts-page', ['data-alert="digest"', 'data-alert="quiet-hours"', 'data-alert="no-everyone"', 'data-alert="recovery"', 'data-alerts-commands', 'data-alerts-example', 'data-recovery-line']], ['/commands/demo', 'demo', 'data-demo-digest', ['data-demo-digest', 'data-demo-recovery']], ['/de/commands/demo', 'de-demo', 'data-demo-digest', ['data-demo-digest', 'data-demo-recovery']]]) {
+      await p.goto(BASE + route, { waitUntil: 'load' });
+      await p.evaluate(async () => { try { await document.fonts.ready; } catch { /* noop */ } });
+      await p.addStyleTag({ content: shotCss495 });
+      await p.waitForTimeout(100);
+      const ck = await p.evaluate(({ attr, expect }) => {
+        const html = document.documentElement.outerHTML;
+        const main = document.querySelector('main');
+        const clipped = main ? [...main.querySelectorAll('h1,h2,h3,h4,p,li,a,span,strong,em,b,small,button,summary,dt,dd,figcaption')].filter((el) => { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || !(el.textContent || '').trim()) return false; if (el.closest('svg')) return false; const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return false; return r.left < -1 || r.right > innerWidth + 1; }).length : 0;
+        return { sw: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), vw: innerWidth, has: html.includes(attr), missing: expect.filter((t) => !html.includes(t)), clipped, imgs: main ? main.querySelectorAll('img').length : 0, emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(main ? main.textContent : '') };
+      }, { attr, expect });
+      const file = `${OUT495}/v495-${slug}-390.png`;
+      await p.screenshot({ path: file });
+      results.screenshots.push(file);
+      const pOk = ck.vw === 390 && ck.sw <= ck.vw + 1 && ck.has && ck.missing.length === 0 && ck.clipped === 0 && ck.imgs === 0 && !ck.emoji;
+      pageChecks4100.push({ route, ok: pOk, ...ck });
+      if (!pOk) { results.failures++; console.log('V4100 PAGE', route, JSON.stringify(ck)); }
+    }
+    results.v4100Pages = pageChecks4100;
+    console.log(`pages 4100: ${pageChecks4100.filter((x) => x.ok).length}/${pageChecks4100.length} new pages at 390 px, no sideways scroll, no clipped text, no images, no emoji`);
     await chartCtx495.close();
     await wctx495.close();
     console.log(`charts 495: ${results.v495.filter((x) => x.ok).length}/${results.v495.length} checks at 390 px, screenshots in ${OUT495}`);
     console.log(`clipped 495: ${results.v495.filter((x) => x.clippedOk).length}/${results.v495.length} routes with no clipped text at 390 px`);
-    const headerPaths495 = ['/', '/status.json', '/assets/css/pulse.css?v=4.9.5', '/assets/fonts/anybody-variable-latin.woff2?v=4.9.5'];
+    const headerPaths495 = ['/', '/status.json', '/assets/css/pulse.css?v=4.10.0', '/assets/fonts/anybody-variable-latin.woff2?v=4.10.0'];
     const headerReads495 = [];
     for (const hp of headerPaths495) {
       const r = await fetch(BASE + hp, { cache: 'no-store' });
@@ -2612,7 +2639,7 @@ try {
 
   // ---------- Site 4.3.1: phone readability, 390 px contrast audit on every heading, red label and secondary text ----------
   {
-    console.log('CONTRAST 431 audit: 79 pages at 390 px, dark and light');
+    console.log('CONTRAST 431 audit: 83 pages at 390 px, dark and light');
     const c = await runContrastAudit({ browser, base: BASE, outDir: OUT, shotPrefix: 'v431', log: (m) => console.log(m) });
     results.contrast431 = c;
     results.phone431 = c.phone431;

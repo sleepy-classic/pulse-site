@@ -311,17 +311,18 @@ function heatmapDemoDe() {
 /* ---------------------------------------------------------------- */
 function digestCardDe() {
   return `<article class="g-card" aria-label="Pulse-Glass-2-Beispielkarte: Tagesüberblick. Beispieldaten.">
-  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">●</span>TAGESÜBERBLICK</span><span class="tag tag--ghost">Privat</span></div>
+  <div class="g-head"><span class="g-kicker"><span class="g-glyph" aria-hidden="true">●</span>TAGES-DIGEST · 20:00 BERLIN</span><span class="tag tag--ghost">Privat</span></div>
   <div class="g-name">BEISPIELTAG</div>
-  <div class="g-window">Fenster: heute · Beispieltag</div>
+  <div class="g-window">Fenster: heute · Ruhezeiten 23:00–08:00 Berlin · Beispieldaten</div>
   <div class="g-big g-big--sm">1h 40m<small> heute gezählt</small></div>
   <div class="g-body">
     <div class="g-line"><span>Top-Spiel</span><b>Harbor Builder · 64m</b></div>
     <div class="g-line"><span>Aktuelle Serie</span><b>12 Tage</b></div>
-    <div class="g-line"><span>Offenes Spiel</span><b>18m · noch nicht gezählt</b></div>
+    <div class="g-line"><span>30-Tage-Streifen</span><b>● gespielt · ○ verpasst · ▒ unbekannt</b></div>
   </div>
+  <div class="g-line g-line--soft"><span>PULSE war aus: Die Uhrzeit ist unbekannt.</span></div>
   ${gActions('de')}
-  <div class="g-foot"><span>Beispieldaten · Kurze Blicke bleiben getrennt.</span><b>Nur Lesen.</b></div>
+  <div class="g-foot"><span>Beispieldaten · Ein Digest am Tag · nie @everyone.</span><b>Nur Lesen.</b></div>
 </article>`;
 }
 

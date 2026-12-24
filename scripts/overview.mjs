@@ -40,7 +40,9 @@ export const OVERVIEW_LINES = {
   listing: 'The bot’s own listing words, tags and images.',
   accessibility: 'What was tested, what was not; no conformance claim.',
   'what-pulse-never-does': 'Six promises PULSE will never break.',
-  roadmap: 'What is live in 2.46.0 and ideas beyond.',
+  roadmap: 'What is live in 2.48.0 and ideas beyond.',
+  limits: 'Known limits and what waits on the owner, in short lines.',
+  alerts: 'One daily digest at 20:00 Berlin, quiet hours 23:00-08:00 and no pings.',
 };
 
 export const OVERVIEW_LINES_DE = {
@@ -83,5 +85,7 @@ export const OVERVIEW_LINES_DE = {
   listing: 'Die eigenen Worte des Bots, Tags und Bilder.',
   accessibility: 'Was getestet wurde und was nicht; keine Konformitätsaussage.',
   'what-pulse-never-does': 'Sechs Versprechen, die PULSE nie bricht.',
-  roadmap: 'Was in 2.46.0 live ist und Ideen darüber hinaus.',
+  roadmap: 'Was in 2.48.0 live ist und Ideen darüber hinaus.',
+  limits: 'Bekannte Grenzen und was auf den Betreiber wartet, in kurzen Zeilen.',
+  alerts: 'Ein Tages-Digest um 20:00 Berlin, Ruhezeiten 23:00–08:00 und keine Pings.',
 };
